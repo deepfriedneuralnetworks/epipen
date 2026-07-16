@@ -1,0 +1,15 @@
+{
+  "name": "Attention Wiki knowledge base",
+  "upstream": "https://huggingface.co/datasets/attention-wiki/knowledge-base",
+  "license": "CC-BY-4.0",
+  "pinned_commit": "f7539ceeb0b1b068fe8c50d419f53f490ada8f9e",
+  "downloaded_on": "2026-07-16",
+  "selected_demo_change": {
+    "commit": "c69318497449c6748b84ba0ee172fc4ec2419c96",
+    "upstream_pr": 32,
+    "title": "Add sources: the 'attention as explanation' debate — Jain&Wallace + Wiegreffe&Pinter",
+    "head_slice": "demo/slices/pr32-clean/"
+  },
+  "notes": "This is an unrelated interoperability fixture and prior-art baseline. Its existing pull-request protocol is not an Epistemic PR contribution of this project.",
+  "pinned_note": "Working tree exported at the parent of the selected demo change, so the demo replays that change against its true base. Nested .git removed; plain-file fixture."
+}

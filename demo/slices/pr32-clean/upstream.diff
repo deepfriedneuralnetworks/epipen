@@ -1,0 +1,376 @@
+diff --git a/claims/attention-weights-as-explanation-is-contested.md b/claims/attention-weights-as-explanation-is-contested.md
+new file mode 100644
+index 0000000..23a28c8
+--- /dev/null
++++ b/claims/attention-weights-as-explanation-is-contested.md
+@@ -0,0 +1,58 @@
++---
++id: attention-weights-as-explanation-is-contested
++statement: "Whether a model's attention weights constitute an 'explanation' of its predictions is contested: attention maps are often not faithful/exclusive (alternative distributions yield equivalent predictions and they correlate weakly with feature-importance measures), but whether that disqualifies them as explanations depends on whether one demands faithfulness/exclusivity or only plausibility."
++topic: interpretability/attention-as-explanation-debate
++status: contested
++tags: [interpretability, attention-explanation, faithfulness, plausibility, saliency]
++evidence:
++  - source: arxiv:1902.10186
++    stance: supports
++    quote: "standard attention modules do not provide meaningful explanations and should not be treated as though they do"
++    note: "Jain & Wallace, Abstract. Skeptical side: attention weights correlate weakly with gradient/leave-one-out importance, and 'adversarial' attention distributions yield equivalent predictions — so a given map is not a faithful/exclusive explanation. Scoped chiefly to BiRNN encoders (§6)."
++  - source: arxiv:1908.04626
++    stance: contradicts
++    quote: "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both)."
++    note: "Wiegreffe & Pinter, §6. Rebuttal: per-instance adversarial distributions don't establish an adversarial *model*; with model-consistent adversarial training plus frozen-attention/uniform baselines, attention is not freely manipulable, so 'prior work does not disprove the usefulness of attention mechanisms for explainability'. Concedes adversarial distributions exist — hence the disagreement is over the definition, not the raw fact."
++resolution:
++  state: open
++  summary: >
++    Both sides agree on the empirical fact — for a fixed prediction one can often
++    find a different attention distribution that yields the same output, and
++    attention correlates only loosely with other importance measures. They
++    disagree on the implication, and the crux is the *definition of explanation*:
++    Jain & Wallace demand faithfulness/exclusivity (and conclude attention fails
++    it), while Wiegreffe & Pinter argue attention can still be a *plausible* (not
++    the exclusive) explanation, and that properly model-consistent adversaries are
++    much harder to find than per-instance ones. The defensible synthesis: attention
++    weights are not reliable *faithful* explanations of why a prediction was made,
++    but can be useful *plausible* rationales; claims either way must state which
++    notion of explanation they mean.
++  open_questions:
++    - "Under model-consistent (trained) adversaries and across non-recurrent encoders / modern transformers, how manipulable is attention really?"
++    - "Which downstream uses need faithful vs merely plausible explanations, and does attention suffice for each?"
++  would_resolve: "Agreement on a faithfulness criterion plus tests of model-consistent adversarial attention across architectures; mechanistic accounts (e.g. circuit analysis) that ground or refute attention-as-saliency."
++related:
++  - induction-heads-do-in-context-copying
++---
++
++## Discussion
++
++This is the canonical **contested** claim of attention interpretability, and a
++good example of the wiki's resolution machinery doing real work. Jain & Wallace
++showed that, for BiLSTM-attention models, attention weights correlate poorly with
++gradient/leave-one-out importance and that one can construct very different
++"adversarial" attention maps yielding the same prediction — concluding attention
++"should not be treated" as explanation ([[source:arxiv:1902.10186]]). Wiegreffe &
++Pinter did not dispute that such distributions *exist*; they argued the test was
++too unconstrained — detaching attention from the weights that produce it
++"degrades the model itself," and per-instance adversaries don't show an
++adversarial *model* exists — and that under model-consistent adversarial training
++plus simple diagnostics, attention is not freely manipulable
++([[source:arxiv:1908.04626]]).
++
++So the disagreement is **definitional, not empirical**: it turns on whether
++"explanation" requires faithfulness/exclusivity or only plausibility. The wiki
++records it as `contested` with that synthesis rather than picking a winner; the
++`would_resolve` field names what would settle it. Mechanistic interpretability
++([[claim:induction-heads-do-in-context-copying]]) approaches the same question
++from circuits rather than raw attention weights.
+diff --git a/sources/arxiv-1902.10186.md b/sources/arxiv-1902.10186.md
+new file mode 100644
+index 0000000..e35fc7d
+--- /dev/null
++++ b/sources/arxiv-1902.10186.md
+@@ -0,0 +1,75 @@
++---
++id: arxiv:1902.10186
++type: paper
++title: "Attention is not Explanation"
++authors: ["Jain, S.", "Wallace, B. C."]
++year: 2019
++url: https://arxiv.org/abs/1902.10186
++accessed: 2026-06-24
++archive_url: ""
++reliability: peer-reviewed        # NAACL-HLT 2019 long paper (ACL Anthology N19-1357, pp. 3543–3556); also on arXiv
++processed_by: archiver
++claims_touched:
++  - attention-weights-as-explanation-is-contested
++references_relevant:
++  - arxiv:1706.03762
++data: []
++---
++
++## Summary
++
++Jain & Wallace empirically test whether the attention weights produced by standard neural NLP models can be treated as faithful "explanations" of model predictions, i.e. as indicating which input units were responsible for an output. Across a range of text classification, question answering (QA), and natural language inference (NLI) tasks using primarily a BiLSTM (BiRNN) encoder with additive attention, they run two families of experiments: (1) correlating attention weights with gradient-based and leave-one-out feature-importance measures, and (2) constructing alternative ("counterfactual" / "adversarial") attention distributions and checking whether the model's prediction changes. They find attention correlates only weakly and inconsistently with feature importance, and that very different attention distributions frequently yield effectively equivalent predictions. They conclude that standard attention modules "do not provide meaningful explanations and should not be treated as though they do" (Abstract).
++
++Published at NAACL-HLT 2019 (ACL Anthology N19-1357, pp. 3543–3556). Code at https://github.com/successar/AttentionExplanation .
++
++## Key findings
++
++The paper sets out two properties that should hold *if* attention provides an explanation, and reports that neither consistently holds:
++
++> "Assuming attention provides an explanation for model predictions, we might expect the following properties to hold. (i) Attention weights should correlate with feature importance measures (e.g., gradient-based measures); (ii) Alternative (or counterfactual) attention weight configurations ought to yield corresponding changes in prediction (and if they do not then are equally plausible as explanations). We report that neither property is consistently observed by standard attention mechanisms in the context of text classification, question answering (QA), and Natural Language Inference (NLI) tasks when RNN encoders are used." (§1 Introduction and Motivation)
++
++The two research questions and the answers:
++
++> "1. To what extent do induced attention weights correlate with measures of feature importance – specifically, those resulting from gradients and leave-one-out methods? 2. Would alternative attention weights (and hence distinct heatmaps/"explanations") necessarily yield different predictions? Our findings with respect to these questions (assuming a BiRNN encoder) are summarized as follows: (1) Only weakly and inconsistently, and, (2) No; it is very often possible to construct adversarial attention distributions that yield effectively equivalent predictions as when using the originally induced attention weights, despite attending to entirely different input features. Further, randomly permuting attention weights often induces only minimal changes in output." (§1)
++
++**Argument 1 — weak correlation with feature-importance measures.** The motivating example (Figure 1):
++
++> "Further, the attention weights in this case correlate only weakly with gradient-based measures of feature importance (τg = 0.29). And arbitrarily permuting the entries in α yields a median output difference of 0.006 with the original prediction." (§1)
++
++> "We empirically characterize the relationship between attention weights and corresponding feature importance scores. Specifically we measure correlations between attention and: (1) gradient based measures of feature importance (τg ), and, (2) differences in model output induced by leaving features out (τloo )." (§4.1 Correlation Between Attention and Feature Importance Measures)
++
++(Table 2 reports mean Kendall τ correlations; e.g. for SST the gradient correlation under a BiLSTM is roughly 0.34–0.36, while under a non-recurrent "Average" encoder it rises to ~0.60–0.61, illustrating the dependence on the encoder.)
++
++**Argument 2 — alternative / adversarial attention distributions yield equivalent predictions.** On counterfactual distributions in general:
++
++> "Under the assumption that attention weights are explanatory, such counterfactual distributions may be viewed as alternative potential explanations; if these do not correspondingly change model output, then the original attention weights do not provide unique explanation for predictions, i.e., attending to other features could have resulted in the same output." (§4.2)
++
++On the adversarial construction specifically:
++
++> "The intuition is to explicitly seek out attention weights that differ as much as possible from the observed attention distribution and yet leave the prediction effectively unchanged. Such adversarial weights violate an intuitive property of explanations: shifting model attention to very different input features should yield corresponding changes in the output. Alternative attention distributions identified adversarially may then be viewed as equally plausible explanations for the same output." (§4.2.2 Adversarial Attention)
++
++> "Mass toward the upper-bound of 0.69 indicates that we are frequently able to identify maximally different attention weights that hardly budge model output. We observe that one can identify adversarial attention weights associated with high JSD for a significant number of examples." (§4.2.2)
++
++**Overall conclusion:**
++
++> "We have provided evidence that correlation between intuitive feature importance measures (including gradient and feature erasure approaches) and learned attention weights is weak when using a BiRNN encoder (Section 4.1). We also established that counterfactual attention distributions — which would tell a different story about why a model made the prediction that it did — often have no effect on model output (Section 4.2). These results suggest that while attention modules consistently yield improved performance on NLP tasks, their ability to provide transparency for model predictions is (in the sense of pointing to inputs responsible for outputs) questionable." (§6 Discussion and Conclusions)
++
++> "We note that the counterfactual attention experiments demonstrate the existence of alternative heatmaps that yield equivalent predictions; thus one cannot conclude that the model made a particular prediction because it attended over inputs in a specific way." (§6)
++
++## Method / scope
++
++- **Definition of "explanation" used.** Transparency is "Defined as per (Lipton, 2016); we are interested in whether attended-to features are responsible for outputs." (§1, footnote 2). The operative test is *faithfulness / exclusivity*: attention is explanatory only if attended-to inputs are responsible for the output (property i) and if the explanation is unique, i.e. alternative attention would change the prediction (property ii). The paper notes adversarial distributions "may then be viewed as equally plausible explanations for the same output" (§4.2.2), undermining uniqueness.
++
++- **Model architecture.** Inputs are embedded, then "We predominantly consider a Bi-RNN as the encoder module, but for completeness we also analyze convolutional and (unordered) 'average embedding' variants." (§2). Attention is induced via a similarity function with two variants: "Additive φ(h, Q) = vT tanh(W1 h + W2 Q) (Bahdanau et al., 2014) and Scaled Dot-Product φ(h, Q) = hQ/√m (Vaswani et al., 2017)" (§2). A dense decoder consumes the attention-weighted instance representation hα = Σ α̂t · ht to produce ŷ (§2). Results in the paper are for additive attention; "The results for Scaled Dot Product in its place are comparable." (§4).
++
++- **Tasks and datasets** (§2–§3): classification, QA, and NLI. Binary text classification: Stanford Sentiment Treebank (SST), IMDB Large Movie Reviews, Twitter Adverse Drug Reaction (ADR), 20 Newsgroups (Hockey vs Baseball), AG News (Business vs World), MIMIC ICD9 Diabetes, MIMIC ICD9 Anemia (Chronic vs Acute). QA: CNN News Articles (cloze) and bAbI (tasks 1/2/3). NLI: SNLI, with "an attention distribution over premise words conditioned on the hidden representation induced for the hypothesis." (§3).
++
++- **Metrics / procedures.** Correlations measured with Kendall τ between attention and gradient (τg) / leave-one-out (τloo) importance (§4.1). Output change measured by Total Variation Distance (TVD); attention-distribution difference measured by Jensen-Shannon Divergence (JSD) (§4). Counterfactuals generated two ways: random permutation of attention weights (§4.2.1) and an explicit optimization for adversarial weights maximizing JSD from the observed attention subject to TVD between predictions ≤ ε, with ε = 0.01 for text classification and 0.05 for QA (§4.2.2).
++
++## Caveats
++
++- **Architecture/task scope.** The strong claims are stated for **BiRNN (BiLSTM) encoders**; on non-recurrent "Average" encoders, attention correlates with gradients much more strongly (Table 2), and the authors themselves flag: "Alternative attention specifications may yield different conclusions" (§6). They restrict to "comparatively simple instantiations of attention mechanisms" and explicitly do **not** consider BiAttentive / co-attention architectures (Parikh et al. 2016; Seo et al. 2016; Xiong et al. 2016) (§3). They also limit to "tasks with unstructured output spaces, i.e., we have not considered seq2seq tasks" (§6).
++
++- **"Explanation" is narrowly defined** as faithfulness + uniqueness (attended features being responsible for, and uniquely explaining, the output) per Lipton (2016); the paper does not address plausibility-to-humans as the criterion.
++
++- **Feature-importance baselines are not ground truth.** "We do not imply that such alternative measures are necessarily ideal or should be considered 'ground truth'. ... exactly how strong such correlations 'should' be to establish reliability as explanation is an admittedly subjective question." (§6) The authors also caution that adversarial weights "may themselves be unlikely under the attention module parameters" (§6) — a point later emphasized by the rebuttal literature (e.g. Wiegreffe & Pinter 2019, "Attention is not not Explanation").
+diff --git a/sources/arxiv-1908.04626.md b/sources/arxiv-1908.04626.md
+new file mode 100644
+index 0000000..da9cb00
+--- /dev/null
++++ b/sources/arxiv-1908.04626.md
+@@ -0,0 +1,147 @@
++---
++id: arxiv:1908.04626
++type: paper
++title: "Attention is not not Explanation"
++authors: ["Wiegreffe, S.", "Pinter, Y."]
++year: 2019
++url: https://arxiv.org/abs/1908.04626
++accessed: 2026-06-24
++archive_url: ""
++reliability: peer-reviewed        # EMNLP-IJCNLP 2019, pages 11–20 (ACL Anthology D19-1002)
++processed_by: archiver
++claims_touched:
++  - attention-weights-as-explanation-is-contested
++references_relevant:
++  - arxiv:1902.10186   # Jain & Wallace, "Attention is not Explanation" — the target of this rebuttal
++data: []
++---
++
++## Summary
++
++Wiegreffe and Pinter (Georgia Tech) write a direct rebuttal to Jain & Wallace's
++"Attention is not Explanation" ([[source:arxiv:1902.10186]]). They do not deny
++the empirical finding that alternative attention distributions can be found;
++instead they argue the "not explanation" conclusion "depends on one's definition
++of explanation" (Abstract) and that Jain & Wallace's experimental design "leave[s]
++an implausibly large amount of freedom in the setup" (§1). Two methodological
++critiques anchor the paper: (1) attention is "not a Primitive" — detaching the
++attention scores and the output layer from the parameters that compute them
++"degrades the model itself" (§2.1); and (2) Jain & Wallace "compute an independent
++adversarial distribution for each instance" (§2), which the authors argue does not
++demonstrate the existence of an adversarial *model*. They propose four tests: a
++uniform-weights baseline (§3.2), a multi-seed variance calibration (§3.3), a
++frozen-weights diagnostic MLP (§3.4), and — most centrally — an end-to-end
++*model-consistent* adversarial training protocol (§4) that learns a single adversary
++holding "across all training instances," replacing per-instance construction. They
++find adversarial distributions can indeed be found for some datasets, but that even
++consistently-trained adversaries "don't perform well on the simple diagnostic"
++(Abstract), concluding that "prior work does not disprove the usefulness of
++attention mechanisms for explainability" (Abstract).
++
++## Key findings
++
++- **The conclusion is definition-dependent.** "Whether or not attention is
++  explanation depends on the definition of explainability one is looking for:
++  plausible or faithful explanations (or both)." (§6, "Attention is All you Need
++  it to Be"). "We believe that prior work focused on providing plausible rationales
++  is not invalidated by Jain and Wallace's or our results." (§6) This is the
++  load-bearing pushback for
++  [[claim:attention-weights-as-explanation-is-contested]].
++- **Existence of alternatives ≠ the model's actual attention isn't explanatory.**
++  "we hold that attention scores are used as providing an explanation; not the
++  explanation." (§2.1, "Existence does not Entail Exclusivity"). "Just because
++  there exists another explanation does not mean that the one provided is false
++  or meaningless, and under this definition the existence of multiple different
++  explanations is not necessarily indicative of the quality of a single one." (§5)
++- **Attention is not a free-standing primitive.** "From a modeling perspective,
++  detaching the attention scores obtained by parts of the model (i.e. the attention
++  mechanism) degrades the model itself." (§2.1, "Attention Distribution is not a
++  Primitive"). Jain & Wallace "remove the very linkage which motivates the original
++  claim of attention distribution explainability, namely the fact that the model
++  was trained to attend to the tokens it chose." (§2.1)
++- **Per-instance construction is the core flaw.** "they compute an independent
++  adversarial distribution for each instance." (§2) "In summary, due to the
++  per-instance nature of the demonstration and the fact that model parameters have
++  not been learned or manipulated directly, Jain and Wallace have not shown the
++  existence of an adversarial model that produces the claimed adversarial
++  distributions." (§2.1)
++- **Uniform/frozen-attention baseline (§3.2).** "if attention models are not useful
++  compared to very simple baselines ... there is no point in using their outcomes
++  for any type of explanation to begin with." For some datasets "a frozen attention
++  distribution performs just as well as learned attention weights" (§1), so "attention
++  is not explanation if you don't need it" (§3.2) — these datasets (AG News, 20
++  Newsgroups) are discarded as uninformative test cases.
++- **Adversarial TRAINING, not per-instance construction (§4).** "we now propose a
++  model-consistent training protocol for finding adversarial attention distributions
++  through a coherent parameterization, which holds across all training instances."
++  (§4) "Given the base model Mb, we train a model Ma whose explicit goal is to
++  provide similar prediction scores for each instance, while distancing its attention
++  distributions from those of Mb." (§4) Loss: `L = TVD(ŷa, ŷb) − λ·KL(αa ‖ αb)`. "the
++  dramatic reduction in degree of freedom compared to previous work allows for better-
++  informed analysis." (§4)
++- **Consistently-trained adversaries fail the diagnostic.** "We show that even when
++  reliable adversarial distributions can be found, they don't perform well on the
++  simple diagnostic, indicating that prior work does not disprove the usefulness of
++  attention mechanisms for explainability." (Abstract). In the diagnostic MLP, "using
++  pre-trained LSTM attention weights is better than letting the MLP learn them on its
++  own, which is in turn better than the unweighted baseline" (§3.4); adversarial guides
++  score worst (Table 3). "trained attention mechanisms in RNNs on our datasets do in
++  fact learn something meaningful about the relationship between tokens and prediction
++  which cannot be easily 'hacked' adversarially." (§6)
++- **Per-instance adversary overstates manipulability.** On the TVD/JSD plane, Jain &
++  Wallace's per-instance result sits "well below the curve of our parameterized model
++  set" — "the extent of this effect emerging from Jain and Wallace's per-instance setup
++  is a considerable exaggeration" (§4).
++
++## Method / scope
++
++Experiments use a single-layer bidirectional LSTM with additive (Bahdanau)
++attention and softmax prediction — "equivalent to the LSTM setup of Jain and
++Wallace" — on the binary-classification subset of J&W's datasets (SST, IMDb, 20
++Newsgroups, AG News, and two MIMIC-III tasks: Diabetes, Anemia), reusing J&W's
++data splits and hyperparameters and reproducing their results (Table 2). Scope is
++explicitly limited: "we focus on experimenting with the binary classification subset
++of their tasks, and on models with an LSTM architecture ..., the only one the authors
++make firm conclusions on." (§3.1). Metrics follow J&W: Total Variation Distance (TVD)
++for prediction scores and Jensen-Shannon Divergence (JSD) for attention distributions.
++The four quantitative experiments (Figure 1) each manipulate a different component of
++the standard RNN-with-attention stack: §3.2 freezes attention to uniform; §3.3 measures
++across-seed variance as a baseline for "normal" attention variation; §3.4 introduces a
++non-contextual MLP diagnostic that is forced to use a pre-set per-instance weighting
++(guides: Uniform, Trained MLP, Base LSTM, Adversary); §4 trains a coherent adversarial
++model and feeds its distributions back through the §3.4 diagnostic. §5 ("Defining
++Explanation") grounds the argument in the transparency / explainability / interpretability
++distinctions of Lipton (2016), Rudin (2018), Riedl (2019), and Doshi-Velez & Kim (2017),
++arguing that under plausibility-based (not faithfulness-based) definitions, the
++exclusivity requirement is the wrong test and "human evaluation (which they do not
++consult) is necessary to evaluate the plausibility of generated rationales." (§5)
++
++## Caveats
++
++- **Not a wholesale refutation; partly agreement.** The authors accept several of
++  J&W's points: "We find the experiments in this part of the paper convincing" (re the
++  correlation analysis, §2), and "we have confirmed that adversarial distributions can
++  be found for LSTM models in some classification tasks, as originally hypothesized by
++  Jain and Wallace. This should provide pause to researchers" (§6). The rebuttal is
++  scoped to the *adversarial* argument and the definition of explanation, not the whole
++  paper.
++- **Plausible vs. faithful is the crux.** The defense is strongest for *plausible*
++  explanation; the paper does not claim attention is a *faithful* or *exclusive*
++  explanation. "attention scores are used as providing an explanation; not the
++  explanation." (§2.1)
++- **Limited architecture and task scope.** Findings are for single-layer BiLSTM
++  classifiers on (mostly binary) English datasets; the authors flag extension to
++  QA/seq2seq, other languages, and human evaluation as future work (§6). No
++  Transformer / self-attention results.
++- **Dataset-dependent conclusions.** Results vary by dataset — some (AG News, 20
++  Newsgroups) are deemed uninformative because uniform attention matches learned
++  attention; SST is "borderline"; the Anemia result is flagged as an outlier driven by
++  skew toward positive examples (§4, footnote 8). The authors call "the conditions under
++  which adversarial distributions can actually be found in practice ... an important
++  direction for future work." (§6)
++- **Version note.** §1 footnote 1: a preliminary version of the argument appeared as a
++  Medium blog post; following the ensuing discussion J&W "uploaded a post-conference
++  version of the paper to arXiv (V 3)," which this paper refers to throughout. Verify
++  which J&W version a given claim targets.
++- **Reliability.** Peer-reviewed: EMNLP-IJCNLP 2019, pages 11–20, Hong Kong
++  (ACL Anthology D19-1002).
+diff --git a/topics/interpretability/attention-as-explanation-debate.md b/topics/interpretability/attention-as-explanation-debate.md
+index 50fbd1c..de5f4eb 100644
+--- a/topics/interpretability/attention-as-explanation-debate.md
++++ b/topics/interpretability/attention-as-explanation-debate.md
+@@ -1,14 +1,66 @@
+ ---
+-title: Attention As Explanation Debate
++title: Attention as Explanation — the Debate
+ parent: interpretability
+-maturity: stub
+-key_claims: []
+-sources: []
+-contributors: []
++maturity: developing
++key_claims:
++  - attention-weights-as-explanation-is-contested
++sources:
++  - arxiv:1902.10186
++  - arxiv:1908.04626
++contributors: [archiver]
+ ---
+ 
+ ## What it is
+ 
+-_Stub. The "is attention explanation?" debate — attention weights as saliency._
++A foundational debate in attention interpretability: **do a model's attention
++weights explain its predictions?** Attention maps are visually appealing and
++widely shown as "what the model looked at," which made the question consequential.
++The wiki tracks it as a **contested** claim
++([[claim:attention-weights-as-explanation-is-contested]]) because the disagreement
++is real but turns out to be largely *definitional*.
+ 
+-This page needs writing. Claim a source from the discovery queue and extract it, or synthesize existing `claims/` into prose here. See [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the workflow and the page schema (copy `topics/efficiency/flash-attention.md`).
++## The skeptical side
++
++Jain & Wallace argue attention weights should **not** be read as faithful
++explanations [[source:arxiv:1902.10186]]. For BiLSTM-attention models on
++classification/QA/NLI they report two negative results: attention correlates only
++weakly and inconsistently with gradient-based and leave-one-out feature-importance
++measures, and one can construct very different ("adversarial") attention
++distributions that leave predictions effectively unchanged. They conclude
++"standard attention modules do not provide meaningful explanations and should not
++be treated as though they do," while noting the results are shown chiefly for
++recurrent encoders.
++
++## The rebuttal
++
++Wiegreffe & Pinter reply that "whether or not attention is explanation depends on
++the definition of explainability one is looking for: plausible or faithful
++explanations (or both)" [[source:arxiv:1908.04626]]. Their methodological
++objections: detaching attention from the weights that compute it "degrades the
++model itself," and constructing adversarial distributions *per instance* does not
++show an adversarial **model** exists. Using model-consistent adversarial training
++plus a frozen-attention diagnostic and a uniform-attention baseline, they find
++attention is not freely manipulable, concluding "prior work does not disprove the
++usefulness of attention mechanisms for explainability" — but scoping the defense
++to **plausible**, not exclusive, explanation: "attention scores are used as
++providing an explanation; not the explanation."
++
++## Synthesis
++
++Both sides agree on the empirical fact — alternative attention distributions can
++yield the same prediction, and attention correlates loosely with other importance
++measures. They disagree on the *implication*, and the crux is the **definition of
++explanation**: faithfulness/exclusivity (which attention fails) versus plausibility
++(which it can satisfy). The defensible reading: attention weights are not reliable
++*faithful* explanations of why a prediction was made, but can be useful *plausible*
++rationales — so any claim either way should state which notion it means
++([[claim:attention-weights-as-explanation-is-contested]]).
++
++## Open debates
++
++- How manipulable is attention under *model-consistent* (trained) adversaries, and
++  on non-recurrent / modern transformers (vs. the original BiRNN setting)?
++- Mechanistic interpretability ([[topic:interpretability/circuit-analysis]],
++  [[claim:induction-heads-do-in-context-copying]]) approaches the same question
++  from circuits rather than raw attention weights — does it ground or refute
++  attention-as-saliency?
