@@ -13,7 +13,11 @@ lives in git, not in comments.
 
 from __future__ import annotations
 
+import io
 import re
+import subprocess
+import tarfile
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
@@ -119,6 +123,18 @@ def load(root: Path | str) -> KB:
                 eid = str(p.relative_to(base).with_suffix(""))
             kb.entities[(kind, eid)] = Entity(kind, eid, rel, front, body)
     return kb
+
+
+def load_at(root: Path | str, commit: str) -> KB:
+    """Load the KB as it stood at a given commit (via git archive)."""
+    proc = subprocess.run(["git", "-C", str(root), "archive", commit],
+                          capture_output=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"git archive {commit}: {proc.stderr.decode()[:200]}")
+    with tempfile.TemporaryDirectory() as td:
+        with tarfile.open(fileobj=io.BytesIO(proc.stdout)) as tar:
+            tar.extractall(td, filter="data")
+        return load(td)
 
 
 # --- applying semantic deltas -------------------------------------------------

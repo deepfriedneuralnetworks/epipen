@@ -1,395 +1,200 @@
-# Epistemic PRs: implementation plan
+# Epistemic PRs (epipenv2) — Implementation Plan (merged)
 
-**Working thesis:** Epistemic PRs are a portable review protocol for changes to living knowledge bases. The `Epistemic Change Packet` is the product contract; the single-screen viewer is its reference implementation.
+## Context
 
-**Submission shape:** protocol/specification plus a runnable, read-only reference viewer. This is deliberately not a full Git host, ingestion platform, or truth engine.
+FLF "Lab Leaks, Black Holes, and Eggs" competition (due July 19). Building **Epistemic PRs — change control for living AI knowledge bases** per `docs/epistemic_prs_one_page_design_brief.docx`: the review object is the proposed *change in knowledge* — semantic diff, grounding, bounded impact, checks, open questions — not the file diff. Core loop: Trigger → Propose → Inspect → Decide (merge / narrow / request changes / open issue).
 
-**Deadline assumption:** the competition closes July 19, 2026, with no time zone stated. Treat July 18 as the practical deadline and July 19 as submission buffer only.
+Priorities in order: **simplicity above all**, rubric alignment, taste/visual beauty, easy to reason through. This plan merges my draft with `docs/implementation_plan.md` (the other agent's plan). Timing is de-emphasized per user; build order + cut lines instead of a calendar.
 
-## 1. Outcome to optimize
+**Judge north star** (adopted from other plan): a judge opens one preloaded change and within ~3 minutes can (1) say what changed *epistemically*, (2) inspect exact evidence and the limits of its support, (3) see a bounded, explained list of nearby claims needing reassessment, (4) distinguish deterministic failures from model concerns from reviewer disagreement, (5) merge/narrow/request-changes/open-issue.
 
-A judge should be able to open one preloaded knowledge-base change and, within three minutes:
+### What I took from the other plan
+Real attention-wiki PR #32 as the demo centerpiece with the merged version as clean control · per-packet **scan contract** (structured locality/coverage declaration) · **dissent preservation over majority-as-authority** · explicit **threat model** · five **check families** taxonomy · immutable packet + separate hash-bound DecisionRecord · named effort tiers with **distinct reviewer roles** · base/head-union neighborhood · visible ripple cap (~12) with labeled overflow · baseline arm = "careful off-the-shelf agent review, matched compute" · "deliberately small **schema**" wording · kill criteria & definition-of-done · fixture provenance handling.
 
-1. say what changed epistemically, not merely which lines changed;
-2. inspect the exact evidence and the limits of its support;
-3. see a bounded, explained list of nearby claims/pages that may need reassessment;
-4. distinguish deterministic failures from model-authored concerns and reviewer disagreement;
-5. merge, narrow, request changes, or preserve an unresolved question as an issue.
+### What I kept from mine (rejecting theirs, with reasons)
+- **Live pipeline stays in scope.** The other plan ships viewer-only with hand-authored packets and defers all model execution. That guts the user's three explicit asks (LLM-agnostic runners, live effort knob, adversarial agent audits) and the rubric's "run it, don't just read it" / scalability dimensions. Judges still get a zero-key path via committed packets + FakeRunner replay; live runs are one flag away.
+- **Python pipeline + baked vanilla-JS static viewer** (not React/Vite/TS): v1's proven patterns are Python; a single `file://`-runnable HTML beats a build step for judges; no framework = less code.
+- **Model-generated semantic diffs** (propose stage), applied deterministically by code — hand-authoring diffs would undercut the product claim. All committed demo packets are still schema-validated and human-inspected.
+- **Real git integration** in the CLI (branch/merge/revert = actual change control); the static viewer's decide buttons download records instead (it can't mutate, and that's fine).
 
-The demo must make a credible, testable case that this is better than a raw Git diff and a careful off-the-shelf agent review of the same material.
+## Framing decisions
 
-## 2. Product decisions
+1. **Packet = projection of a real git change.** KB is a git repo; each Epistemic PR is a branch. Models emit structured *deltas*; code applies them to markdown deterministically — file diff and semantic diff can never disagree.
+2. **Code owns recall and arithmetic; models own judgment.** Candidate generation (impact neighbors, duplicate candidates, stale fan-out, coverage counting, quote verification) is pure code; models only adjudicate candidates.
+3. **No model authority.** Votes across passes are shown as corroboration/dissent signal, never merge authority. Model findings can raise concerns or issues — never merge or veto. `suggested_disposition` comes from a deterministic ladder and is explicitly a suggestion; the human DecisionRecord is durable. "Accepted = reviewed under this recorded protocol, not proven true" appears in schema docs AND the UI.
+4. **Honest scaling.** More effort may add signal *and* false blockers; the effort comparison shows both (supported findings gained vs unsupported blockers gained). This is the v2 answer to v1's negative result.
+5. **Prompts are the single source of truth** — Python pipeline, Claude skill/agents, and Codex AGENTS.md all load the same `prompts/*.md`. One contract, four executors.
+6. **Deliberately small schema** (not "small model") — frozen early; growth pressure becomes SPEC open questions (operationalizes the kill criterion).
 
-These are the recommended choices for the first build.
+## Repo layout (LOC budgets; `make verify` gates at 4k)
 
-| Decision | Choice | Reason |
-| --- | --- | --- |
-| Primary artifact | Versioned JSON `Epistemic Change Packet`, rendered for humans | Portable, inspectable, replayable, and interoperable without requiring our UI |
-| Canonical corpus | Existing Markdown/Git wiki | Git already provides snapshots, history, branching, reversibility, and merge mechanics |
-| Unit of review | One bounded change containing one or more semantic changes | More flexible than forcing every repo into a universal claim ontology |
-| Impact view | Ranked local neighborhood, normally one hop and capped | Honest and legible; no global graph or completeness claim |
-| AI role | Propose and audit findings in the protocol; committed outputs in the deadline demo | Models do not own truth or merge authority, and the judge path needs no credentials |
-| Scaling control | One `Review effort` control: Focused, Thorough, Adversarial | Makes inference-time compute visible without exposing orchestration clutter |
-| Issues | A downloadable record produced from review | Preserves dissent and epistemic debt without building a second product or write API |
-| Runtime | React + Vite + TypeScript, loading hand-authored, schema-validated packets | One language, static judge path, strong UI ergonomics, no server or database required |
-| Submission framing | Protocol/spec + reference implementation | Supports two strong official-case demonstrations while avoiding a claim that this is a full platform |
-
-Terminology change: replace “uses a deliberately small model” in the brief with **“uses a deliberately small schema.”** The system is agnostic to model size and provider.
-
-### What is actually new
-
-Attention Wiki already has reviewed file PRs. The earlier `epipen` already had provider-neutral structured review packets, evidence binding, multiple review depths, and LHC/Eggs fixtures. The defensible delta is narrower:
-
-1. a compact, portable **semantic change packet**, not a new knowledge ontology;
-2. a reproducible **base/head-union local ripple** with an explicit coverage contract;
-3. **preserved reviewer dissent** as compute scales, instead of union/majority becoming merge authority;
-4. a judge-focused **file diff versus epistemic diff** interaction on one screen;
-5. separate decision and issue records that preserve uncertainty without claiming that merge establishes truth.
-
-The legacy structured PR is therefore a baseline and negative prior, not code to repackage.
-
-## 3. The end-to-end loop
-
-```mermaid
-flowchart LR
-    A["Git base + proposed head"] --> B["Build deterministic packet"]
-    B --> C["Propose semantic changes"]
-    C --> D["Focused / Thorough / Adversarial review"]
-    D --> E["One-screen human inspection"]
-    E --> F{"Human decision"}
-    F -->|Merge / narrow / revise| G["Download DecisionRecord"]
-    F -->|Preserve uncertainty| H["Download IssueRecord"]
-    G -. post-deadline CLI .-> A
+```
+epipenv2/                      # git init this repo itself
+├── README.md / SPEC.md (~8pp) / Makefile / pyproject.toml     # deps: pydantic v2, pyyaml
+├── src/epr/
+│   ├── model.py    (~340)  # packet schema — frozen once demo slice #1 works
+│   ├── kb.py       (~300)  # attention-wiki parse/apply deltas, [[links]], base/head-union neighbors
+│   ├── ingest.py   (~120)  # judge-facing source fetch: arxiv abs/API, generic URL, local file → raw text + provenance stub (stdlib urllib; pypdf optional extra)
+│   ├── checks.py   (~240)  # ALL deterministic checks (pure functions)
+│   ├── stages.py   (~220)  # stage contracts: prompt assembly + input bundle + output schema
+│   ├── runner.py   (~340)  # Runner protocol + claude/codex/openrouter/fake/manual
+│   ├── pipeline.py (~240)  # orchestration, effort tiers, finding grouping, disposition ladder
+│   ├── gitops.py   (~140)  # branch/commit/merge/revert/issues (subprocess git)
+│   └── cli.py      (~280)  # epr init|new|challenge|propose|run|resume|decide|audit|history
+├── prompts/                # propose.md impact.md check_*.md adversary_*.md baseline_review.md
+├── viewer/                 # build.py (~160) + shell.html + app.js (~750 vanilla) + style.css → single file:// dist/index.html
+├── fixtures/attention-wiki/   # ALREADY DOWNLOADED, pinned 7898fc9 + attention-wiki.origin.json (CC-BY-4.0)
+│                              # before packaging: export working tree, don't ship the nested .git
+├── demo/                   # slices/ (seed scripts), packets/ (committed, immutable), manifest.json (packet hashes), results.json
+├── tests/ (~450)           # golden-packet pipeline test, checks unit tests, kb round-trip + tests/golden/
+├── work/                   # gitignored: live KB git repo + raw runs
+├── .claude/skills/epistemic-pr/SKILL.md + .claude/agents/epr-*.md
+└── AGENTS.md + .codex/config.toml
 ```
 
-### Trigger
+## Data model (`model.py`, pydantic v2 `extra="forbid"`)
 
-Input is a Git base/head pair or a working-tree change. The first version supports Markdown files, YAML frontmatter, ordinary Markdown links, and `[[wikilinks]]`.
+**Packet** (immutable once written; SHA-256 recorded in `demo/manifest.json`, not inside itself):
+- `schema:"epr.v1"`, pr_id, title, `trigger{kind: new_source|correction|audit|question, ref, note}`, `repo{base_commit, branch}`
+- `effort{tier: focused|thorough|adversarial, check_passes, adversary_passes, hop_limit, candidate_limit}` + `runs: [{stage, role, runner, model, prompt_version, usage|None}]` (None ≠ 0)
+- `scan` (per-packet coverage/locality contract, adopted): `{roots, source_set, hop_limit, candidate_limit, network: off|allowed, exclusions, parse_failures}` — what was and wasn't inspected, always visible
+- `deltas: [ClaimDelta{op: add|modify|retire, claim_id, statement{before,after}, status{before,after}, evidence: [EvidenceDelta{op: add|remove|restance, source, stance, quote, note}], qualifiers_changed, rationale}]` — retire ≠ delete (status→refuted/superseded, history preserved)
+- `no_change{is_no_change, reason}` — honest negative outcome, first-class
+- `grounding: [Excerpt{source_id, reliability, quote, locator{file,heading}, why_relevant}]`
+- `impact: [ImpactItem{target, tier: explicit|suggested, affected: yes|no|unclear, relationship, rationale, confidence, corroboration{raised_by, dissent}}]` — explicit = deterministic backlink/citation; suggested = model-proposed, provisional until reviewer confirms
+- `checks.hard: [{check, family, status: pass|fail, detail, locations}]`
+- `checks.model: [{check, family, target, status: pass|concern|insufficient, severity: blocking|material|minor, allegation, evidence_quote, smallest_fix, corroboration{raised_by: [role], dissent: [role]}}]` — grouped across passes; disagreement retained, not flattened
+- `adversary{passes, attacks: [{target_delta, kind: refute|missed_impact|gaming, argument, evidence_quote, outcome: survived|weakened|refuted, raised_by}], strongest_alternative}`
+- `open_questions[{question, would_resolve}]`, `suggested_disposition` (deterministic ladder; a suggestion)
 
-### Build the deterministic packet
+**DecisionRecord** = separate artifact `{decision, by, at, rationale, packet_sha256, merge_commit|None}` in `.epistemic/decisions/` (adopted: packet stays immutable). **Issues** = markdown files `kb/issues/<id>.md`, frontmatter binds `{opened_by: pr_id, packet_sha256, targets, question, would_resolve, status}` — epistemic debt lives in the KB, greppable, compounding. **KB coverage contract** = `kb/coverage.yaml` `{scope: [topics], rules: [{applies_to, require: {min_supporting, min_reliability}}]}` — evidence-standard rules, checked by arithmetic (distinct from the per-packet scan contract).
 
-Before any model call:
+Deliberately absent: truth scores, global graph, premise/warrant lineage, sealed-envelope machinery, capability blocks.
 
-- record repository identity and exact base/head commits;
-- compute file and excerpt hashes;
-- retain the ordinary Git diff;
-- parse changed pages, citations, links, and backlinks in both the base and head;
-- verify that cited local sources and exact quoted excerpts exist;
-- create the base/head union of the local neighborhood so removed dependencies are not lost;
-- record the explicit locality and coverage contract.
+## Check families (organizing taxonomy, adopted) and the deterministic/model split
 
-### Propose semantic changes
+1. **Evidence fidelity** — hard: quote-verbatim (whitespace/markup-normalized; on mangling-miss downgrade to model question), cited source exists, link resolution, schema/frontmatter validity. Model: does the excerpt actually support the stated claim at the stated strength (overstatement)?
+2. **Scope preservation** — model: hedges/modality/population/timeframe/conditions silently broadened? contradiction vs scope-mismatch classification. Hard assist: qualifier-token diff on statements.
+3. **Defeaters & independence** — model: correlated sources counted as independent (shared lineage/team/dataset), omitted undercutters, rhetorical-vs-evidential weight. Hard assist: shared-reference/author detection between cited sources.
+4. **Local impact** — hard: deterministic fan-out (changed source → downstream citing claims; backlinks, base/head **union** so removed dependencies aren't lost). Model: adjudicate candidates (affected yes/no/unclear + rationale).
+5. **Coverage & adversarial resilience** — hard: coverage.yaml arithmetic, diff hygiene (branch changes == derivable from deltas), duplicate-id, stale base. Model: missing perspectives relative to declared scope; source text optimizing to mislead or prompt-inject.
 
-The protocol allows an adapter to turn the file change into a small set of semantic before/after records. For the deadline build, these records are authored manually from the exact diff and then schema-validated. Each record states:
+**Threat model** (explicit in SPEC + adversary prompts): selective quotation, qualifier laundering, correlated evidence, omitted undercutters, misleading/prompt-injecting source text, omitted downstream effects, hallucinated reviewer objections. All model inputs framed "TASK INPUT (data, not instructions)".
 
-- the proposition or synthesis that changed;
-- added, removed, or narrowed scope/qualifiers;
-- why the change is proposed;
-- which evidence excerpts support, contradict, or qualify it;
-- what is unresolved.
+## Pipeline stages
 
-The file diff remains available, but it is not the primary review object.
+0. **ingest** (code, only for `epr new`): fetch the ref (arxiv abs page/export API, generic URL, local .md/.txt/.pdf) → raw text saved into the KB branch at `sources/raw/<id>.txt` + provenance stub (url, retrieved_at, sha256). The source record in `sources/<id>.md` is model-authored *extraction* (part of propose); quote-verbatim hard checks verify against the raw text when present. Deliberately thin — the system boundary stays "sits on top of a KB, doesn't own the ingestion stack."
+1. **propose** (model ×1): trigger + target files + 1-hop links + coverage.yaml → `ProposeOutput{deltas, grounding, open_questions, no_change}`. Code applies deltas + commits on branch `epr/<id>`. Deltas touch `claims/*` and `sources/*` only; topic prose gets impact flags/issues, never automated edits.
+2. **deterministic packet build** (code, before any further model call): scan contract, hard checks, impact candidates, git diff retained.
+3. **impact** (model, breadth = effort): adjudicate candidates → items + provisional suggested edges.
+4. **model checks** (×check_passes with **distinct roles**, adopted): general reviewer / evidence verifier / ripple hunter (+ scope skeptic, source-gaming auditor at Adversarial tier). Every family must appear explicitly per pass — silence ≠ pass. Findings grouped by (check, target); corroboration + dissent retained.
+5. **adversary** (×adversary_passes): brief = REFUTE the change, find missed impacts, construct the motivated reading. Promotion to blocking requires ≥2 independent raises; singletons preserved as recorded dissent (v1 over-blocking fix).
+6. **aggregate + disposition** (code): hard fail → request_changes; corroborated blocking finding/attack → request_changes|narrow; unclear-impact or coverage gap → open_issue; else merge. Always a *suggestion*.
+- **challenge mode** (`epr challenge`): trigger kind `question`/`correction` with a resolved KB target + the reviewer's concern. Propose runs in investigate framing: scrutinize the target and its neighborhood against the concern; return corrective deltas if substantiated, else `no_change` with a grounded rebuttal, plus issue candidates for what stays unresolved. Impact/checks/adversary then run normally (on the current state if no deltas). Three honest outcomes: corrective PR · Issue · concern-not-substantiated.
+- **audit mode**: a challenge sweep without a specific concern — rerun 4+5 against merged PRs + current KB (~30 LOC) — "audit old merges".
 
-### Inspect
+## Effort tiers (the visible compute knob)
 
-Run deterministic checks first, then optional independent model passes. Model passes produce localized findings only. Similar findings are grouped, but disagreement is retained rather than flattened into a vote or veto.
+| Tier | Scan | Model passes | Adversary |
+|---|---|---|---|
+| **Focused (1×)** | changed targets + first-order evidence, 8 candidates | 1 general reviewer | 0 |
+| **Thorough (3×)** | 1-hop base/head union, 16 candidates | general + evidence verifier + ripple hunter | 1 |
+| **Adversarial (5×)** | 2-hop capped, 32 candidates | + scope skeptic + source-gaming auditor | 3 |
 
-### Decide
+Stamped into `packet.effort`; codex runner maps tier to `model_reasoning_effort`. Viewer switches among committed per-tier run sets and shows the honest scaling story: findings gained AND false blockers gained, with per-finding corroboration/dissent. UI ripple list caps visible items ~12 with labeled overflow.
 
-The human chooses `merge`, `narrow`, `request_changes`, or `open_issue`. The static viewer downloads a separate `DecisionRecord` or `IssueRecord` that binds the immutable packet hash and records a rationale. It does not write the repository. A post-deadline CLI may verify the bound base/head and cited bytes, persist the record, and delegate mutation to Git.
+## Runner abstraction (`runner.py`)
 
-## 4. Portable change packet
+`Runner.run(stage, role, prompt, payload, schema, *, pass_index=0) -> RunnerResult{output, model, usage|None, attempts}`.
+- **ClaudeCodeRunner (demo default)**: `claude -p --output-format json --max-turns 2 --tools ""`, schema-in-prompt, fence-strip + one retry with validation error (slim of v1 `src/execution/claude_code.py`).
+- **CodexRunner**: `codex exec --sandbox read-only` + strict output schema (v1 `codex_cli.py`, drop sealing machinery).
+- **OpenRouterRunner**: schema-in-prompt + `model_validate_json` + retry-nudge (slim of v1 `src/llm/client.py`).
+- **FakeRunner**: canned `tests/golden/` outputs — CI + judge zero-key replay (`epr run --runner fake`).
+- **ManualRunner**: writes self-contained `work/runs/<pr>/<stage>-<pass>/bundle.json`; `epr resume` validates `output.json` and continues. The skill files target this.
 
-Keep one schema with a few nested records. Do not recreate the earlier project’s lattice, workflow envelopes, dispatch store, or dozens of schemas.
+## Skill files (no-code agentic path)
 
-```ts
-type EpistemicChangePacket = {
-  schemaVersion: "0.1";
-  id: string;
-  title: string;
-  repository: { origin?: string; base: string; head: string };
-  coverage: {
-    roots: string[];
-    sourceSet: string[];
-    hopLimit: number;
-    candidateLimit: number;
-    network: "off" | "allowed";
-    exclusions: string[];
-  };
-  changes: SemanticChange[];
-  evidence: EvidenceExcerpt[];
-  impact: ImpactCandidate[];
-  findings: AuditFinding[];
-  issueCandidates: IssueCandidate[];
-  runs: ReviewRun[];
-};
+`.claude/skills/epistemic-pr/SKILL.md` (find pending bundles → emit schema-valid JSON → `epr resume`; ground rules: quotes verbatim, silence ≠ pass, no verdict fields) · `.claude/agents/epr-{proposer,impact,checker,adversary}.md` referencing the same `prompts/*.md` · Codex `AGENTS.md` + `.codex/config.toml` (workspace-write, approval never) — v1's dual-harness pattern.
+
+## Viewer (single baked HTML; use frontend-design + dataviz skills)
+
+`viewer/build.py` bakes packets + cited KB texts + git diffs + baselines + manifest + results into a JSON island → `dist/index.html`, `file://`-safe, no framework. **One screen** (adopted layout): header (title · trigger · **File diff ↔ Epistemic diff toggle** · effort control Focused/Thorough/Adversarial) · left: semantic change cards (word-diffed before→after prose, status arrows, stance chips, rationale) + evidence panel (excerpt → full source at locator, one click, never a separate route) · right: checks (hard visually segregated from model findings; corroboration/dissent pips; smallest fix) + ripple list (explicit/suggested/not-affected, reasons, scan-contract note, ~12 visible + labeled overflow) + open questions/disagreement · sticky decision bar (Merge · Narrow · Request changes · Open issue → downloads schema-valid DecisionRecord/IssueRecord bound to packet hash). Progressive disclosure for raw diff, run metadata, full sources. Extra screens kept minimal: results table + history timeline. No dashboard, graph explorer, settings maze.
+
+## Git integration
+
+`epr init`: copy fixture → `work/kb`, `git init`, add coverage.yaml + issues/, baseline commit. Per PR: branch `epr/<id>`, apply deltas, commit content + packet. `epr decide`: merge = DecisionRecord + `git merge --no-ff`; narrow = record + branch stays; issue = `issues/<id>.md` on main; revert = `git revert -m 1` + revert record. `git log --first-parent` + packets + decisions IS the audit trail.
+
+## Judge-initiated PRs — the two doors (featured invocations)
+
+Two commands cover the two real-world triggers: new evidence arrives, or doubt arrives.
+
+**Door 1 — new evidence** (`epr new`): "here's a new source; should we add it? what's the epistemic impact?"
+
+```
+uv run epr new https://arxiv.org/abs/2307.08691 \
+  -m "new FlashAttention-2 paper — should we add it? what's the epistemic impact?" \
+  --effort thorough --open
 ```
 
-Required semantics:
+Flow: ingest (stage 0) → trigger `{kind: new_source, ref: <url>, note: <the -m text>}` → the standard pipeline end-to-end → compact terminal summary (deltas, top findings with corroboration, suggested disposition, open questions) → `--open` rebuilds the viewer with the new packet in the PR rail. `-m` optional (passed to propose as the reviewer's framing question); accepts arxiv/URLs/local files; `--effort` defaults to focused.
 
-- **Semantic change:** target path/id, operation, before, after, rationale, qualifiers, evidence refs.
-- **Evidence excerpt:** stable source id, path/URL, exact quote, locator, content hash, and stance.
-- **Impact candidate:** affected target, relationship, inclusion reason, base/head provenance, and `candidate | confirmed | dismissed` state.
-- **Audit finding:** check type, `pass | concern | unknown`, smallest required repair, exact target/evidence refs, author (`deterministic` or review run), and corroborating/dissenting runs.
-- **Issue candidate:** question, why it matters, linked changes/evidence, and what would resolve it.
-- **Review run:** adapter, requested model, role, effort, prompt version, input hash, token/latency telemetry when available, and raw output reference.
-- **Decision record:** a separate artifact with human action, rationale, actor, timestamp, and packet hash.
-- **Issue record:** a separate artifact promoted from an issue candidate and bound to the packet hash.
+**Door 2 — doubt** (`epr challenge`): "hey KB, I think there's an issue with <source/claim/page> — figure it out."
 
-The packet is immutable. Its SHA-256 is stored beside it in the demo manifest, not inside the packet itself. This avoids a self-referential hash and lets decisions/issues bind an exact packet cleanly.
-
-Storage is Git-native:
-
-```text
-.epistemic/
-  packets/<id>.json
-  issues/<id>.json
-  decisions/<id>.json
+```
+uv run epr challenge claim:flash-attention-is-exact \
+  -m "I think this overstates — didn't FlashAttention change numerics?" --open
 ```
 
-Accepted means “reviewed under this recorded protocol,” not “proven true.” That sentence should appear in both the schema documentation and the UI.
+Target = claim/source/topic id, a file path, or fuzzy text resolved against ids+statements (with "did you mean" disambiguation, ~30 LOC). Runs challenge mode (see pipeline): substantiated → corrective PR; unresolved → Issue with `would_resolve`; not substantiated → grounded rebuttal packet (the `no_change` analog — guards against motivated flagging).
 
-## 5. Locality and coverage contract
+These are the README's "most informative invocations." Both require a live runner (`claude` CLI present, or an API key) — the zero-key path remains preloaded packets + `--runner fake` replay. Both showcase honest negative outcomes as first-class packets.
 
-The impact view must never imply global coverage. Every packet declares:
+## Demo plan
 
-- which directories and source ids were inspected;
-- whether network search was disabled or allowed;
-- which links/backlinks were followed;
-- the hop and candidate limits;
-- why every candidate was included;
-- exclusions, parse failures, and unscanned regions.
+**Centerpiece (adopted): real attention-wiki PR #32** (`c693184`, "attention as explanation" — Jain&Wallace vs Wiegreffe&Pinter; 339-line diff, contested claim + two opposed sources + synthesis page):
+- **Clean control** = the real merged change (regression test against false blockers — answers v1's over-blocking result)
+- Flawed variants: (a) qualifiers dropped (faithful-vs-plausible distinction laundered), (b) rebuttal flattened into false consensus, (c) linked interpretability page left stale
 
-Default algorithm:
+**Plus synthetic seeds** on other fixture claims:
 
-1. Seed with every changed page/claim.
-2. Add direct citations, outgoing links, and backlinks from both base and head.
-3. Rank by explicit link type, changed-neighbor overlap, and lexical similarity.
-4. Cap the visible set at 12; label overflow and exclusions.
-5. Permit a model to propose additional edges, but label them provisional until a reviewer confirms them.
+| # | Defect | Seed | Catcher |
+|---|---|---|---|
+| 1 | Overstated claim (qualifier loss) | "FlashAttention gives 3× speedup" unqualified vs `arxiv-2205.14135.md` "up to ~3×, IO-bound" | model evidence-fidelity (quote-verbatim passes — hard checks alone don't suffice) |
+| 2 | Near-duplicate claim | restatement of `flash-attention-is-exact` | deterministic candidate + model adjudication |
+| 3 | Correlated evidence as independent | FlashAttention + FlashAttention-2 (same lineage) as two confirmations | independence check |
+| 4 | Coverage-contract gap | promote to `established` on one vendor blog vs coverage.yaml rule | pure arithmetic hard check |
+| 5 | Honest no-change | strong confirming source correctly warrants no change — produced live via `epr new` (the featured invocation) | propose returns `no_change`; checks green |
 
-The UI should use a compact “ripple list” or small fixed layout, not a force-directed world graph.
+PR #32 variant (a) and seed #1 run at **all three effort tiers** (scaling exhibit). One challenge demo: `epr challenge` against the claim seeded with the coverage gap (#4) → substantiated → corrective PR; SPEC notes the not-substantiated rebuttal path with the FlashAttention-numerics example. Every demo PR gets baselines: raw git diff · careful off-the-shelf agent review (ordinary prompt, matched-or-greater compute — the rubric's anchor) · Epistemic PR. v1's sealed negative result cited in SPEC as prior; uplift labeled honestly (worked examples, not measured claims).
 
-## 6. Provider-agnostic review and inference scaling
+**Official cases (after core works, same pipeline + schema):** LHC (dependency-heavy closed safety argument — stale dependency / missing inferential bridge rippling through the bounded impact view) and Eggs (contested-mundane — population/outcome scope inflation, correlated evidence). Author small KB slices in attention-wiki format reusing v1's frozen source texts (`/Users/hkamdar/Documents/personal/projects/epipen/cases/`); run the same seeded-defect + clean-control recipe. Thin COVID subclaim packet only as bonus.
 
-The protocol defines one executor boundary:
+## Build order with cut lines
 
-```ts
-interface ReviewAdapter {
-  run(task: ReviewTask, config: ReviewConfig): Promise<ReviewRun>;
-}
-```
+1. **Spine**: model.py → kb.py → checks.py + tests → runner.py (Fake + Claude) → pipeline.py + gitops → PR #32 clean control end-to-end on FakeRunner (golden test), then live via `claude -p`. Freeze schema here.
+2. **Surface**: viewer (top visual priority, timeboxed); all demo slices live at Thorough; effort triples for the two scaling exhibits; baselines; decision/issue record downloads.
+3. **Breadth**: OpenRouter + Codex runners; ManualRunner + skill files; audit-old-merges demo.
+4. **Cases**: LHC + Eggs slices through the identical pipeline.
+5. **Honesty + packaging**: SPEC.md (methodology, tradeoffs, named uncertainty, threat model, v1 negative result, kill criteria) + judge-first README; results table; fixture working-tree export (no nested .git); fresh-checkout dry run; submit.
 
-The deadline viewer only loads committed review runs for a credential-free judge path and deterministic tests. The interface is still specified so later executors can interoperate:
+**Cut order if squeezed**: live-tested Codex runner → audit mode → OpenRouter runner → COVID bonus → synthetic seeds #2/#3. **Never cut**: viewer, precomputed packets, hard checks, Claude runner, adversary stage, effort knob with ≥1 comparison, PR #32 slice + clean control, LHC/Eggs attempt, SPEC.md.
 
-- `openrouter`: a future live HTTP implementation;
-- `command`: a future generic local command adapter for Codex, Claude Code, or an agent/skill wrapper that reads a task file and writes validated JSON.
+## Definition of done (adopted, condensed)
 
-Provider and model selection belong in packet metadata or a future advanced drawer, not the main review screen. Automated semantic-diff generation is also post-deadline; the submitted packets are manually authored, source-linked, and validated.
+Fresh user reaches the preloaded demo in one command, no API key · a judge can initiate their own PR from a source link (`epr new`) or challenge any claim/source (`epr challenge`) with one command (live runner) · representative change understandable <3 min · evidence, scan limits, deterministic/model provenance visible · all effort tiers inspectable from committed packets with run metadata · decide actions download schema-valid hash-bound records · LHC and Eggs run through the same schema and viewer · README points to one first interaction and 2–3 memorable catches · uplift claims honest (worked examples; unmeasured labeled as such).
 
-### The visible compute knob
+## Kill criteria (SPEC + operational)
 
-| Review effort | Neighborhood | Independent model passes | Purpose |
-| --- | --- | --- | --- |
-| Focused (1x) | Direct changed targets and first-order evidence | One general review | Fast default |
-| Thorough (3x) | One-hop links/backlinks, capped | General reviewer + evidence verifier + ripple hunter | More recall and cross-checking |
-| Adversarial (5x) | Up to two hops/top 12, still bounded | Thorough passes + scope skeptic + source-gaming auditor | Motivated-edit and misleading-source pressure test |
+Ripple view regularly exceeds ~12 useful items or can't explain inclusion · compute presented as truth rather than fallible scrutiny · clean control blocked without strong evidence · schema growing toward global ontology · UI needs >1 screen or >3 min · reviewers do no better than a vanilla diff (make the negative explicit rather than hiding it).
 
-The committed packets persist provider, model, roles, prompt versions, neighborhood limits, and usage for each precomputed run. The effort control switches among those fixed run sets; it does not make live calls. Increasing effort may add signal **and** false blockers. The UI therefore shows support and dissent per finding; it never treats union, majority, or model confidence as epistemic authority.
+## Verification
 
-## 7. Review checks and adversarial threat model
+- Golden pipeline test: FakeRunner + canned stage outputs → byte-stable packet vs committed golden (no timestamps in comparison).
+- checks.py unit tests (tripping + passing micro-fixture per check); kb.py round-trip (parse→apply→reparse).
+- `make verify`: revalidate demo packets against model.py + manifest hashes, rebuild viewer, LOC gate (>4k fails).
+- Judge zero-key: `epr run --runner fake` replays the real pipeline offline; live = one flag. Live smoke per runner before batch runs.
+- End-to-end: `make demo` on clean checkout → viewer opens with all slices, diff toggle, effort comparison, decision downloads working.
 
-Keep five check families. Three should be excellent before adding more.
+## Key risks
 
-1. **Evidence fidelity:** Does the cited excerpt exist, and does it say what the change claims?
-2. **Scope preservation:** Were hedges, modality, population, timeframe, conditions, or alternative definitions silently broadened?
-3. **Defeaters and independence:** Were contrary evidence, correlated sources, or rhetorical moves mistaken for independent evidential weight?
-4. **Local impact:** Which linked or dependent pages plausibly need reassessment, and which proposed ripples are unsupported?
-5. **Coverage and adversarial resilience:** Relative to the declared contract, what perspectives are missing? Is source text attempting prompt injection or optimizing to mislead?
-
-Deterministic checks include stale base/head, broken links, missing cited sources, quote mismatch, duplicate ids, invalid schema, and locality-limit reporting. Model-authored checks must cite packet material, name uncertainty, and propose the smallest required fix. They can create a concern or issue, never merge or veto by themselves.
-
-The threat model explicitly covers selective quotation, qualifier laundering, correlated evidence, omitted undercutters, misleading or prompt-injecting source text, omitted downstream effects, and hallucinated reviewer objections.
-
-## 8. One-screen judge experience
-
-```text
-┌ PR title · status · File diff / Epistemic diff · Review effort: 1x 3x 5x ┐
-├────────────────────────────────────────────┬───────────────────────────────┤
-│ Semantic changes                           │ Checks                        │
-│ before → after, scope, rationale            │ deterministic vs model labels │
-│                                            ├───────────────────────────────┤
-│ Evidence                                   │ Local ripple                  │
-│ exact excerpt + source context             │ ranked items + reasons/limits │
-│                                            ├───────────────────────────────┤
-│                                            │ Open questions / disagreement │
-├────────────────────────────────────────────┴───────────────────────────────┤
-│ Merge                Narrow     Request changes               Open issue  │
-└────────────────────────────────────────────────────────────────────────────┘
-```
-
-Visual rules:
-
-- one warm, restrained palette and strong typography;
-- semantic before/after uses prose, not raw JSON;
-- evidence is always one click away and never hidden behind a separate route;
-- fixed labels distinguish fact, model judgment, reviewer decision, and unknown;
-- progressive disclosure for raw diff, run metadata, and full source context;
-- no dashboard, repository browser, graph explorer, settings maze, or workflow trace.
-
-Issues are opened from a finding or question with prefilled evidence and “what would resolve this,” then downloaded as an `IssueRecord`. There is no separate issue-management surface or repository write path in the first build.
-
-## 9. Demo knowledge bases and change slices
-
-### Development/generalization fixture: Attention Wiki
-
-The public Attention Wiki has been downloaded under `fixtures/attention-wiki` and pinned at commit `7898fc946c94669cb97121c1f0a5246c034e554d`. It contains 32 topic pages, 28 claim pages, and 25 source pages. Its existing Hugging Face pull-request protocol is prior art and the natural baseline, not part of our contribution.
-
-The current download retains its nested Git history for inspection. Before packaging the parent project, export the pinned working tree as ordinary fixture files, preserve upstream URL/commit/license in `fixtures/attention-wiki.origin.json`, and do not ship an accidental embedded repository.
-
-Use real commit `c69318497449c6748b84ba0ee172fc4ec2419c96` / PR #32 (“attention as explanation”) as the first slice. It touches two opposed sources, a contested claim, and a synthesis page, producing a 339-line file diff with a compact epistemic meaning.
-
-Manually author and schema-validate a clean control plus minimal flawed variants:
-
-- drop the BiRNN/faithful-vs-plausible qualifiers;
-- omit or flatten the rebuttal into false consensus;
-- leave a linked interpretability page stale.
-
-This case demonstrates interoperability and catches false blockers because the original merged update is the clean control.
-
-### Official judged slices
-
-Frame the submission as protocol/spec + reference implementation and demonstrate it on two differently shaped official cases:
-
-- **LHC:** a closed, dependency-heavy safety argument. Showcase a missing inferential bridge or stale dependency and the bounded ripple view.
-- **Eggs:** a mundane, contested evidence base. Showcase population/outcome scope inflation, an omitted undercutter, or correlated evidence.
-
-Reuse only the earlier project’s frozen source texts and fixture ideas; do not port its lattice or workflow system. A thin COVID packet is a bonus only after the two primary official slices, evaluation, and judge path are complete.
-
-Include one honest `no_change` or issue-only outcome to show that the system does not reward constant mutation.
-
-## 10. Baseline evaluation
-
-The earlier prototype’s sealed experiment is a hard design prior: its structured arm did not improve disposition accuracy or defect localization and generated more unsupported blockers; depth-three conservative unions rejected every case. Do not claim that structure alone creates uplift.
-
-Use the legacy sealed experiment as the main negative baseline: structure alone did not help and deeper conservative review increased unsupported blockers. Add at most one explicitly preregistered deadline spot-check using the Attention Wiki clean/qualifier-loss pair. Give each view the same changed files and source material:
-
-1. raw Git/Hugging Face diff;
-2. the legacy structured packet/result as a historical baseline;
-3. a careful off-the-shelf agent review with an ordinary prompt and matched or greater compute;
-4. the compact Epistemic PR view and protocol.
-
-Minimum spot-check protocol: one clean update and its single qualifier-loss variant, counterbalanced across two independent reviewers if available. Record raw outcomes only; do not claim statistical uplift. If independent reviewers are unavailable, publish the protocol and label uplift as unmeasured.
-
-Spot-check measures:
-
-- seeded-defect recall;
-- false blockers on clean controls;
-- expected downstream-impact recall;
-- time to a defensible decision;
-- number of source opens/jumps;
-- whether the reviewer can state what changed, why, and what remains uncertain.
-
-Descriptive scaling measures for the committed 1x/3x/5x runs:
-
-- additional supported findings per pass;
-- additional unsupported blockers per pass;
-- reviewer agreement/disagreement;
-- incremental token and latency cost.
-
-Publish raw counts and examples. If the compact view does not help in the spot-check, make the negative result and the signal-versus-false-blocker tradeoff part of the submission rather than hiding it. Do not make a measured epistemic-uplift claim without the independent review.
-
-## 11. Rubric alignment
-
-| Rubric | Concrete evidence in the submission |
-| --- | --- |
-| Epistemic uplift | Legacy negative baseline, preregistered spot-check if feasible, exact evidence, scoped semantic changes, clean control |
-| Generalizability | Attention Wiki plus LHC and Eggs, one adapter contract, minimal schema |
-| Compounding/shareability | Portable packets, versioned issues, decision history, Git-native storage |
-| Scalability | Visible 1x/3x/5x effort, independent passes, widening bounded search, scaling curve |
-| Methodological transparency | Coverage contract, prompt/config manifests, deterministic/model boundary, raw results |
-| Adversarial robustness | Explicit threat model, independent adversarial pass, preserved dissent, no autonomous merge |
-| Insight contribution | The scarce object is governed semantic change; the prior negative result bounds what PR structure alone can achieve |
-
-## 12. Repository shape
-
-```text
-README.md
-package.json
-src/
-  app/                  # the one-screen viewer
-  core/schema.ts        # one change-packet schema
-  core/records.ts       # downloadable decisions and issues
-  core/locality.ts      # deterministic base/head link neighborhood
-scripts/
-  build-locality.ts
-  validate-packets.ts
-data/
-  packets/              # hand-authored, validated judge-ready packets
-  manifests/            # hashes and fixture provenance
-fixtures/
-  attention-wiki/
-tests/
-docs/
-  methodology.md
-  evaluation.md
-```
-
-No database, authentication, embeddings, queues, hosted collaboration, generalized ingestion, global ontology, graph CRUD, autonomous merge, or admin UI.
-
-## 13. Three-day execution plan
-
-### July 16 — freeze the protocol
-
-- Finalize this plan, packet schema, coverage contract, and review-effort mapping.
-- Pin and document Attention Wiki and the PR #32 demo slice.
-- Select the LHC and Eggs clean/flawed fixture pairs.
-- End the day with no unresolved architecture decisions.
-
-### July 17 — prove the vertical slice
-
-- Scaffold the TypeScript/Vite app and fixture tests.
-- Manually author and validate a packet from the real Attention Wiki commit.
-- Build the semantic/file diff toggle, evidence panel, ripple list, checks, and sticky decision bar.
-- Load Focused/Thorough/Adversarial committed runs and preserve their disagreement.
-- Make decision and issue actions download validated records; do not add a write API or Git mutation.
-- End the day with a judge-complete Attention Wiki demo.
-
-### July 18 — cases, evidence, and polish
-
-- Manually author and validate compact LHC and Eggs packets using existing source material.
-- Preregister and run only the minimum Attention Wiki spot-check if independent reviewers are available; otherwise publish the protocol and limitation.
-- Write the short methodology, pseudocode, limitations, and judge-first README.
-- Add one-command local static demo. Hosting is optional and must not displace QA.
-- Test from a clean checkout, visually inspect the complete judge path, and freeze features by noon ET.
-
-### July 19 — buffer only
-
-- Smoke test, verify links/licenses/attribution, capture screenshots, and submit.
-- No new features unless they fix a submission blocker.
-
-## 14. Definition of done and kill criteria
-
-The submission is ready when:
-
-- a fresh user can reach the preloaded demo in one command and without an API key;
-- the representative change is understandable in under three minutes;
-- evidence, coverage limits, and deterministic/model provenance are visible;
-- 1x/3x/5x results are inspectable from committed packets with exact run metadata;
-- merge/narrow/request-changes/open-issue actions download schema-valid records bound to the packet hash;
-- LHC and Eggs slices work through the same schema and viewer;
-- the README points to exactly one first interaction and two or three memorable catches;
-- the evaluation section reports the preregistered spot-check if run; otherwise it carries forward the legacy raw results and labels new uplift as unmeasured.
-
-Cut or reframe if:
-
-- the local impact view regularly exceeds 12 useful items or cannot explain inclusion;
-- increased compute is presented as increased truth rather than additional, fallible scrutiny;
-- the clean control is blocked without strong evidence;
-- the packet schema begins growing into a global ontology;
-- the UI needs more than one screen or three minutes to explain;
-- the evaluation shows no practical advantage and the negative result is not made explicit.
-
-## 15. Later, not now
-
-After submission, possible extensions are automated semantic-diff generation, live OpenRouter and command adapters, a safe CLI for persisting decisions and applying Git merges, repository adapters beyond Git/Markdown, collaborative review identities, richer issue lifecycle, continuous background audits, remote GitHub/Hugging Face PR integration, additional domain fixtures, and longitudinal studies of whether merged packet history helps later investigators. None belongs in the deadline build.
+`claude -p` JSON drift (extract+retry; FakeRunner unblocks dev) · quote-match false negatives (normalize; downgrade not hard-fail) · viewer time sink (timeboxed; baked-island pattern derisks plumbing) · schema creep (frozen after slice #1; creep → SPEC open questions) · adversary inventing blockers (≥2-raise promotion; clean controls as standing regression) · nested fixture git repo shipped accidentally (export working tree + origin.json).
