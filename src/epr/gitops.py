@@ -55,7 +55,12 @@ def init_kb(fixture: Path, work_kb: Path, coverage: dict | None = None,
             shutil.rmtree(work_kb)
         else:
             work_kb.unlink()
-    shutil.copytree(fixture, work_kb)
+    shutil.copytree(
+        fixture,
+        work_kb,
+        ignore=shutil.ignore_patterns(
+            ".git", ".DS_Store", "__pycache__", ".pytest_cache", "*.pyc", "*.pyo"),
+    )
     (work_kb / "issues").mkdir(exist_ok=True)
     (work_kb / "issues" / ".gitkeep").write_text("")
     (work_kb / "coverage.yaml").write_text(yaml.safe_dump(

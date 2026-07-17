@@ -241,7 +241,7 @@
   ],
   "pr_id": "pr32-scope-narrowing-thorough",
   "repo": {
-    "base_commit": "ebcdc769be891ae0f3af9d2768c0f1515b69b79c",
+    "base_commit": "40458c827c84f0fcf46541e625fd341e5d18b7d6",
     "branch": "epr/pr32-scope-narrowing-thorough"
   },
   "runs": [

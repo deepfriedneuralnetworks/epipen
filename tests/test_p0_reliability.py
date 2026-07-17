@@ -12,6 +12,24 @@ from epr import cli, gitops
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "attention-wiki"
 
 
+def test_init_kb_excludes_host_junk_from_the_pinned_baseline(tmp_path):
+    fixture = tmp_path / "fixture"
+    fixture.mkdir()
+    (fixture / "README.md").write_text("fixture\n")
+    (fixture / ".DS_Store").write_bytes(b"host metadata")
+    cache = fixture / "__pycache__"
+    cache.mkdir()
+    (cache / "fixture.pyc").write_bytes(b"host bytecode")
+
+    root = tmp_path / "kb"
+    gitops.init_kb(fixture, root)
+
+    assert (root / "README.md").is_file()
+    assert not (root / ".DS_Store").exists()
+    assert not (root / "__pycache__").exists()
+    assert "README.md" in gitops._git(root, "ls-files").splitlines()
+
+
 def test_commit_all_is_a_noop_when_source_bytes_are_already_on_main(tmp_path):
     root = tmp_path / "kb"
     gitops.init_kb(FIXTURE, root)

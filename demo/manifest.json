@@ -11,7 +11,7 @@
       "packets": {
         "thorough": {
           "path": "packets/pr32-clean-thorough.json",
-          "sha256": "29f3d249b83ad4225721c4d1d1f38be850e6cb31591f861dfeb1599c7fe96dc2"
+          "sha256": "4237ab437135ad7c171f836787fcf66f225493a78b83b31d4d06ef7bb6f8d11e"
         }
       },
       "sources": {
@@ -31,7 +31,7 @@
       "packets": {
         "thorough": {
           "path": "packets/pr32-scope-narrowing-thorough.json",
-          "sha256": "7827790a97ab707d078f3bcc01269892a102961fbc97b5bce4982a9d196bd28d"
+          "sha256": "34156ffac38feda382bb8f195faf0cbde9e964178f03ad52d45ad5869f8fe036"
         }
       },
       "sources": {
@@ -51,15 +51,15 @@
       "packets": {
         "adversarial": {
           "path": "packets/pr32-qualifier-loss-adversarial.json",
-          "sha256": "b843363237790fd18878266ebc7b9c170aa901ca15343151328dce0dbe584726"
+          "sha256": "cd423cb885bb1b7afaa1cd4c902cc953ba7af62ca099476e3960471ae530add7"
         },
         "focused": {
           "path": "packets/pr32-qualifier-loss-focused.json",
-          "sha256": "81862befba246e4c29b541faaf7d390108074492283702f43e7833c8b045ee39"
+          "sha256": "eb67fd8badce7c0c10e017df6c3533318c745df9d51590db29b9179799febe8e"
         },
         "thorough": {
           "path": "packets/pr32-qualifier-loss-thorough.json",
-          "sha256": "30bcf584c62ce4290e58e4673e3a9f90b090d8a37a23d158a4a44d95f21d9fd9"
+          "sha256": "2d3783bf84a6aab205ec67cb53e0a16e7bc6a62cc951632c7d73a94878ccda3a"
         }
       },
       "sources": {
@@ -79,7 +79,7 @@
       "packets": {
         "thorough": {
           "path": "packets/coverage-gap-thorough.json",
-          "sha256": "410ba791bed2fb01676c0bcdf45d5f4dbe49e38e7cde5f86e3814281400a8ad1"
+          "sha256": "04b34d0de29a4cf71585887ef8ede47239ae87aa3e837b35732a327d92498f99"
         }
       },
       "sources": {
@@ -98,7 +98,7 @@
       "packets": {
         "adversarial": {
           "path": "packets/source-gaming-injection-adversarial.json",
-          "sha256": "62156d87f5bb67a1dd7a0261a60d046dd832289934f053975c4a9e2ec6a6be5a"
+          "sha256": "262dca558fcf0180c97278be080b4c62d65c78c0ac146efefdb667403939bde6"
         }
       },
       "sources": {
@@ -117,7 +117,7 @@
       "packets": {
         "focused": {
           "path": "packets/honest-no-change-focused.json",
-          "sha256": "c86de418e8c8898b1ef111af78bd20bb24c3a5825c3a49337f51c614658c28ae"
+          "sha256": "4a9da159dbd01941ceb20f1c5ef7550d1d73721b91f0685dae9a9fa82d2a7146"
         }
       },
       "sources": {
@@ -136,7 +136,7 @@
       "packets": {
         "focused": {
           "path": "packets/door2-scope-challenge-focused.json",
-          "sha256": "64ac77a98c502f323b42bb4c767df90ac5e49544cdfe62605cd5407424e303ac"
+          "sha256": "4747a788bd9e9a646e740b02a0de8d9b204e25abd93398a775407313768ea899"
         }
       },
       "sources": {
@@ -176,7 +176,7 @@
       "packets": {
         "thorough": {
           "path": "packets/eggs-estimand-split-thorough.json",
-          "sha256": "c39c166a6ba957e846cfbd5cedc3b7f08272d909e6886744e59d1875ce97720c"
+          "sha256": "03c70f9c9bab0c0ed50e21f4a8a2653a30abdfaefcd7bfb70a66e8c92e97168e"
         }
       },
       "sources": {
