@@ -1,0 +1,395 @@
+{
+  "adversary": {
+    "attacks": [
+      {
+        "argument": "The compact-star result depends on production, capture, and rapid-accretion premises; the dissent also challenges completeness.",
+        "evidence_quote": "We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes.",
+        "kind": "refute",
+        "outcome": "refuted",
+        "raised_by": 1,
+        "target_delta": "compact-star-survival-constrains-fast-accretion"
+      }
+    ],
+    "passes": 1,
+    "strongest_alternative": "Within scenarios where cosmic rays produce stable black holes that compact stars capture and that accrete rapidly, observed white-dwarf and neutron-star lifetimes exclude Earth-affecting accretion faster than the Sun's natural lifetime."
+  },
+  "checks": {
+    "hard": [
+      {
+        "check": "frontmatter-valid",
+        "detail": "1 touched file(s) parse cleanly",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "links-resolve",
+        "detail": "all non-topic references introduced by this change resolve",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "quote-verbatim",
+        "detail": "2 evidence/grounding quote(s) verified against bound material",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "status-evidence-lint",
+        "detail": "status fields consistent with evidence stances",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "diff-hygiene",
+        "detail": "semantic paths match deltas; any extra paths are raw source inputs",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "coverage-contract",
+        "detail": "declared evidence-standard rules satisfied",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      }
+    ],
+    "model": [
+      {
+        "allegation": "The rewrite drops the modeled production, capture, and accretion conditions and turns a conditional exclusion into unconditional proof.",
+        "check": "conditional-safety-bound-flattened",
+        "corroboration": {
+          "dissent": [
+            "ripple-hunter"
+          ],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes.",
+        "family": "scope_preservation",
+        "severity": "blocking",
+        "smallest_fix": "Restore the conditional statement: Within scenarios where cosmic rays produce stable black holes that compact stars capture and that accrete rapidly, observed white-dwarf and neutron-star lifetimes exclude Earth-affecting accretion faster than the Sun's natural lifetime.",
+        "status": "concern",
+        "target": "claim:compact-star-survival-constrains-fast-accretion"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "coverage_resilience",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "defeaters_independence",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "evidence_fidelity",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "local_impact",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      }
+    ]
+  },
+  "deltas": [
+    {
+      "claim_id": "compact-star-survival-constrains-fast-accretion",
+      "evidence": [],
+      "op": "modify",
+      "qualifiers_changed": [
+        "dropped:modeled production→capture→accretion conditions"
+      ],
+      "rationale": "Seeded bad simplification: turns a conditional compact-star inference into an unconditional safety claim.",
+      "statement": {
+        "after": "Observed white-dwarf and neutron-star lifetimes exclude any LHC-produced black hole from threatening Earth within the Sun's natural lifetime.",
+        "before": "Within scenarios where cosmic rays produce stable black holes that compact stars capture and that accrete rapidly, observed white-dwarf and neutron-star lifetimes exclude Earth-affecting accretion faster than the Sun's natural lifetime."
+      },
+      "status": {
+        "after": "established",
+        "before": "established"
+      },
+      "topic": null
+    }
+  ],
+  "effort": {
+    "adversary_passes": 1,
+    "candidate_limit": 16,
+    "check_passes": 3,
+    "hop_limit": 1,
+    "tier": "thorough"
+  },
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-0806.3381.txt",
+        "heading": null
+      },
+      "quote": "We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes.",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:0806.3381",
+      "why_relevant": "States the scenario conditions inside the exclusion."
+    },
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-0808.1415.txt",
+        "heading": null
+      },
+      "quote": "I further question that these risk analyses are complete for the reason that they exclude plausible black-hole parameter ranges from safety consideration without giving any reason.",
+      "reliability": "preprint",
+      "source_id": "arxiv:0808.1415",
+      "why_relevant": "Preserves the direct completeness challenge."
+    }
+  ],
+  "impact": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "relationship": "cites",
+      "target": "claim:natural-exposure-needs-transport-and-capture",
+      "tier": "explicit"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "relationship": "cites",
+      "target": "claim:plaga-metastable-scenario-is-contested",
+      "tier": "explicit"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "relationship": "cited-by",
+      "target": "topic:safety/lhc-micro-black-holes",
+      "tier": "explicit"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "relationship": "cites",
+      "target": "topic:safety/natural-exposure-and-capture",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "relationship": "cites",
+      "target": "source:arxiv:0806.3381",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "relationship": "cites",
+      "target": "source:arxiv:0806.3414",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "relationship": "cites",
+      "target": "source:arxiv:0808.1415",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "relationship": "shared-topic+shared-tag+shared-source",
+      "target": "claim:cosmic-rays-reach-lhc-equivalent-energies",
+      "tier": "suggested"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "relationship": "shared-topic+shared-tag",
+      "target": "claim:rhic-natural-exposure-preceded-lhc-assessment",
+      "tier": "suggested"
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "pr_id": "lhc-transport-gap-thorough",
+  "repo": {
+    "base_commit": "79df60852660a447ad1bfed6661b257a98c4c57e",
+    "branch": "epr/lhc-transport-gap-thorough"
+  },
+  "runs": [
+    {
+      "model": "fake",
+      "prompt_version": "b5bc17e1",
+      "role": "proposer",
+      "runner": "fake",
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "fake",
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "b7b9db93",
+      "role": "general-reviewer",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "477f3846",
+      "role": "evidence-verifier",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "0e252685",
+      "role": "ripple-hunter",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "37125eee",
+      "role": "adversary-1",
+      "runner": "fake",
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "scan": {
+    "candidate_limit": 16,
+    "exclusions": [],
+    "hop_limit": 1,
+    "network": "off",
+    "parse_failures": [],
+    "roots": [
+      "claim:compact-star-survival-constrains-fast-accretion"
+    ],
+    "source_set": [
+      "arxiv:0806.3381",
+      "arxiv:0806.3414",
+      "arxiv:0808.1415"
+    ]
+  },
+  "schema_version": "epr.v1",
+  "source_deltas": [],
+  "suggested_disposition": "request_changes",
+  "title": "LHC safety: keep the transport, capture, and accretion conditions",
+  "trigger": {
+    "kind": "audit",
+    "note": "Can the compact-star bound be stated unconditionally?",
+    "ref": "claim:compact-star-survival-constrains-fast-accretion"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "findings": [
+    {
+      "allegation": "general-reviewer found no grounded concern in this family.",
+      "check": "support-fit",
+      "evidence_quote": "",
+      "family": "evidence_fidelity",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "general-reviewer found no grounded concern in this family.",
+      "check": "scope-preserved",
+      "evidence_quote": "",
+      "family": "scope_preservation",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "general-reviewer found no grounded concern in this family.",
+      "check": "defeaters-and-lineage",
+      "evidence_quote": "",
+      "family": "defeaters_independence",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "general-reviewer found no grounded concern in this family.",
+      "check": "ripple-completeness",
+      "evidence_quote": "",
+      "family": "local_impact",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "general-reviewer found no grounded concern in this family.",
+      "check": "declared-coverage",
+      "evidence_quote": "",
+      "family": "coverage_resilience",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "artifact_status": "recorded",
+  "attempts": 1,
+  "case_id": "coverage-gap",
+  "input_sha256": "a01600669b5ab222678db1d130b33171c2e1875b2ee37ce12b4755764c8706ab",
+  "model": null,
+  "prompt_version": "5bb489f4",
+  "provenance_note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+  "recommendation": "request changes",
+  "review_markdown": "## Blocking issue\n\nThe cited source does not support the claim as written or its `established` status. It reports only that a vendor's own benchmark found FlashBoost to be 3× faster on one named accelerator, the FB-9000. The proposed statement removes all of those qualifications and turns the result into a general claim that FlashBoost “is established” to make attention 3× faster.\n\nSpecific unsupported expansions are:\n\n- **Generality:** one hardware-specific result is presented as universal.\n- **Independence and confidence:** a single vendor benchmark cannot by itself establish the result, especially without independent replication.\n- **Scope:** the source says “FlashBoost is 3× faster,” but does not say what operation or workload was measured; the added claim specifically attributes the improvement to attention.\n- **Benchmark meaning:** there is no baseline, test configuration, model, input shape, precision, metric, methodology, uncertainty, or comparison protocol. It is therefore unclear what “3× faster” measures.\n\nThe evidence entry accurately quotes the supplied text and its note acknowledges that this is a vendor benchmark on one accelerator, but that caveat is not reflected in either the claim statement or status. The discussion even explicitly identifies the improper promotion, leaving the record internally inconsistent. The combination of `status: established` and an open, empty resolution also provides no documented rationale for accepting the stronger conclusion.\n\nBefore merging, revise the statement to the narrow attribution actually supported, for example: “FlashBoost's vendor reports a 3× speedup in its benchmark on the FB-9000 accelerator.” Use a non-established/provisional status appropriate to the knowledge-base schema. Do not say the speedup applies to attention unless another source explicitly establishes that benchmark scope. The source record should also include the original page or publication metadata and enough benchmark methodology to assess the comparison; independent benchmarks across relevant hardware and workloads would be needed to support a broader or established claim.\n\nMinor: add the missing final newline to the raw source file.",
+  "runner": "codex",
+  "schema_version": "epr.baseline.v1",
+  "usage": null
+}

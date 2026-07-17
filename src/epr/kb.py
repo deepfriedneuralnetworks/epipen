@@ -139,16 +139,26 @@ def load_at(root: Path | str, commit: str) -> KB:
 
 # --- applying semantic deltas -------------------------------------------------
 
+def _contained_path(root: Path, directory: str, filename: str) -> Path:
+    root = root.resolve()
+    base = (root / directory).resolve()
+    path = (base / filename).resolve()
+    if not base.is_relative_to(root) or not path.is_relative_to(base):
+        raise ValueError(f"unsafe KB path: {directory}/{filename}")
+    return path
+
+
 def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
     """Apply one claim delta to disk. Returns the repo-relative path touched."""
-    path = root / "claims" / f"{d.claim_id}.md"
+    root = root.resolve()
+    path = _contained_path(root, "claims", f"{d.claim_id}.md")
     if d.op == "add":
         if path.exists():
             raise FileExistsError(f"claim exists: {d.claim_id}")
         front = {
             "id": d.claim_id,
             "statement": d.statement.after,
-            "topic": None,
+            "topic": d.topic,
             "status": d.status.after or "emerging",
             "tags": [],
             "evidence": [_ev_entry(e) for e in d.evidence if e.op == "add"],
@@ -164,6 +174,8 @@ def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
         front["statement"] = d.statement.after
     if d.status.after:
         front["status"] = d.status.after
+    if d.topic is not None:
+        front["topic"] = d.topic
     evidence = list(front.get("evidence") or [])
     for e in d.evidence:
         if e.op == "add":
@@ -189,7 +201,8 @@ def _ev_entry(e) -> dict:
 
 
 def apply_source_delta(root: Path, d: SourceDelta) -> str:
-    path = root / "sources" / f"{sanitize_source_id(d.source_id)}.md"
+    root = root.resolve()
+    path = _contained_path(root, "sources", f"{sanitize_source_id(d.source_id)}.md")
     if d.op == "add":
         if path.exists():
             raise FileExistsError(f"source exists: {d.source_id}")
@@ -197,13 +210,16 @@ def apply_source_delta(root: Path, d: SourceDelta) -> str:
             "id": d.source_id,
             "type": "paper" if d.source_id.startswith("arxiv:") else "web",
             "title": d.title or d.source_id,
-            "reliability": d.reliability or "preprint",
+            "reliability": d.reliability or (
+                "preprint" if d.source_id.startswith("arxiv:") else "anecdotal"),
         }
         body = f"## Summary\n\n{d.summary.strip()}\n"
         path.write_text(render_file(front, body))
         return str(path.relative_to(root))
 
     front, body = parse_file(path.read_text())
+    if str(front.get("id")) != d.source_id:
+        raise ValueError(f"source id/path collision: {d.source_id}")
     if d.reliability:
         front["reliability"] = d.reliability
     if d.title:
@@ -222,6 +238,45 @@ def apply(root: Path | str, claim_deltas: Iterable[ClaimDelta],
     touched = [apply_source_delta(root, d) for d in source_deltas]
     touched += [apply_claim_delta(root, d) for d in claim_deltas]
     return touched
+
+
+def hydrate_claim_befores(base: KB, deltas: Iterable[ClaimDelta]) -> list[ClaimDelta]:
+    """Bind a model-authored semantic diff to the actual base state.
+
+    Missing ``before`` values are filled from the KB. Supplied values must
+    match exactly: silently replacing a stale or invented before-value would
+    make the packet look trustworthy while hiding a bad proposal. Adds keep
+    their natural empty before-side.
+    """
+    out: list[ClaimDelta] = []
+    for delta in deltas:
+        existing = base.get("claim", delta.claim_id)
+        if delta.op == "add":
+            if existing:
+                raise ValueError(f"claim already exists: {delta.claim_id}")
+            out.append(delta)
+            continue
+        if not existing:
+            raise ValueError(f"claim does not exist for {delta.op}: {delta.claim_id}")
+
+        actual_statement = existing.front.get("statement")
+        actual_status = existing.front.get("status")
+        actual_statement = None if actual_statement is None else str(actual_statement)
+        actual_status = None if actual_status is None else str(actual_status)
+        for label, supplied, actual in (
+            ("statement", delta.statement.before, actual_statement),
+            ("status", delta.status.before, actual_status),
+        ):
+            if supplied is not None and supplied != actual:
+                raise ValueError(
+                    f"stale {label}.before for {delta.claim_id}: "
+                    f"proposal has {supplied!r}, base has {actual!r}")
+
+        out.append(delta.model_copy(update={
+            "statement": delta.statement.model_copy(update={"before": actual_statement}),
+            "status": delta.status.model_copy(update={"before": actual_status}),
+        }))
+    return out
 
 
 # --- neighborhood -------------------------------------------------------------
@@ -246,20 +301,25 @@ def neighborhood(base: KB, head: KB, changed: list[tuple[str, str]],
     explicit: dict[str, Neighbor] = {}
     changed_set = {f"{k}:{i}" for k, i in changed}
 
-    frontier = list(changed)
+    frontier = set(changed)
+    expanded: set[tuple[str, str]] = set()
     for hop in range(1, hop_limit + 1):
-        nxt: list[tuple[str, str]] = []
-        for kind, eid in frontier:
-            for kb in (base, head):
-                ent = kb.get(kind, eid)
+        nxt: set[tuple[str, str]] = set()
+        for kind, eid in sorted(frontier):
+            if (kind, eid) in expanded:
+                continue
+            expanded.add((kind, eid))
+            for state in (base, head):
+                ent = state.get(kind, eid)
                 if ent:
-                    for lk, li in ent.links():
+                    for lk, li in sorted(ent.links()):
                         _note(explicit, f"{lk}:{li}", "cites", hop, changed_set)
-                        nxt.append((lk, li))
-                for back in kb.backlinks(kind, eid):
+                        nxt.add((lk, li))
+                for back in sorted(state.backlinks(kind, eid),
+                                   key=lambda e: (e.kind, e.id, e.path)):
                     _note(explicit, f"{back.kind}:{back.id}", "cited-by", hop, changed_set)
-                    nxt.append((back.kind, back.id))
-        frontier = nxt
+                    nxt.add((back.kind, back.id))
+        frontier = nxt - expanded
 
     # candidates: shared topic / tags / cited sources with any changed claim
     changed_claims = [head.get(k, i) or base.get(k, i) for k, i in changed if k == "claim"]
@@ -271,7 +331,7 @@ def neighborhood(base: KB, head: KB, changed: list[tuple[str, str]],
         for kb in (base, head):
             for other in kb.claims():
                 key = f"claim:{other.id}"
-                if key in changed_set or key in explicit or key in scored:
+                if key in changed_set or key in explicit:
                     continue
                 overlap = 0
                 rel = []
@@ -287,10 +347,19 @@ def neighborhood(base: KB, head: KB, changed: list[tuple[str, str]],
                     overlap += 2 * len(shared_src)
                     rel.append("shared-source")
                 if overlap:
-                    scored[key] = (overlap, Neighbor(key, "+".join(rel), 1))
-    ranked = [n for _, n in sorted(scored.values(), key=lambda t: -t[0])]
+                    candidate = (overlap, Neighbor(key, "+".join(rel), 1))
+                    previous = scored.get(key)
+                    if (not previous or overlap > previous[0] or
+                            (overlap == previous[0] and
+                             candidate[1].relationship < previous[1].relationship)):
+                        scored[key] = candidate
+    ranked = [n for _, n in sorted(scored.values(),
+                                   key=lambda t: (-t[0], t[1].target,
+                                                  t[1].relationship))]
     truncated = max(0, len(ranked) - candidate_limit)
-    return list(explicit.values()), ranked[:candidate_limit], truncated
+    explicit_out = sorted(explicit.values(),
+                          key=lambda n: (n.hops, n.target, n.relationship))
+    return explicit_out, ranked[:candidate_limit], truncated
 
 
 def _note(acc: dict[str, Neighbor], target: str, rel: str, hop: int, changed: set[str]) -> None:

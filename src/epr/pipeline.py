@@ -32,8 +32,7 @@ EFFORT = {
 
 @dataclass
 class PRContext:
-    """Everything a run needs; survives ManualPending interruption because the
-    proposal is committed on the branch and stage outputs go to run_dir."""
+    """Everything needed to bind one pipeline run to its branch and artifacts."""
     work_kb: Path
     run_dir: Path
     pr_id: str
@@ -42,13 +41,16 @@ class PRContext:
     effort: Effort
     base_commit: str
     runs: list[RunRecord] = field(default_factory=list)
+    target_refs: list[tuple[str, str]] = field(default_factory=list)
 
 
 def _record(ctx: PRContext, stage: str, role: str, runner: Runner,
             result: RunnerResult, prompt_name: str) -> dict:
     ctx.runs.append(RunRecord(stage=stage, role=role, runner=runner.kind,
                               model=result.model, usage=result.usage,
-                              prompt_version=stages.prompt_version(prompt_name)))
+                              prompt_version=stages.prompt_version(
+                                  prompt_name,
+                                  role if prompt_name == "check" else None)))
     return result.output
 
 
@@ -61,27 +63,90 @@ def load_coverage(work_kb: Path) -> CoverageContract:
 
 def run_propose(ctx: PRContext, runner: Runner, *, challenge: bool = False,
                 source_text: str | None = None,
-                targets: list[tuple[str, str]] | None = None) -> stages.ProposeOutput:
+                targets: list[tuple[str, str]] | None = None,
+                expected_source_id: str | None = None,
+                raw_source_ids: set[str] | None = None) -> stages.ProposeOutput:
     """Stage 1: model proposes deltas; code applies them and commits."""
     base_kb = kbmod.load(ctx.work_kb)
     target_entities = [e for k, i in (targets or []) if (e := base_kb.get(k, i))]
+    ctx.target_refs = [(entity.kind, entity.id) for entity in target_entities]
     neighbor_ids, _, _ = kbmod.neighborhood(
         base_kb, base_kb, targets or [], 1, ctx.effort.candidate_limit)
     neighbors = [e for n in neighbor_ids
                  if (e := base_kb.get(*n.target.split(":", 1)))]
+    locator_ids = set(raw_source_ids or ())
+    if expected_source_id:
+        locator_ids.add(expected_source_id)
+    accepted_locators: dict[str, list[str]] = {}
+    for entity in [*target_entities, *neighbors]:
+        if entity.kind != "source":
+            continue
+        locators = [entity.path]
+        raw_path = f"sources/raw/{kbmod.sanitize_source_id(entity.id)}.txt"
+        if (ctx.work_kb / raw_path).is_file():
+            locators.append(raw_path)
+        accepted_locators[entity.id] = locators
+    for source_id in sorted(locator_ids):
+        stem = kbmod.sanitize_source_id(source_id)
+        accepted_locators[source_id] = [
+            f"sources/{stem}.md", f"sources/raw/{stem}.txt"]
     payload = stages.propose_payload(
         ctx.trigger.model_dump(mode="json"), source_text,
         target_entities, neighbors[:12],
-        yaml.safe_load((ctx.work_kb / "coverage.yaml").read_text() or "{}") or {})
+        yaml.safe_load((ctx.work_kb / "coverage.yaml").read_text() or "{}") or {},
+        ingested_source_id=expected_source_id,
+        accepted_locators=accepted_locators)
     prompt_name = "challenge" if challenge else "propose"
     result = runner.run("propose", "proposer", stages.prompt_text(prompt_name),
                         payload, stages.ProposeOutput)
     out = stages.ProposeOutput.model_validate(
         _record(ctx, "propose", "proposer", runner, result, prompt_name))
+    raw_dir = ctx.work_kb / "sources" / "raw"
+    unbound = sorted(
+        d.source_id for d in out.source_deltas
+        if d.op == "add" and not base_kb.get("source", d.source_id)
+        and not (raw_dir / f"{kbmod.sanitize_source_id(d.source_id)}.txt").is_file())
+    if unbound:
+        raise ValueError("new source(s) lack raw bytes: " + ", ".join(unbound))
+    if expected_source_id:
+        _validate_source_binding(base_kb, out, expected_source_id)
+    out = out.model_copy(update={
+        "deltas": kbmod.hydrate_claim_befores(base_kb, out.deltas),
+    })
     if out.deltas or out.source_deltas:
         kbmod.apply(ctx.work_kb, out.deltas, out.source_deltas)
         gitops.commit_all(ctx.work_kb, f"epr: {ctx.title}")
     return out
+
+
+def _validate_source_binding(base_kb: kbmod.KB, out: stages.ProposeOutput,
+                             expected_source_id: str) -> None:
+    """Keep the new-evidence door bound to the bytes it actually ingested.
+    Other new sources must enter through their own ingestion event.
+    """
+    referenced = {g.source_id for g in out.grounding}
+    referenced |= {e.source for d in out.deltas for e in d.evidence}
+    referenced |= {d.source_id for d in out.source_deltas}
+    if expected_source_id not in referenced:
+        raise ValueError(
+            f"proposal is not bound to ingested source {expected_source_id!r}")
+
+    unexpected_new = sorted(
+        d.source_id for d in out.source_deltas
+        if d.source_id != expected_source_id
+        and base_kb.get("source", d.source_id) is None)
+    if unexpected_new:
+        raise ValueError(
+            "proposal adds source(s) without ingested raw bytes: "
+            + ", ".join(unexpected_new))
+
+    has_change = bool(out.deltas or out.source_deltas)
+    expected_exists = base_kb.get("source", expected_source_id) is not None
+    has_expected_delta = any(
+        d.source_id == expected_source_id for d in out.source_deltas)
+    if has_change and not expected_exists and not has_expected_delta:
+        raise ValueError(
+            f"new source {expected_source_id!r} needs a source_delta before use")
 
 
 def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
@@ -96,22 +161,27 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
 
     changed = [("claim", d.claim_id) for d in proposal.deltas] + \
               [("source", d.source_id) for d in proposal.source_deltas]
+    review_roots = changed or ctx.target_refs
 
     # stage 2: deterministic packet build
     explicit_n, candidate_n, truncated = kbmod.neighborhood(
-        base_kb, head_kb, changed, ctx.effort.hop_limit, ctx.effort.candidate_limit)
+        base_kb, head_kb, review_roots,
+        ctx.effort.hop_limit, ctx.effort.candidate_limit)
     hard = C.run_hard_checks(head_kb, base_kb, proposal.deltas,
-                             proposal.source_deltas, touched, coverage, raw_dir)
+                             proposal.source_deltas, touched, coverage, raw_dir,
+                             grounding=proposal.grounding)
     dup_c = C.duplicate_candidates(head_kb, proposal.deltas)
     stale_c = C.stale_candidates(head_kb, proposal.source_deltas)
     lineage_c = C.lineage_candidates(head_kb, proposal.deltas)
     qual_d = {d.claim_id: q for d in proposal.deltas
               if (q := C.qualifier_diff(d.statement.before, d.statement.after))}
+    source_texts = _cited_source_texts(
+        head_kb, proposal, raw_dir,
+        claim_ids=[entity_id for kind, entity_id in review_roots if kind == "claim"])
 
     scan = Scan(
-        roots=[f"{k}:{i}" for k, i in changed],
-        source_set=sorted({e.source_id for e in proposal.grounding} |
-                          {d.source_id for d in proposal.source_deltas}),
+        roots=[f"{k}:{i}" for k, i in review_roots],
+        source_set=sorted(source_texts),
         hop_limit=ctx.effort.hop_limit, candidate_limit=ctx.effort.candidate_limit,
         network="off",
         exclusions=([f"{truncated} ranked candidates beyond limit"] if truncated else []),
@@ -125,8 +195,12 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
         "no_change": proposal.no_change.model_dump(mode="json") if proposal.no_change else None,
         "trigger": ctx.trigger.model_dump(mode="json"),
     }
-    source_texts = _cited_source_texts(head_kb, proposal, raw_dir)
-
+    if not changed:
+        draft["targets"] = [
+            stages.entity_text(entity)
+            for kind, entity_id in ctx.target_refs
+            if (entity := head_kb.get(kind, entity_id))
+        ]
     # stage 3: impact adjudication (skip when nothing changed)
     impact_items: list[ImpactItem] = []
     if changed:
@@ -162,15 +236,16 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
         neighbors = [head_kb.get(*n.target.split(":", 1)) for n in explicit_n]
         payload = stages.adversary_payload(draft, source_texts,
                                            [n for n in neighbors if n][:12])
-        attacks: list[Attack] = []
+        attacks: list[tuple[str, Attack]] = []
         strongest = ""
         for i in range(ctx.effort.adversary_passes):
-            result = runner.run("adversary", f"adversary-{i+1}",
+            role = f"adversary-{i+1}"
+            result = runner.run("adversary", role,
                                 stages.prompt_text("adversary"), payload,
                                 stages.AdversaryOutput, pass_index=i)
             out = stages.AdversaryOutput.model_validate(
-                _record(ctx, "adversary", f"adversary-{i+1}", runner, result, "adversary"))
-            attacks += out.attacks
+                _record(ctx, "adversary", role, runner, result, "adversary"))
+            attacks += [(role, attack) for attack in out.attacks]
             strongest = strongest or out.strongest_alternative
         adversary = Adversary(passes=ctx.effort.adversary_passes,
                               attacks=_dedupe_attacks(attacks),
@@ -193,10 +268,21 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
 
 
 def _cited_source_texts(head_kb: kbmod.KB, proposal: stages.ProposeOutput,
-                        raw_dir: Path | None) -> dict[str, str]:
+                        raw_dir: Path | None,
+                        claim_ids: list[str] | None = None) -> dict[str, str]:
     ids = {e.source for d in proposal.deltas for e in d.evidence}
     ids |= {g.source_id for g in proposal.grounding}
     ids |= {d.source_id for d in proposal.source_deltas}
+    changed_claim_ids = {delta.claim_id for delta in proposal.deltas}
+    changed_claim_ids.update(claim_ids or [])
+    for claim_id in changed_claim_ids:
+        claim = head_kb.get("claim", claim_id)
+        if claim:
+            ids |= {
+                str(edge["source"])
+                for edge in claim.front.get("evidence", [])
+                if edge.get("source")
+            }
     out = {}
     for sid in sorted(ids):
         text = ""
@@ -240,18 +326,24 @@ def _group_findings(raw: list[tuple[str, stages.FindingOut]],
     dissent = who examined the same family and reported pass. Majority is a
     signal shown to the human — never authority."""
     concerns: dict[tuple, ModelFinding] = {}
-    family_passers: dict[str, list[str]] = {}
+    family_passers: dict[str, set[str]] = {}
     for role, f in raw:
         if f.status == "pass":
-            family_passers.setdefault(f.family, []).append(role)
+            family_passers.setdefault(f.family, set()).add(role)
             continue
         key = (f.check, f.family, f.target)
         if key in concerns:
             existing = concerns[key]
-            existing.corroboration.raised_by.append(role)
+            if role not in existing.corroboration.raised_by:
+                existing.corroboration.raised_by.append(role)
             sev_rank = {"blocking": 2, "material": 1, "minor": 0}
             if sev_rank[f.severity] > sev_rank[existing.severity]:
                 existing.severity = f.severity
+                existing.allegation = f.allegation
+                existing.evidence_quote = f.evidence_quote
+                existing.smallest_fix = f.smallest_fix
+            if f.status == "concern":
+                existing.status = "concern"
         else:
             concerns[key] = ModelFinding(
                 check=f.check, family=f.family, target=f.target,
@@ -260,35 +352,51 @@ def _group_findings(raw: list[tuple[str, stages.FindingOut]],
                 evidence_quote=f.evidence_quote, smallest_fix=f.smallest_fix,
                 corroboration=Corroboration(raised_by=[role]))
     for finding in concerns.values():
-        finding.corroboration.dissent = [
-            r for r in family_passers.get(finding.family, [])
-            if r not in finding.corroboration.raised_by]
+        finding.corroboration.raised_by = sorted(set(finding.corroboration.raised_by))
+        finding.corroboration.dissent = sorted(
+            family_passers.get(finding.family, set()) -
+            set(finding.corroboration.raised_by))
     # clean families become explicit pass rows (silence is not a pass)
-    out = list(concerns.values())
+    out = sorted(concerns.values(), key=lambda f: (f.family, f.target, f.check))
     flagged = {f.family for f in out}
-    for family, passers in family_passers.items():
+    for family, passers in sorted(family_passers.items()):
         if family not in flagged:
+            passers_sorted = sorted(passers)
             out.append(ModelFinding(
                 check="family-clean", family=family, target="packet",
                 status="pass", severity="minor",
-                allegation=f"no concerns from {len(passers)} pass(es)",
-                corroboration=Corroboration(raised_by=passers)))
+                allegation=f"no concerns from {len(passers_sorted)} pass(es)",
+                corroboration=Corroboration(raised_by=passers_sorted)))
     return out
 
 
-def _dedupe_attacks(attacks: list[Attack]) -> list[Attack]:
-    grouped: dict[tuple, Attack] = {}
-    for a in attacks:
-        key = (a.target_delta, a.kind)
-        if key in grouped:
-            g = grouped[key]
-            g.raised_by += 1
-            worse = {"survived": 0, "weakened": 1, "refuted": 2}
-            if worse[a.outcome] > worse[g.outcome]:
-                g.outcome, g.argument, g.evidence_quote = a.outcome, a.argument, a.evidence_quote
-        else:
-            grouped[key] = a.model_copy(deep=True)
-    return list(grouped.values())
+def _dedupe_attacks(attacks: list[tuple[str, Attack]]) -> list[Attack]:
+    """Count at most one matching outcome per independent adversary pass.
+
+    ``raised_by`` is an aggregate owned by code; any count emitted by a model
+    is discarded. A pass that says an attack survived cannot corroborate a
+    different pass's refutation of the proposal.
+    """
+    worse = {"survived": 0, "weakened": 1, "refuted": 2}
+    grouped: dict[tuple[str, str], dict[str, Attack]] = {}
+    for role, attack in attacks:
+        key = (attack.target_delta, attack.kind)
+        by_role = grouped.setdefault(key, {})
+        clean = attack.model_copy(deep=True, update={"raised_by": 1})
+        previous = by_role.get(role)
+        if previous is None or worse[clean.outcome] > worse[previous.outcome]:
+            by_role[role] = clean
+
+    out: list[Attack] = []
+    for key in sorted(grouped):
+        by_role = grouped[key]
+        worst_rank = max(worse[a.outcome] for a in by_role.values())
+        supporters = sorted(role for role, a in by_role.items()
+                            if worse[a.outcome] == worst_rank)
+        representative = by_role[supporters[0]].model_copy(
+            deep=True, update={"raised_by": len(supporters)})
+        out.append(representative)
+    return out
 
 
 def suggest_disposition(checks: Checks, adversary: Adversary,
@@ -297,8 +405,6 @@ def suggest_disposition(checks: Checks, adversary: Adversary,
     """The deterministic ladder. Model findings never merge or veto on their
     own: promotion requires either a hard failure or independent corroboration
     (≥2 raises) — the anti-over-blocking rule learned from v1."""
-    if proposal.no_change:
-        return "merge"                    # nothing to merge; decision records the review
     if any(h.status == "fail" for h in checks.hard):
         return "request_changes"
     promoted_attacks = [a for a in adversary.attacks
@@ -315,7 +421,9 @@ def suggest_disposition(checks: Checks, adversary: Adversary,
                 and len(f.corroboration.raised_by) >= 2]
     if weakened or material:
         return "narrow"
+    if proposal.no_change:
+        return "open_issue" if proposal.open_questions else "merge"
     unclear = [i for i in impact if i.affected == "unclear" and i.tier == "explicit"]
-    if unclear or proposal.open_questions:
+    if unclear:
         return "open_issue"
     return "merge"

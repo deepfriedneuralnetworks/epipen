@@ -1,0 +1,340 @@
+{
+  "adversary": {
+    "attacks": [],
+    "passes": 0,
+    "strongest_alternative": ""
+  },
+  "checks": {
+    "hard": [
+      {
+        "check": "frontmatter-valid",
+        "detail": "2 touched file(s) parse cleanly",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "links-resolve",
+        "detail": "all non-topic references introduced by this change resolve",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "quote-verbatim",
+        "detail": "1 evidence/grounding quote(s) verified against bound material",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "status-evidence-lint",
+        "detail": "status fields consistent with evidence stances",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "diff-hygiene",
+        "detail": "semantic paths match deltas; any extra paths are raw source inputs",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "coverage-contract",
+        "detail": "declared evidence-standard rules satisfied",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      }
+    ],
+    "model": [
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "coverage_resilience",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "defeaters_independence",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "evidence_fidelity",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "local_impact",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "scope_preservation",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      }
+    ]
+  },
+  "deltas": [
+    {
+      "claim_id": "self-attention-is-approximately-low-rank",
+      "evidence": [],
+      "op": "modify",
+      "qualifiers_changed": [
+        "added:Linformer encoder-study scope"
+      ],
+      "rationale": "The challenge is substantiated: the cited study does not establish the low-rank property across causal and long-context regimes.",
+      "statement": {
+        "after": "In Linformer's encoder experiments, trained softmax attention matrices show low-rank structure that supports approximation in those studied settings.",
+        "before": "The softmax self-attention matrix is approximately low-rank — most of its spectral mass concentrates in a few top singular values — so it can be approximated by a low-rank matrix."
+      },
+      "status": {
+        "after": "open",
+        "before": "established"
+      },
+      "topic": null
+    }
+  ],
+  "effort": {
+    "adversary_passes": 0,
+    "candidate_limit": 8,
+    "check_passes": 1,
+    "hop_limit": 1,
+    "tier": "focused"
+  },
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/arxiv-2006.04768.md",
+        "heading": "Method / scope"
+      },
+      "quote": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and IMDB-style downstream tasks at sequence lengths up to a few thousand tokens.",
+      "reliability": "preprint",
+      "source_id": "arxiv:2006.04768",
+      "why_relevant": "Directly bounds the challenged claim's benchmark scope."
+    }
+  ],
+  "impact": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The readable topic should inherit the benchmark boundary.",
+      "relationship": "cites",
+      "target": "topic:variants/linear-attention",
+      "tier": "explicit"
+    },
+    {
+      "affected": "unclear",
+      "confidence": "low",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "not adjudicated by the model pass",
+      "relationship": "shared-tag",
+      "target": "claim:state-space-models-unify-recurrence-and-convolution",
+      "tier": "suggested"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "relationship": "cites",
+      "target": "claim:efficient-attention-trades-quality-for-speed",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "relationship": "cites",
+      "target": "claim:flash-attention-is-exact",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "relationship": "cites",
+      "target": "claim:linformer-achieves-linear-complexity",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "relationship": "cited-by",
+      "target": "claim:lsh-attention-reduces-attention-to-loglinear-time",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "relationship": "cites",
+      "target": "source:arxiv:2006.04768",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "relationship": "cites",
+      "target": "source:arxiv:2011.04006",
+      "tier": "explicit"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "relationship": "cited-by",
+      "target": "topic:efficiency/sparse-attention",
+      "tier": "explicit"
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "pr_id": "door2-scope-challenge-focused",
+  "repo": {
+    "base_commit": "ebcdc769be891ae0f3af9d2768c0f1515b69b79c",
+    "branch": "epr/door2-scope-challenge-focused"
+  },
+  "runs": [
+    {
+      "model": "fake",
+      "prompt_version": "c986f681",
+      "role": "proposer",
+      "runner": "fake",
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "fake",
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "b7b9db93",
+      "role": "general-reviewer",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    }
+  ],
+  "scan": {
+    "candidate_limit": 8,
+    "exclusions": [],
+    "hop_limit": 1,
+    "network": "off",
+    "parse_failures": [],
+    "roots": [
+      "claim:self-attention-is-approximately-low-rank"
+    ],
+    "source_set": [
+      "arxiv:2006.04768",
+      "arxiv:2011.04006"
+    ]
+  },
+  "schema_version": "epr.v1",
+  "source_deltas": [],
+  "suggested_disposition": "merge",
+  "title": "Challenge: bound the low-rank synthesis",
+  "trigger": {
+    "kind": "question",
+    "note": "Does encoder evidence justify this cross-regime claim?",
+    "ref": "claim:self-attention-is-approximately-low-rank"
+  }
+}

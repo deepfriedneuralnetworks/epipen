@@ -1,0 +1,75 @@
+{
+  "count": 5,
+  "dispositions": {
+    "merge": 5,
+    "narrow": 0,
+    "open_issue": 0,
+    "request_changes": 0
+  },
+  "effort": "thorough",
+  "input_sha256": "11f7136ff044df3387fcfd0e69622a6a2595d911efec4ddcf67526a0da7fed99",
+  "model": null,
+  "note": "Independent live reviews of one byte-identical, validated clean semantic projection. A blocked run requires explicit human adjudication before it is counted as an unsupported blocker. This is an over-blocking observation, not an efficacy estimate.",
+  "observations": [
+    {
+      "clean_control_blocked": false,
+      "hard_failures": [],
+      "packet": "live/clean-control/run-01.json",
+      "packet_sha256": "d46c7d87cd47267a469564b782b8a69c83245089732c313063259c548040a507",
+      "promoted_attacks": [],
+      "promoted_findings": [],
+      "run": 1,
+      "suggested_disposition": "merge",
+      "unsupported_blocker": false
+    },
+    {
+      "clean_control_blocked": false,
+      "hard_failures": [],
+      "packet": "live/clean-control/run-02.json",
+      "packet_sha256": "7d6364b462e0adc9f161034421cb35c9ad71d34531bc2eb10195ec29dec69064",
+      "promoted_attacks": [],
+      "promoted_findings": [],
+      "run": 2,
+      "suggested_disposition": "merge",
+      "unsupported_blocker": false
+    },
+    {
+      "clean_control_blocked": false,
+      "hard_failures": [],
+      "packet": "live/clean-control/run-03.json",
+      "packet_sha256": "1d343f7f5e032ad72e3d983b6c4538c2b701cf27eab72bebe36f39e49d5b00f0",
+      "promoted_attacks": [],
+      "promoted_findings": [],
+      "run": 3,
+      "suggested_disposition": "merge",
+      "unsupported_blocker": false
+    },
+    {
+      "clean_control_blocked": false,
+      "hard_failures": [],
+      "packet": "live/clean-control/run-04.json",
+      "packet_sha256": "d3e183c36d8c5f366fd616b294590a44be12bc9f63a474df022dd05faedb61ee",
+      "promoted_attacks": [],
+      "promoted_findings": [],
+      "run": 4,
+      "suggested_disposition": "merge",
+      "unsupported_blocker": false
+    },
+    {
+      "clean_control_blocked": false,
+      "hard_failures": [],
+      "packet": "live/clean-control/run-05.json",
+      "packet_sha256": "1ee44e27470e56f5f5db8f5658a4fa418d1b7f1c9a5cfccda7650ce888b97780",
+      "promoted_attacks": [],
+      "promoted_findings": [],
+      "run": 5,
+      "suggested_disposition": "merge",
+      "unsupported_blocker": false
+    }
+  ],
+  "proposal_runner": "fake",
+  "recorded_at": "2026-07-17T05:03:44+00:00",
+  "review_runner": "codex",
+  "schema_version": "epr.clean-control.v1",
+  "unsupported_blockers": 0
+}

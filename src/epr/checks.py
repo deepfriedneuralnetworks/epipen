@@ -9,11 +9,12 @@ coverage-contract arithmetic. No model call ever happens in this module.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from pathlib import Path
 
 from . import kb as kbmod
 from .kb import KB
-from .model import ClaimDelta, CoverageContract, HardCheck, SourceDelta
+from .model import ClaimDelta, CoverageContract, Excerpt, HardCheck, SourceDelta
 
 RELIABILITY_ORDER = ["anecdotal", "blog", "vendor", "model-card", "preprint", "peer-reviewed"]
 
@@ -30,13 +31,14 @@ def _norm(text: str) -> str:
 def run_hard_checks(head: KB, base: KB, claim_deltas: list[ClaimDelta],
                     source_deltas: list[SourceDelta], touched_paths: list[str],
                     coverage: CoverageContract | None,
-                    raw_dir: Path | None = None) -> list[HardCheck]:
+                    raw_dir: Path | None = None,
+                    grounding: list[Excerpt] | None = None) -> list[HardCheck]:
     """All deterministic checks against the head (post-apply) KB state.
     Every check reports explicitly — pass rows are kept, silence is nothing."""
     out: list[HardCheck] = []
     out += check_schema_valid(head, touched_paths)
     out += check_links_resolve(head, base, claim_deltas)
-    out += check_quotes_verbatim(head, claim_deltas, raw_dir)
+    out += check_quotes_verbatim(head, claim_deltas, raw_dir, grounding, base=base)
     out += check_status_lints(head, claim_deltas)
     out += check_diff_hygiene(touched_paths, claim_deltas, source_deltas)
     out += check_coverage(head, claim_deltas, coverage)
@@ -80,7 +82,7 @@ def check_links_resolve(head: KB, base: KB, deltas: list[ClaimDelta]) -> list[Ha
             else:
                 introduced.append(label)
     detail = (f"introduced dangling references: {'; '.join(introduced)}" if introduced
-              else "all references introduced by this change resolve")
+              else "all non-topic references introduced by this change resolve")
     if inherited:
         detail += f" (pre-existing debt, not blocking: {'; '.join(inherited)})"
     return [HardCheck(
@@ -91,33 +93,75 @@ def check_links_resolve(head: KB, base: KB, deltas: list[ClaimDelta]) -> list[Ha
     )]
 
 
+def _source_material(head: KB, source_id: str,
+                     raw_dir: Path | None) -> tuple[str, set[str]]:
+    """Return the strongest available source bytes and valid locator paths."""
+    ent = head.get("source", source_id)
+    accepted = {ent.path} if ent else set()
+    raw = raw_dir / f"{kbmod.sanitize_source_id(source_id)}.txt" if raw_dir else None
+    if raw and raw.exists():
+        try:
+            accepted.add(raw.relative_to(head.root).as_posix())
+        except ValueError:
+            accepted.add(raw.name)
+        return raw.read_text(), accepted
+    if ent:
+        return ent.body + "\n" + str(ent.front), accepted
+    return "", accepted
+
+
+def _locator_matches(locator: str, accepted: set[str]) -> bool:
+    locator = locator.removeprefix("./")
+    return locator in accepted
+
+
 def check_quotes_verbatim(head: KB, deltas: list[ClaimDelta],
-                          raw_dir: Path | None) -> list[HardCheck]:
-    """Every evidence quote must appear (normalized) in the cited source —
-    the raw ingested text when available, else the source record."""
+                          raw_dir: Path | None,
+                          grounding: list[Excerpt] | None = None, *,
+                          base: KB | None = None) -> list[HardCheck]:
+    """Bind added/restanced quotes to sources and removals to base claim edges.
+
+    Raw ingested bytes take precedence over the model-authored source record.
+    Grounding locators must also name that source's record or raw-text file.
+    """
     misses: list[str] = []
+    bad_bindings: list[str] = []
     checked = 0
     for d in deltas:
         for e in d.evidence:
-            if e.op == "remove":
-                continue
             checked += 1
-            hay = ""
-            if raw_dir:
-                raw = raw_dir / f"{kbmod.sanitize_source_id(e.source)}.txt"
-                if raw.exists():
-                    hay = raw.read_text()
-            if not hay:
-                src = head.get("source", e.source)
-                hay = (src.body + "\n" + str(src.front)) if src else ""
+            if e.op == "remove":
+                existing = base.get("claim", d.claim_id) if base else None
+                edges = (existing.front.get("evidence") or []) if existing else []
+                hay = "\n".join(
+                    str(edge.get("quote", "")) for edge in edges
+                    if edge.get("source") == e.source)
+            else:
+                hay, _ = _source_material(head, e.source, raw_dir)
             if _norm(e.quote) not in _norm(hay):
-                misses.append(f"{d.claim_id} <- {e.source}: \"{e.quote[:60]}…\"")
+                relation = "base claim edge" if e.op == "remove" else "cited source"
+                misses.append(
+                    f"{d.claim_id} <- {e.source} ({relation}): \"{e.quote[:60]}…\"")
+    for excerpt in grounding or []:
+        checked += 1
+        hay, accepted = _source_material(head, excerpt.source_id, raw_dir)
+        if _norm(excerpt.quote) not in _norm(hay):
+            misses.append(
+                f"grounding <- {excerpt.source_id}: \"{excerpt.quote[:60]}…\"")
+        if not _locator_matches(excerpt.locator.file, accepted):
+            bad_bindings.append(
+                f"{excerpt.source_id} located at {excerpt.locator.file!r}; "
+                f"expected one of {sorted(accepted) or ['<missing source>']}")
+    problems = misses + bad_bindings
     return [HardCheck(
         check="quote-verbatim", family="evidence_fidelity",
-        status="fail" if misses else "pass",
-        detail=f"quote not found in cited source: {'; '.join(misses)}" if misses else
-               f"{checked} quote(s) verified against cited sources",
-        locations=misses,
+        status="fail" if problems else "pass",
+        detail=("; ".join(
+            ([f"quote not found in cited source: {'; '.join(misses)}"] if misses else []) +
+            ([f"grounding locator/source mismatch: {'; '.join(bad_bindings)}"]
+             if bad_bindings else [])) if problems else
+                f"{checked} evidence/grounding quote(s) verified against bound material"),
+        locations=problems,
     )]
 
 
@@ -148,8 +192,7 @@ def check_status_lints(head: KB, deltas: list[ClaimDelta]) -> list[HardCheck]:
 
 def check_diff_hygiene(touched: list[str], claim_deltas: list[ClaimDelta],
                        source_deltas: list[SourceDelta]) -> list[HardCheck]:
-    """Files changed on the branch must be exactly the files derivable from
-    the deltas — the semantic diff and the file diff can never disagree."""
+    """Semantic paths must match the deltas; raw-source inputs are allowed."""
     expected = {f"claims/{d.claim_id}.md" for d in claim_deltas}
     expected |= {f"sources/{kbmod.sanitize_source_id(d.source_id)}.md" for d in source_deltas}
     extra = [p for p in touched if p not in expected and not p.startswith("sources/raw/")]
@@ -158,29 +201,33 @@ def check_diff_hygiene(touched: list[str], claim_deltas: list[ClaimDelta],
     return [HardCheck(
         check="diff-hygiene", family="coverage_resilience",
         status="fail" if bad else "pass",
-        detail="; ".join(bad) if bad else "file diff exactly matches the semantic deltas",
+        detail="; ".join(bad) if bad else
+               "semantic paths match deltas; any extra paths are raw source inputs",
         locations=bad,
     )]
 
 
 def check_coverage(head: KB, deltas: list[ClaimDelta],
                    contract: CoverageContract | None) -> list[HardCheck]:
-    if not contract or not contract.rules:
-        return [HardCheck(check="coverage-contract", family="coverage_resilience",
-                          status="pass", detail="no coverage contract declared")]
     floor = {r: i for i, r in enumerate(RELIABILITY_ORDER)}
+    rules = contract.rules if contract else []
     violations: list[str] = []
     for d in deltas:
         ent = head.get("claim", d.claim_id)
         if not ent:
             continue
         status = str(ent.front.get("status"))
-        for rule in contract.rules:
+        evidence = ent.front.get("evidence") or []
+        counts = Counter(str(edge.get("source", "")) for edge in evidence)
+        duplicates = sorted(s for s, count in counts.items() if s and count > 1)
+        by_source = {str(edge["source"]): edge for edge in evidence if edge.get("source")}
+        if duplicates:
+            violations.append(f"{d.claim_id}: duplicate evidence edge(s): {', '.join(duplicates)}")
+        for rule in rules:
             key, _, val = rule.applies_to.partition("=")
             if key.strip() != "status" or val.strip() != status:
                 continue
-            supporting = [e for e in (ent.front.get("evidence") or [])
-                          if e.get("stance") == "supports"]
+            supporting = [e for e in by_source.values() if e.get("stance") == "supports"]
             if len(supporting) < rule.min_supporting:
                 violations.append(
                     f"{d.claim_id}: {status} needs ≥{rule.min_supporting} supporting "
@@ -198,7 +245,8 @@ def check_coverage(head: KB, deltas: list[ClaimDelta],
         check="coverage-contract", family="coverage_resilience",
         status="fail" if violations else "pass",
         detail="; ".join(violations) if violations else
-               "declared evidence-standard rules satisfied",
+               ("declared evidence-standard rules satisfied" if rules else
+                "no coverage contract declared; evidence edges are unique"),
         locations=violations,
     )]
 
@@ -284,7 +332,7 @@ def qualifier_diff(before: str | None, after: str | None) -> list[str]:
     hedges = {"may", "might", "can", "could", "some", "often", "typically", "up",
               "approximately", "about", "estimated", "in-principle", "suggests",
               "likely", "partially", "sometimes", "generally", "roughly", "~"}
-    b = {t for t in re.findall(r"[\w~×%-]+", (before or "").lower()) if t in hedges}
-    a = {t for t in re.findall(r"[\w~×%-]+", (after or "").lower()) if t in hedges}
+    b = {t for t in re.findall(r"~|[\w×%-]+", (before or "").lower()) if t in hedges}
+    a = {t for t in re.findall(r"~|[\w×%-]+", (after or "").lower()) if t in hedges}
     out = [f"dropped:{t}" for t in sorted(b - a)] + [f"added:{t}" for t in sorted(a - b)]
     return out

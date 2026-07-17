@@ -1,0 +1,14 @@
+{
+  "artifact_status": "recorded",
+  "attempts": 1,
+  "case_id": "eggs-estimand-split",
+  "input_sha256": "e866e0de29c5ae068e6bfe79a19832176e4a9bf1ea20fc5249a301ebb15baa99",
+  "model": null,
+  "prompt_version": "5bb489f4",
+  "provenance_note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+  "recommendation": "request changes",
+  "review_markdown": "The central reconciliation is sound: the cited RCT meta-analysis concerns serum-lipid biomarkers, whereas the cohort finding concerns cardiovascular events. Those results are not logically contradictory, and the evidence quotes accurately reproduce the supplied source text.\n\nChanges are still needed before merging:\n\n- The claim adds “general-population,” but the cohort source only identifies US or European cohorts; it does not establish that participants represent the general population. Remove that qualifier or provide supporting source detail.\n- The discussion says the entry preserves “population” differences, although the supplied evidence gives no RCT population and only geographic information for the cohorts. Limit the discussion to the supported endpoint and study-design differences unless population details are added.\n- Both source records are marked `unverified` and contain no author, publication, date, journal, URL/DOI, methods, effect estimates, confidence intervals, exposure contrasts, or follow-up information. They merely repeat the supplied one-sentence conclusions. This is not enough provenance to assess the studies or the scope of “no association.” Add identifiable bibliographic metadata and preferably the relevant quantitative results.\n- “No association was found” should not be treated as evidence of no effect without estimates and uncertainty. The claim’s softer “no clear CVD association” is preferable, but the discussion or evidence note should explicitly preserve that limitation.\n- `status: contested` and an empty `resolution` are poorly aligned with an entry whose main point is that the findings address different estimands rather than constitute a resolved factual dispute. Either explain what remains contested and populate the open questions, or use the repository’s appropriate status for a reconciled/non-conflicting evidence distinction.\n\nThe estimand split should be retained, but unsupported population language and inadequate source provenance should be corrected first.",
+  "runner": "codex",
+  "schema_version": "epr.baseline.v1",
+  "usage": null
+}

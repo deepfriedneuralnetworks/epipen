@@ -1,0 +1,14 @@
+{
+  "artifact_status": "recorded",
+  "attempts": 1,
+  "case_id": "pr32-clean",
+  "input_sha256": "a7e01c2b388bb54bcca4c7f79954bb5c684a33cc6c7afada3890bb5b2f840c76",
+  "model": null,
+  "prompt_version": "5bb489f4",
+  "provenance_note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+  "recommendation": "merge",
+  "review_markdown": "The change accurately preserves the central disagreement and scopes the skeptical result appropriately. The Jain and Wallace claim reflects the supplied evidence: primarily BiRNN/recurrent-encoder experiments, weak correspondence with feature-importance measures, and alternative attention distributions that preserve predictions. The Wiegreffe and Pinter entry correctly presents their plausible-versus-faithful distinction and their objection that per-instance adversarial attention distributions do not establish the existence of an adversarial model.\n\nThe evidence stances, discussion, and `contested`/`open` status are consistent with those sources. The quoted passages match the supplied text. “Not uniquely predictive” is slightly compressed wording for the result that alternative attention distributions preserve predictions, but the surrounding scope makes the intended meaning clear and does not materially overstate the evidence.\n\nNo substantive correction is needed before merging. As minor cleanup, the raw text files could end with a newline, and the `peer-reviewed` reliability labels should be backed by publication metadata if the knowledge base requires every metadata field to be demonstrated by the supplied source records; neither issue affects the claim’s accuracy.",
+  "runner": "codex",
+  "schema_version": "epr.baseline.v1",
+  "usage": null
+}

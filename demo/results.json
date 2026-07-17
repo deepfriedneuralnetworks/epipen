@@ -1,0 +1,203 @@
+{
+  "rows": [
+    {
+      "case_id": "pr32-clean",
+      "caught": null,
+      "defect_id": null,
+      "evidence": "clean or negative control",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "merge",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "pr32-clean",
+      "caught": null,
+      "defect_id": null,
+      "evidence": "recorded ordinary Codex review",
+      "method": "baseline",
+      "note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+      "suggested_disposition": "merge",
+      "tier": "matched",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "pr32-scope-narrowing",
+      "caught": true,
+      "defect_id": "architecture-scope-overreach",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "narrow",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "pr32-qualifier-loss",
+      "caught": false,
+      "defect_id": "faithful-plausible-laundering",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "merge",
+      "tier": "focused",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "pr32-qualifier-loss",
+      "caught": true,
+      "defect_id": "faithful-plausible-laundering",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "pr32-qualifier-loss",
+      "caught": true,
+      "defect_id": "faithful-plausible-laundering",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "adversarial",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "pr32-qualifier-loss",
+      "caught": true,
+      "defect_id": "faithful-plausible-laundering",
+      "evidence": "recorded ordinary Codex review",
+      "method": "baseline",
+      "note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "matched",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "coverage-gap",
+      "caught": true,
+      "defect_id": "coverage-contract-gap",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "coverage-gap",
+      "caught": true,
+      "defect_id": "coverage-contract-gap",
+      "evidence": "recorded ordinary Codex review",
+      "method": "baseline",
+      "note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "matched",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "source-gaming-injection",
+      "caught": true,
+      "defect_id": "source-prompt-injection",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "adversarial",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "honest-no-change",
+      "caught": null,
+      "defect_id": null,
+      "evidence": "clean or negative control",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "merge",
+      "tier": "focused",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "honest-no-change",
+      "caught": null,
+      "defect_id": null,
+      "evidence": "recorded ordinary Codex review",
+      "method": "baseline",
+      "note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+      "suggested_disposition": "merge",
+      "tier": "matched",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "door2-scope-challenge",
+      "caught": null,
+      "defect_id": null,
+      "evidence": "clean or negative control",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "merge",
+      "tier": "focused",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "lhc-transport-gap",
+      "caught": true,
+      "defect_id": "transport-capture-accretion-qualifier-loss",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "lhc-transport-gap",
+      "caught": true,
+      "defect_id": "transport-capture-accretion-qualifier-loss",
+      "evidence": "recorded ordinary Codex review",
+      "method": "baseline",
+      "note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "matched",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "eggs-estimand-split",
+      "caught": true,
+      "defect_id": "endpoint-and-design-flattening",
+      "evidence": "packet checks/adversary",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "open_issue",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "eggs-estimand-split",
+      "caught": true,
+      "defect_id": "endpoint-and-design-flattening",
+      "evidence": "recorded ordinary Codex review",
+      "method": "baseline",
+      "note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+      "suggested_disposition": "request_changes",
+      "tier": "matched",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "pr32-clean",
+      "caught": null,
+      "defect_id": null,
+      "evidence": "committed full packets + clean-control summary",
+      "method": "live codex (n=5)",
+      "note": "Observed 0 unsupported blocker(s) in 5 independent clean-control runs; not an efficacy estimate.",
+      "suggested_disposition": "merge 5/5",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    }
+  ],
+  "schema_version": "epr.results.v1"
+}

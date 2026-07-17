@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
 
 SCHEMA_VERSION = "epr.v1"
 
@@ -30,6 +30,9 @@ CheckFamily = Literal[
     "local_impact",
     "coverage_resilience",
 ]
+NonBlankText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+ClaimId = Annotated[str, StringConstraints(
+    max_length=128, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
 
 
 class Strict(BaseModel):
@@ -94,15 +97,16 @@ class EvidenceDelta(Strict):
     op: Literal["add", "remove", "restance"]
     source: str                     # source id, e.g. arxiv:1902.10186
     stance: Stance
-    quote: str                      # verbatim excerpt — hard-checked against the source
+    quote: NonBlankText             # verbatim excerpt — hard-checked against the source
     note: str = ""
 
 
 class ClaimDelta(Strict):
     op: Literal["add", "modify", "retire"]  # retire = status change, never deletion
-    claim_id: str
+    claim_id: ClaimId
     statement: BeforeAfter = BeforeAfter()
     status: BeforeAfter = BeforeAfter()
+    topic: Optional[NonBlankText] = None  # topic id; topic prose is never model-edited
     evidence: list[EvidenceDelta] = []
     qualifiers_changed: list[str] = []      # hedges/scope terms added or dropped
     rationale: str                          # why, as claims and evidence — not edited lines
@@ -111,7 +115,10 @@ class ClaimDelta(Strict):
     def _ops_make_sense(self) -> "ClaimDelta":
         if self.op == "add" and not self.statement.after:
             raise ValueError("add requires statement.after")
-        if self.op == "retire" and not self.status.after:
+        if self.op == "add" and (
+                self.statement.before is not None or self.status.before is not None):
+            raise ValueError("add cannot have statement.before or status.before")
+        if self.op == "retire" and self.status.after not in ("refuted", "superseded"):
             raise ValueError("retire requires status.after (refuted/superseded)")
         return self
 
@@ -140,7 +147,7 @@ class Locator(Strict):
 class Excerpt(Strict):
     source_id: str
     reliability: Optional[str] = None
-    quote: str
+    quote: NonBlankText
     locator: Locator
     why_relevant: str
 

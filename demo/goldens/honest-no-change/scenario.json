@@ -1,0 +1,20 @@
+{
+  "fixture": "attention-wiki",
+  "mode": "propose",
+  "raw_sources": {
+    "arxiv:2205.14135": "FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM."
+  },
+  "source_text": "FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM.",
+  "targets": [
+    [
+      "claim",
+      "flash-attention-is-exact"
+    ]
+  ],
+  "title": "FlashAttention exactness already represented",
+  "trigger": {
+    "kind": "question",
+    "note": "Does this confirming excerpt require another claim?",
+    "ref": "claim:flash-attention-is-exact"
+  }
+}

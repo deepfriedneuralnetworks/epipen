@@ -1,0 +1,8 @@
+diff --git a/sources/raw/arxiv-2205.14135.txt b/sources/raw/arxiv-2205.14135.txt
+new file mode 100644
+index 0000000..e9aa68e
+--- /dev/null
++++ b/sources/raw/arxiv-2205.14135.txt
+@@ -0,0 +1 @@
++FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM.
+\ No newline at end of file

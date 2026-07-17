@@ -9,6 +9,7 @@ readable source record in sources/ is authored by the propose stage.
 from __future__ import annotations
 
 import hashlib
+import html
 import html.parser
 import json
 import re
@@ -18,7 +19,10 @@ from pathlib import Path
 
 from .kb import sanitize_source_id
 
-ARXIV = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})|^arxiv:(\d{4}\.\d{4,5})")
+ARXIV = re.compile(
+    r"(?:arxiv\.org/(?:abs|pdf)/|^arxiv:)"
+    r"(?P<id>(?:\d{4}\.\d{4,5}|[A-Za-z.-]+/\d{7})(?:v\d+)?)"
+)
 
 
 @dataclass
@@ -69,12 +73,15 @@ def ingest(ref: str, today: str) -> Ingested:
     """ref: arxiv URL/id, http(s) URL, or local file path."""
     m = ARXIV.search(ref)
     if m:
-        aid = m.group(1) or m.group(2)
+        requested_id = m.group("id")
+        aid = re.sub(r"v\d+$", "", requested_id)
         # the arxiv export API returns title + abstract — enough grounding for
         # a review; full-text ingestion is deliberately out of scope
-        xml = _fetch(f"https://export.arxiv.org/api/query?id_list={aid}")
-        title = _between(xml, "<title>", "</title>", nth=2) or f"arXiv:{aid}"
-        abstract = _between(xml, "<summary>", "</summary>") or ""
+        xml = _fetch(f"https://export.arxiv.org/api/query?id_list={requested_id}")
+        title = html.unescape(
+            _between(xml, "<title>", "</title>", nth=2)) or f"arXiv:{aid}"
+        abstract = html.unescape(
+            _between(xml, "<summary>", "</summary>")) or ""
         text = f"{title}\n\n{re.sub(r'\s+', ' ', abstract).strip()}"
         return _make(f"arxiv:{aid}", ref, title, text, today)
 

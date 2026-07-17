@@ -3,6 +3,8 @@
 A reviewer suspects something is wrong with part of this knowledge base. The
 task input contains their concern (`trigger.note`), the challenged target's
 file, its cited sources' text, and its immediate neighborhood.
+When `accepted_source_locators` names a source, copy one listed path verbatim
+into its grounding locator; do not infer a path.
 
 Investigate the concern on the evidence provided. Three honest outcomes:
 

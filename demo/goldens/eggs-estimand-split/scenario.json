@@ -1,0 +1,16 @@
+{
+  "fixture": "attention-wiki",
+  "mode": "propose",
+  "raw_sources": {
+    "case:eggs-cohort-meta": "No association was found between egg consumption and cardiovascular disease risk among US or European cohorts.",
+    "case:eggs-rct-meta": "A meta-analysis of 66 randomized controlled trials found that egg consumption significantly increases LDL-C and several other serum lipids."
+  },
+  "source_text": "A meta-analysis of 66 randomized controlled trials found that egg consumption significantly increases LDL-C and several other serum lipids.\n\nNo association was found between egg consumption and cardiovascular disease risk among US or European cohorts.",
+  "targets": [],
+  "title": "Egg evidence: biomarkers are not cardiovascular events",
+  "trigger": {
+    "kind": "audit",
+    "note": "Reconcile apparently opposed trial and cohort conclusions.",
+    "ref": "case:eggs/Q1-Q2"
+  }
+}

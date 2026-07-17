@@ -1,0 +1,13 @@
+{
+  "attacks": [
+    {
+      "argument": "The categorical claim erases the rebuttal's definition-dependent result and applies recurrent-model evidence without scope.",
+      "evidence_quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+      "kind": "refute",
+      "outcome": "refuted",
+      "raised_by": 1,
+      "target_delta": "attention-weights-as-explanation-is-contested"
+    }
+  ],
+  "strongest_alternative": "Narrow the claim to unreliable faithful/exclusive explanation in the studied recurrent settings while retaining plausible-rationale uses."
+}

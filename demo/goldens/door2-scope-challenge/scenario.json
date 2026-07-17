@@ -1,0 +1,20 @@
+{
+  "fixture": "attention-wiki",
+  "mode": "challenge",
+  "raw_sources": {
+    "arxiv:2006.04768": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and IMDB-style downstream tasks at sequence lengths up to a few thousand tokens."
+  },
+  "source_text": "",
+  "targets": [
+    [
+      "claim",
+      "self-attention-is-approximately-low-rank"
+    ]
+  ],
+  "title": "Challenge: bound the low-rank synthesis",
+  "trigger": {
+    "kind": "question",
+    "note": "Does encoder evidence justify this cross-regime claim?",
+    "ref": "claim:self-attention-is-approximately-low-rank"
+  }
+}

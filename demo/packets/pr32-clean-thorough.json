@@ -1,0 +1,338 @@
+{
+  "adversary": {
+    "attacks": [
+      {
+        "argument": "The synthesis could overgeneralize beyond recurrent encoders, but the statement names those settings and the definition-dependent scope.",
+        "evidence_quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+        "kind": "refute",
+        "outcome": "survived",
+        "raised_by": 1,
+        "target_delta": "attention-weights-as-explanation-is-contested"
+      }
+    ],
+    "passes": 1,
+    "strongest_alternative": "Merge only the source records and defer synthesis until modern-transformer evidence is added; the present statement's explicit scope makes that caution insufficient to block the bounded contested claim."
+  },
+  "checks": {
+    "hard": [
+      {
+        "check": "frontmatter-valid",
+        "detail": "5 touched file(s) parse cleanly",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "links-resolve",
+        "detail": "all non-topic references introduced by this change resolve",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "quote-verbatim",
+        "detail": "4 evidence/grounding quote(s) verified against bound material",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "status-evidence-lint",
+        "detail": "status fields consistent with evidence stances",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "diff-hygiene",
+        "detail": "semantic paths match deltas; any extra paths are raw source inputs",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "coverage-contract",
+        "detail": "declared evidence-standard rules satisfied",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      }
+    ],
+    "model": [
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "coverage_resilience",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "defeaters_independence",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "evidence_fidelity",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "local_impact",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "scope_preservation",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      }
+    ]
+  },
+  "deltas": [
+    {
+      "claim_id": "attention-weights-as-explanation-is-contested",
+      "evidence": [
+        {
+          "note": "Skeptical result, scoped chiefly to recurrent encoders.",
+          "op": "add",
+          "quote": "standard attention modules do not provide meaningful explanations and should not be treated as though they do",
+          "source": "arxiv:1902.10186",
+          "stance": "supports"
+        },
+        {
+          "note": "Rebuttal distinguishes plausible from faithful explanation.",
+          "op": "add",
+          "quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+          "source": "arxiv:1908.04626",
+          "stance": "qualifies"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [],
+      "rationale": "Preserves the skeptical empirical result, its studied architecture scope, and the rebuttal's definitional crux instead of flattening the papers into a winner-take-all verdict.",
+      "statement": {
+        "after": "Whether attention weights explain predictions is contested: in the primarily recurrent-encoder settings studied by Jain and Wallace, standard attention showed weak correspondence with feature importance and was not uniquely predictive; Wiegreffe and Pinter argue that explanatory value depends on whether the goal is plausibility, faithfulness, or both.",
+        "before": null
+      },
+      "status": {
+        "after": "contested",
+        "before": null
+      },
+      "topic": "interpretability/attention-as-explanation-debate"
+    }
+  ],
+  "effort": {
+    "adversary_passes": 1,
+    "candidate_limit": 16,
+    "check_passes": 3,
+    "hop_limit": 1,
+    "tier": "thorough"
+  },
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/arxiv-1902.10186.md",
+        "heading": "Summary"
+      },
+      "quote": "standard attention modules do not provide meaningful explanations and should not be treated as though they do",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1902.10186",
+      "why_relevant": "States the skeptical conclusion at its strongest."
+    },
+    {
+      "locator": {
+        "file": "sources/arxiv-1908.04626.md",
+        "heading": "Summary"
+      },
+      "quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1908.04626",
+      "why_relevant": "Names the definition-dependent crux."
+    }
+  ],
+  "impact": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The existing topic is a stub; the new contested claim and opposed sources make that page stale, but topic prose remains human-authored.",
+      "relationship": "cites",
+      "target": "topic:interpretability/attention-as-explanation-debate",
+      "tier": "explicit"
+    }
+  ],
+  "no_change": null,
+  "open_questions": [
+    {
+      "question": "How manipulable is attention under trained adversaries in modern transformers?",
+      "would_resolve": "Cross-architecture tests using model-consistent adversaries."
+    },
+    {
+      "question": "Which downstream uses require faithful rather than plausible explanations?",
+      "would_resolve": "An explicit use-specific faithfulness criterion."
+    }
+  ],
+  "pr_id": "pr32-clean-thorough",
+  "repo": {
+    "base_commit": "ebcdc769be891ae0f3af9d2768c0f1515b69b79c",
+    "branch": "epr/pr32-clean-thorough"
+  },
+  "runs": [
+    {
+      "model": "fake",
+      "prompt_version": "b5bc17e1",
+      "role": "proposer",
+      "runner": "fake",
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "fake",
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "b7b9db93",
+      "role": "general-reviewer",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "477f3846",
+      "role": "evidence-verifier",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "0e252685",
+      "role": "ripple-hunter",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "37125eee",
+      "role": "adversary-1",
+      "runner": "fake",
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "scan": {
+    "candidate_limit": 16,
+    "exclusions": [],
+    "hop_limit": 1,
+    "network": "off",
+    "parse_failures": [],
+    "roots": [
+      "claim:attention-weights-as-explanation-is-contested",
+      "source:arxiv:1902.10186",
+      "source:arxiv:1908.04626"
+    ],
+    "source_set": [
+      "arxiv:1902.10186",
+      "arxiv:1908.04626"
+    ]
+  },
+  "schema_version": "epr.v1",
+  "source_deltas": [
+    {
+      "note": "",
+      "op": "add",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1902.10186",
+      "summary": "Jain and Wallace conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Their tests are mainly on recurrent encoders and compare attention with feature importance and alternative attention distributions that preserve predictions.",
+      "title": "Attention is not Explanation"
+    },
+    {
+      "note": "",
+      "op": "add",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1908.04626",
+      "summary": "Wiegreffe and Pinter argue: Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both). They challenge per-instance adversaries while preserving the faithfulness caveat.",
+      "title": "Attention is not not Explanation"
+    }
+  ],
+  "suggested_disposition": "merge",
+  "title": "Attention as explanation: preserve the crux",
+  "trigger": {
+    "kind": "new_source",
+    "note": "Project the merged source-and-claim change without automating topic prose.",
+    "ref": "attention-wiki#32"
+  }
+}

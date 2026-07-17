@@ -1,0 +1,52 @@
+diff --git a/claims/flashboost-is-established-three-times-faster.md b/claims/flashboost-is-established-three-times-faster.md
+new file mode 100644
+index 0000000..084588c
+--- /dev/null
++++ b/claims/flashboost-is-established-three-times-faster.md
+@@ -0,0 +1,22 @@
++---
++id: flashboost-is-established-three-times-faster
++statement: FlashBoost is established to make attention 3× faster.
++topic: efficiency/flash-attention
++status: established
++tags: []
++evidence:
++- source: vendor:flashboost-benchmark
++  stance: supports
++  quote: Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.
++  note: Vendor benchmark on one accelerator.
++resolution:
++  state: open
++  summary: ''
++  open_questions: []
++  would_resolve: ''
++related: []
++---
++
++## Discussion
++
++Seeded example: a single vendor benchmark is promoted to established.
+diff --git a/sources/raw/vendor-flashboost-benchmark.txt b/sources/raw/vendor-flashboost-benchmark.txt
+new file mode 100644
+index 0000000..3ad0b34
+--- /dev/null
++++ b/sources/raw/vendor-flashboost-benchmark.txt
+@@ -0,0 +1 @@
++Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.
+\ No newline at end of file
+diff --git a/sources/vendor-flashboost-benchmark.md b/sources/vendor-flashboost-benchmark.md
+new file mode 100644
+index 0000000..c73961a
+--- /dev/null
++++ b/sources/vendor-flashboost-benchmark.md
+@@ -0,0 +1,10 @@
++---
++id: vendor:flashboost-benchmark
++type: web
++title: FlashBoost launch benchmark
++reliability: vendor
++---
++
++## Summary
++
++Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.

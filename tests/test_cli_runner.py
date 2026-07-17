@@ -1,0 +1,432 @@
+"""Runner isolation and judge-facing CLI wiring."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from pydantic import BaseModel, ConfigDict, Field
+
+from epr import cli, gitops, runner as runner_mod
+
+
+class TinyOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    value: int
+
+
+class NestedOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    required_value: int
+    optional_value: str | None = None
+    labels: list[str] = Field(default_factory=list)
+
+
+class ComplexOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    nested: NestedOutput
+
+
+class DefaultNamedOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    default: int = 3
+
+
+def test_codex_runner_uses_isolated_structured_output_and_retries(monkeypatch):
+    replies = iter(['{"unexpected": 1}', '{"value": 7}'])
+    calls = []
+
+    def fake_run(cmd, **kwargs):
+        schema_path = Path(cmd[cmd.index("--output-schema") + 1])
+        output_path = Path(cmd[cmd.index("--output-last-message") + 1])
+        calls.append({
+            "cmd": list(cmd),
+            "kwargs": kwargs,
+            "schema": json.loads(schema_path.read_text()),
+        })
+        output_path.write_text(next(replies))
+        return subprocess.CompletedProcess(cmd, 0, stdout="progress", stderr="")
+
+    monkeypatch.setattr(runner_mod.subprocess, "run", fake_run)
+    runner = runner_mod.CodexRunner(model="gpt-test", reasoning_effort="medium")
+    result = runner.run("check", "reviewer", "STAGE CONTRACT", {"input": "data"},
+                        TinyOutput)
+
+    assert result.output == {"value": 7}
+    assert result.attempts == 2
+    assert result.model == "gpt-test"
+    assert len(calls) == 2
+    for call in calls:
+        cmd = call["cmd"]
+        assert cmd[:2] == ["codex", "exec"]
+        assert ["--sandbox", "read-only"] == cmd[2:4]
+        assert "--ephemeral" in cmd
+        assert "--ignore-user-config" in cmd
+        assert "--ignore-rules" in cmd
+        assert "--skip-git-repo-check" in cmd
+        assert cmd[cmd.index("--color") + 1] == "never"
+        assert 'approval_policy="never"' in cmd
+        assert 'shell_environment_policy.inherit="none"' in cmd
+        assert 'model_reasoning_effort="medium"' in cmd
+        assert cmd[cmd.index("--model") + 1] == "gpt-test"
+        assert cmd[-1] == "-"
+        assert "STAGE CONTRACT" not in cmd
+        assert Path(call["kwargs"]["cwd"]) == Path(
+            cmd[cmd.index("--output-schema") + 1]).parent
+        assert call["schema"]["additionalProperties"] is False
+        assert call["schema"]["required"] == ["value"]
+        disabled = {cmd[i + 1] for i, value in enumerate(cmd[:-1])
+                    if value == "--disable"}
+        assert disabled == set(runner_mod.CODEX_DISABLED_FEATURES)
+        assert {"shell_tool", "shell_snapshot", "unified_exec", "browser_use",
+                "browser_use_external", "computer_use", "apps"} <= disabled
+    assert "STAGE CONTRACT" in calls[0]["kwargs"]["input"]
+    assert "previous output did not validate" in calls[1]["kwargs"]["input"]
+
+
+def test_codex_runner_rejects_unknown_effort():
+    with pytest.raises(ValueError, match="unsupported Codex reasoning effort"):
+        runner_mod.CodexRunner(reasoning_effort="xhigh")
+
+
+def test_codex_schema_requires_nullable_and_defaulted_fields_recursively():
+    schema = runner_mod._codex_output_schema(ComplexOutput.model_json_schema())
+
+    assert schema["required"] == ["nested"]
+    assert schema["additionalProperties"] is False
+    nested = schema["$defs"]["NestedOutput"]
+    assert nested["required"] == ["required_value", "optional_value", "labels"]
+    assert nested["additionalProperties"] is False
+    assert "default" not in nested["properties"]["optional_value"]
+    assert "default" not in nested["properties"]["labels"]
+    assert {branch.get("type") for branch in
+            nested["properties"]["optional_value"]["anyOf"]} == {"string", "null"}
+
+
+def test_codex_schema_preserves_a_field_named_default():
+    schema = runner_mod._codex_output_schema(DefaultNamedOutput.model_json_schema())
+
+    assert schema["properties"]["default"]["type"] == "integer"
+    assert "default" not in schema["properties"]["default"]
+    assert schema["required"] == ["default"]
+
+
+@pytest.mark.parametrize(
+    ("tier", "expected"),
+    [("focused", "low"), ("thorough", "medium"), ("adversarial", "high")],
+)
+def test_cli_maps_effort_to_codex(tier, expected, tmp_path):
+    args = SimpleNamespace(runner="codex", model="gpt-test")
+    ctx = SimpleNamespace(
+        effort=SimpleNamespace(tier=tier),
+        run_dir=tmp_path / "run",
+    )
+    resolved = cli._runner(args, ctx)
+    assert isinstance(resolved, runner_mod.CodexRunner)
+    assert resolved.reasoning_effort == expected
+    assert resolved.model == "gpt-test"
+
+
+class _HTTPResponse:
+    def __init__(self, value):
+        self.value = value
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        return False
+
+    def read(self):
+        return json.dumps(self.value).encode()
+
+
+def test_openrouter_retries_and_sums_usage(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    responses = iter([
+        {
+            "choices": [{"message": {"content": '{"unexpected": 1}'}}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 2, "cost": 0.1},
+        },
+        {
+            "choices": [{"message": {"content": '{"value": 9}'}}],
+            "usage": {"prompt_tokens": 4, "completion_tokens": 1, "cost": 0.02},
+        },
+    ])
+    requests = []
+
+    def fake_urlopen(request, timeout):
+        requests.append(json.loads(request.data))
+        return _HTTPResponse(next(responses))
+
+    monkeypatch.setattr(runner_mod.urllib.request, "urlopen", fake_urlopen)
+    runner = runner_mod.OpenRouterRunner(model="provider/model")
+    result = runner.run("check", "reviewer", "contract", {"x": 1}, TinyOutput)
+
+    assert result.output == {"value": 9}
+    assert result.attempts == 2
+    assert result.usage.input_tokens == 14
+    assert result.usage.output_tokens == 3
+    assert result.usage.cost_usd == pytest.approx(0.12)
+    assert "previous output did not validate" in requests[1]["messages"][0]["content"]
+
+
+def test_parser_defaults_live_to_codex_and_scenarios_to_fake():
+    parser = cli.build_parser()
+    assert parser.parse_args(["init"]).fixture == "attention-wiki"
+    assert parser.parse_args(["init", "--fixture", "lhc-wiki"]).fixture == "lhc-wiki"
+    assert parser.parse_args(["new", "paper.md"]).runner == "codex"
+    assert parser.parse_args(["challenge", "claim:x"]).runner == "codex"
+    assert parser.parse_args(["audit", "old-pr"]).runner == "codex"
+    assert parser.parse_args(["run", "pr32-clean"]).runner == "fake"
+
+
+def test_init_preserves_existing_kb_unless_forced(tmp_path, monkeypatch):
+    fixture = tmp_path / "fixture"
+    fixture.mkdir()
+    (fixture / "README.md").write_text("fixture")
+    work = tmp_path / "work" / "kb"
+    monkeypatch.setattr(cli, "FIXTURE", fixture)
+    monkeypatch.setattr(cli, "WORK_KB", work)
+
+    assert cli.cmd_init(SimpleNamespace(force=False)) == 0
+    sentinel = work / "review-in-progress.txt"
+    sentinel.write_text("keep me")
+    assert cli.cmd_init(SimpleNamespace(force=False)) == 2
+    assert sentinel.read_text() == "keep me"
+
+    assert cli.cmd_init(SimpleNamespace(force=True)) == 0
+    assert not sentinel.exists()
+    assert gitops._git(work, "rev-parse", "--abbrev-ref", "HEAD") == "main"
+
+
+def test_new_source_targets_rank_related_claims_and_cap_context():
+    direct = SimpleNamespace(
+        kind="claim", id="direct-backlink",
+        front={"statement": "Previously linked claim."}, body="")
+    title_match = SimpleNamespace(
+        kind="claim", id="title-match",
+        front={"statement": "Flash attention reduces memory IO."}, body="")
+    source_match = SimpleNamespace(
+        kind="claim", id="source-match",
+        front={"statement": "Bandwidth traffic limits exact softmax."}, body="")
+    fillers = [
+        SimpleNamespace(
+            kind="claim", id=f"attention-{index}",
+            front={"statement": f"Attention kernel observation {index}."}, body="")
+        for index in range(5)
+    ]
+    unrelated = SimpleNamespace(
+        kind="claim", id="unrelated",
+        front={"statement": "Banana orchards need irrigation."}, body="")
+    base = SimpleNamespace(
+        backlinks=lambda kind, entity_id: [direct],
+        claims=lambda: [direct, source_match, unrelated, *fillers, title_match],
+    )
+
+    targets = cli._new_source_targets(
+        base, "source:new", "Flash attention memory IO",
+        "Exact softmax attention lowers high bandwidth memory traffic.")
+
+    assert targets[0] == ("claim", "direct-backlink")
+    assert targets.index(("claim", "title-match")) < targets.index(
+        ("claim", "source-match"))
+    assert len(targets) == 8
+    assert ("claim", "unrelated") not in targets
+
+
+def test_audit_targets_only_entities_in_current_kb(monkeypatch):
+    current = SimpleNamespace(
+        get=lambda kind, entity_id: (
+            object() if (kind, entity_id) in {
+                ("claim", "kept-claim"),
+                ("source", "kept-source"),
+                ("topic", "kept-topic"),
+            } else None))
+    monkeypatch.setattr(cli.kbmod, "load", lambda root: current)
+    packet = SimpleNamespace(
+        deltas=[SimpleNamespace(claim_id="kept-claim")],
+        source_deltas=[SimpleNamespace(source_id="kept-source")],
+        scan=SimpleNamespace(roots=["claim:kept-claim", "topic:kept-topic",
+                                    "claim:deleted-claim"]),
+    )
+    assert cli._audit_targets(packet) == [
+        ("claim", "kept-claim"),
+        ("source", "kept-source"),
+        ("topic", "kept-topic"),
+    ]
+
+
+def test_audit_runs_a_fresh_challenge_not_historical_deltas(monkeypatch):
+    packet = SimpleNamespace(sha256=lambda: "abc123")
+    targets = [("claim", "current-claim"), ("source", "current-source")]
+    captured = {}
+    ctx = object()
+    runner = object()
+    proposal = object()
+
+    monkeypatch.setattr(cli, "_require_kb", lambda: None)
+    monkeypatch.setattr(cli, "_load_packet", lambda pr_id: packet)
+    monkeypatch.setattr(cli, "_audit_targets", lambda value: targets)
+
+    def fake_start(pr_id, title, trigger, effort):
+        captured.update(pr_id=pr_id, title=title, trigger=trigger, effort=effort)
+        return ctx
+
+    monkeypatch.setattr(cli, "_start", fake_start)
+    monkeypatch.setattr(cli, "_runner", lambda args, value: runner)
+
+    def fake_propose(value_ctx, value_runner, **kwargs):
+        captured["propose"] = (value_ctx, value_runner, kwargs)
+        return proposal
+
+    monkeypatch.setattr(cli.pipeline, "run_propose", fake_propose)
+
+    def fake_finish(value_ctx, value_runner, value_proposal, **kwargs):
+        captured["finish"] = (value_ctx, value_runner, value_proposal, kwargs)
+        return 0
+
+    monkeypatch.setattr(cli, "_finish", fake_finish)
+    args = SimpleNamespace(
+        source_pr_id="old-pr", pr_id=None, effort="thorough",
+        runner="codex", model=None, open=True)
+
+    assert cli.cmd_audit(args) == 0
+    assert captured["pr_id"] == "audit-old-pr"
+    assert captured["trigger"].kind == "audit"
+    assert captured["trigger"].ref == "old-pr@abc123"
+    assert captured["propose"] == (
+        ctx, runner, {"challenge": True, "targets": targets})
+    assert captured["finish"] == (
+        ctx, runner, proposal, {"open_viewer": True})
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_run_wires_scenario_to_fake_runner_and_reuses_kb(tmp_path, monkeypatch, existing):
+    root = tmp_path
+    goldens = root / "demo" / "goldens"
+    scenario_dir = goldens / "sample"
+    scenario_dir.mkdir(parents=True)
+    (scenario_dir / "scenario.json").write_text(json.dumps({
+        "title": "Sample scenario",
+        "trigger": {"kind": "new_source", "ref": "fixture:sample", "note": ""},
+        "source_text": "source bytes",
+        "targets": [["claim", "existing"]],
+    }))
+    fixture = root / "fixtures" / "attention-wiki"
+    fixture.mkdir(parents=True)
+
+    def write_existing_claim(kb_root):
+        claim = kb_root / "claims" / "existing.md"
+        claim.parent.mkdir(parents=True, exist_ok=True)
+        claim.write_text(
+            "---\nid: existing\nstatement: Existing claim.\nstatus: open\n---\n")
+
+    write_existing_claim(fixture)
+    work = root / "work" / "kb"
+    if existing:
+        work.mkdir(parents=True)
+        write_existing_claim(work)
+
+    monkeypatch.setattr(cli, "ROOT", root)
+    monkeypatch.setattr(cli, "GOLDENS", goldens)
+    monkeypatch.setattr(cli, "FIXTURE", fixture)
+    monkeypatch.setattr(cli, "WORK_KB", work)
+    initialized = []
+
+    def fake_init(value_fixture, value_work):
+        initialized.append((value_fixture, value_work))
+        value_work.mkdir(parents=True)
+        write_existing_claim(value_work)
+        return "a" * 40
+
+    monkeypatch.setattr(cli.gitops, "init_kb", fake_init)
+    captured = {}
+    ctx = object()
+    runner = object()
+    proposal = object()
+
+    def fake_start(pr_id, title, trigger, effort):
+        captured["start"] = (pr_id, title, trigger, effort)
+        return ctx
+
+    monkeypatch.setattr(cli, "_start", fake_start)
+
+    def fake_runner(args, value_ctx, *, golden_dir=None):
+        captured["runner"] = (args.runner, value_ctx, golden_dir)
+        return runner
+
+    monkeypatch.setattr(cli, "_runner", fake_runner)
+
+    def fake_propose(value_ctx, value_runner, **kwargs):
+        captured["propose"] = (value_ctx, value_runner, kwargs)
+        return proposal
+
+    monkeypatch.setattr(cli.pipeline, "run_propose", fake_propose)
+    monkeypatch.setattr(
+        cli, "_finish",
+        lambda *values, **kwargs: captured.setdefault("finish", (values, kwargs)) and 0)
+
+    args = SimpleNamespace(
+        scenario="sample", effort="thorough", runner="fake", model=None,
+        pr_id=None, open=False)
+    assert cli.cmd_run(args) == 0
+
+    assert bool(initialized) is (not existing)
+    assert captured["start"][0] == "sample-thorough"
+    assert captured["start"][1] == "Sample scenario"
+    assert captured["start"][2].kind == "new_source"
+    assert captured["runner"] == ("fake", ctx, scenario_dir.resolve())
+    assert captured["propose"] == (
+        ctx, runner,
+        {"challenge": False, "source_text": "source bytes",
+         "targets": [("claim", "existing")], "raw_source_ids": set()})
+
+
+def test_exact_relative_and_absolute_path_targets(tmp_path, monkeypatch):
+    work = tmp_path / "work" / "kb"
+    claim = work / "claims" / "example.md"
+    claim.parent.mkdir(parents=True)
+    claim.write_text(
+        "---\nid: exact-example\nstatement: Exact path target.\nstatus: open\n---\n")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    monkeypatch.setattr(cli, "WORK_KB", work)
+
+    expected = ("claim", "exact-example")
+    assert cli._resolve_target("claims/example.md") == expected
+    assert cli._resolve_target("work/kb/claims/example.md") == expected
+    assert cli._resolve_target(str(claim.resolve())) == expected
+
+
+def test_open_viewer_builds_with_extra_packet_and_uses_webbrowser(tmp_path, monkeypatch):
+    builder = tmp_path / "viewer" / "build.py"
+    builder.parent.mkdir(parents=True)
+    builder.write_text("# test builder")
+    packet = tmp_path / "packet.json"
+    packet.write_text("{}")
+    calls = []
+    opened = []
+
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        cli.subprocess, "run",
+        lambda cmd, **kwargs: calls.append((cmd, kwargs)) or
+        subprocess.CompletedProcess(cmd, 0))
+    monkeypatch.setattr(cli.webbrowser, "open", lambda url: opened.append(url) or True)
+
+    cli._open_viewer(packet)
+    cmd, kwargs = calls[0]
+    assert cmd[1:] == [str(builder), "--extra-packet", str(packet.resolve())]
+    assert kwargs == {"cwd": tmp_path, "check": True}
+    assert opened == [(tmp_path / "dist" / "index.html").resolve().as_uri()]
+
+
+def test_codex_skill_uses_cli_and_preserves_human_decision():
+    skill = Path(__file__).parent.parent / ".agents" / "skills" / "epistemic-pr" / "SKILL.md"
+    text = skill.read_text()
+    assert "--runner codex" in text
+    assert "Never run `epr decide` unless" in text
+    assert "canonical stage contracts from `prompts/`" in text

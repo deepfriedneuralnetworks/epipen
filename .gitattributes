@@ -1,0 +1,2 @@
+demo/diffs/*.diff whitespace=-blank-at-eol
+fixtures/lhc-wiki/** whitespace=-blank-at-eof

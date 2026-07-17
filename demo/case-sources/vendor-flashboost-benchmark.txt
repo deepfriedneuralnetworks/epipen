@@ -1,0 +1,1 @@
+Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.

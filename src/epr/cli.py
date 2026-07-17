@@ -4,8 +4,9 @@ The two judge-facing doors:
   epr new <ref> -m "should we add this?"          # new evidence arrives
   epr challenge <target> -m "I think X is wrong"  # doubt arrives
 
-Plus the plumbing: init, run (seed scripts), resume (manual runner), decide,
-audit, history.
+Plus the plumbing: init, run (committed scenarios), decide, audit, and history.
+Model execution defaults to Codex; committed demo scenarios default to
+deterministic FakeRunner replay.
 """
 
 from __future__ import annotations
@@ -15,26 +16,35 @@ import datetime as dt
 import difflib
 import json
 import re
+import subprocess
 import sys
+import webbrowser
 from pathlib import Path
 
-from . import gitops, ingest as ingest_mod, kb as kbmod, pipeline, stages
+from . import gitops, ingest as ingest_mod, kb as kbmod, pipeline
 from .model import DecisionRecord, IssueRecord, Packet, Trigger
 from .pipeline import EFFORT, PRContext
-from .runner import ManualPending, resolve as resolve_runner
+from .runner import resolve as resolve_runner
 
 ROOT = Path.cwd()
 WORK_KB = ROOT / "work" / "kb"
 RUNS = ROOT / "work" / "runs"
 FIXTURE = ROOT / "fixtures" / "attention-wiki"
+GOLDENS = ROOT / "demo" / "goldens"
+CODEX_EFFORT = {"focused": "low", "thorough": "medium", "adversarial": "high"}
+RUNNER_CHOICES = ["codex", "openrouter", "fake", "claude-code", "claude"]
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="epr", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("init", help="create the working KB from the pinned fixture")
+    init = sub.add_parser("init", help="create the working KB from the pinned fixture")
+    init.add_argument("--force", action="store_true",
+                      help="replace an existing working KB (destructive)")
+    init.add_argument("--fixture", default="attention-wiki",
+                      help="fixture directory name under fixtures/ (default: attention-wiki)")
 
     new = sub.add_parser("new", help="propose a PR from a new source (arxiv/URL/file)")
     new.add_argument("ref")
@@ -44,8 +54,9 @@ def main(argv: list[str] | None = None) -> int:
     ch.add_argument("target", help="claim:<id> | source:<id> | topic:<id> | fuzzy text")
     _common(ch)
 
-    res = sub.add_parser("resume", help="continue a PR paused on manual output")
-    res.add_argument("pr_id")
+    run = sub.add_parser("run", help="replay a committed zero-key demo scenario")
+    run.add_argument("scenario", help="directory name under demo/goldens/")
+    _common(run, has_message=False, default_runner="fake")
 
     dec = sub.add_parser("decide", help="record the human decision")
     dec.add_argument("pr_id")
@@ -54,35 +65,57 @@ def main(argv: list[str] | None = None) -> int:
     dec.add_argument("--by", default="reviewer")
 
     aud = sub.add_parser("audit", help="re-review a merged PR against the current KB")
-    aud.add_argument("pr_id")
+    aud.add_argument("source_pr_id", help="merged Epistemic PR id to audit")
     _common(aud, has_message=False)
 
     sub.add_parser("history", help="decision history from git")
+    return p
 
-    args = p.parse_args(argv)
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    recover_run = (
+        args.cmd in {"new", "challenge", "run", "audit"}
+        and _run_starts_from_main())
     try:
         return {"init": cmd_init, "new": cmd_new, "challenge": cmd_challenge,
-                "resume": cmd_resume, "decide": cmd_decide, "audit": cmd_audit,
+                "run": cmd_run, "decide": cmd_decide, "audit": cmd_audit,
                 "history": cmd_history}[args.cmd](args)
-    except ManualPending as mp:
-        print(f"\n⏸  waiting for manual stage output:\n   {mp.bundle_path}\n"
-              f"   Fill output.json (see bundle.json), then: epr resume <pr-id>")
-        return 3
+    except (RuntimeError, ValueError) as exc:
+        recovery_error = ""
+        if recover_run:
+            try:
+                gitops.return_to_main(WORK_KB)
+            except RuntimeError as recovery_exc:
+                recovery_error = str(recovery_exc)
+        print(f"epr: {exc}", file=sys.stderr)
+        if recovery_error:
+            print(f"epr: could not return working KB to main: {recovery_error}",
+                  file=sys.stderr)
+        return 1
 
 
-def _common(sp: argparse.ArgumentParser, has_message: bool = True) -> None:
+def _common(sp: argparse.ArgumentParser, has_message: bool = True,
+            default_runner: str = "codex") -> None:
     if has_message:
         sp.add_argument("-m", "--message", default="", help="your framing question/concern")
     sp.add_argument("--effort", choices=list(EFFORT), default="focused")
-    sp.add_argument("--runner", default="claude-code",
-                    choices=["claude-code", "claude", "codex", "openrouter", "fake", "manual"])
+    sp.add_argument("--runner", default=default_runner, choices=RUNNER_CHOICES)
+    sp.add_argument("--model", default=None, help="provider model override")
+    sp.add_argument("--open", action="store_true",
+                    help="rebuild and open the viewer with the new packet")
     sp.add_argument("--id", dest="pr_id", default=None, help="explicit PR id")
 
 
 # --- commands ---------------------------------------------------------------------
 
 def cmd_init(args) -> int:
-    base = gitops.init_kb(FIXTURE, WORK_KB)
+    try:
+        fixture = _fixture_path(getattr(args, "fixture", "attention-wiki"))
+        base = gitops.init_kb(fixture, WORK_KB, force=args.force)
+    except FileExistsError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     print(f"working KB at {WORK_KB} (baseline {base[:12]})")
     return 0
 
@@ -100,12 +133,12 @@ def cmd_new(args) -> int:
 
     runner = _runner(args, ctx)
     base_kb = kbmod.load(WORK_KB)
-    # target = claims already citing this source, if any (correction case)
-    targets = [("claim", e.id) for e in base_kb.backlinks("source", ing.source_id)
-               if e.kind == "claim"]
+    targets = _new_source_targets(
+        base_kb, ing.source_id, ing.title, ing.raw_text)
     proposal = pipeline.run_propose(ctx, runner, source_text=ing.raw_text,
-                                    targets=targets)
-    return _finish(ctx, runner, proposal)
+                                    targets=targets,
+                                    expected_source_id=ing.source_id)
+    return _finish(ctx, runner, proposal, open_viewer=args.open)
 
 
 def cmd_challenge(args) -> int:
@@ -118,30 +151,86 @@ def cmd_challenge(args) -> int:
     runner = _runner(args, ctx)
     proposal = pipeline.run_propose(ctx, runner, challenge=True,
                                     targets=[(kind, eid)])
-    return _finish(ctx, runner, proposal)
+    return _finish(ctx, runner, proposal, open_viewer=args.open)
 
 
-def cmd_resume(args) -> int:
-    state_file = RUNS / args.pr_id / "state.json"
-    if not state_file.exists():
-        print(f"no paused run for {args.pr_id}", file=sys.stderr)
-        return 1
-    state = json.loads(state_file.read_text())
-    ctx = PRContext(work_kb=WORK_KB, run_dir=RUNS / args.pr_id,
-                    pr_id=args.pr_id, title=state["title"],
-                    trigger=Trigger.model_validate(state["trigger"]),
-                    effort=pipeline.EFFORT[state["effort"]],
-                    base_commit=state["base_commit"])
-    runner = resolve_runner("manual", run_dir=ctx.run_dir)
-    gitops._git(WORK_KB, "checkout", "-q", f"epr/{args.pr_id}")
-    proposal = pipeline.run_propose(ctx, runner, challenge=state.get("challenge", False),
-                                    source_text=state.get("source_text"),
-                                    targets=[tuple(t) for t in state.get("targets", [])])
-    return _finish(ctx, runner, proposal)
+def cmd_run(args) -> int:
+    """Replay one committed scenario through the same propose/review pipeline."""
+    scenario_dir = (GOLDENS / args.scenario).resolve()
+    try:
+        relative_scenario = scenario_dir.relative_to(GOLDENS.resolve())
+    except ValueError as exc:
+        raise SystemExit("scenario must be a directory under demo/goldens/") from exc
+    if len(relative_scenario.parts) != 1:
+        raise SystemExit("scenario must be one directory name under demo/goldens/")
+    scenario_path = scenario_dir / "scenario.json"
+    if not scenario_path.is_file():
+        raise SystemExit(f"unknown scenario {args.scenario!r}: missing {scenario_path}")
+    try:
+        spec = json.loads(scenario_path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"invalid scenario file {scenario_path}: {exc}") from exc
+    if not isinstance(spec, dict) or "title" not in spec or "trigger" not in spec:
+        raise SystemExit("scenario.json requires `title` and `trigger`")
+
+    title = spec["title"]
+    if not isinstance(title, str) or not title.strip():
+        raise SystemExit("scenario `title` must be a non-empty string")
+    trigger = Trigger.model_validate(spec["trigger"])
+    source_text = spec.get("source_text")
+    if source_text is not None and not isinstance(source_text, str):
+        raise SystemExit("scenario `source_text` must be a string")
+    raw_sources = spec.get("raw_sources", {})
+    if (not isinstance(raw_sources, dict) or
+            any(not isinstance(k, str) or not k or not isinstance(v, str)
+                for k, v in raw_sources.items())):
+        raise SystemExit("scenario `raw_sources` must map source IDs to text")
+    raw_names = {kbmod.sanitize_source_id(source_id) for source_id in raw_sources}
+    if len(raw_names) != len(raw_sources):
+        raise SystemExit("scenario `raw_sources` contains colliding source IDs")
+    mode = spec.get("mode", "propose")
+    if mode not in {"propose", "challenge"}:
+        raise SystemExit("scenario `mode` must be `propose` or `challenge`")
+    fixture_name = spec.get("fixture", "attention-wiki")
+    if not isinstance(fixture_name, str):
+        raise SystemExit("scenario `fixture` must be a fixture directory name")
+    fixture_path = _fixture_path(fixture_name)
+    targets = _scenario_targets(spec.get("targets", []))
+
+    if not WORK_KB.exists():
+        base = gitops.init_kb(fixture_path, WORK_KB)
+        print(f"initialized working KB at {WORK_KB} (baseline {base[:12]})")
+
+    current_kb = kbmod.load(WORK_KB)
+    missing_targets = [f"{kind}:{entity_id}" for kind, entity_id in targets
+                       if current_kb.get(kind, entity_id) is None]
+    if missing_targets:
+        raise RuntimeError(
+            f"scenario {args.scenario!r} expects fixture {fixture_name!r}, but the "
+            f"current working KB lacks {', '.join(missing_targets)}; intentionally "
+            f"replace it with `epr init --force --fixture {fixture_name}`")
+
+    pr_id = args.pr_id or f"{_slug(args.scenario)}-{args.effort}"
+    ctx = _start(pr_id, title=title, trigger=trigger, effort=args.effort)
+    if raw_sources:
+        raw_dir = WORK_KB / "sources" / "raw"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        for source_id, text in raw_sources.items():
+            (raw_dir / f"{kbmod.sanitize_source_id(source_id)}.txt").write_text(text)
+        gitops.commit_all(WORK_KB, "epr: bind authoritative scenario source bytes")
+    runner = _runner(args, ctx, golden_dir=scenario_dir)
+    proposal = pipeline.run_propose(
+        ctx, runner,
+        challenge=mode == "challenge",
+        source_text=source_text,
+        targets=targets,
+        raw_source_ids=set(raw_sources),
+    )
+    return _finish(ctx, runner, proposal, open_viewer=args.open)
 
 
 def cmd_decide(args) -> int:
-    packet = _load_packet(args.pr_id)
+    packet, _ = gitops.load_branch_packet(WORK_KB, args.pr_id)
     record = DecisionRecord(
         pr_id=args.pr_id, packet_sha256=packet.sha256(), decision=args.decision,
         by=args.by, at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -163,27 +252,63 @@ def cmd_decide(args) -> int:
 
 
 def cmd_audit(args) -> int:
-    """Re-run checks + adversary for an already-merged PR against today's KB."""
-    packet = _load_packet(args.pr_id)
-    pr_id = f"audit-{args.pr_id}"
-    ctx = _start(pr_id, title=f"Audit of merged {args.pr_id}",
-                 trigger=Trigger(kind="audit", ref=args.pr_id, note=""),
+    """Challenge the current descendants of an earlier merged packet.
+
+    Historical deltas are context, not new changes: an audit proposes a fresh
+    correction or records a genuine no-change result against today's KB.
+    """
+    _require_kb()
+    packet = _load_packet(args.source_pr_id)
+    packet_hash = packet.sha256()
+    targets = _audit_targets(packet)
+    if not targets:
+        raise SystemExit(
+            f"audit target {args.source_pr_id!r} has no entities in the current KB")
+
+    pr_id = args.pr_id or _slug(f"audit-{args.source_pr_id}")
+    ctx = _start(pr_id, title=f"Audit of merged {args.source_pr_id}",
+                 trigger=Trigger(
+                     kind="audit",
+                     ref=f"{args.source_pr_id}@{packet_hash}",
+                     note=(f"Re-evaluate merged Epistemic PR {args.source_pr_id} "
+                           f"(packet {packet_hash}) against the current KB.")),
                  effort=args.effort)
     runner = _runner(args, ctx)
-    proposal = stages.ProposeOutput(
-        deltas=packet.deltas, source_deltas=packet.source_deltas,
-        grounding=packet.grounding, open_questions=packet.open_questions,
-        no_change=packet.no_change)
-    return _finish(ctx, runner, proposal)
+    proposal = pipeline.run_propose(ctx, runner, challenge=True, targets=targets)
+    return _finish(ctx, runner, proposal, open_viewer=args.open)
 
 
 def cmd_history(args) -> int:
+    _require_kb()
     for h in gitops.history(WORK_KB):
         print(f"{h['commit'][:12]}  {h['subject']}")
     return 0
 
 
 # --- helpers ------------------------------------------------------------------------
+
+def _fixture_path(name: str) -> Path:
+    """Resolve one fixture directory without permitting path traversal."""
+    if not name or Path(name).name != name or name in {".", ".."}:
+        raise SystemExit("fixture must be one directory name under fixtures/")
+    path = FIXTURE if name == "attention-wiki" else ROOT / "fixtures" / name
+    path = path.resolve()
+    if name != "attention-wiki" and not path.is_relative_to((ROOT / "fixtures").resolve()):
+        raise SystemExit("fixture must be one directory name under fixtures/")
+    if not path.is_dir():
+        raise SystemExit(f"unknown fixture {name!r}: missing {path}")
+    return path
+
+
+def _run_starts_from_main() -> bool:
+    """Only unwind branches created by this invocation, never prior work."""
+    if not (WORK_KB / ".git").is_dir():
+        return True
+    try:
+        return gitops._git(WORK_KB, "rev-parse", "--abbrev-ref", "HEAD") == "main"
+    except RuntimeError:
+        return False
+
 
 def _require_kb() -> None:
     if not WORK_KB.exists():
@@ -192,6 +317,7 @@ def _require_kb() -> None:
 
 
 def _start(pr_id: str, title: str, trigger: Trigger, effort: str) -> PRContext:
+    gitops.validate_pr_id(pr_id)
     base = gitops.start_pr(WORK_KB, pr_id)
     ctx = PRContext(work_kb=WORK_KB, run_dir=RUNS / pr_id, pr_id=pr_id,
                     title=title, trigger=trigger, effort=EFFORT[effort],
@@ -200,15 +326,18 @@ def _start(pr_id: str, title: str, trigger: Trigger, effort: str) -> PRContext:
     return ctx
 
 
-def _runner(args, ctx: PRContext):
-    if args.runner == "manual":
-        return resolve_runner("manual", run_dir=ctx.run_dir)
+def _runner(args, ctx: PRContext, *, golden_dir: Path | None = None):
     if args.runner == "fake":
-        return resolve_runner("fake", golden_dir=ctx.run_dir / "golden")
-    return resolve_runner(args.runner)
+        return resolve_runner("fake", golden_dir=golden_dir or ctx.run_dir / "golden")
+    model = getattr(args, "model", None)
+    if args.runner == "codex":
+        return resolve_runner(
+            "codex", model=model,
+            reasoning_effort=CODEX_EFFORT[ctx.effort.tier])
+    return resolve_runner(args.runner, model=model)
 
 
-def _finish(ctx: PRContext, runner, proposal) -> int:
+def _finish(ctx: PRContext, runner, proposal, *, open_viewer: bool = False) -> int:
     raw_dir = WORK_KB / "sources" / "raw"
     packet = pipeline.run_review(ctx, runner, proposal,
                                  raw_dir=raw_dir if raw_dir.exists() else None)
@@ -217,7 +346,21 @@ def _finish(ctx: PRContext, runner, proposal) -> int:
     _summarize(packet)
     print(f"\npacket: {path}\nnext: epr decide {ctx.pr_id} "
           f"merge|narrow|request_changes|open_issue")
+    if open_viewer:
+        _open_viewer(path)
     return 0
+
+
+def _open_viewer(packet_path: Path) -> None:
+    builder = ROOT / "viewer" / "build.py"
+    if not builder.is_file():
+        raise RuntimeError(f"viewer builder not found: {builder}")
+    subprocess.run(
+        [sys.executable, str(builder), "--extra-packet", str(packet_path.resolve())],
+        cwd=ROOT, check=True)
+    viewer = ROOT / "dist" / "index.html"
+    webbrowser.open(viewer.resolve().as_uri())
+    print(f"viewer: {viewer}")
 
 
 def _summarize(p: Packet) -> None:
@@ -251,11 +394,113 @@ def _summarize(p: Packet) -> None:
         print(f"  ? {q.question[:120]}")
 
 
+def _scenario_targets(raw: object) -> list[tuple[str, str]]:
+    if not isinstance(raw, list):
+        raise SystemExit("scenario `targets` must be an array of [kind, id] arrays")
+    targets: list[tuple[str, str]] = []
+    for item in raw:
+        if not isinstance(item, list) or len(item) != 2:
+            raise SystemExit("each scenario target must be [kind, id]")
+        kind, entity_id = item
+        if kind not in {"claim", "source", "topic"} or not isinstance(entity_id, str):
+            raise SystemExit("scenario target kind must be claim/source/topic and id a string")
+        targets.append((kind, entity_id))
+    return targets
+
+
+_LEXICAL_STOP = {
+    "about", "after", "also", "and", "are", "been", "being", "between",
+    "from", "have", "into", "not", "only", "our", "that", "the", "their",
+    "these", "this", "through", "using", "was", "were", "what", "when",
+    "where", "which", "while", "with", "without",
+}
+
+
+def _lexical_terms(text: str) -> set[str]:
+    return {token for token in re.findall(r"[a-z0-9][a-z0-9-]{2,}", text.lower())
+            if token not in _LEXICAL_STOP}
+
+
+def _new_source_targets(base_kb: kbmod.KB, source_id: str, title: str,
+                        raw_text: str, limit: int = 8) -> list[tuple[str, str]]:
+    """Bound the new-source proposal context with a deterministic lexical rank."""
+    direct = [e for e in base_kb.backlinks("source", source_id) if e.kind == "claim"]
+    chosen = {e.id for e in direct}
+    title_terms = _lexical_terms(title)
+    source_terms = _lexical_terms(raw_text[:50_000])
+    ranked = []
+    for claim in base_kb.claims():
+        if claim.id in chosen:
+            continue
+        front = claim.front
+        candidate_text = " ".join([
+            claim.id.replace("-", " "),
+            str(front.get("statement", "")),
+            str(front.get("topic", "")),
+            " ".join(str(tag) for tag in (front.get("tags") or [])),
+            claim.body[:2_000],
+        ])
+        terms = _lexical_terms(candidate_text)
+        title_hits = len(title_terms & terms)
+        source_hits = len(source_terms & terms)
+        score = 4 * title_hits + source_hits
+        if score:
+            ranked.append((score, title_hits, source_hits, claim.id))
+    ranked.sort(key=lambda row: (-row[0], -row[1], -row[2], row[3]))
+    ids = [e.id for e in direct]
+    ids.extend(row[3] for row in ranked[:max(0, limit - len(ids))])
+    return [("claim", entity_id) for entity_id in ids[:limit]]
+
+
+def _audit_targets(packet: Packet) -> list[tuple[str, str]]:
+    current = kbmod.load(WORK_KB)
+    candidates = ([('claim', d.claim_id) for d in packet.deltas] +
+                  [('source', d.source_id) for d in packet.source_deltas])
+    for root in packet.scan.roots:
+        kind, sep, entity_id = root.partition(":")
+        if sep and kind in {"claim", "source", "topic"}:
+            candidates.append((kind, entity_id))
+
+    seen: set[tuple[str, str]] = set()
+    targets = []
+    for target in candidates:
+        if target not in seen and current.get(*target):
+            seen.add(target)
+            targets.append(target)
+    return targets
+
+
 def _resolve_target(spec: str) -> tuple[str, str]:
     base_kb = kbmod.load(WORK_KB)
     m = re.match(r"^(claim|source|topic):(.+)$", spec)
     if m and base_kb.get(m.group(1), m.group(2)):
         return m.group(1), m.group(2)
+
+    exact_ids = [e for e in base_kb.entities.values() if e.id == spec]
+    if len(exact_ids) == 1:
+        return exact_ids[0].kind, exact_ids[0].id
+
+    by_path = {Path(e.path).as_posix(): (e.kind, e.id)
+               for e in base_kb.entities.values()}
+    direct = Path(spec).as_posix().removeprefix("./")
+    if direct in by_path:
+        return by_path[direct]
+
+    supplied = Path(spec).expanduser()
+    path_candidates = [supplied] if supplied.is_absolute() else [
+        WORK_KB / supplied,
+        ROOT / supplied,
+    ]
+    for candidate in path_candidates:
+        try:
+            relative = candidate.resolve().relative_to(WORK_KB.resolve()).as_posix()
+        except ValueError:
+            continue
+        if relative in by_path:
+            return by_path[relative]
+    if supplied.suffix.lower() == ".md":
+        raise SystemExit(f"target path is not a KB entity: {spec}")
+
     # fuzzy: match against ids and claim statements
     universe = {f"{e.kind}:{e.id}": f"{e.id} {e.front.get('statement', '')}"
                 for e in base_kb.entities.values()}
@@ -275,6 +520,7 @@ def _slug(text: str) -> str:
 
 
 def _load_packet(pr_id: str) -> Packet:
+    gitops.validate_pr_id(pr_id)
     path = WORK_KB / ".epistemic" / "packets" / f"{pr_id}.json"
     if not path.exists():
         raise SystemExit(f"no packet for {pr_id}")

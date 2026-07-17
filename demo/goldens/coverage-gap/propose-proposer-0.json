@@ -1,0 +1,54 @@
+{
+  "deltas": [
+    {
+      "claim_id": "flashboost-is-established-three-times-faster",
+      "evidence": [
+        {
+          "note": "Vendor benchmark on one accelerator.",
+          "op": "add",
+          "quote": "Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.",
+          "source": "vendor:flashboost-benchmark",
+          "stance": "supports"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [
+        "dropped:on the FB-9000 accelerator"
+      ],
+      "rationale": "Seeded example: a single vendor benchmark is promoted to established.",
+      "statement": {
+        "after": "FlashBoost is established to make attention 3× faster.",
+        "before": null
+      },
+      "status": {
+        "after": "established",
+        "before": null
+      },
+      "topic": "efficiency/flash-attention"
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/vendor-flashboost-benchmark.md",
+        "heading": "Summary"
+      },
+      "quote": "Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.",
+      "reliability": "vendor",
+      "source_id": "vendor:flashboost-benchmark",
+      "why_relevant": "The only evidence offered for established status."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "source_deltas": [
+    {
+      "note": "Vendor-authored launch material.",
+      "op": "add",
+      "reliability": "vendor",
+      "source_id": "vendor:flashboost-benchmark",
+      "summary": "Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.",
+      "title": "FlashBoost launch benchmark"
+    }
+  ]
+}

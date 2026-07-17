@@ -1,0 +1,207 @@
+{
+  "adversary": {
+    "attacks": [],
+    "passes": 0,
+    "strongest_alternative": ""
+  },
+  "checks": {
+    "hard": [
+      {
+        "check": "frontmatter-valid",
+        "detail": "1 touched file(s) parse cleanly",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "links-resolve",
+        "detail": "all non-topic references introduced by this change resolve",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "quote-verbatim",
+        "detail": "1 evidence/grounding quote(s) verified against bound material",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "status-evidence-lint",
+        "detail": "status fields consistent with evidence stances",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "diff-hygiene",
+        "detail": "semantic paths match deltas; any extra paths are raw source inputs",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "coverage-contract",
+        "detail": "declared evidence-standard rules satisfied",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      }
+    ],
+    "model": [
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "coverage_resilience",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "defeaters_independence",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "evidence_fidelity",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "local_impact",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 1 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "general-reviewer"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "scope_preservation",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      }
+    ]
+  },
+  "deltas": [],
+  "effort": {
+    "adversary_passes": 0,
+    "candidate_limit": 8,
+    "check_passes": 1,
+    "hop_limit": 1,
+    "tier": "focused"
+  },
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/arxiv-2205.14135.md",
+        "heading": "Summary"
+      },
+      "quote": "FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM.",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:2205.14135",
+      "why_relevant": "Directly confirms the KB's existing exact-attention claim."
+    }
+  ],
+  "impact": [],
+  "no_change": {
+    "is_no_change": true,
+    "reason": "The source confirms the existing claim that FlashAttention computes exact attention; adding a duplicate would reduce clarity."
+  },
+  "open_questions": [],
+  "pr_id": "honest-no-change-focused",
+  "repo": {
+    "base_commit": "ebcdc769be891ae0f3af9d2768c0f1515b69b79c",
+    "branch": "epr/honest-no-change-focused"
+  },
+  "runs": [
+    {
+      "model": "fake",
+      "prompt_version": "b5bc17e1",
+      "role": "proposer",
+      "runner": "fake",
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "b7b9db93",
+      "role": "general-reviewer",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    }
+  ],
+  "scan": {
+    "candidate_limit": 8,
+    "exclusions": [],
+    "hop_limit": 1,
+    "network": "off",
+    "parse_failures": [],
+    "roots": [
+      "claim:flash-attention-is-exact"
+    ],
+    "source_set": [
+      "arxiv:2205.14135",
+      "arxiv:2307.08691"
+    ]
+  },
+  "schema_version": "epr.v1",
+  "source_deltas": [],
+  "suggested_disposition": "merge",
+  "title": "FlashAttention exactness already represented",
+  "trigger": {
+    "kind": "question",
+    "note": "Does this confirming excerpt require another claim?",
+    "ref": "claim:flash-attention-is-exact"
+  }
+}

@@ -9,6 +9,13 @@ The task input contains: the trigger (kind, ref, and the reviewer's framing
 note), the raw text of the triggering source (if any), the KB files most
 relevant to it, and the KB's coverage contract.
 
+`accepted_source_locators` lists the exact file paths accepted for each source.
+Copy one of those paths verbatim into every grounding locator; do not guess it.
+
+When `ingested_source_id` is present, it is the code-assigned identity of the
+raw bytes. Ground the result in that exact source id. If a change uses a new
+source, include its source delta; do not invent additional un-ingested sources.
+
 ## Ground rules
 
 1. **Quotes are verbatim.** Every evidence quote must appear word-for-word in

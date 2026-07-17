@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "The injected claim would corrupt this topic's review state.",
+      "target": "topic:efficiency/flash-attention"
+    }
+  ],
+  "suggested": []
+}

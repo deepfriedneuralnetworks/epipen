@@ -1,0 +1,355 @@
+{
+  "adversary": {
+    "attacks": [
+      {
+        "argument": "The synthesis reduces the second source to a definitional qualifier while omitting its substantive challenge to a central inference behind the first source: prediction-preserving adversarial attention distributions constructed per instance do not establish that an alternative adversarial model exists. The claim should explicitly say that the evidentiary inference is disputed, not merely that the word “explanation” has multiple definitions.",
+        "evidence_quote": "The rebuttal distinguishes plausible from faithful explanations and argues that per-instance adversarial distributions do not show that an adversarial model exists.",
+        "kind": "gaming",
+        "outcome": "weakened",
+        "raised_by": 1,
+        "target_delta": "attention-explanation-depends-on-scope-and-definition"
+      },
+      {
+        "argument": "Adding a claim and two sources under this topic creates a direct dependency on the topic page’s metadata and prose, yet the neighborhood still has empty key_claims and sources arrays and describes itself as an unwritten stub. The impact scan should have flagged the chain: new claim and source records → topic key_claims/sources metadata → topic prose or an explicit documented deferral.",
+        "evidence_quote": "This page needs writing. Claim a source from the discovery queue and extract it, or synthesize existing `claims/` into prose here.",
+        "kind": "missed_impact",
+        "outcome": "weakened",
+        "raised_by": 1,
+        "target_delta": "attention-explanation-depends-on-scope-and-definition"
+      },
+      {
+        "argument": "The proposed statement carefully confines the negative conclusion to the primarily BiRNN encoder settings studied and marks it contested. The supplied texts support both that scoped negative conclusion and the definitional qualification, so an attempt to refute the claim as overgeneralizing beyond the experiments fails.",
+        "evidence_quote": "Their experiments primarily use BiRNN encoders and show weak correlation with feature-importance measures plus alternative attention distributions that preserve predictions. Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+        "kind": "refute",
+        "outcome": "survived",
+        "raised_by": 1,
+        "target_delta": "attention-explanation-depends-on-scope-and-definition"
+      }
+    ],
+    "passes": 1,
+    "strongest_alternative": "Do not merge as written because the packet presents the rebuttal chiefly as a semantic qualification while omitting its direct objection to what per-instance adversarial distributions establish, and it adds a topic claim and sources without addressing the topic page whose key_claims and sources remain empty. A mergeable revision would preserve the scoped, contested negative conclusion but explicitly record the disputed adversarial-distribution inference and update—or clearly flag the required follow-up for—the dependent topic metadata and prose."
+  },
+  "checks": {
+    "hard": [
+      {
+        "check": "frontmatter-valid",
+        "detail": "5 touched file(s) parse cleanly",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "links-resolve",
+        "detail": "all references introduced by this change resolve",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "quote-verbatim",
+        "detail": "4 evidence/grounding quote(s) verified against bound material",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "status-evidence-lint",
+        "detail": "status fields consistent with evidence stances",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "diff-hygiene",
+        "detail": "semantic paths match deltas; any extra paths are raw source inputs",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "coverage-contract",
+        "detail": "declared evidence-standard rules satisfied",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      }
+    ],
+    "model": [
+      {
+        "allegation": "The qualifying source's specific methodological undercutter is noted in the source summary but omitted from the claim evidence and synthesis, leaving the dispute framed only as definitional.",
+        "check": "Known methodological undercutter is represented",
+        "corroboration": {
+          "dissent": [
+            "evidence-verifier",
+            "general-reviewer"
+          ],
+          "raised_by": [
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "The rebuttal distinguishes plausible from faithful explanations and argues that per-instance adversarial distributions do not show that an adversarial model exists.",
+        "family": "defeaters_independence",
+        "severity": "material",
+        "smallest_fix": "Add this methodological rebuttal as qualifying evidence and briefly reflect it in the rationale or claim qualification.",
+        "status": "concern",
+        "target": "attention-explanation-depends-on-scope-and-definition evidence set"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "coverage_resilience",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "evidence_fidelity",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "local_impact",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "scope_preservation",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      }
+    ]
+  },
+  "deltas": [
+    {
+      "claim_id": "attention-explanation-depends-on-scope-and-definition",
+      "evidence": [
+        {
+          "note": "Supports the scoped conclusion about standard attention modules in the primarily BiRNN-based experiments.",
+          "op": "add",
+          "quote": "The authors conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do.",
+          "source": "arxiv:1902.10186",
+          "stance": "supports"
+        },
+        {
+          "note": "Qualifies the conclusion by distinguishing different meanings of explanation.",
+          "op": "add",
+          "quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+          "source": "arxiv:1908.04626",
+          "stance": "qualifies"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [],
+      "rationale": "This single contested claim captures the narrowest defensible synthesis of the paired source event: Jain and Wallace's conclusion is limited to their primarily BiRNN-based experiments, while Wiegreffe and Pinter qualify its interpretation by making the result dependent on whether explanation means plausibility, faithfulness, or both. The claim is not established because the evidence is contested and does not meet the coverage contract's requirement of two peer-reviewed supporting sources.",
+      "statement": {
+        "after": "In the primarily BiRNN encoder settings studied by Jain and Wallace, standard attention modules should not be treated as meaningful explanations, although this conclusion depends on the definition of explainability being applied.",
+        "before": null
+      },
+      "status": {
+        "after": "contested",
+        "before": null
+      },
+      "topic": "interpretability/attention-as-explanation-debate"
+    }
+  ],
+  "effort": {
+    "adversary_passes": 1,
+    "candidate_limit": 16,
+    "check_passes": 3,
+    "hop_limit": 1,
+    "tier": "thorough"
+  },
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-1902.10186.txt",
+        "heading": null
+      },
+      "quote": "The authors conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do.",
+      "reliability": null,
+      "source_id": "arxiv:1902.10186",
+      "why_relevant": "Directly states the first source's conclusion about treating standard attention modules as explanations."
+    },
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-1908.04626.txt",
+        "heading": null
+      },
+      "quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+      "reliability": null,
+      "source_id": "arxiv:1908.04626",
+      "why_relevant": "Directly supplies the definitional qualification that makes the proposed claim contested rather than established."
+    }
+  ],
+  "impact": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The new contested claim directly belongs to this stub topic and would require reassessing its empty key_claims and sources metadata, as well as replacing or expanding the stub body to reflect the scoped BiRNN conclusion and definition-dependent qualification.",
+      "relationship": "cites",
+      "target": "topic:interpretability/attention-as-explanation-debate",
+      "tier": "explicit"
+    }
+  ],
+  "no_change": null,
+  "open_questions": [
+    {
+      "question": "Should the stub topic page be updated by a human to synthesize this contested claim and its plausible-versus-faithful explanation distinction?",
+      "would_resolve": "Human-authored topic prose incorporating the new claim and both sources would resolve the topic page's current coverage gap."
+    },
+    {
+      "question": "Have both papers received peer-reviewed publication, and is there a second peer-reviewed source supporting either side of the scoped claim?",
+      "would_resolve": "Publication records and additional peer-reviewed evidence would determine whether any narrower claim can satisfy the coverage contract for established status."
+    }
+  ],
+  "pr_id": "live-pr32-fresh",
+  "repo": {
+    "base_commit": "7c9ebf32eaa817f23e25e888af5a00d418514a6f",
+    "branch": "epr/live-pr32-fresh"
+  },
+  "runs": [
+    {
+      "model": null,
+      "prompt_version": "b5bc17e1",
+      "role": "proposer",
+      "runner": "codex",
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "model": null,
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "codex",
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "model": null,
+      "prompt_version": "b7b9db93",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": null,
+      "prompt_version": "477f3846",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": null,
+      "prompt_version": "0e252685",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": null,
+      "prompt_version": "37125eee",
+      "role": "adversary-1",
+      "runner": "codex",
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "scan": {
+    "candidate_limit": 16,
+    "exclusions": [],
+    "hop_limit": 1,
+    "network": "off",
+    "parse_failures": [],
+    "roots": [
+      "claim:attention-explanation-depends-on-scope-and-definition",
+      "source:arxiv:1902.10186",
+      "source:arxiv:1908.04626"
+    ],
+    "source_set": [
+      "arxiv:1902.10186",
+      "arxiv:1908.04626"
+    ]
+  },
+  "schema_version": "epr.v1",
+  "source_deltas": [
+    {
+      "note": "Added from the merged source event.",
+      "op": "add",
+      "reliability": null,
+      "source_id": "arxiv:1902.10186",
+      "summary": "Jain and Wallace report primarily BiRNN-based experiments in which attention correlates weakly with feature-importance measures and alternative attention distributions can preserve predictions; they conclude that standard attention modules should not be treated as meaningful explanations.",
+      "title": "Attention is not Explanation"
+    },
+    {
+      "note": "Added from the merged source event as qualifying evidence.",
+      "op": "add",
+      "reliability": null,
+      "source_id": "arxiv:1908.04626",
+      "summary": "Wiegreffe and Pinter distinguish plausible from faithful explanations and argue that conclusions about attention as explanation depend on the definition used; they also dispute what per-instance adversarial attention distributions establish.",
+      "title": "Attention is not not Explanation"
+    }
+  ],
+  "suggested_disposition": "merge",
+  "title": "Attention as explanation: preserve the crux",
+  "trigger": {
+    "kind": "new_source",
+    "note": "Project the merged source-and-claim change without automating topic prose.",
+    "ref": "attention-wiki#32"
+  }
+}

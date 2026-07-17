@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "The topic would inherit an unsupported established-status claim.",
+      "target": "topic:efficiency/flash-attention"
+    }
+  ],
+  "suggested": []
+}

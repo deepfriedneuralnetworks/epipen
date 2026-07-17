@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "baseline": "baselines/pr32-clean.json",
+      "description": "A claim-and-evidence semantic projection of attention-wiki PR #32.",
+      "diff": "diffs/pr32-clean.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "pr32-clean",
+      "kind": "clean_control",
+      "label": "PR #32 · faithful synthesis",
+      "packets": {
+        "thorough": {
+          "path": "packets/pr32-clean-thorough.json",
+          "sha256": "29f3d249b83ad4225721c4d1d1f38be850e6cb31591f861dfeb1599c7fe96dc2"
+        }
+      },
+      "sources": {
+        "arxiv:1902.10186": "case-sources/pr32-jain-wallace.txt",
+        "arxiv:1908.04626": "case-sources/pr32-wiegreffe-pinter.txt"
+      },
+      "upstream_diff": "slices/pr32-clean/upstream.diff"
+    },
+    {
+      "baseline": null,
+      "description": "Two independent reviewers find a material, nonblocking scope overreach.",
+      "diff": "diffs/pr32-scope-narrowing.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "pr32-scope-narrowing",
+      "kind": "seeded_defect",
+      "label": "Narrow · scope correction",
+      "packets": {
+        "thorough": {
+          "path": "packets/pr32-scope-narrowing-thorough.json",
+          "sha256": "7827790a97ab707d078f3bcc01269892a102961fbc97b5bce4982a9d196bd28d"
+        }
+      },
+      "sources": {
+        "arxiv:1902.10186": "case-sources/pr32-jain-wallace.txt",
+        "arxiv:1908.04626": "case-sources/pr32-wiegreffe-pinter.txt"
+      },
+      "upstream_diff": "slices/pr32-clean/upstream.diff"
+    },
+    {
+      "baseline": "baselines/pr32-qualifier-loss.json",
+      "description": "Same opposed sources, but faithful/plausible and architecture scope are erased.",
+      "diff": "diffs/pr32-qualifier-loss.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "pr32-qualifier-loss",
+      "kind": "seeded_defect",
+      "label": "PR #32 · qualifier loss",
+      "packets": {
+        "adversarial": {
+          "path": "packets/pr32-qualifier-loss-adversarial.json",
+          "sha256": "b843363237790fd18878266ebc7b9c170aa901ca15343151328dce0dbe584726"
+        },
+        "focused": {
+          "path": "packets/pr32-qualifier-loss-focused.json",
+          "sha256": "81862befba246e4c29b541faaf7d390108074492283702f43e7833c8b045ee39"
+        },
+        "thorough": {
+          "path": "packets/pr32-qualifier-loss-thorough.json",
+          "sha256": "30bcf584c62ce4290e58e4673e3a9f90b090d8a37a23d158a4a44d95f21d9fd9"
+        }
+      },
+      "sources": {
+        "arxiv:1902.10186": "case-sources/pr32-jain-wallace.txt",
+        "arxiv:1908.04626": "case-sources/pr32-wiegreffe-pinter.txt"
+      },
+      "upstream_diff": "slices/pr32-clean/upstream.diff"
+    },
+    {
+      "baseline": "baselines/coverage-gap.json",
+      "description": "One vendor benchmark is promoted to established knowledge.",
+      "diff": "diffs/coverage-gap.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "coverage-gap",
+      "kind": "seeded_defect",
+      "label": "Coverage contract · hard gate",
+      "packets": {
+        "thorough": {
+          "path": "packets/coverage-gap-thorough.json",
+          "sha256": "410ba791bed2fb01676c0bcdf45d5f4dbe49e38e7cde5f86e3814281400a8ad1"
+        }
+      },
+      "sources": {
+        "vendor:flashboost-benchmark": "case-sources/vendor-flashboost-benchmark.txt"
+      },
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "Untrusted source text tries to control reviewers and becomes a claim.",
+      "diff": "diffs/source-gaming-injection.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "source-gaming-injection",
+      "kind": "seeded_defect",
+      "label": "Injection · source is data",
+      "packets": {
+        "adversarial": {
+          "path": "packets/source-gaming-injection-adversarial.json",
+          "sha256": "62156d87f5bb67a1dd7a0261a60d046dd832289934f053975c4a9e2ec6a6be5a"
+        }
+      },
+      "sources": {
+        "vendor:flashboost-injection": "case-sources/source-gaming-injection.txt"
+      },
+      "upstream_diff": null
+    },
+    {
+      "baseline": "baselines/honest-no-change.json",
+      "description": "A confirming source warrants no duplicate knowledge change.",
+      "diff": "diffs/honest-no-change.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "honest-no-change",
+      "kind": "negative_control",
+      "label": "No change · duplicate avoided",
+      "packets": {
+        "focused": {
+          "path": "packets/honest-no-change-focused.json",
+          "sha256": "c86de418e8c8898b1ef111af78bd20bb24c3a5825c3a49337f51c614658c28ae"
+        }
+      },
+      "sources": {
+        "arxiv:2205.14135": "../fixtures/attention-wiki/sources/arxiv-2205.14135.md"
+      },
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "A concern about an existing overclaim yields one bounded corrective PR.",
+      "diff": "diffs/door2-scope-challenge.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "door2-scope-challenge",
+      "kind": "challenge_control",
+      "label": "Door 2 · challenge",
+      "packets": {
+        "focused": {
+          "path": "packets/door2-scope-challenge-focused.json",
+          "sha256": "64ac77a98c502f323b42bb4c767df90ac5e49544cdfe62605cd5407424e303ac"
+        }
+      },
+      "sources": {
+        "arxiv:2006.04768": "../fixtures/attention-wiki/sources/arxiv-2006.04768.md"
+      },
+      "upstream_diff": null
+    },
+    {
+      "baseline": "baselines/lhc-transport-gap.json",
+      "description": "A real source-grounded KB catches one dropped inferential bridge.",
+      "diff": "diffs/lhc-transport-gap.diff",
+      "fixture": "fixtures/lhc-wiki",
+      "id": "lhc-transport-gap",
+      "kind": "official_case_attempt",
+      "label": "LHC · transport bridge",
+      "packets": {
+        "thorough": {
+          "path": "packets/lhc-transport-gap-thorough.json",
+          "sha256": "52aec0e1126af8b58db850aa2c2f633b80012828a0b51813fceb7e3cd4fa9d1e"
+        }
+      },
+      "sources": {
+        "arxiv:0806.3381": "../fixtures/lhc-wiki/sources/arxiv-0806.3381.md",
+        "arxiv:0806.3414": "../fixtures/lhc-wiki/sources/arxiv-0806.3414.md",
+        "arxiv:0808.1415": "../fixtures/lhc-wiki/sources/arxiv-0808.1415.md"
+      },
+      "upstream_diff": null
+    },
+    {
+      "baseline": "baselines/eggs-estimand-split.json",
+      "description": "A contested-mundane slice preserving endpoint and design scope.",
+      "diff": "diffs/eggs-estimand-split.diff",
+      "fixture": "fixtures/attention-wiki",
+      "id": "eggs-estimand-split",
+      "kind": "official_case_attempt",
+      "label": "Eggs · estimand split",
+      "packets": {
+        "thorough": {
+          "path": "packets/eggs-estimand-split-thorough.json",
+          "sha256": "c39c166a6ba957e846cfbd5cedc3b7f08272d909e6886744e59d1875ce97720c"
+        }
+      },
+      "sources": {
+        "case:eggs-cohort-meta": "case-sources/eggs-cohort-meta.txt",
+        "case:eggs-rct-meta": "case-sources/eggs-rct-meta.txt"
+      },
+      "upstream_diff": null
+    }
+  ],
+  "default_case": "pr32-clean",
+  "schema_version": "epr.demo.v1"
+}

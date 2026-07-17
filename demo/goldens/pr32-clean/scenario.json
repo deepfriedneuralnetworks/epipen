@@ -1,0 +1,21 @@
+{
+  "fixture": "attention-wiki",
+  "mode": "propose",
+  "raw_sources": {
+    "arxiv:1902.10186": "The authors conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Their experiments primarily use BiRNN\nencoders and show weak correlation with feature-importance measures plus\nalternative attention distributions that preserve predictions.",
+    "arxiv:1908.04626": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both). The rebuttal distinguishes plausible from faithful\nexplanations and argues that per-instance adversarial distributions do not show\nthat an adversarial model exists."
+  },
+  "source_text": "SOURCE arxiv:1902.10186 — Jain & Wallace, Attention is not Explanation\n\nThe authors conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Their experiments primarily use BiRNN\nencoders and show weak correlation with feature-importance measures plus\nalternative attention distributions that preserve predictions.\n\nSOURCE arxiv:1908.04626 — Wiegreffe & Pinter, Attention is not not Explanation\n\nWhether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both). The rebuttal distinguishes plausible from faithful\nexplanations and argues that per-instance adversarial distributions do not show\nthat an adversarial model exists.\n",
+  "targets": [
+    [
+      "topic",
+      "interpretability/attention-as-explanation-debate"
+    ]
+  ],
+  "title": "Attention as explanation: preserve the crux",
+  "trigger": {
+    "kind": "new_source",
+    "note": "Project the merged source-and-claim change without automating topic prose.",
+    "ref": "attention-wiki#32"
+  }
+}

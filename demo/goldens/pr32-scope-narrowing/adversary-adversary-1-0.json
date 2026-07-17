@@ -1,0 +1,13 @@
+{
+  "attacks": [
+    {
+      "argument": "The skeptical direction survives, but its architecture scope needs to be stated before it becomes reusable knowledge.",
+      "evidence_quote": "standard attention modules do not provide meaningful explanations and should not be treated as though they do",
+      "kind": "refute",
+      "outcome": "weakened",
+      "raised_by": 1,
+      "target_delta": "attention-weights-as-explanation-is-contested"
+    }
+  ],
+  "strongest_alternative": "Narrow the statement to the recurrent-encoder settings actually studied."
+}

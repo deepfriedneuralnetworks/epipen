@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "affected": "unclear",
+      "confidence": "medium",
+      "rationale": "A full recommendation must fork by endpoint, population, and design.",
+      "target": "topic:health/eggs"
+    }
+  ],
+  "suggested": []
+}

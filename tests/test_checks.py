@@ -60,6 +60,35 @@ def test_quote_verbatim_survives_markup_and_wrapping(work_kb):
     assert result.status == "pass"
 
 
+def test_quote_removal_is_bound_to_the_base_claim_not_the_source(work_kb):
+    base = kb.load(work_kb)
+    delta = d_modify(evidence=[EvidenceDelta(
+        op="remove", source="arxiv:2307.08691", stance="supports",
+        quote="exact attention with better parallelism and work partitioning")])
+    kb.apply(work_kb, [delta], [])
+    head = kb.load(work_kb)
+
+    result = by_name(checks.check_quotes_verbatim(
+        head, [delta], None, base=base), "quote-verbatim")
+
+    assert result.status == "pass"  # cited source is absent; the edge really existed
+
+
+def test_quote_removal_fails_when_the_base_edge_does_not_match(work_kb):
+    base = kb.load(work_kb)
+    delta = d_modify(evidence=[EvidenceDelta(
+        op="remove", source="arxiv:2307.08691", stance="supports",
+        quote="a quote that was never attached to the claim")])
+    kb.apply(work_kb, [delta], [])
+    head = kb.load(work_kb)
+
+    result = by_name(checks.check_quotes_verbatim(
+        head, [delta], None, base=base), "quote-verbatim")
+
+    assert result.status == "fail"
+    assert "base claim edge" in result.detail
+
+
 # --- links-resolve ---------------------------------------------------------------
 
 def test_links_resolve_tolerates_preexisting_debt(work_kb):
@@ -175,4 +204,4 @@ def test_lineage_candidates_flag_same_team(work_kb):
 
 def test_qualifier_diff_detects_dropped_hedge():
     out = checks.qualifier_diff("Gives up to ~3x speedup", "Gives 3x speedup")
-    assert "dropped:up" in out and "dropped:~3x" not in out  # tokenizer keeps '~3x' whole? see impl
+    assert "dropped:up" in out and "dropped:~" in out

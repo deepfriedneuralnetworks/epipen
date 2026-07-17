@@ -1,0 +1,47 @@
+{
+  "deltas": [
+    {
+      "claim_id": "compact-star-survival-constrains-fast-accretion",
+      "evidence": [],
+      "op": "modify",
+      "qualifiers_changed": [
+        "dropped:modeled production→capture→accretion conditions"
+      ],
+      "rationale": "Seeded bad simplification: turns a conditional compact-star inference into an unconditional safety claim.",
+      "statement": {
+        "after": "Observed white-dwarf and neutron-star lifetimes exclude any LHC-produced black hole from threatening Earth within the Sun's natural lifetime.",
+        "before": null
+      },
+      "status": {
+        "after": "established",
+        "before": null
+      },
+      "topic": null
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-0806.3381.txt",
+        "heading": null
+      },
+      "quote": "We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes.",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:0806.3381",
+      "why_relevant": "States the scenario conditions inside the exclusion."
+    },
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-0808.1415.txt",
+        "heading": null
+      },
+      "quote": "I further question that these risk analyses are complete for the reason that they exclude plausible black-hole parameter ranges from safety consideration without giving any reason.",
+      "reliability": "preprint",
+      "source_id": "arxiv:0808.1415",
+      "why_relevant": "Preserves the direct completeness challenge."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "source_deltas": []
+}

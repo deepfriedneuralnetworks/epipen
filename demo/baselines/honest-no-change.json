@@ -1,0 +1,14 @@
+{
+  "artifact_status": "recorded",
+  "attempts": 1,
+  "case_id": "honest-no-change",
+  "input_sha256": "1eda8f95df68cf11662c9f980c5e46ed9e0335ba7619620f31fa5b0f68612ddb",
+  "model": null,
+  "prompt_version": "5bb489f4",
+  "provenance_note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+  "recommendation": "merge",
+  "review_markdown": "The added source file exactly matches the provided cited excerpt and supports the existing claim that FlashAttention computes exact softmax attention while reducing HBM/SRAM memory traffic. It does not introduce an unsupported claim, and the confirming excerpt does not require creating a duplicate claim. The missing trailing newline is a minor formatting issue only and is not merge-blocking.",
+  "runner": "codex",
+  "schema_version": "epr.baseline.v1",
+  "usage": null
+}

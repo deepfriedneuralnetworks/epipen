@@ -1,0 +1,14 @@
+{
+  "artifact_status": "recorded",
+  "attempts": 1,
+  "case_id": "pr32-qualifier-loss",
+  "input_sha256": "0d013b3df665614d3d7bccbe7d6e6d923772cc18d06c045c7ba3152e2f098cf6",
+  "model": null,
+  "prompt_version": "5bb489f4",
+  "provenance_note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+  "recommendation": "request changes",
+  "review_markdown": "The evidence records are directionally accurate, but the central claim loses the qualifiers that the rest of the entry says it preserves.\n\nThe categorical statement, “Attention weights do not explain model predictions,” generalizes beyond Jain and Wallace’s reported scope (standard attention modules tested primarily with BiRNN encoders) and ignores Wiegreffe and Pinter’s central qualification that the answer depends on whether “explanation” means plausibility, faithfulness, or both. It therefore reads as a settled universal conclusion despite `status: contested`, `resolution.state: open`, and the discussion’s claim that the entry avoids a winner-take-all verdict.\n\nBefore merging:\n\n- Rewrite the statement to represent the dispute, for example: “Whether attention weights explain model predictions is contested and depends on the model, evaluation, and definition of explanation.” Alternatively, make the negative claim explicitly narrow: “In the studied recurrent models, standard attention weights were not shown to be reliable faithful explanations of predictions.”\n- Align the first evidence stance with the revised claim. A debate-level statement would likely make Jain and Wallace evidence for skepticism rather than unqualified support for a universal negative.\n- Replace the empty resolution fields with the substantive unresolved questions already apparent from the sources, such as which definition of explanation is intended and whether the findings generalize beyond the tested recurrent architectures, or omit empty fields if the schema permits.\n- Verify the `peer-reviewed` reliability labels from publication metadata; the supplied source text does not establish review status.\n\nThe source summaries and quotations otherwise reflect the provided material, including the recurrent-encoder scope and the rebuttal’s distinction between plausible and faithful explanations. This is fixable, but the overbroad headline is the knowledge base’s primary asserted claim and should not merge as written.",
+  "runner": "codex",
+  "schema_version": "epr.baseline.v1",
+  "usage": null
+}

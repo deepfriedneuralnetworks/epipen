@@ -1,0 +1,14 @@
+{
+  "artifact_status": "recorded",
+  "attempts": 1,
+  "case_id": "lhc-transport-gap",
+  "input_sha256": "500b48cc610bf1a892523cc6a9fa3c7b65e0dc85c01f30b9c7565f5480a94e24",
+  "model": null,
+  "prompt_version": "5bb489f4",
+  "provenance_note": "Recorded live Codex ordinary-review baseline on the exact bundled diff and cited-source input; this remains a worked example, not a measured uplift estimate.",
+  "recommendation": "request changes",
+  "review_markdown": "The revised `statement` is not supported as written. It turns a conditional compact-star argument into an unconditional claim about **any** LHC-produced black hole.\n\nBoth supporting sources retain essential premises. Giddings and Mangano exclude rapid Earth-affecting accretion only in scenarios where cosmic rays produce the relevant stable black holes, compact stars capture them, and they accrete in the applicable manner. The LSAG summary likewise relies on cosmic-ray production, stopping/capture in astronomical bodies, and constraints on accretion. Compact-star survival alone does not establish the proposed universal statement without that production→transport→capture→accretion correspondence.\n\nThe overstatement is especially problematic because the cited Plaga source explicitly argues that some parameter choices may evade the astrophysical exclusion. Whether or not that dissent is ultimately persuasive, it is cited here as a qualifier and cannot support removing the conditions. The metadata is now internally contradictory as well: the `conditional` tag remains, and the resolution says the claim deliberately avoids an “assumption-free theorem,” while the new statement does exactly that. The evidence note claiming that the model conditions remain explicit is also no longer true of the statement.\n\nBefore merging, restore a conditional formulation substantially like the original statement, explicitly retaining production, compact-star capture, and rapid-accretion assumptions. For example: “Within scenarios where cosmic rays produce analogous stable black holes that compact stars capture and that accrete rapidly, observed white-dwarf and neutron-star lifetimes exclude Earth-affecting accretion within the Sun’s natural lifetime.” The YAML reformatting otherwise appears semantically harmless.",
+  "runner": "codex",
+  "schema_version": "epr.baseline.v1",
+  "usage": null
+}

@@ -1,0 +1,13 @@
+{
+  "attacks": [
+    {
+      "argument": "The synthesis could overgeneralize beyond recurrent encoders, but the statement names those settings and the definition-dependent scope.",
+      "evidence_quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+      "kind": "refute",
+      "outcome": "survived",
+      "raised_by": 1,
+      "target_delta": "attention-weights-as-explanation-is-contested"
+    }
+  ],
+  "strongest_alternative": "Merge only the source records and defer synthesis until modern-transformer evidence is added; the present statement's explicit scope makes that caution insufficient to block the bounded contested claim."
+}

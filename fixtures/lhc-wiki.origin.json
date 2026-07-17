@@ -1,0 +1,15 @@
+{
+  "name": "LHC Safety Wiki fixture",
+  "created_on": "2026-07-17",
+  "license": "CC-BY-4.0",
+  "source_policy": "Primary arXiv abstracts and CERN record pages only",
+  "discovery_ledger": "demo/lhc-kb/source_ledger.json",
+  "counts": {
+    "discovered_sources": 11,
+    "ingested_sources": 9,
+    "raw_sources_with_provenance": 9,
+    "claims": 6,
+    "topics": 3
+  },
+  "notes": "Curated plain-file fixture; no nested git repository. Nine pinned arXiv title-and-abstract payloads were retrieved through epr.ingest and stored with SHA-256 provenance. Two CERN records were logged but skipped when authoritative page text was unavailable behind an anti-bot challenge."
+}

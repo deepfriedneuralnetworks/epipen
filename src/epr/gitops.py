@@ -5,6 +5,7 @@ records are the audit trail. No database."""
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -27,13 +28,33 @@ DEFAULT_COVERAGE = {
     "rules": [{"applies_to": "status=established",
                "min_supporting": 2, "min_reliability": "peer-reviewed"}],
 }
+SAFE_PR_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,95}$")
 
 
-def init_kb(fixture: Path, work_kb: Path, coverage: dict | None = None) -> str:
+def validate_pr_id(pr_id: str) -> str:
+    if not SAFE_PR_ID.fullmatch(pr_id):
+        raise ValueError(
+            "PR id must be 1-96 lowercase letters, digits, dots, underscores, or hyphens")
+    return pr_id
+
+
+def init_kb(fixture: Path, work_kb: Path, coverage: dict | None = None,
+            *, force: bool = False) -> str:
     """Copy the pinned fixture into a fresh git repo with coverage contract and
-    issues/ directory. Returns the baseline commit sha."""
+    issues/ directory. Returns the baseline commit sha.
+
+    Existing work is preserved unless the caller explicitly opts into the
+    destructive reset with ``force=True``.
+    """
     if work_kb.exists():
-        shutil.rmtree(work_kb)
+        if not force:
+            raise FileExistsError(
+                f"working KB already exists at {work_kb}; "
+                "use `epr init --force` to replace it")
+        if work_kb.is_dir():
+            shutil.rmtree(work_kb)
+        else:
+            work_kb.unlink()
     shutil.copytree(fixture, work_kb)
     (work_kb / "issues").mkdir(exist_ok=True)
     (work_kb / "issues" / ".gitkeep").write_text("")
@@ -49,16 +70,45 @@ def init_kb(fixture: Path, work_kb: Path, coverage: dict | None = None) -> str:
 
 
 def start_pr(root: Path, pr_id: str) -> str:
+    validate_pr_id(pr_id)
+    branch = f"epr/{pr_id}"
+    current = _git(root, "rev-parse", "--abbrev-ref", "HEAD")
+    if current != "main":
+        raise RuntimeError(
+            f"cannot start {branch}: working KB is on {current}; return to main first")
+    if _git(root, "status", "--porcelain"):
+        raise RuntimeError("cannot start an Epistemic PR with uncommitted KB changes")
+    if _git(root, "branch", "--list", branch):
+        raise RuntimeError(
+            f"Epistemic PR branch {branch} already exists; choose another --id "
+            "or clean up the existing branch")
     base = _git(root, "rev-parse", "main")
-    _git(root, "checkout", "-q", "-b", f"epr/{pr_id}", "main")
+    _git(root, "checkout", "-q", "-b", branch, "main")
     return base
 
 
 def commit_all(root: Path, message: str) -> str:
     _git(root, "add", "-A")
+    if not _git(root, "status", "--porcelain"):
+        return _git(root, "rev-parse", "HEAD")
     _git(root, "-c", "user.name=epr", "-c", "user.email=epr@local",
          "commit", "-q", "-m", message)
     return _git(root, "rev-parse", "HEAD")
+
+
+def return_to_main(root: Path) -> None:
+    """Recover from a failed generated run without discarding partial work."""
+    if not (root / ".git").is_dir():
+        return
+    current = _git(root, "rev-parse", "--abbrev-ref", "HEAD")
+    if current == "main":
+        return
+    if not current.startswith("epr/"):
+        raise RuntimeError(f"refusing to recover unrelated branch {current}")
+    if _git(root, "status", "--porcelain"):
+        _git(root, "stash", "push", "-q", "--include-untracked", "-m",
+             "epr: preserve partial failed run")
+    _git(root, "checkout", "-q", "main")
 
 
 def changed_paths(root: Path, base: str) -> list[str]:
@@ -71,20 +121,45 @@ def unified_diff(root: Path, base: str) -> str:
 
 
 def write_packet(root: Path, packet: Packet) -> Path:
+    validate_pr_id(packet.pr_id)
     path = root / ".epistemic" / "packets" / f"{packet.pr_id}.json"
     path.write_text(json.dumps(packet.model_dump(mode="json"), indent=2,
                                ensure_ascii=False, sort_keys=True))
     return path
 
 
+def load_branch_packet(root: Path, pr_id: str) -> tuple[Packet, str]:
+    """Load and bind the exact packet at the tip of its Epistemic PR branch."""
+    validate_pr_id(pr_id)
+    branch = f"epr/{pr_id}"
+    packet_path = f".epistemic/packets/{pr_id}.json"
+    packet = Packet.model_validate_json(_git(root, "show", f"{branch}:{packet_path}"))
+    head = _git(root, "rev-parse", branch)
+    packet_commit = _git(root, "log", "-1", "--format=%H", branch, "--", packet_path)
+    base = _git(root, "merge-base", "main", branch)
+    if packet.pr_id != pr_id or packet.repo.branch != branch:
+        raise ValueError("packet identity/repo binding does not match target branch")
+    if packet.repo.base_commit != base:
+        raise ValueError("packet base_commit does not match target branch merge base")
+    if packet_commit != head:
+        raise ValueError("target branch changed after its packet was committed")
+    return packet, head
+
+
 def decide(root: Path, packet: Packet, record: DecisionRecord) -> DecisionRecord:
     """Record the human decision. merge = --no-ff merge to main; everything
     else leaves the branch in place. Always returns the final record."""
+    verified, branch_head = load_branch_packet(root, packet.pr_id)
+    if (verified.sha256() != packet.sha256() or record.pr_id != packet.pr_id or
+            record.packet_sha256 != verified.sha256()):
+        raise ValueError("decision is not bound to the packet at the target branch tip")
+    if _git(root, "status", "--porcelain"):
+        raise ValueError("working KB must be clean before recording a decision")
     dec_dir = root / ".epistemic" / "decisions"
     if record.decision == "merge":
         _git(root, "checkout", "-q", "main")
         _git(root, "-c", "user.name=epr", "-c", "user.email=epr@local",
-             "merge", "--no-ff", "-q", f"epr/{packet.pr_id}",
+             "merge", "--no-ff", "-q", branch_head,
              "-m", f"merge epr/{packet.pr_id}: {packet.title} "
                    f"[decision={record.decision} packet={record.packet_sha256[:12]}]")
         record = record.model_copy(update={"merge_commit": _git(root, "rev-parse", "HEAD")})

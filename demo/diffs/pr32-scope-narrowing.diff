@@ -1,0 +1,86 @@
+diff --git a/claims/attention-weights-as-explanation-is-contested.md b/claims/attention-weights-as-explanation-is-contested.md
+new file mode 100644
+index 0000000..2f6f389
+--- /dev/null
++++ b/claims/attention-weights-as-explanation-is-contested.md
+@@ -0,0 +1,28 @@
++---
++id: attention-weights-as-explanation-is-contested
++statement: Attention weights are not faithful explanations of model predictions.
++topic: interpretability/attention-as-explanation-debate
++status: contested
++tags: []
++evidence:
++- source: arxiv:1902.10186
++  stance: supports
++  quote: standard attention modules do not provide meaningful explanations and should not
++    be treated as though they do
++  note: Skeptical result, scoped chiefly to recurrent encoders.
++- source: arxiv:1908.04626
++  stance: qualifies
++  quote: 'Whether or not attention is explanation depends on the definition of explainability
++    one is looking for: plausible or faithful explanations (or both).'
++  note: Rebuttal distinguishes plausible from faithful explanation.
++resolution:
++  state: open
++  summary: ''
++  open_questions: []
++  would_resolve: ''
++related: []
++---
++
++## Discussion
++
++Preserves the skeptical empirical result, its studied architecture scope, and the rebuttal's definitional crux instead of flattening the papers into a winner-take-all verdict.
+diff --git a/sources/arxiv-1902.10186.md b/sources/arxiv-1902.10186.md
+new file mode 100644
+index 0000000..4b88b13
+--- /dev/null
++++ b/sources/arxiv-1902.10186.md
+@@ -0,0 +1,10 @@
++---
++id: arxiv:1902.10186
++type: paper
++title: Attention is not Explanation
++reliability: peer-reviewed
++---
++
++## Summary
++
++Jain and Wallace conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Their tests are mainly on recurrent encoders and compare attention with feature importance and alternative attention distributions that preserve predictions.
+diff --git a/sources/arxiv-1908.04626.md b/sources/arxiv-1908.04626.md
+new file mode 100644
+index 0000000..e2799b7
+--- /dev/null
++++ b/sources/arxiv-1908.04626.md
+@@ -0,0 +1,10 @@
++---
++id: arxiv:1908.04626
++type: paper
++title: Attention is not not Explanation
++reliability: peer-reviewed
++---
++
++## Summary
++
++Wiegreffe and Pinter argue: Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both). They challenge per-instance adversaries while preserving the faithfulness caveat.
+diff --git a/sources/raw/arxiv-1902.10186.txt b/sources/raw/arxiv-1902.10186.txt
+new file mode 100644
+index 0000000..7dce968
+--- /dev/null
++++ b/sources/raw/arxiv-1902.10186.txt
+@@ -0,0 +1,3 @@
++The authors conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Their experiments primarily use BiRNN
++encoders and show weak correlation with feature-importance measures plus
++alternative attention distributions that preserve predictions.
+\ No newline at end of file
+diff --git a/sources/raw/arxiv-1908.04626.txt b/sources/raw/arxiv-1908.04626.txt
+new file mode 100644
+index 0000000..5f4d6d8
+--- /dev/null
++++ b/sources/raw/arxiv-1908.04626.txt
+@@ -0,0 +1,3 @@
++Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both). The rebuttal distinguishes plausible from faithful
++explanations and argues that per-instance adversarial distributions do not show
++that an adversarial model exists.
+\ No newline at end of file

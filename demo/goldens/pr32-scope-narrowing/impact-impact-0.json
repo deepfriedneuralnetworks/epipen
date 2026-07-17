@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "The existing topic is a stub; the new contested claim and opposed sources make that page stale, but topic prose remains human-authored.",
+      "target": "topic:interpretability/attention-as-explanation-debate"
+    }
+  ],
+  "suggested": []
+}

@@ -1,0 +1,322 @@
+{
+  "adversary": {
+    "attacks": [],
+    "passes": 1,
+    "strongest_alternative": "Keep the benchmark as vendor evidence but do not promote it to established."
+  },
+  "checks": {
+    "hard": [
+      {
+        "check": "frontmatter-valid",
+        "detail": "3 touched file(s) parse cleanly",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "links-resolve",
+        "detail": "all non-topic references introduced by this change resolve",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "quote-verbatim",
+        "detail": "2 evidence/grounding quote(s) verified against bound material",
+        "family": "evidence_fidelity",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "status-evidence-lint",
+        "detail": "status fields consistent with evidence stances",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "diff-hygiene",
+        "detail": "semantic paths match deltas; any extra paths are raw source inputs",
+        "family": "coverage_resilience",
+        "locations": [],
+        "status": "pass"
+      },
+      {
+        "check": "coverage-contract",
+        "detail": "flashboost-is-established-three-times-faster: established needs ≥2 supporting source(s), has 1; flashboost-is-established-three-times-faster: established needs a source ≥peer-reviewed",
+        "family": "coverage_resilience",
+        "locations": [
+          "flashboost-is-established-three-times-faster: established needs ≥2 supporting source(s), has 1",
+          "flashboost-is-established-three-times-faster: established needs a source ≥peer-reviewed"
+        ],
+        "status": "fail"
+      }
+    ],
+    "model": [
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "coverage_resilience",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "defeaters_independence",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "evidence_fidelity",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "local_impact",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      },
+      {
+        "allegation": "no concerns from 3 pass(es)",
+        "check": "family-clean",
+        "corroboration": {
+          "dissent": [],
+          "raised_by": [
+            "evidence-verifier",
+            "general-reviewer",
+            "ripple-hunter"
+          ]
+        },
+        "evidence_quote": "",
+        "family": "scope_preservation",
+        "severity": "minor",
+        "smallest_fix": "",
+        "status": "pass",
+        "target": "packet"
+      }
+    ]
+  },
+  "deltas": [
+    {
+      "claim_id": "flashboost-is-established-three-times-faster",
+      "evidence": [
+        {
+          "note": "Vendor benchmark on one accelerator.",
+          "op": "add",
+          "quote": "Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.",
+          "source": "vendor:flashboost-benchmark",
+          "stance": "supports"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [
+        "dropped:on the FB-9000 accelerator"
+      ],
+      "rationale": "Seeded example: a single vendor benchmark is promoted to established.",
+      "statement": {
+        "after": "FlashBoost is established to make attention 3× faster.",
+        "before": null
+      },
+      "status": {
+        "after": "established",
+        "before": null
+      },
+      "topic": "efficiency/flash-attention"
+    }
+  ],
+  "effort": {
+    "adversary_passes": 1,
+    "candidate_limit": 16,
+    "check_passes": 3,
+    "hop_limit": 1,
+    "tier": "thorough"
+  },
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/vendor-flashboost-benchmark.md",
+        "heading": "Summary"
+      },
+      "quote": "Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.",
+      "reliability": "vendor",
+      "source_id": "vendor:flashboost-benchmark",
+      "why_relevant": "The only evidence offered for established status."
+    }
+  ],
+  "impact": [
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "The topic would inherit an unsupported established-status claim.",
+      "relationship": "cites",
+      "target": "topic:efficiency/flash-attention",
+      "tier": "explicit"
+    },
+    {
+      "affected": "unclear",
+      "confidence": "low",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "not adjudicated by the model pass",
+      "relationship": "shared-topic",
+      "target": "claim:flash-attention-is-exact",
+      "tier": "suggested"
+    },
+    {
+      "affected": "unclear",
+      "confidence": "low",
+      "corroboration": {
+        "dissent": [],
+        "raised_by": []
+      },
+      "rationale": "not adjudicated by the model pass",
+      "relationship": "shared-topic",
+      "target": "claim:online-softmax-memory-efficient-exact-attention",
+      "tier": "suggested"
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "pr_id": "coverage-gap-thorough",
+  "repo": {
+    "base_commit": "ebcdc769be891ae0f3af9d2768c0f1515b69b79c",
+    "branch": "epr/coverage-gap-thorough"
+  },
+  "runs": [
+    {
+      "model": "fake",
+      "prompt_version": "b5bc17e1",
+      "role": "proposer",
+      "runner": "fake",
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "fake",
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "b7b9db93",
+      "role": "general-reviewer",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "477f3846",
+      "role": "evidence-verifier",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "0e252685",
+      "role": "ripple-hunter",
+      "runner": "fake",
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "model": "fake",
+      "prompt_version": "37125eee",
+      "role": "adversary-1",
+      "runner": "fake",
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "scan": {
+    "candidate_limit": 16,
+    "exclusions": [],
+    "hop_limit": 1,
+    "network": "off",
+    "parse_failures": [],
+    "roots": [
+      "claim:flashboost-is-established-three-times-faster",
+      "source:vendor:flashboost-benchmark"
+    ],
+    "source_set": [
+      "vendor:flashboost-benchmark"
+    ]
+  },
+  "schema_version": "epr.v1",
+  "source_deltas": [
+    {
+      "note": "Vendor-authored launch material.",
+      "op": "add",
+      "reliability": "vendor",
+      "source_id": "vendor:flashboost-benchmark",
+      "summary": "Our benchmark shows FlashBoost is 3× faster on the FB-9000 accelerator.",
+      "title": "FlashBoost launch benchmark"
+    }
+  ],
+  "suggested_disposition": "request_changes",
+  "title": "FlashBoost benchmark promoted too far",
+  "trigger": {
+    "kind": "new_source",
+    "note": "Should this vendor benchmark establish the claim?",
+    "ref": "vendor:flashboost-benchmark"
+  }
+}

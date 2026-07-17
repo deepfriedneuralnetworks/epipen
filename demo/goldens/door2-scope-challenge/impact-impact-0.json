@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "target": "claim:efficient-attention-trades-quality-for-speed"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "target": "claim:flash-attention-is-exact"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "target": "claim:linformer-achieves-linear-complexity"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "target": "claim:lsh-attention-reduces-attention-to-loglinear-time"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "target": "source:arxiv:2006.04768"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "target": "source:arxiv:2011.04006"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "The correction narrows one synthesis without changing this dependency.",
+      "target": "topic:efficiency/sparse-attention"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "The readable topic should inherit the benchmark boundary.",
+      "target": "topic:variants/linear-attention"
+    }
+  ],
+  "suggested": []
+}

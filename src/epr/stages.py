@@ -12,13 +12,13 @@ import hashlib
 import os
 import re
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import model_validator
 
 from .kb import KB, Entity
-from .model import (Attack, ClaimDelta, Excerpt, NoChange, OpenQuestion,
-                    SourceDelta, Strict)
+from .model import (Attack, CheckFamily, ClaimDelta, Excerpt, NoChange,
+                    OpenQuestion, SourceDelta, Strict)
 
 PROMPTS_DIR = Path(os.environ.get("EPR_PROMPTS", Path(__file__).parents[2] / "prompts"))
 
@@ -41,8 +41,8 @@ def prompt_text(name: str, role: str | None = None) -> str:
     return text
 
 
-def prompt_version(name: str) -> str:
-    return hashlib.sha256((PROMPTS_DIR / f"{name}.md").read_bytes()).hexdigest()[:8]
+def prompt_version(name: str, role: str | None = None) -> str:
+    return hashlib.sha256(prompt_text(name, role).encode()).hexdigest()[:8]
 
 
 # --- stage output schemas -------------------------------------------------------
@@ -65,37 +65,37 @@ class ProposeOutput(Strict):
 
 class ImpactJudgment(Strict):
     target: str
-    affected: str  # yes | no | unclear
+    affected: Literal["yes", "no", "unclear"]
     rationale: str
-    confidence: str  # high | medium | low
+    confidence: Literal["high", "medium", "low"]
 
 
 class SuggestedEdge(Strict):
     target: str
     rationale: str
-    confidence: str
+    confidence: Literal["high", "medium", "low"]
 
 
 class ImpactOutput(Strict):
     items: list[ImpactJudgment] = []
     suggested: list[SuggestedEdge] = []
 
+    @model_validator(mode="after")
+    def _suggested_cap(self) -> "ImpactOutput":
+        if len(self.suggested) > 3:
+            raise ValueError("impact may propose at most 3 suggested edges")
+        return self
+
 
 class FindingOut(Strict):
     check: str
-    family: str
+    family: CheckFamily
     target: str
-    status: str          # pass | concern | insufficient
-    severity: str = "minor"
+    status: Literal["pass", "concern", "insufficient"]
+    severity: Literal["blocking", "material", "minor"] = "minor"
     allegation: str = ""
     evidence_quote: str = ""
     smallest_fix: str = ""
-
-    @model_validator(mode="after")
-    def _known_family(self) -> "FindingOut":
-        if self.family not in FAMILIES:
-            raise ValueError(f"unknown family {self.family!r}")
-        return self
 
 
 class CheckPassOutput(Strict):
@@ -117,7 +117,7 @@ class AdversaryOutput(Strict):
 
 class BaselineReview(Strict):
     review_markdown: str
-    recommendation: str  # merge | request changes | reject
+    recommendation: Literal["merge", "request changes", "reject"]
 
 
 # --- payload builders ------------------------------------------------------------
@@ -131,10 +131,14 @@ def entity_text(e: Entity, full: bool = True) -> dict:
 
 
 def propose_payload(trigger: dict, source_text: str | None, targets: list[Entity],
-                    neighbors: list[Entity], coverage: dict) -> dict:
+                    neighbors: list[Entity], coverage: dict,
+                    ingested_source_id: str | None = None,
+                    accepted_locators: dict[str, list[str]] | None = None) -> dict:
     return {
         "trigger": trigger,
+        "ingested_source_id": ingested_source_id,
         "triggering_source_text": source_text or "",
+        "accepted_source_locators": accepted_locators or {},
         "target_files": [entity_text(t) for t in targets],
         "neighborhood": [entity_text(n, full=False) for n in neighbors],
         "coverage_contract": coverage,

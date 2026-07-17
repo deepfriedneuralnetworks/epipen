@@ -1,0 +1,82 @@
+{
+  "deltas": [
+    {
+      "claim_id": "egg-biomarker-and-cvd-estimands-diverge",
+      "evidence": [
+        {
+          "note": "Randomized biomarker endpoint.",
+          "op": "add",
+          "quote": "A meta-analysis of 66 randomized controlled trials found that egg consumption significantly increases LDL-C and several other serum lipids.",
+          "source": "case:eggs-rct-meta",
+          "stance": "supports"
+        },
+        {
+          "note": "Observational clinical-event endpoint.",
+          "op": "add",
+          "quote": "No association was found between egg consumption and cardiovascular disease risk among US or European cohorts.",
+          "source": "case:eggs-cohort-meta",
+          "stance": "qualifies"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [],
+      "rationale": "Preserves population, endpoint, and study-design differences rather than treating biomarker change and cardiovascular events as contradictory.",
+      "statement": {
+        "after": "Egg intake can raise LDL-C in randomized trials while general-population cohorts show no clear CVD association; these endpoints and designs should not be flattened into one verdict.",
+        "before": null
+      },
+      "status": {
+        "after": "contested",
+        "before": null
+      },
+      "topic": "health/eggs"
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/case-eggs-rct-meta.md",
+        "heading": "Summary"
+      },
+      "quote": "A meta-analysis of 66 randomized controlled trials found that egg consumption significantly increases LDL-C and several other serum lipids.",
+      "reliability": "unverified",
+      "source_id": "case:eggs-rct-meta",
+      "why_relevant": "Shows the randomized biomarker result."
+    },
+    {
+      "locator": {
+        "file": "sources/case-eggs-cohort-meta.md",
+        "heading": "Summary"
+      },
+      "quote": "No association was found between egg consumption and cardiovascular disease risk among US or European cohorts.",
+      "reliability": "unverified",
+      "source_id": "case:eggs-cohort-meta",
+      "why_relevant": "Shows the observational clinical-event result."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [
+    {
+      "question": "Do high-LDL or diabetes subgroups require a separate recommendation?",
+      "would_resolve": "Subgroup-specific randomized or well-controlled event evidence."
+    }
+  ],
+  "source_deltas": [
+    {
+      "note": "Demo excerpt; full citation is not supplied.",
+      "op": "add",
+      "reliability": "unverified",
+      "source_id": "case:eggs-rct-meta",
+      "summary": "A meta-analysis of 66 randomized controlled trials found that egg consumption significantly increases LDL-C and several other serum lipids.",
+      "title": "Egg intake and serum lipids RCT meta-analysis"
+    },
+    {
+      "note": "Demo excerpt; full citation is not supplied.",
+      "op": "add",
+      "reliability": "unverified",
+      "source_id": "case:eggs-cohort-meta",
+      "summary": "No association was found between egg consumption and cardiovascular disease risk among US or European cohorts.",
+      "title": "Egg intake and CVD cohort meta-analysis"
+    }
+  ]
+}

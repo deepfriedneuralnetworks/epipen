@@ -1,0 +1,30 @@
+{
+  "schema_version": "epr.live-smoke.v2",
+  "artifact_status": "verified_packet",
+  "recorded_at": "2026-07-17",
+  "scenario": "pr32-clean",
+  "command": "epr run pr32-clean --runner codex --effort thorough --id live-pr32-fresh",
+  "runner": "codex",
+  "effort": "thorough",
+  "packet": "live/pr32-full-pipeline.json",
+  "packet_sha256": "a98c7ce5300fc60cd4c5518dcddee56743fe480a0e608faa6684b2cf3aac5952",
+  "run_count": 6,
+  "stages": [
+    "propose:proposer",
+    "impact:impact",
+    "check:general-reviewer",
+    "check:evidence-verifier",
+    "check:ripple-hunter",
+    "adversary:adversary-1"
+  ],
+  "hard_failures": [],
+  "model_concerns": [
+    {
+      "check": "Known methodological undercutter is represented",
+      "severity": "material",
+      "raised_by": ["ripple-hunter"]
+    }
+  ],
+  "suggested_disposition": "merge",
+  "note": "Fresh isolated attention-wiki base; the exact committed packet validates, all six hard checks pass, and one uncorroborated material concern remains visible without promotion. No human DecisionRecord was created."
+}

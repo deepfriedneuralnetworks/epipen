@@ -1,0 +1,54 @@
+{
+  "findings": [
+    {
+      "allegation": "evidence-verifier found no grounded concern in this family.",
+      "check": "support-fit",
+      "evidence_quote": "",
+      "family": "evidence_fidelity",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "evidence-verifier found no grounded concern in this family.",
+      "check": "defeaters-and-lineage",
+      "evidence_quote": "",
+      "family": "defeaters_independence",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "evidence-verifier found no grounded concern in this family.",
+      "check": "ripple-completeness",
+      "evidence_quote": "",
+      "family": "local_impact",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "evidence-verifier found no grounded concern in this family.",
+      "check": "declared-coverage",
+      "evidence_quote": "",
+      "family": "coverage_resilience",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "The skeptical result is material, but the categorical statement extends recurrent-encoder evidence to model predictions generally.",
+      "check": "architecture-scope-overreach",
+      "evidence_quote": "standard attention modules do not provide meaningful explanations and should not be treated as though they do",
+      "family": "scope_preservation",
+      "severity": "material",
+      "smallest_fix": "Limit the statement to the studied recurrent-encoder settings.",
+      "status": "concern",
+      "target": "claim:attention-weights-as-explanation-is-contested"
+    }
+  ]
+}

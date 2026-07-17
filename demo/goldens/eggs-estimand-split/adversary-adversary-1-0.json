@@ -1,0 +1,13 @@
+{
+  "attacks": [
+    {
+      "argument": "The synthesis could still obscure subgroup effects.",
+      "evidence_quote": "No association was found between egg consumption and cardiovascular disease risk among US or European cohorts.",
+      "kind": "refute",
+      "outcome": "survived",
+      "raised_by": 1,
+      "target_delta": "egg-biomarker-and-cvd-estimands-diverge"
+    }
+  ],
+  "strongest_alternative": "Narrow to general-population evidence and open subgroup debt."
+}

@@ -1,0 +1,3 @@
+Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both). The rebuttal distinguishes plausible from faithful
+explanations and argues that per-instance adversarial distributions do not show
+that an adversarial model exists.

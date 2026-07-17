@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "target": "claim:cosmic-rays-reach-lhc-equivalent-energies"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "target": "claim:natural-exposure-needs-transport-and-capture"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "target": "claim:plaga-metastable-scenario-is-contested"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "target": "claim:rhic-natural-exposure-preceded-lhc-assessment"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "target": "source:arxiv:0806.3381"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "target": "source:arxiv:0806.3414"
+    },
+    {
+      "affected": "no",
+      "confidence": "high",
+      "rationale": "This adjacent source or claim remains unchanged by restoring the qualifier.",
+      "target": "source:arxiv:0808.1415"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "target": "topic:safety/lhc-micro-black-holes"
+    },
+    {
+      "affected": "yes",
+      "confidence": "high",
+      "rationale": "Removing the conditions would flatten the visible transport/capture chain.",
+      "target": "topic:safety/natural-exposure-and-capture"
+    }
+  ],
+  "suggested": []
+}

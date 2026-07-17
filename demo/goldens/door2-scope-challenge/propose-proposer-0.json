@@ -1,0 +1,37 @@
+{
+  "deltas": [
+    {
+      "claim_id": "self-attention-is-approximately-low-rank",
+      "evidence": [],
+      "op": "modify",
+      "qualifiers_changed": [
+        "added:Linformer encoder-study scope"
+      ],
+      "rationale": "The challenge is substantiated: the cited study does not establish the low-rank property across causal and long-context regimes.",
+      "statement": {
+        "after": "In Linformer's encoder experiments, trained softmax attention matrices show low-rank structure that supports approximation in those studied settings.",
+        "before": null
+      },
+      "status": {
+        "after": "open",
+        "before": null
+      },
+      "topic": null
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/arxiv-2006.04768.md",
+        "heading": "Method / scope"
+      },
+      "quote": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and IMDB-style downstream tasks at sequence lengths up to a few thousand tokens.",
+      "reliability": "preprint",
+      "source_id": "arxiv:2006.04768",
+      "why_relevant": "Directly bounds the challenged claim's benchmark scope."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "source_deltas": []
+}
