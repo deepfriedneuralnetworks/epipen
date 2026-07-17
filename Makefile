@@ -16,7 +16,7 @@ seed:
 verify: packets test viewer
 
 test:
-	uv run pytest -q
+	uv run --extra dev pytest -q
 
 viewer:
 	uv run python viewer/build.py
