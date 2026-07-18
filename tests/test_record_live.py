@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 from typing import Any, Mapping
@@ -726,6 +727,54 @@ def test_basis_receipt_exactness_drives_full_context_attribution(tmp_path, epr_c
     })
     assert observations[0]["caught"] is False
     assert observations[0]["matched_finding_keys"] == []
+
+
+def test_candidate_list_receipt_binds_exact_worker_visible_item(tmp_path):
+    attempt = tmp_path / "attempt"
+    full_context = attempt / "inputs" / "full_context"
+    shutil.copytree(ROOT / "fixtures" / "attention-wiki", full_context)
+    claim_id = "flash-attention-is-exact"
+    context_claim = record_live.kbmod.load(full_context).get("claim", claim_id)
+    assert context_claim is not None
+    context_only_quote = context_claim.front["statement"]
+
+    candidate_item = {
+        "claim_id": claim_id,
+        "duplicate_of": "flash-attention-memory-is-linear",
+        "overlap": 0.75,
+        "other_statement": "Exact candidate-list item text.",
+    }
+    dump(attempt / "artifacts" / "result.json", {
+        "runs": [{
+            "stage": "check",
+            "payload": {
+                "duplicate_candidates": [candidate_item],
+                "stale_candidates": [],
+                "lineage_candidates": [],
+            },
+        }],
+    })
+
+    ref = f"claim:{claim_id}"
+    assert record_live._candidate_list_receipt_contains(
+        attempt, ref, "Exact candidate-list item text."
+    )
+    assert not record_live._candidate_list_receipt_contains(attempt, ref, "")
+    assert not record_live._candidate_list_receipt_contains(
+        attempt, ref, context_only_quote
+    )
+    bindings = {
+        "candidate": {"archive": "inputs/candidate/candidate.json"},
+        "cited": {"archive": "inputs/cited"},
+        "full_context": {"archive": "inputs/full_context"},
+    }
+    basis = [{"channel": "candidate_list", "ref": ref}]
+    assert record_live._bound_basis_receipts(
+        basis, "Exact candidate-list item text.", attempt, bindings
+    ) == basis
+    assert record_live._bound_basis_receipts(
+        basis, context_only_quote, attempt, bindings
+    ) == []
 
 
 @pytest.mark.parametrize(

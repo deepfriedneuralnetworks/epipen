@@ -33,7 +33,8 @@ from typing import Any, Iterable, Mapping, Sequence
 from pydantic import ValidationError
 
 from epr.model import (
-    PACKET_SCHEMA_VERSION, Packet, RunRecord, validate_current_run_contract,
+    PACKET_SCHEMA_VERSION, Packet, RunRecord, candidate_list_refs,
+    validate_current_run_contract,
 )
 from epr import kb as kbmod, stages
 from epr.pipeline import EFFORT
@@ -575,6 +576,41 @@ def _context_receipt_contains(
     }, quote))
 
 
+def _candidate_list_receipt_contains(
+    attempt_dir: Path, ref: str, quote: str,
+) -> bool:
+    """Bind only to the exact candidate-list item recorded in a worker payload."""
+    if not quote:
+        return False
+    try:
+        result = _read_json(
+            attempt_dir / "artifacts" / "result.json", "archived result"
+        )
+    except RecorderError:
+        return False
+    for run in result.get("runs", []):
+        if not isinstance(run, dict) or run.get("stage") != "check":
+            continue
+        payload = run.get("payload")
+        if not isinstance(payload, dict):
+            continue
+        for lane in (
+            "duplicate_candidates", "stale_candidates", "lineage_candidates",
+        ):
+            items = payload.get(lane, [])
+            if not isinstance(items, list):
+                continue
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                if (
+                    ref in candidate_list_refs({lane: [item]})
+                    and _value_contains(item, quote)
+                ):
+                    return True
+    return False
+
+
 def _bound_basis_receipts(
     basis: Iterable[Any], quote: str, attempt_dir: Path,
     bindings: Mapping[str, Mapping[str, Any]],
@@ -593,8 +629,10 @@ def _bound_basis_receipts(
             bound = _candidate_receipt_contains(candidate, ref, quote)
         elif channel == "cited_source":
             bound = _cited_receipt_contains(cited, ref, quote)
+        elif channel == "candidate_list":
+            bound = _candidate_list_receipt_contains(attempt_dir, ref, quote)
         elif channel in {
-            "corpus_manifest", "granted_source", "neighborhood", "candidate_list",
+            "corpus_manifest", "granted_source", "neighborhood",
         }:
             bound = _context_receipt_contains(context, channel, ref, quote)
         else:

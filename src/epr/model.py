@@ -142,7 +142,7 @@ def _candidate_refs(draft: object) -> set[str]:
     return refs
 
 
-def _candidate_list_refs(payload: dict[str, object]) -> set[str]:
+def candidate_list_refs(payload: dict[str, object]) -> set[str]:
     refs: set[str] = set()
     for lane in ("duplicate_candidates", "stale_candidates", "lineage_candidates"):
         items = payload.get(lane, [])
@@ -174,7 +174,7 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
         } if isinstance(manifest, list) else set(),
         "granted_source": set(granted) if isinstance(granted, dict) else set(),
         "neighborhood": _canonical_entity_refs(payload.get("context_entities", [])),
-        "candidate_list": _candidate_list_refs(payload),
+        "candidate_list": candidate_list_refs(payload),
     }
 
     def strings(value: object):
@@ -216,7 +216,7 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
                          "lineage_candidates"):
                 for item in payload.get(lane, []):
                     if (isinstance(item, dict) and
-                            basis.ref in _candidate_list_refs({lane: [item]})):
+                            basis.ref in candidate_list_refs({lane: [item]})):
                         values.append(item)
             return values
         return []
