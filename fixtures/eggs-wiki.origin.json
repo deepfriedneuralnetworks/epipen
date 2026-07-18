@@ -1,0 +1,51 @@
+{
+  "name": "Egg Evidence Wiki fixture",
+  "created_on": "2026-07-18",
+  "date_basis": "UTC (retrieval occurred on 2026-07-17 in America/New_York)",
+  "license": "CC-BY-4.0",
+  "license_note": "CC-BY-4.0 covers authored fixture annotations; retrieved source text retains its originating terms and copyright status.",
+  "discovery_ledger": "fixtures/eggs-wiki/discovery-ledger.json",
+  "ingestion_report": "fixtures/eggs-wiki/construction-attempts/ingestion-report.json",
+  "source_policy": "NCBI EFetch XML provides the pinned PubMed and PMC text. Stable identifiers and bibliographic metadata are recorded only when present in those bytes. Publisher-PDF failures remain explicit; no mirror or snippet substitutes for authoritative retrieval.",
+  "counts": {
+    "discovered_sources": 10,
+    "ingested_sources": 10,
+    "raw_sources_with_provenance": 10,
+    "claims": 7,
+    "topics": 3,
+    "live_construction_attempts": 1,
+    "human_decisions": 0
+  },
+  "live_protocol_attempt": {
+    "method": "isolated_epr_new",
+    "runner": "codex",
+    "effort": "focused",
+    "pr_id": "eggs-live-construction-01",
+    "packet": "fixtures/eggs-wiki/construction-attempts/live-epr-new-01/packet.json",
+    "packet_sha256": "e08d4fe9cdf1ea1e1253fd1f16f76488b27e05c7e761ed562cc65e049a592796",
+    "packet_schema_version": "epr.v1",
+    "preservation_note": "The attempt ran while the shared worktree's packet schema migration was in progress. Its emitted epr.v1 packet is retained byte-for-byte rather than rewritten to the later schema.",
+    "suggested_disposition": "merge",
+    "hard_checks": "6/6 pass",
+    "promoted_model_concerns": 0,
+    "human_decision": null,
+    "decision_record_created": false,
+    "attempt_log": "fixtures/eggs-wiki/construction-attempts/live-epr-new-01/"
+  },
+  "knowledge_layer_authorship": {
+    "method": "live_attempt_then_disclosed_batch_fallback",
+    "through_epistemic_pr_protocol": false,
+    "scope": ["readable source records", "claims", "topics"],
+    "reason": "The genuine epr new attempt produced model advice on an isolated branch, but no human authorized epr decide or a merge. A PR-per-source merged history therefore could not be created without fabricating decisions. The final knowledge layer was batch-authored after preserving the attempt.",
+    "disclosure": "The fixture does not claim that its ten sources were human-approved or merged through ten Epistemic PRs."
+  },
+  "publisher_pdf_boundary": {
+    "doi": "10.1161/CIR.0000000000000743",
+    "attempted_endpoints": [
+      "https://www.ahajournals.org/doi/epdf/10.1161/CIR.0000000000000743",
+      "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000743"
+    ],
+    "result": "Both returned HTTP 403. The official AHA Professional Heart Daily advisory summary was ingested as an explicitly labeled authoritative fallback."
+  },
+  "notes": "Curated plain-file fixture with no nested git repository and no DecisionRecord. Biomarker, cardiovascular-event, and mortality estimands remain separate."
+}
