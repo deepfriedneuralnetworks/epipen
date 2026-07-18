@@ -203,11 +203,8 @@ def test_codex_schema_preserves_a_field_named_default():
     assert schema["required"] == ["default"]
 
 
-@pytest.mark.parametrize(
-    ("tier", "expected"),
-    [("focused", "low"), ("thorough", "medium"), ("adversarial", "high")],
-)
-def test_cli_maps_effort_to_codex(tier, expected, tmp_path):
+@pytest.mark.parametrize("tier", ["focused", "thorough", "adversarial"])
+def test_cli_keeps_codex_reasoning_fixed_across_effort_tiers(tier, tmp_path):
     args = SimpleNamespace(runner="codex", model="gpt-test")
     ctx = SimpleNamespace(
         effort=SimpleNamespace(tier=tier),
@@ -215,7 +212,7 @@ def test_cli_maps_effort_to_codex(tier, expected, tmp_path):
     )
     resolved = cli._runner(args, ctx)
     assert isinstance(resolved, runner_mod.CodexRunner)
-    assert resolved.reasoning_effort == expected
+    assert resolved.reasoning_effort == "high"
     assert resolved.model == "gpt-test"
 
 

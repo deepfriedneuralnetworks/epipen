@@ -316,7 +316,7 @@ def test_epistemic_arms_live_project_exact_candidate_and_emit_current_packet(
     arm.run_from_environment(environment)
 
     runner = runner_type.instances[0]
-    assert runner.reasoning_effort == "medium"
+    assert runner.reasoning_effort == "high"
     proposal_call = runner.calls[0]
     assert proposal_call["stage"] == "propose"
     assert proposal_call["role"] == "proposer"

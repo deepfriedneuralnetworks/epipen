@@ -38,7 +38,7 @@ METHOD_CONTEXT = {
     "epr-live": "full-kb",
     "context-ablation": "diff-cited",
 }
-CODEX_EFFORT = {"focused": "low", "thorough": "medium", "adversarial": "high"}
+CODEX_REASONING_EFFORT = "high"
 REVIEW_CONTEXT = {
     "epr-live": "full-kb",
     "context-ablation": "diff-cited",
@@ -302,7 +302,7 @@ def _run_epistemic(
         effort_tier = _required(environment, "EPR_LIVE_EFFORT")
         if effort_tier not in EFFORT:
             raise LiveArmError(f"unsupported EPR_LIVE_EFFORT: {effort_tier!r}")
-        runner = CodexRunner(reasoning_effort=CODEX_EFFORT[effort_tier])
+        runner = CodexRunner(reasoning_effort=CODEX_REASONING_EFFORT)
         if runner.kind != "codex":
             raise LiveArmError("EPR live arm requires the tool-less Codex runner")
         context = PRContext(

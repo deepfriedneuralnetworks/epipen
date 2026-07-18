@@ -31,7 +31,7 @@ WORK_KB = ROOT / "work" / "kb"
 RUNS = ROOT / "work" / "runs"
 FIXTURE = ROOT / "fixtures" / "attention-wiki"
 GOLDENS = ROOT / "demo" / "goldens"
-CODEX_EFFORT = {"focused": "low", "thorough": "medium", "adversarial": "high"}
+CODEX_REASONING_EFFORT = "high"
 RUNNER_CHOICES = ["codex", "openrouter", "fake", "claude-code", "claude"]
 
 
@@ -333,7 +333,7 @@ def _runner(args, ctx: PRContext, *, golden_dir: Path | None = None):
     if args.runner == "codex":
         return resolve_runner(
             "codex", model=model,
-            reasoning_effort=CODEX_EFFORT[ctx.effort.tier])
+            reasoning_effort=CODEX_REASONING_EFFORT)
     return resolve_runner(args.runner, model=model)
 
 
