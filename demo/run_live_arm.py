@@ -335,6 +335,7 @@ def _run_epistemic(
             context,
             runner,
             projected,
+            raw_dir=work_kb / "sources" / "raw",
             review_context=REVIEW_CONTEXT[method],
         )
         artifact = packet.artifact_dict()

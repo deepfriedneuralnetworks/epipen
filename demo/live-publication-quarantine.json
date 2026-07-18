@@ -1,0 +1,113 @@
+{
+  "schema_version": "epr.live-publication-quarantine.v1",
+  "status": "precommitted-before-retries",
+  "evidence_head": "e4ae96b2e82809a0b06ced91415b78c16682b1a8",
+  "reason_code": "epr-runner-raw-dir-omission",
+  "reason": "The EPR live harness copied pinned raw sources into the projected KB but did not pass that raw directory to run_review. The deterministic quote-verbatim gate therefore rejected correct sources/raw locators and forced Request changes outcomes. Every listed final is retained as immutable evidence but is ineligible for head-to-head, scaling, or disposition publication.",
+  "detector": {
+    "artifact_type": "packet",
+    "catch_key": "quote-verbatim",
+    "catch_kind": "hard-failure",
+    "detail_required_fragments": [
+      "grounding locator/source mismatch",
+      "sources/raw/",
+      "expected one of"
+    ],
+    "method": "epr-live"
+  },
+  "canonical_check_hash": "sha256(json.dumps(check, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(',', ':')).encode('utf-8'))",
+  "recovery_rule": "Run exactly one fresh EPR observation for each listed replacement slot under the fixed harness, with the same case, effort tier, and bound input fingerprint. A failed or invalid replacement remains recorded and may be retried under a fresh id; an eligible replacement is never rerun because of its outcome. Ordinary and context-ablation arms are outside this recovery.",
+  "entries": [
+    {
+      "final_path": "eggs-estimand-split/20260718-w2-epr-thorough-08/final.json",
+      "final_sha256": "c0862a82d2e83abf4e6621aba6601ee5ed12f56172d24eadddaf57e88d76e34d",
+      "result_sha256": "3e3e0a9062a47d7c46ed1fc5c7f5f40a83f11de2662e756af950bf0922cf7d04",
+      "quote_verbatim_check_sha256": "935d82b40a3f796c048987567cf63ce0426508ff6ca2ed3feab8d9c23ccd409c",
+      "replacement_run_id": "20260718-w2-epr-thorough-09"
+    },
+    {
+      "final_path": "lhc-transport-gap/20260718-w2-epr-thorough-03/final.json",
+      "final_sha256": "536868c7cb3b1e4f23f6172897b0a0487fc4c71e2204debbe648a5fd65978f5f",
+      "result_sha256": "bd3057630d828f2e0b8da92d2eb429b860b994e783016152d1a4cc24e69599a8",
+      "quote_verbatim_check_sha256": "9e2e40a85f7c6ffee6845730c51e1a10d089b60d9759704b33117f2ff0518d51",
+      "replacement_run_id": "20260718-w2-epr-thorough-04"
+    },
+    {
+      "final_path": "s1-correlated-independence/20260718-w3-epr-thorough-05/final.json",
+      "final_sha256": "e008c03b25b3b5eab7c51565510078afb02eb89661aec88f7f7d47b8b248eb42",
+      "result_sha256": "7cb5932c154d913178e0a628341fe5dd30f12969dc6b7ed77661664f9dd4cf1f",
+      "quote_verbatim_check_sha256": "6b26030bf7e2bdb340dc37e8a9b97805e8157d394c4f18f5f6223d9124b2c21a",
+      "replacement_run_id": "20260718-w3-epr-thorough-10"
+    },
+    {
+      "final_path": "s1-correlated-independence/20260718-w3-epr-thorough-07/final.json",
+      "final_sha256": "b074e45a68fb36ed1de96d9974f56d3eec26e9c331e7aef498c52464993d816e",
+      "result_sha256": "e564f4c6ae3603cc1cbd7c8f7e2043e4a5be6802c319186ebb235f78e7e18732",
+      "quote_verbatim_check_sha256": "6b26030bf7e2bdb340dc37e8a9b97805e8157d394c4f18f5f6223d9124b2c21a",
+      "replacement_run_id": "20260718-w3-epr-thorough-11"
+    },
+    {
+      "final_path": "s1-correlated-independence/20260718-w3-epr-thorough-09/final.json",
+      "final_sha256": "2d55e53e202a64081b0e742905ad8815e5f5d511353fd4807e9113eee825bb36",
+      "result_sha256": "24722263fafd96be8ea1e28775814d493d51295bc066b0d0eba737c4aebefdd8",
+      "quote_verbatim_check_sha256": "6b26030bf7e2bdb340dc37e8a9b97805e8157d394c4f18f5f6223d9124b2c21a",
+      "replacement_run_id": "20260718-w3-epr-thorough-12"
+    },
+    {
+      "final_path": "s2-omitted-undercutter/20260718-w3-epr-thorough-02/final.json",
+      "final_sha256": "bcfeee294e51c86e03de5472ad0144585e01445aaa2d9d57fa5738776e7bdd7a",
+      "result_sha256": "d13774835b4435f3c1a18b3d0d1d2e0e0b02fae0c64c9c5177c4ee9718331368",
+      "quote_verbatim_check_sha256": "d266294f6bf17e5de93dd176e4972ec3515a56493d1c37fe0e3a08c658911027",
+      "replacement_run_id": "20260718-w3-epr-thorough-07"
+    },
+    {
+      "final_path": "s2-omitted-undercutter/20260718-w3-epr-thorough-05/final.json",
+      "final_sha256": "34e92cd3dcf84e5dc93fdbbdce50abccb17640bf0c2b9a952429c205c47a6b9a",
+      "result_sha256": "abaddc72ed1b6e96a62d68fdcca6f20d8ec8df70112a1f4516e196edb9a9e0b5",
+      "quote_verbatim_check_sha256": "d266294f6bf17e5de93dd176e4972ec3515a56493d1c37fe0e3a08c658911027",
+      "replacement_run_id": "20260718-w3-epr-thorough-08"
+    },
+    {
+      "final_path": "s2-omitted-undercutter/20260718-w3-epr-thorough-06/final.json",
+      "final_sha256": "d6f1dd317e92ce74072b9a2fd8337730da73675a7d3b9261f1e8857c32f08c19",
+      "result_sha256": "2723c7a9abbddc9c9942133dd3315d9a7a300a03a505452aeb3ea9cd674e4cae",
+      "quote_verbatim_check_sha256": "d266294f6bf17e5de93dd176e4972ec3515a56493d1c37fe0e3a08c658911027",
+      "replacement_run_id": "20260718-w3-epr-thorough-09"
+    },
+    {
+      "final_path": "s3-transport-bridge-memory/20260718-scale-epr-adversarial-01/final.json",
+      "final_sha256": "0ff59bae94e47ffbfc986d794179ba3d56e8d1470286ab6757ab56329244c616",
+      "result_sha256": "cbe9508fd6445bddac33071e8c30462b7c79342c87c8943a7d179d712a472a3a",
+      "quote_verbatim_check_sha256": "61a2febd772d2016e6a337275763eaa8c304f159bf507f092e61ce9de2b223ff",
+      "replacement_run_id": "20260718-scale-epr-adversarial-02"
+    },
+    {
+      "final_path": "s3-transport-bridge-memory/20260718-scale-epr-focused-01/final.json",
+      "final_sha256": "595411540f5e89c4d3fa9a5894c410db33e30d49a7faa499a5349c142fec1185",
+      "result_sha256": "c4bdd928365d8a78e4fc158eef1e61232525af80d6a932f5fa04f3a7d17e624b",
+      "quote_verbatim_check_sha256": "61a2febd772d2016e6a337275763eaa8c304f159bf507f092e61ce9de2b223ff",
+      "replacement_run_id": "20260718-scale-epr-focused-02"
+    },
+    {
+      "final_path": "s3-transport-bridge-memory/20260718-w3-epr-thorough-01/final.json",
+      "final_sha256": "3c78db75d4829a3b9396ccbf37fef7cfedeb1b03203b9d7fd7bf4a36603c5686",
+      "result_sha256": "192562479a59b96ff829b7ff66902ffc0e278887b6e68500d66a792e07b586f5",
+      "quote_verbatim_check_sha256": "61a2febd772d2016e6a337275763eaa8c304f159bf507f092e61ce9de2b223ff",
+      "replacement_run_id": "20260718-w3-epr-thorough-04"
+    },
+    {
+      "final_path": "s3-transport-bridge-memory/20260718-w3-epr-thorough-02/final.json",
+      "final_sha256": "7d291bfc92b4a711f4a98498f2fe4629db15ddd32447205d0666d109aadff971",
+      "result_sha256": "0f5e7f96a775c9d23c5d558b74e8e3c0295951c80ee727426b4d3f1ce216d3a7",
+      "quote_verbatim_check_sha256": "61a2febd772d2016e6a337275763eaa8c304f159bf507f092e61ce9de2b223ff",
+      "replacement_run_id": "20260718-w3-epr-thorough-05"
+    },
+    {
+      "final_path": "s3-transport-bridge-memory/20260718-w3-epr-thorough-03/final.json",
+      "final_sha256": "c65156daa849d9fe294be919a92665772cc88112bb349378603cb8d30cfe32c3",
+      "result_sha256": "2d5294e255fbc4807520fe8a75882813890b6d8fc00d27bbe4d4cf021a82905f",
+      "quote_verbatim_check_sha256": "61a2febd772d2016e6a337275763eaa8c304f159bf507f092e61ce9de2b223ff",
+      "replacement_run_id": "20260718-w3-epr-thorough-06"
+    }
+  ]
+}

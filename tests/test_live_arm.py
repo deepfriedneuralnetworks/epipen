@@ -382,6 +382,55 @@ def test_epistemic_arms_live_project_exact_candidate_and_emit_current_packet(
         assert all(payload["corpus_manifest"] == [] for payload in check_payloads)
 
 
+def test_epistemic_arm_hard_checks_the_archived_pinned_raw_bytes(
+    tmp_path, monkeypatch,
+):
+    attempt = tmp_path / "attempt"
+    inputs = attempt / "inputs"
+    scenario = (
+        ROOT / "demo" / "experiment-inputs" /
+        "s3-transport-bridge-memory" / "v1"
+    )
+    fixture = inputs / "fixture"
+    candidate = inputs / "candidate" / "candidate.json"
+    diff = inputs / "diff" / "candidate.diff"
+    cited = inputs / "cited"
+    full_context = inputs / "full_context"
+    shutil.copytree(ROOT / "fixtures" / "w3-transport-memory-wiki", fixture)
+    candidate.parent.mkdir(parents=True)
+    diff.parent.mkdir(parents=True)
+    shutil.copyfile(scenario / "candidate.json", candidate)
+    shutil.copyfile(scenario / "candidate.diff", diff)
+    shutil.copytree(scenario / "cited", cited)
+    shutil.copytree(scenario / "full-context", full_context)
+    result = attempt / "command-result.json"
+    environment = {
+        "EPR_CODEX_MODEL": "gpt-test",
+        "EPR_LIVE_ATTEMPT_DIR": str(attempt),
+        "EPR_LIVE_METHOD": "epr-live",
+        "EPR_LIVE_REVIEW_CONTEXT": "full-kb",
+        "EPR_LIVE_EFFORT": "thorough",
+        "EPR_LIVE_RESULT": str(result),
+        "EPR_LIVE_FIXTURE": str(fixture),
+        "EPR_LIVE_CANDIDATE": str(candidate),
+        "EPR_LIVE_DIFF": str(diff),
+        "EPR_LIVE_CITED": str(cited),
+        "EPR_LIVE_FULL_CONTEXT": str(full_context),
+    }
+    _install_mock_codex(monkeypatch)
+
+    arm.run_from_environment(environment)
+
+    packet = Packet.model_validate_json(result.read_text())
+    quote_check = next(
+        check for check in packet.checks.hard
+        if check.check == "quote-verbatim"
+    )
+    assert quote_check.status == "pass"
+    assert "2 evidence/grounding quote(s) verified" in quote_check.detail
+    assert packet.suggested_disposition == "open_issue"
+
+
 @pytest.mark.parametrize("mismatch", ["diff", "projection"])
 def test_epistemic_arm_refuses_archived_diff_or_projection_mismatch(
     tmp_path, monkeypatch, mismatch,
