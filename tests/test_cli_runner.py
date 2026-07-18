@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from epr import cli, gitops, runner as runner_mod
 from epr.model import RunRecord
-from epr.stages import ProposeOutput
+from epr.stages import CheckPassOutput, FAMILIES, FindingOut, ProposeOutput
 
 
 class TinyOutput(BaseModel):
@@ -36,6 +36,45 @@ class ComplexOutput(BaseModel):
 class DefaultNamedOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     default: int = 3
+
+
+def _grounded_check_payload() -> dict[str, object]:
+    return {
+        "packet_draft": {"deltas": [], "source_deltas": []},
+        "cited_source_texts": {
+            "source:a": "This exact byte-grounded passage supports the finding.",
+        },
+        "corpus_manifest": [],
+        "granted_raw_source_texts": {},
+        "context_entities": [],
+        "duplicate_candidates": [],
+        "stale_candidates": [],
+        "lineage_candidates": [],
+    }
+
+
+def _check_reply(evidence_quote: str) -> str:
+    findings = [
+        FindingOut(
+            check="evidence-fidelity-pass",
+            family="evidence_fidelity",
+            target="packet",
+            status="pass",
+            evidence_quote=evidence_quote,
+            basis=[{"channel": "cited_source", "ref": "source:a"}],
+        ),
+    ]
+    findings.extend(
+        FindingOut(
+            check=f"{family}-pass",
+            family=family,
+            target="packet",
+            status="pass",
+        )
+        for family in FAMILIES
+        if family != "evidence_fidelity"
+    )
+    return CheckPassOutput(findings=findings).model_dump_json()
 
 
 def test_fake_runner_uses_a_distinct_deterministic_source_grant_golden(tmp_path):
@@ -314,6 +353,113 @@ class _HTTPResponse:
 
     def read(self):
         return json.dumps(self.value).encode()
+
+
+@pytest.mark.parametrize("provider", ["codex", "openrouter", "claude-code"])
+def test_live_runners_retry_payload_grounding_errors_and_journal_exact_traces(
+    tmp_path, monkeypatch, provider,
+):
+    bad_quote = "This synthesized passage is absent from the cited source."
+    good_quote = "This exact byte-grounded passage supports the finding."
+    replies = iter([_check_reply(bad_quote), _check_reply(good_quote)])
+    prompts = []
+    journal = tmp_path / "model-attempts.jsonl"
+    monkeypatch.setenv("EPR_LIVE_ATTEMPT_DIR", str(tmp_path))
+    monkeypatch.setenv("EPR_RUN_JOURNAL", str(journal))
+
+    if provider == "codex":
+        def fake_run(cmd, **kwargs):
+            prompts.append(kwargs["input"])
+            output_path = Path(cmd[cmd.index("--output-last-message") + 1])
+            output_path.write_text(next(replies))
+            return subprocess.CompletedProcess(
+                cmd, 0, stdout="progress", stderr=""
+            )
+
+        monkeypatch.setattr(runner_mod.subprocess, "run", fake_run)
+        runner = runner_mod.CodexRunner(model="gpt-test")
+    elif provider == "openrouter":
+        monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+
+        def fake_urlopen(request, timeout):
+            body = json.loads(request.data)
+            prompts.append(body["messages"][0]["content"])
+            return _HTTPResponse({
+                "choices": [{"message": {"content": next(replies)}}],
+                "usage": {},
+            })
+
+        monkeypatch.setattr(
+            runner_mod.urllib.request, "urlopen", fake_urlopen
+        )
+        runner = runner_mod.OpenRouterRunner(model="provider/model")
+    else:
+        def fake_run(cmd, **kwargs):
+            prompts.append(kwargs["input"])
+            response = {
+                "result": next(replies),
+                "is_error": False,
+                "modelUsage": {"claude-test": {}},
+            }
+            return subprocess.CompletedProcess(
+                cmd, 0, stdout=json.dumps(response), stderr=""
+            )
+
+        monkeypatch.setattr(runner_mod.subprocess, "run", fake_run)
+        runner = runner_mod.ClaudeCodeRunner(model="claude-test")
+
+    payload = _grounded_check_payload()
+    result = runner.run(
+        "check", "general-reviewer", "STAGE CONTRACT",
+        payload, CheckPassOutput,
+    )
+
+    error = "finding evidence_quote is not byte-grounded in its basis refs"
+    correction = (
+        f"Your previous output did not validate ({error}). "
+        "Return ONLY the corrected JSON object."
+    )
+    assert result.attempts == 2
+    assert len(result.attempt_traces) == 2
+    first, second = result.attempt_traces
+    assert first.validation_error == error
+    assert first.normalized_output_sha256 is None
+    assert second.validation_error is None
+    assert second.normalized_output_sha256 is not None
+    assert second.assembled_input == f"{first.assembled_input}\n\n{correction}"
+    assert prompts == [first.assembled_input, second.assembled_input]
+    assert result.output["findings"][0]["evidence_quote"] == good_quote
+
+    rows = [json.loads(line) for line in journal.read_text().splitlines()]
+    assert [row["raw_output"] for row in rows] == [
+        _check_reply(bad_quote), _check_reply(good_quote),
+    ]
+    assert [row["validation_error"] for row in rows] == [error, None]
+    assert [row["normalized_output_sha256"] for row in rows] == [
+        None, second.normalized_output_sha256,
+    ]
+
+    def digest(value):
+        return hashlib.sha256(json.dumps(
+            value, ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"),
+        ).encode()).hexdigest()
+
+    record = RunRecord(
+        stage="check",
+        role="general-reviewer",
+        runner=provider,
+        model=result.model,
+        prompt_version="deadbeef",
+        payload=payload,
+        payload_sha256=digest(payload),
+        attempts=2,
+        output_sha256=digest(result.output),
+        normalized_output=result.output,
+        attempt_trace_status="complete",
+        attempt_traces=list(result.attempt_traces),
+    )
+    assert record.attempt_traces == list(result.attempt_traces)
 
 
 @pytest.mark.parametrize("pass_index", [0, 4])

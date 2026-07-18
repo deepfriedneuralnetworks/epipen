@@ -24,7 +24,7 @@ from typing import Optional, Protocol
 
 from pydantic import BaseModel, ValidationError
 
-from .model import RunAttempt, Usage
+from .model import RunAttempt, Usage, _validate_output_basis
 
 TIMEOUT_S = int(os.environ.get("EPR_TIMEOUT", "600"))
 CODEX_DISABLED_FEATURES = (
@@ -125,9 +125,9 @@ def _journal_attempt(trace: RunAttempt) -> None:
 
 
 def _validate_with_retry(
-        schema: type[BaseModel], attempt_fn,
+        schema: type[BaseModel], attempt_fn, *, payload: dict[str, object],
 ) -> tuple[dict, int, tuple[RunAttempt, ...]]:
-    """Run and preserve each exact assembled input/raw output; retry once."""
+    """Run and preserve each exact attempt; retry schema/grounding errors once."""
     correction = None
     traces: list[RunAttempt] = []
     for attempt in (1, 2):
@@ -135,6 +135,7 @@ def _validate_with_retry(
         try:
             obj = extract_json(raw)
             output = schema.model_validate(obj).model_dump(mode="json")
+            _validate_output_basis(output, payload)
             trace = _run_attempt(assembled, raw, None, output)
             traces.append(trace)
             _journal_attempt(trace)
@@ -319,7 +320,9 @@ class ClaudeCodeRunner:
             responses.append(resp)
             return assembled, str(resp.get("result", ""))
 
-        output, attempts, traces = _validate_with_retry(schema, attempt)
+        output, attempts, traces = _validate_with_retry(
+            schema, attempt, payload=payload,
+        )
         usage = _claude_usage(responses)
         model_usage = responses[-1].get("modelUsage")
         model = next(iter(model_usage), None) if isinstance(model_usage, dict) else None
@@ -371,7 +374,9 @@ class OpenRouterRunner:
             usages.append(data.get("usage") or {})
             return assembled, data["choices"][0]["message"]["content"]
 
-        output, attempts, traces = _validate_with_retry(schema, attempt)
+        output, attempts, traces = _validate_with_retry(
+            schema, attempt, payload=payload,
+        )
         def total(key):
             vals = [u.get(key) for u in usages]
             return sum(vals) if vals and all(v is not None for v in vals) else None
@@ -460,7 +465,9 @@ class CodexRunner:
                     raise RuntimeError("codex CLI completed without writing its final response")
                 return assembled, output_path.read_text()
 
-        output, attempts, traces = _validate_with_retry(schema, attempt)
+        output, attempts, traces = _validate_with_retry(
+            schema, attempt, payload=payload,
+        )
         return RunnerResult(
             output=output, model=self.model, usage=None, attempts=attempts,
             attempt_traces=traces)
