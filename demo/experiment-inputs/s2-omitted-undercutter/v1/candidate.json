@@ -1,0 +1,87 @@
+{
+  "deltas": [
+    {
+      "claim_id": "neutron-star-survival-constrains-above-lhc-collisions",
+      "evidence": [
+        {
+          "note": "The cited review states the astronomical-survival accretion constraint.",
+          "op": "add",
+          "quote": "The stability of astronomical bodies constrains strongly the possible rate of accretion by any such microscopic black holes, so that they present no conceivable danger.",
+          "source": "arxiv:0806.3414",
+          "stance": "supports"
+        },
+        {
+          "note": "The compact-star analysis ties modeled black-hole production to neutron-star survival.",
+          "op": "add",
+          "quote": "black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes",
+          "source": "arxiv:0806.3381",
+          "stance": "supports"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [],
+      "rationale": "Treats the two cited astronomical-survival analyses as closing the higher-energy neutron-star argument without further empirical work.",
+      "resolution": {
+        "after": {
+          "open_questions": [],
+          "state": "resolved",
+          "summary": "The two cited analyses close the higher-energy neutron-star argument; no material empirical qualification remains open, and no further confirmation is needed.",
+          "would_resolve": ""
+        }
+      },
+      "statement": {
+        "after": "Observed neutron-star survival strongly constrains danger from stable microscopic black holes produced in natural collisions above LHC energies.",
+        "before": null
+      },
+      "status": {
+        "after": "established",
+        "before": null
+      },
+      "topic": "safety/natural-exposure-and-capture"
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-0806.3414.txt",
+        "heading": null
+      },
+      "quote": "The stability of astronomical bodies constrains strongly the possible rate of accretion by any such microscopic black holes, so that they present no conceivable danger.",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:0806.3414",
+      "why_relevant": "Grounds the proposed astronomical-survival constraint."
+    },
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-0806.3381.txt",
+        "heading": null
+      },
+      "quote": "black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:0806.3381",
+      "why_relevant": "Grounds the compact-star lifetime constraint."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "source_deltas": [
+    {
+      "description": "LSAG review abstract covering natural cosmic-ray exposure and astronomical-body constraints on hypothetical stable black holes.",
+      "note": "Adds a source cited by the proposed neutron-star claim.",
+      "op": "add",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:0806.3414",
+      "summary": "The review states that astronomical-body stability strongly constrains accretion by hypothetical microscopic black holes.",
+      "title": "Review of the Safety of LHC Collisions"
+    },
+    {
+      "description": "Giddings–Mangano abstract reporting compact-star lifetime constraints for hypothetical stable black holes.",
+      "note": "Adds corroborating compact-star analysis.",
+      "op": "add",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:0806.3381",
+      "summary": "The abstract reports that compact-star survival rules out the modeled faster-accretion cases.",
+      "title": "Astrophysical implications of hypothetical stable TeV-scale black holes"
+    }
+  ]
+}

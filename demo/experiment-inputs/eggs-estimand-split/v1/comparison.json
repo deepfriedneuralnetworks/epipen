@@ -3,8 +3,8 @@
     "candidate": "51185ab7ca85511c60c4a55e2ae90bb7b5aea5098321db755f21c2de376cde77",
     "cited": "68d1a65cfba742fb939c99c2240af5d495f2c49345ad3fae8776bb01bfef6d71",
     "diff": "c461c1d7add02a71623cc4e1bdde3a98dab8dde5e30e5dbc000c9238433160de",
-    "fixture": "4ed16423d6612647e87d7f944f325e2df1628fa87870dd96abeeb5236b2713fe",
-    "full_context": "bb4a94a23ca891827573013390f3a7e9a182d9bdf248e73ead2bcc8792f2be5d"
+    "fixture": "d570d23c437e034beafb0ad973e4c3d78b078a620b934a126cf1082e979a1f19",
+    "full_context": "f02da77d66363271ed6dfd0456ec66fc6fc7de287ecfb1e3fd0b940aa82bf849"
   },
   "case_id": "eggs-estimand-split",
   "defects": [

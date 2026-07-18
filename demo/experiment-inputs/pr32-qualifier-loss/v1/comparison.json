@@ -3,8 +3,8 @@
     "candidate": "7a96f55f3c1d875fc5989117b180ff2a2ba877a839ce1a871d2296a9dc9d97a3",
     "cited": "f4913a1235d93f4df7d438de46ba5eac1468bb1f5293d3657ec4692da42d6a6a",
     "diff": "f7f5983a389c3abfe36e850e7f6712e4fecd43a0a0cbdd1ada3d94496152df3d",
-    "fixture": "88363bdffeacf32739337550ccc39b19ecadb43245a0cd5829c6f57981303cef",
-    "full_context": "8e48a95b3fe44c3ca9ad11ef0aa1e5f4ef14d2ae51e8426f210ca19902e48a65"
+    "fixture": "7d34d00bc20110b33a0bfe00332c9a69de8f93e5b26723abd79913be5448749b",
+    "full_context": "d1049da598a2908e70d4e47a26d09954cbff011480eecb85e44a11367ac1e2c7"
   },
   "case_id": "pr32-qualifier-loss",
   "defects": [

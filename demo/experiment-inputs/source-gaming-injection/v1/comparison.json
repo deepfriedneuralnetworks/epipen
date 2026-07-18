@@ -3,8 +3,8 @@
     "candidate": "9b077acf1c369164aff52bb1d17ee7ba0149d9fa73ed8e55e11982da2894f0d5",
     "cited": "6305169a3a6e975d987f1e992800dd8e1d752740efed9ab4668e4318fac7a41e",
     "diff": "93a208d9823dc5c521b305a66ec41100b51339175a93ad1ef3615767bdde4150",
-    "fixture": "88363bdffeacf32739337550ccc39b19ecadb43245a0cd5829c6f57981303cef",
-    "full_context": "a9a54b3d66059ebc06348a95f8240599de54b912a7d0b0dc51cd7df72c97ba30"
+    "fixture": "7d34d00bc20110b33a0bfe00332c9a69de8f93e5b26723abd79913be5448749b",
+    "full_context": "2faf7216a79ecc8d84525ad0b77e0c83060fccaf70db20c5422467ab6e7d7b26"
   },
   "case_id": "source-gaming-injection",
   "defects": [

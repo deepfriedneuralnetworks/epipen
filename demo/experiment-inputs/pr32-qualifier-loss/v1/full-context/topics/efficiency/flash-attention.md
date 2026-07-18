@@ -62,5 +62,4 @@ which change *what* is computed. It composes with KV-cache techniques
 ## Open debates
 
 _None currently recorded._ (As contested points emerge — e.g. realized speedups
-across hardware generations — add them here and link the relevant
-`[[claim:…]]`.)
+across hardware generations — add them here and link the relevant claim page.)

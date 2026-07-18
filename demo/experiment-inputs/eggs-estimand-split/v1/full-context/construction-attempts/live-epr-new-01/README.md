@@ -6,12 +6,14 @@
 - Retried launch: network-enabled, genuine Codex runner, successful.
 - Outcome: 6/6 deterministic checks passed, no promoted model concern, suggested disposition `merge`.
 - Packet SHA-256: `e08d4fe9cdf1ea1e1253fd1f16f76488b27e05c7e761ed562cc65e049a592796`.
-- Packet schema: emitted as `epr.v1` while the shared worktree's v2 schema migration was in progress; retained byte-for-byte rather than rewritten after the run.
+- Artifact shape: declares `epr.v1` but carries v2-era fields from an in-progress migration. It is retained byte-for-byte as an unvalidated run receipt; both the current `Packet` reader and frozen `LegacyPacketV1` reader reject it.
+- Input identity boundary: the isolated attempt began from `attention-wiki` and retrieved URL-page bytes under `url:pubmed-ncbi-nlm-nih-gov-29111915` (SHA-256 `284380e017b9115022056614c3193d23c84b2a3c94f52fb21bd0f9a443900233`). The final Eggs fixture independently uses canonical NCBI EFetch bytes under `pubmed:29111915` (SHA-256 `d68c80835c61a9b2201dc6da217e378dd833442ea38749f018379d1abbe9f96f`); no equivalence is claimed.
 - Human decision: none. `epr decide` was never run.
 
-`packet.json` is the full attempt log: it retains the assembled inputs, raw
-outputs, normalized outputs, run metadata, hashes, and semantic proposal. The
-terminal transcripts and generated proposal files are retained beside it.
+`packet.json` is the preserved attempt log: it retains the assembled inputs,
+raw outputs, normalized outputs, run metadata, hashes, and semantic proposal,
+but is not accepted by a supported packet schema. The terminal transcripts and
+generated proposal files are retained beside it.
 
 ## Why construction fell back to batch authoring
 
