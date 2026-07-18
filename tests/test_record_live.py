@@ -906,6 +906,77 @@ def test_failed_command_preserves_outputs_journal_and_refuses_overwrite(tmp_path
         )
 
 
+def test_failed_receipts_bind_configured_worker_plan_and_attempt_calls(
+    tmp_path, monkeypatch,
+):
+    monkeypatch.setenv("EPR_CODEX_MODEL", "gpt-test")
+    paths = basic_inputs(tmp_path)
+    missing_result = tmp_path / "metadata-failed-result.json"
+    journal_row = {
+        "schema_version": "epr.model-attempt.v2",
+        "runner": "codex",
+        "model": "gpt-test",
+        "stage": "baseline",
+        "role": "ordinary-reviewer",
+        "sample_index": 0,
+        "phase": "initial",
+        "attempt_index": 1,
+        "assembled_input": "prompt",
+        "assembled_input_sha256": "unused-in-recorder-test",
+        "raw_output": "{}",
+        "raw_output_sha256": "unused-in-recorder-test",
+        "validation_error": "invalid output",
+        "normalized_output_sha256": None,
+    }
+    journal_text = json.dumps(journal_row, sort_keys=True) + "\n"
+    script = (
+        "import os, sys\n"
+        "from pathlib import Path\n"
+        "attempt = Path(os.environ['EPR_LIVE_ATTEMPT_DIR'])\n"
+        f"(attempt / 'model-attempts.jsonl').write_text({journal_text!r})\n"
+        "sys.exit(7)\n"
+    )
+
+    attempt, final = record_live.record_attempt(
+        case_id=CASE_ID,
+        run_id="metadata-failed-01",
+        method="ordinary-live",
+        fixture=paths["fixture"],
+        candidate=paths["candidate"],
+        diff=paths["diff"],
+        cited=paths["cited"],
+        full_context=paths["full_context"],
+        comparison=paths["comparison"],
+        result=missing_result,
+        command=(sys.executable, "-c", script),
+        output_root=tmp_path / "live" / "v2",
+        cwd=tmp_path,
+    )
+
+    expected_execution = {
+        "runner": "codex",
+        "model": "gpt-test",
+        "run_plan": [{
+            "stage": "baseline",
+            "role": "ordinary-reviewer",
+            "sample_index": 0,
+            "phase": "initial",
+        }],
+    }
+    expected_call = {
+        key: journal_row[key]
+        for key in (
+            "runner", "model", "stage", "role", "sample_index", "phase",
+            "attempt_index",
+        )
+    }
+    started = json.loads((attempt / "started.json").read_text())
+    assert started["configured_execution"] == expected_execution
+    assert final["configured_execution"] == expected_execution
+    assert final["attempted_model_calls"] == [expected_call]
+    assert (attempt / "model-attempts.jsonl").read_text() == journal_text
+
+
 def test_comparison_hash_mismatch_refuses_to_start_an_attempt(tmp_path):
     paths = basic_inputs(tmp_path)
     comparison = json.loads(paths["comparison"].read_text())

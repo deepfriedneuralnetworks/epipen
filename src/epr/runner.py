@@ -24,7 +24,7 @@ from typing import Optional, Protocol
 
 from pydantic import BaseModel, ValidationError
 
-from .model import RunAttempt, Usage, _validate_output_basis
+from .model import OutputBasisError, RunAttempt, Usage, _validate_output_basis
 
 TIMEOUT_S = int(os.environ.get("EPR_TIMEOUT", "600"))
 CODEX_DISABLED_FEATURES = (
@@ -102,7 +102,24 @@ def _run_attempt(assembled_input: str, raw_output: str,
     )
 
 
-def _journal_attempt(trace: RunAttempt) -> None:
+def _journal_context(
+    *, runner: str, model: str | None, stage: str, role: str,
+    sample_index: int, payload: dict[str, object],
+) -> dict[str, object]:
+    return {
+        "schema_version": "epr.model-attempt.v2",
+        "runner": runner,
+        "model": model,
+        "stage": stage,
+        "role": role,
+        "sample_index": sample_index,
+        "phase": "source-grant" if payload.get("source_grant") else "initial",
+    }
+
+
+def _journal_attempt(
+    trace: RunAttempt, *, context: dict[str, object], attempt_index: int,
+) -> None:
     """Append a live attempt immediately, including ultimately failed retries."""
     raw_path = os.environ.get("EPR_RUN_JOURNAL")
     attempt_root = os.environ.get("EPR_LIVE_ATTEMPT_DIR")
@@ -117,15 +134,19 @@ def _journal_attempt(trace: RunAttempt) -> None:
     except ValueError as exc:
         raise RuntimeError("EPR_RUN_JOURNAL must stay inside the live attempt") from exc
     path.parent.mkdir(parents=True, exist_ok=True)
+    row = {
+        **trace.model_dump(mode="json"),
+        **context,
+        "attempt_index": attempt_index,
+    }
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(
-            trace.model_dump(mode="json"), ensure_ascii=False, sort_keys=True
-        ))
+        handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True))
         handle.write("\n")
 
 
 def _validate_with_retry(
         schema: type[BaseModel], attempt_fn, *, payload: dict[str, object],
+        journal_context: dict[str, object],
 ) -> tuple[dict, int, tuple[RunAttempt, ...]]:
     """Run and preserve each exact attempt; retry schema/grounding errors once."""
     correction = None
@@ -138,13 +159,17 @@ def _validate_with_retry(
             _validate_output_basis(output, payload)
             trace = _run_attempt(assembled, raw, None, output)
             traces.append(trace)
-            _journal_attempt(trace)
+            _journal_attempt(
+                trace, context=journal_context, attempt_index=attempt,
+            )
             return output, attempt, tuple(traces)
         except (ValueError, ValidationError) as e:
-            correction = str(e)[:500]
+            correction = str(e) if isinstance(e, OutputBasisError) else str(e)[:500]
             trace = _run_attempt(assembled, raw, correction)
             traces.append(trace)
-            _journal_attempt(trace)
+            _journal_attempt(
+                trace, context=journal_context, attempt_index=attempt,
+            )
     raise RuntimeError(f"output failed validation after retry: {correction}")
 
 
@@ -321,7 +346,10 @@ class ClaudeCodeRunner:
             return assembled, str(resp.get("result", ""))
 
         output, attempts, traces = _validate_with_retry(
-            schema, attempt, payload=payload,
+            schema, attempt, payload=payload, journal_context=_journal_context(
+                runner=self.kind, model=self.model, stage=stage, role=role,
+                sample_index=pass_index, payload=payload,
+            ),
         )
         usage = _claude_usage(responses)
         model_usage = responses[-1].get("modelUsage")
@@ -375,7 +403,10 @@ class OpenRouterRunner:
             return assembled, data["choices"][0]["message"]["content"]
 
         output, attempts, traces = _validate_with_retry(
-            schema, attempt, payload=payload,
+            schema, attempt, payload=payload, journal_context=_journal_context(
+                runner=self.kind, model=self.model, stage=stage, role=role,
+                sample_index=pass_index, payload=payload,
+            ),
         )
         def total(key):
             vals = [u.get(key) for u in usages]
@@ -466,7 +497,10 @@ class CodexRunner:
                 return assembled, output_path.read_text()
 
         output, attempts, traces = _validate_with_retry(
-            schema, attempt, payload=payload,
+            schema, attempt, payload=payload, journal_context=_journal_context(
+                runner=self.kind, model=self.model, stage=stage, role=role,
+                sample_index=pass_index, payload=payload,
+            ),
         )
         return RunnerResult(
             output=output, model=self.model, usage=None, attempts=attempts,

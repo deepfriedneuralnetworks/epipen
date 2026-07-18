@@ -1102,6 +1102,69 @@ def _context_contract(method: str) -> dict[str, Any]:
     }
 
 
+def _configured_worker() -> dict[str, str | None]:
+    for runner, variable in (
+        ("codex", "EPR_CODEX_MODEL"),
+        ("openrouter", "EPR_OPENROUTER_MODEL"),
+        ("claude-code", "EPR_CLAUDE_MODEL"),
+    ):
+        if variable in os.environ:
+            return {"runner": runner, "model": os.environ[variable]}
+    return {"runner": None, "model": None}
+
+
+def _configured_execution(method: str, effort_tier: str) -> dict[str, Any]:
+    worker = _configured_worker()
+    if method == "ordinary-live":
+        plan = [{
+            "stage": "baseline", "role": "ordinary-reviewer",
+            "sample_index": 0, "phase": "initial",
+        }]
+    else:
+        effort = EFFORT[effort_tier]
+        plan = [
+            {"stage": "propose", "role": "proposer", "sample_index": 0,
+             "phase": "initial"},
+            {"stage": "impact", "role": "impact", "sample_index": 0,
+             "phase": "initial"},
+        ]
+        plan.extend(
+            {"stage": "check", "role": role, "sample_index": sample_index,
+             "phase": "initial"}
+            for role in stages.CHECK_ROLES[:max(1, effort.check_passes)]
+            for sample_index in range(effort.check_samples)
+        )
+        plan.extend(
+            {"stage": "adversary", "role": f"adversary-{index + 1}",
+             "sample_index": index, "phase": "initial"}
+            for index in range(effort.adversary_passes)
+        )
+    return {**worker, "run_plan": plan}
+
+
+def _journal_call_metadata(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
+    fields = (
+        "runner", "model", "stage", "role", "sample_index", "phase",
+        "attempt_index",
+    )
+    rows: list[dict[str, Any]] = []
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            value = json.loads(raw_line)
+        except json.JSONDecodeError:
+            continue
+        if (
+            not isinstance(value, dict)
+            or value.get("schema_version") != "epr.model-attempt.v2"
+            or not all(field in value for field in fields)
+        ):
+            continue
+        rows.append({field: value[field] for field in fields})
+    return rows
+
+
 def _command_environment(
     attempt_dir: Path,
     bindings: Mapping[str, Mapping[str, Any]],
@@ -1237,6 +1300,7 @@ def record_attempt(
         raise RecorderError(f"attempt already exists; refusing overwrite: {attempt_dir}") from exc
 
     context_contract = _context_contract(method)
+    configured_execution = _configured_execution(method, effort_tier)
     started = {
         "schema_version": "epr.live-attempt-start.v2",
         "case_id": case_id,
@@ -1248,6 +1312,7 @@ def record_attempt(
         "cwd": _display_path(Path(cwd)),
         "inputs": bindings,
         "context_contract": context_contract,
+        "configured_execution": configured_execution,
     }
     _write_json_new(attempt_dir / "started.json", started)
 
@@ -1269,6 +1334,8 @@ def record_attempt(
             "phase": "snapshot",
             "error": f"{type(exc).__name__}: {exc}",
             "finished_at": _utc_now(),
+            "configured_execution": configured_execution,
+            "attempted_model_calls": [],
         }
         _write_json_new(attempt_dir / "final.json", failed)
         raise
@@ -1316,6 +1383,10 @@ def record_attempt(
             "error": f"{type(exc).__name__}: {exc}",
             "finished_at": _utc_now(),
             "exit_code": exit_code,
+            "configured_execution": configured_execution,
+            "attempted_model_calls": _journal_call_metadata(
+                attempt_dir / "model-attempts.jsonl"
+            ),
         }
         _write_json_new(attempt_dir / "final.json", failed)
         raise
@@ -1479,6 +1550,8 @@ def record_attempt(
         "catches": analysis["catches"],
         "comparisons": observations,
         "compute_ledger": _compute_ledger(result_value),
+        "configured_execution": configured_execution,
+        "attempted_model_calls": _journal_call_metadata(journal_path),
     }
     _write_json_new(attempt_dir / "final.json", final)
     return attempt_dir, final

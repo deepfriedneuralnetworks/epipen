@@ -18,7 +18,7 @@ from typing import Annotated, Literal, Optional
 
 from pydantic import (
     BaseModel, ConfigDict, JsonValue, StringConstraints, model_serializer,
-    model_validator,
+    model_validator, ValidationError,
 )
 
 SCHEMA_VERSION = "epr.v1"  # DecisionRecord and other frozen v1 records
@@ -161,6 +161,10 @@ def candidate_list_refs(payload: dict[str, object]) -> set[str]:
     return refs
 
 
+class OutputBasisError(ValueError):
+    """Compact, complete receipt/quote failures suitable for one correction."""
+
+
 def _validate_output_basis(output: dict[str, object], payload: dict[str, object]) -> None:
     cited = payload.get("cited_source_texts", {})
     manifest = payload.get("corpus_manifest", [])
@@ -221,22 +225,43 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
             return values
         return []
 
+    def accepted_refs(channel: str, rejected: str) -> str:
+        refs = sorted(allowed[channel])
+        likely = [ref for ref in refs if ref.endswith(f":{rejected}")]
+        choices = likely or refs
+        visible = choices[:4]
+        suffix = f",...(+{len(choices) - len(visible)})" if len(choices) > 4 else ""
+        return ",".join(visible) + suffix if visible else "<none>"
+
+    errors: list[str] = []
     for lane in ("findings", "attacks"):
         items = output.get(lane, [])
         if not isinstance(items, list):
             continue
-        for item in items:
+        for item_index, item in enumerate(items, start=1):
             if not isinstance(item, dict):
                 continue
             raw_bases = item.get("basis", [])
             if not isinstance(raw_bases, list):
-                raise ValueError("finding basis must be a list")
+                errors.append(f"{lane}[{item_index}].basis: must be a list")
+                continue
             validated: list[FindingBasis] = []
-            for raw_basis in raw_bases:
-                basis = FindingBasis.model_validate(raw_basis)
+            for basis_index, raw_basis in enumerate(raw_bases, start=1):
+                try:
+                    basis = FindingBasis.model_validate(raw_basis)
+                except ValidationError as exc:
+                    errors.append(
+                        f"{lane}[{item_index}].basis[{basis_index}]: invalid receipt "
+                        f"({exc.errors()[0]['msg']})"
+                    )
+                    continue
                 if basis.ref not in allowed[basis.channel]:
-                    raise ValueError(
-                        f"unseen {basis.channel} basis ref {basis.ref!r}")
+                    errors.append(
+                        f"{lane}[{item_index}].basis[{basis_index}]: unseen "
+                        f"{basis.channel} basis ref {basis.ref!r}; accepted canonical "
+                        f"refs={accepted_refs(basis.channel, basis.ref)}"
+                    )
+                    continue
                 validated.append(basis)
             quote = item.get("evidence_quote")
             if validated and isinstance(quote, str) and quote.strip() and not any(
@@ -244,8 +269,12 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
                     for basis in validated
                     for value in values_for(basis)
                     for text in strings(value)):
-                raise ValueError(
-                    "finding evidence_quote is not byte-grounded in its basis refs")
+                errors.append(
+                    f"{lane}[{item_index}].evidence_quote: finding evidence_quote "
+                    "is not byte-grounded in its basis refs"
+                )
+    if errors:
+        raise OutputBasisError(" | ".join(errors))
 
 
 # --- trigger / provenance ---------------------------------------------------
