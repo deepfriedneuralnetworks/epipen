@@ -110,7 +110,7 @@ claimed by this receipt.
 ## Current implementation verification
 
 The complete target was run on the exact tree committed as
-`53f0dab3d69a26e9a1fe3ce099680e54fa6b9aed` after strict recorder replay,
+`eeadb94d7fc25ac6222356c0d8275bfbf868913a` after strict recorder replay,
 complete-matrix publication, viewer receipt reachability, metadata mutation,
 all-denied request auditing, and the matched Thorough source-gaming lane were
 integrated:
@@ -118,20 +118,19 @@ integrated:
 ```text
 $ make verify
 built 12 packets across 9 worked examples
-266 passed in 23.07s
+266 passed in 23.83s
 /Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/dist/index.html
 ```
 
 The command exited 0. It regenerated the committed packets, ran the full test
-suite, and rebaked the viewer. The first restricted invocation could not read
-the external `uv` cache; the identical approved rerun above completed. This was
-an environment-permission failure before regeneration, not a test failure.
+suite, and rebaked the viewer. It used approved access to the external `uv`
+cache; no test or regeneration failure occurred in this final run.
 
 ## Current implementation fresh-checkout proof
 
 A local no-hardlink clone of commit
-`53f0dab3d69a26e9a1fe3ce099680e54fa6b9aed` was created at
-`/tmp/epr-final-clone.SxBrV3/repo`; no uncommitted workspace file was copied
+`eeadb94d7fc25ac6222356c0d8275bfbf868913a` was created at
+`/tmp/epr-final-docs-clone.G5vsLi/repo`; no uncommitted workspace file was copied
 into it. The requested sequence completed:
 
 ```text
@@ -141,16 +140,16 @@ Installed 7 packages
 
 $ make demo
 built 12 packets across 9 worked examples
-/private/tmp/epr-final-clone.SxBrV3/repo/dist/index.html
+/private/tmp/epr-final-docs-clone.G5vsLi/repo/dist/index.html
 
 $ git status --short
 <no output>
 
 $ git rev-parse HEAD
-53f0dab3d69a26e9a1fe3ce099680e54fa6b9aed
+eeadb94d7fc25ac6222356c0d8275bfbf868913a
 ```
 
 Both commands exited 0, and the regenerated packet/viewer tree left the clone
-clean. Their initial restricted invocations were blocked from reading the
-external `uv` cache; the approved invocations shown above used the same
-commands and succeeded.
+clean. The final receipt commit changes only this receipt and its append-only
+check; executable code, generated demo artifacts, and `demo/live/` remain
+identical to the proved commit above.
