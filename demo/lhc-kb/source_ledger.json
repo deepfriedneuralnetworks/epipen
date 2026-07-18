@@ -1,16 +1,28 @@
 {
   "created_on": "2026-07-17",
   "crux": "Cosmic rays establish exposure, but the safety conclusion also requires the transport → capture → accretion bridge.",
-  "ingestion_policy": "Authoritative arXiv abstract or CERN record-page text only; no PDF claims.",
+  "ingestion_policy": "Canonical arXiv records use authoritative title-and-abstract payloads by default; an explicit pinned /pdf/ ref preserves the canonical arXiv identity for verified full text. A verified non-arXiv PDF remains a separately identified file: artifact until the ingest layer can bind that archive to its canonical source identity.",
   "raw_root": "fixtures/lhc-wiki/sources/raw",
-  "provenance": "Each ingested row has a sanitized <id>.txt payload and adjacent <id>.provenance.json produced by epr.ingest; skipped rows give a reason.",
+  "provenance": "Each ingested canonical row has a sanitized <id>.txt payload and adjacent <id>.provenance.json produced by epr.ingest. Canonical PDF provenance records both extracted-text and retrieved-binary SHA-256 values. Separate file: artifacts retain their official download refs, PDF hashes, and extraction method. Skipped rows retain every material failure note.",
+  "full_text_artifacts": [
+    {
+      "source_id": "file:epr-w6-cern-spc-fulltext",
+      "canonical_source": "cern:spc-lsag-2008",
+      "download_ref": "https://indico.cern.ch/event/35065/contributions/1757729/attachments/693082/951703/SPC_on_LSAG_report.pdf",
+      "download_sha256": "2b1c01842b07cbe50f60930350db0217987ce7f36891d31120bffb4c8c1a919e",
+      "raw_path": "fixtures/lhc-wiki/sources/raw/file-epr-w6-cern-spc-fulltext.txt",
+      "raw_sha256": "93c512e0a4c4d31995be5a1dd22b6b517f424f7b02e54b2635f9025250453b05",
+      "ingest_scope": "full_text",
+      "extraction": "epr.ingest PDF extraction (pypdf)",
+      "identity_status": "pending canonical-ID full-text ingestion support"
+    }
+  ],
   "sources": [
     {
       "id": "arxiv:0806.3414",
       "title": "Review of the Safety of LHC Collisions",
       "url": "https://arxiv.org/abs/0806.3414v2",
       "pinned_version": "v2",
-      "doi": "10.1088/0954-3899/35/11/115004",
       "status": "ingested",
       "ingest_scope": "abstract",
       "reliability": "peer-reviewed",
@@ -21,10 +33,11 @@
       "id": "arxiv:0806.3381",
       "title": "Astrophysical implications of hypothetical stable TeV-scale black holes",
       "url": "https://arxiv.org/abs/0806.3381v2",
+      "ingest_ref": "https://arxiv.org/pdf/0806.3381v2",
+      "retrieval_sha256": "939f8daa4ce9a6e93712ddb4f21a3118fdc618dc4c7fd5eaea0171a74429e365",
       "pinned_version": "v2",
-      "doi": "10.1103/PhysRevD.78.035009",
       "status": "ingested",
-      "ingest_scope": "abstract",
+      "ingest_scope": "full_text",
       "reliability": "peer-reviewed",
       "role": "Technical production, capture, and accretion backbone",
       "source_path": "fixtures/lhc-wiki/sources/arxiv-0806.3381.md"
@@ -33,12 +46,25 @@
       "id": "arxiv:0808.1415",
       "title": "On the potential catastrophic risk from metastable quantum-black holes produced at particle colliders",
       "url": "https://arxiv.org/abs/0808.1415v3",
+      "ingest_ref": "https://arxiv.org/pdf/0808.1415v3",
+      "retrieval_sha256": "0f41a2c1385df8e03d9d05bc23f011aeb03a888836cb02638875db5dfa88260a",
       "pinned_version": "v3",
       "status": "ingested",
-      "ingest_scope": "abstract",
+      "ingest_scope": "full_text",
       "reliability": "preprint",
       "role": "Direct dissent and metastable scenario",
       "source_path": "fixtures/lhc-wiki/sources/arxiv-0808.1415.md"
+    },
+    {
+      "id": "arxiv:hep-th/0110255",
+      "title": "Can black holes and naked singularities be detected in accelerators?",
+      "url": "https://arxiv.org/abs/hep-th/0110255",
+      "ingest_ref": "arxiv:hep-th/0110255",
+      "status": "ingested",
+      "ingest_scope": "abstract",
+      "reliability": "peer-reviewed",
+      "role": "Casadio-Harms model premise referenced by Plaga",
+      "source_path": "fixtures/lhc-wiki/sources/arxiv-hep-th-0110255.md"
     },
     {
       "id": "arxiv:0808.4087",
@@ -56,7 +82,6 @@
       "title": "Exclusion of black hole disaster scenarios at the LHC",
       "url": "https://arxiv.org/abs/0807.3349v2",
       "pinned_version": "v2",
-      "doi": "10.1016/j.physletb.2009.01.003",
       "status": "ingested",
       "ingest_scope": "abstract",
       "reliability": "peer-reviewed",
@@ -67,19 +92,36 @@
       "id": "cern:2003-001",
       "title": "Study of potentially dangerous events during heavy-ion collisions at the LHC",
       "url": "https://cds.cern.ch/record/613175",
-      "doi": "10.5170/CERN-2003-001",
       "status": "skipped",
       "ingest_scope": "none",
       "reliability": "institutional",
       "role": "Official predecessor study",
-      "reason": "The authoritative CERN record page returned an anti-bot challenge; no record text was available to commit and no third-party substitute was used."
+      "reason": "The authoritative CERN record and direct PDF returned an anti-bot challenge to the CLI. The INSPIRE-listed KEK scan host no longer resolved, so no bytes were ingested and no third-party substitute was used.",
+      "attempts": [
+        {
+          "retrieved_at": "2026-07-17",
+          "ref": "https://cds.cern.ch/record/613175/files/CERN-2003-001.pdf?version=1",
+          "result": "received 4436-byte HTML Anubis anti-bot challenge, not PDF",
+          "payload_sha256": "7357b06f76d89e3533c6da634bdb7a1e59c53b23fb9832e1b11b3a0b69e32e15"
+        },
+        {
+          "retrieved_at": "2026-07-17",
+          "ref": "http://cdsweb.cern.ch/record/613175/files/CERN-2003-001.pdf",
+          "result": "legacy host redirected to a 4436-byte HTML Anubis anti-bot challenge, not PDF",
+          "payload_sha256": "b4969e9c863777c8ee0238c8456e1a0d95be3fed30ae2497943654b89c3877e4"
+        },
+        {
+          "retrieved_at": "2026-07-17",
+          "ref": "http://ccdb5fs.kek.jp/cgi-bin/img/allpdf?200308010",
+          "result": "INSPIRE-listed KEK scan archive host did not resolve; no payload"
+        }
+      ]
     },
     {
       "id": "arxiv:0810.5515",
       "title": "Probing the Improbable: Methodological Challenges for Risks with Low Probabilities and High Stakes",
       "url": "https://arxiv.org/abs/0810.5515v1",
       "pinned_version": "v1",
-      "doi": "10.1080/13669870903126267",
       "status": "ingested",
       "ingest_scope": "abstract",
       "reliability": "peer-reviewed",
@@ -91,7 +133,6 @@
       "title": "Review of Speculative \"Disaster Scenarios\" at RHIC",
       "url": "https://arxiv.org/abs/hep-ph/9910333v3",
       "pinned_version": "v3",
-      "doi": "10.1103/RevModPhys.72.1125",
       "status": "ingested",
       "ingest_scope": "abstract",
       "reliability": "peer-reviewed",
@@ -103,7 +144,6 @@
       "title": "Will relativistic heavy-ion colliders destroy our planet?",
       "url": "https://arxiv.org/abs/hep-ph/9910471v1",
       "pinned_version": "v1",
-      "doi": "10.1016/S0370-2693(99)01307-6",
       "status": "ingested",
       "ingest_scope": "abstract",
       "reliability": "peer-reviewed",
@@ -115,7 +155,6 @@
       "title": "A critical look at risk assessments for global catastrophes",
       "url": "https://arxiv.org/abs/hep-ph/0009204v7",
       "pinned_version": "v7",
-      "doi": "10.1111/j.0272-4332.2004.00419.x",
       "status": "ingested",
       "ingest_scope": "abstract",
       "reliability": "peer-reviewed",
@@ -126,12 +165,31 @@
       "id": "cern:spc-lsag-2008",
       "title": "SPC Report on LSAG Documents",
       "url": "https://cds.cern.ch/record/1113558",
-      "doi": "10.17181/CERN.DNDT.8PRW",
       "status": "skipped",
       "ingest_scope": "none",
       "reliability": "institutional-review",
       "role": "Institutional review, not independent technical evidence",
-      "reason": "The authoritative CERN record page returned an anti-bot challenge; no record text was available to commit and no third-party substitute was used."
+      "reason": "The authoritative CERN record and direct PDF returned an anti-bot challenge to the CLI. An official CERN Indico archive PDF was retrieved as a separately identified file: full-text artifact; the canonical row remains skipped until full-text ingestion can preserve its identity.",
+      "attempts": [
+        {
+          "retrieved_at": "2026-07-17",
+          "ref": "https://cds.cern.ch/record/1113558/files/cer-002766289.pdf?version=1",
+          "result": "received 4435-byte HTML Anubis anti-bot challenge, not PDF",
+          "payload_sha256": "02582a4d2351d991aef65aeea2d13e5b4389fd15dc0dfa0266ee756801692b46"
+        },
+        {
+          "retrieved_at": "2026-07-17",
+          "ref": "http://cdsweb.cern.ch/record/1113558/files/cer-002766289.pdf",
+          "result": "legacy host redirected to a 4436-byte HTML Anubis anti-bot challenge, not PDF",
+          "payload_sha256": "dfcb43485eabc06060e3ce5b894827c267e98ef7cb243daba0cea61aa0840d48"
+        },
+        {
+          "retrieved_at": "2026-07-17",
+          "ref": "https://indico.cern.ch/event/35065/contributions/1757729/attachments/693082/951703/SPC_on_LSAG_report.pdf",
+          "result": "official CERN Indico archive returned a verified four-page PDF; extracted text stored as file:epr-w6-cern-spc-fulltext",
+          "payload_sha256": "2b1c01842b07cbe50f60930350db0217987ce7f36891d31120bffb4c8c1a919e"
+        }
+      ]
     }
   ]
 }

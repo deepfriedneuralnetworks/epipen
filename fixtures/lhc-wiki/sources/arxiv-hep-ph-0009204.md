@@ -6,7 +6,6 @@ authors: ["Kent, A."]
 year: 2004
 url: https://arxiv.org/abs/hep-ph/0009204v7
 pinned_version: v7
-doi: 10.1111/j.0272-4332.2004.00419.x
 accessed: 2026-07-17
 reliability: peer-reviewed
 ingest_scope: abstract

@@ -2,14 +2,23 @@
   "name": "LHC Safety Wiki fixture",
   "created_on": "2026-07-17",
   "license": "CC-BY-4.0",
-  "source_policy": "Primary arXiv abstracts and CERN record pages only",
+  "source_policy": "Canonical arXiv records use retrieved title-and-abstract payloads by default. Pinned arXiv /pdf/ refs preserve canonical identity for verified full text; the official CERN SPC archive remains a separate file: artifact pending non-arXiv identity binding.",
+  "doi_policy": "A DOI is retained only when its exact string occurs in the source's bound raw or provenance bytes. No DOI metadata is currently retained because none of the previously listed DOI strings met that test.",
   "discovery_ledger": "demo/lhc-kb/source_ledger.json",
   "counts": {
-    "discovered_sources": 11,
-    "ingested_sources": 9,
-    "raw_sources_with_provenance": 9,
+    "discovered_sources": 12,
+    "ingested_sources": 10,
+    "raw_sources_with_provenance": 11,
+    "canonical_full_text_sources": 2,
+    "full_text_file_artifacts": 1,
     "claims": 6,
     "topics": 3
   },
-  "notes": "Curated plain-file fixture; no nested git repository. Nine pinned arXiv title-and-abstract payloads were retrieved through epr.ingest and stored with SHA-256 provenance. Two CERN records were logged but skipped when authoritative page text was unavailable behind an anti-bot challenge."
+  "knowledge_layer_authorship": {
+    "method": "single_codex_batch_pass",
+    "through_epistemic_pr_protocol": false,
+    "scope": ["claims", "topics"],
+    "disclosure": "The claims and topics were authored together in one Codex fixture-building pass; they were not grown through the Epistemic PR challenge, audit, and human-decision protocol."
+  },
+  "notes": "Curated plain-file fixture; no nested git repository. Ten canonical arXiv payloads were retrieved through epr.ingest and stored with SHA-256 provenance; Giddings-Mangano v2 and Plaga v3 are full-text PDF ingests with retrieved-binary hashes, while the other eight are title-and-abstract payloads. Direct CERN CDS downloads still returned anti-bot HTML; an official CERN Indico archive supplied one separately identified SPC file: artifact, while CERN-2003-001 remained unavailable to the CLI."
 }

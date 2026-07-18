@@ -6,7 +6,6 @@ authors: ["Koch, B.", "Bleicher, M.", "Stoecker, H."]
 year: 2009
 url: https://arxiv.org/abs/0807.3349v2
 pinned_version: v2
-doi: 10.1016/j.physletb.2009.01.003
 accessed: 2026-07-17
 reliability: peer-reviewed
 ingest_scope: abstract

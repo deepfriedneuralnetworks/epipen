@@ -6,7 +6,6 @@ authors: ["Ord, T.", "Hillerbrand, R.", "Sandberg, A."]
 year: 2008
 url: https://arxiv.org/abs/0810.5515v1
 pinned_version: v1
-doi: 10.1080/13669870903126267
 accessed: 2026-07-17
 reliability: peer-reviewed
 ingest_scope: abstract

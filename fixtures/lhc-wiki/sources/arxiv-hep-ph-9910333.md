@@ -6,7 +6,6 @@ authors: ["Jaffe, R. L.", "Busza, W.", "Sandweiss, J.", "Wilczek, F."]
 year: 2000
 url: https://arxiv.org/abs/hep-ph/9910333v3
 pinned_version: v3
-doi: 10.1103/RevModPhys.72.1125
 accessed: 2026-07-17
 reliability: peer-reviewed
 ingest_scope: abstract

@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import html
 import html.parser
+import io
 import json
 import re
 import urllib.request
@@ -33,6 +34,7 @@ class Ingested:
     raw_text: str
     retrieved_at: str       # ISO date, caller-supplied
     sha256: str
+    retrieval_sha256: str | None = None  # original binary response, when retained
 
 
 class _TextExtractor(html.parser.HTMLParser):
@@ -63,10 +65,28 @@ class _TextExtractor(html.parser.HTMLParser):
             self.chunks.append(data.strip())
 
 
-def _fetch(url: str) -> str:
+def _fetch_bytes(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "epistemic-prs/0.1"})
     with urllib.request.urlopen(req, timeout=60) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        return resp.read()
+
+
+def _fetch(url: str) -> str:
+    return _fetch_bytes(url).decode("utf-8", errors="replace")
+
+
+def _pdf_text(value: bytes) -> tuple[str, str]:
+    try:
+        from pypdf import PdfReader
+    except ImportError as exc:
+        raise RuntimeError("PDF ingestion needs: uv sync --extra pdf") from exc
+    reader = PdfReader(io.BytesIO(value))
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    metadata = reader.metadata
+    title = str(getattr(metadata, "title", "") or "").strip()
+    if not text.strip():
+        raise ValueError("PDF extraction produced no text")
+    return title, text
 
 
 def ingest(ref: str, today: str) -> Ingested:
@@ -75,8 +95,20 @@ def ingest(ref: str, today: str) -> Ingested:
     if m:
         requested_id = m.group("id")
         aid = re.sub(r"v\d+$", "", requested_id)
+        if "/pdf/" in ref:
+            pdf_bytes = _fetch_bytes(ref)
+            pdf_title, text = _pdf_text(pdf_bytes)
+            # Bind identity at the document front, not anywhere in the PDF: a
+            # different paper can mention the requested id in its bibliography.
+            document_front = re.sub(r"\s+", "", text[:10_000]).lower()
+            if aid.lower() not in document_front:
+                raise ValueError(
+                    f"retrieved PDF text does not bind requested arXiv id {aid}")
+            return _make(
+                f"arxiv:{aid}", ref, pdf_title or f"arXiv:{aid}", text, today,
+                retrieval_sha256=hashlib.sha256(pdf_bytes).hexdigest())
         # the arxiv export API returns title + abstract — enough grounding for
-        # a review; full-text ingestion is deliberately out of scope
+        # a review.  An explicit /pdf/ ref takes the full-text path above.
         xml = _fetch(f"https://export.arxiv.org/api/query?id_list={requested_id}")
         title = html.unescape(
             _between(xml, "<title>", "</title>", nth=2)) or f"arXiv:{aid}"
@@ -95,11 +127,12 @@ def ingest(ref: str, today: str) -> Ingested:
     path = Path(ref).expanduser()
     if path.exists():
         if path.suffix.lower() == ".pdf":
-            try:
-                from pypdf import PdfReader
-            except ImportError as e:
-                raise RuntimeError("PDF ingestion needs: uv sync --extra pdf") from e
-            text = "\n".join(p.extract_text() or "" for p in PdfReader(path).pages)
+            pdf_bytes = path.read_bytes()
+            pdf_title, text = _pdf_text(pdf_bytes)
+            title = pdf_title or path.name
+            return _make(
+                f"file:{path.stem}", str(path), title, text, today,
+                retrieval_sha256=hashlib.sha256(pdf_bytes).hexdigest())
         else:
             text = path.read_text(errors="replace")
         return _make(f"file:{path.stem}", str(path), path.name, text, today)
@@ -114,10 +147,12 @@ def _between(text: str, a: str, b: str, nth: int = 1) -> str:
     return parts[nth].split(b, 1)[0].strip()
 
 
-def _make(source_id: str, ref: str, title: str, text: str, today: str) -> Ingested:
+def _make(source_id: str, ref: str, title: str, text: str, today: str,
+          retrieval_sha256: str | None = None) -> Ingested:
     return Ingested(source_id=source_id, ref=ref, title=title, raw_text=text,
                     retrieved_at=today,
-                    sha256=hashlib.sha256(text.encode()).hexdigest())
+                    sha256=hashlib.sha256(text.encode()).hexdigest(),
+                    retrieval_sha256=retrieval_sha256)
 
 
 def save_raw(work_kb: Path, ing: Ingested) -> Path:
@@ -126,8 +161,12 @@ def save_raw(work_kb: Path, ing: Ingested) -> Path:
     raw_dir.mkdir(parents=True, exist_ok=True)
     stem = sanitize_source_id(ing.source_id)
     (raw_dir / f"{stem}.txt").write_text(ing.raw_text)
-    (raw_dir / f"{stem}.provenance.json").write_text(json.dumps({
+    provenance = {
         "source_id": ing.source_id, "ref": ing.ref, "title": ing.title,
         "retrieved_at": ing.retrieved_at, "sha256": ing.sha256,
-    }, indent=2, ensure_ascii=False))
+    }
+    if ing.retrieval_sha256:
+        provenance["retrieval_sha256"] = ing.retrieval_sha256
+    (raw_dir / f"{stem}.provenance.json").write_text(json.dumps(
+        provenance, indent=2, ensure_ascii=False))
     return raw_dir / f"{stem}.txt"

@@ -6,7 +6,6 @@ authors: ["Dar, A.", "De Rújula, A.", "Heinz, U."]
 year: 1999
 url: https://arxiv.org/abs/hep-ph/9910471v1
 pinned_version: v1
-doi: 10.1016/S0370-2693(99)01307-6
 accessed: 2026-07-17
 reliability: peer-reviewed
 ingest_scope: abstract

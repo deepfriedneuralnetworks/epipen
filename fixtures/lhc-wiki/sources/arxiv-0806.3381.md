@@ -6,10 +6,9 @@ authors: ["Giddings, S. B.", "Mangano, M. M."]
 year: 2008
 url: https://arxiv.org/abs/0806.3381v2
 pinned_version: v2
-doi: 10.1103/PhysRevD.78.035009
 accessed: 2026-07-17
 reliability: peer-reviewed
-ingest_scope: abstract
+ingest_scope: full_text
 processed_by: codex-lhc-fixture
 claims_touched:
   - natural-exposure-needs-transport-and-capture

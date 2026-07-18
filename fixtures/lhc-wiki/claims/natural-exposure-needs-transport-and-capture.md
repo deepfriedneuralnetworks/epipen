@@ -11,12 +11,14 @@ evidence:
     note: "The review supplies a stopping premise after the natural-production premise."
   - source: arxiv:0806.3381
     stance: supports
-    quote: "We also comment on relevant lifetimes for astronomical objects that capture primordial black holes."
-    note: "The technical backbone treats capture as a separate modeled link."
+    quote: |-
+      We also comment on relevant lifetimes for astronomical objects
+      that capture primordial black holes.
+    note: "The full technical treatment treats capture as a separate modeled link."
   - source: arxiv:0808.1415
     stance: qualifies
-    quote: "Such black holes are shown to remain undetectable in existing astrophysical observations and thus evade a recent exclusion of risks from subnuclear black holes by Giddings & Mangano (2008) and and a similar one by Koch et al. (2009)."
-    note: "Plaga disputes the reach of the astrophysical exclusion for a proposed metastable scenario."
+    quote: "that is not ruled out by astrophyiscal considerations."
+    note: "Plaga disputes the reach of the astrophysical exclusion for a proposed metastable scenario; 'astrophyiscal' is preserved from the extracted source text."
 resolution:
   state: resolved
   summary: "The sources themselves expose the bridge: natural production must be connected to stopping or capture before astronomical survival constrains collider consequences. Plaga's dissent qualifies how generally that bridge applies; it does not make the intermediate premises disappear."
@@ -32,4 +34,3 @@ related:
 
 The load-bearing distinction is simple: exposure is observed, while retention
 and consequences are model-dependent links that must be argued.
-

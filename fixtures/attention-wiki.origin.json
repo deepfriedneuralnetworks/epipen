@@ -11,5 +11,6 @@
     "head_slice": "demo/slices/pr32-clean/"
   },
   "notes": "This is an unrelated interoperability fixture and prior-art baseline. Its existing pull-request protocol is not an Epistemic PR contribution of this project.",
+  "stub_topic_disclosure": "Topic pages marked maturity: stub are inherited external prior art from the pinned upstream fixture; this project did not author or complete them.",
   "pinned_note": "Working tree exported at the parent of the selected demo change, so the demo replays that change against its true base. Nested .git removed; plain-file fixture."
 }

@@ -6,7 +6,6 @@ authors: ["Ellis, J.", "Giudice, G.", "Mangano, M. L.", "Tkachev, I.", "Wiedeman
 year: 2008
 url: https://arxiv.org/abs/0806.3414v2
 pinned_version: v2
-doi: 10.1088/0954-3899/35/11/115004
 accessed: 2026-07-17
 reliability: peer-reviewed
 ingest_scope: abstract

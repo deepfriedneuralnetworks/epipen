@@ -8,13 +8,14 @@ url: https://arxiv.org/abs/0808.1415v3
 pinned_version: v3
 accessed: 2026-07-17
 reliability: preprint
-ingest_scope: abstract
+ingest_scope: full_text
 processed_by: codex-lhc-fixture
 claims_touched:
   - natural-exposure-needs-transport-and-capture
   - compact-star-survival-constrains-fast-accretion
   - plaga-metastable-scenario-is-contested
 references_relevant:
+  - arxiv:hep-th/0110255
   - arxiv:0806.3381
   - arxiv:0808.4087
 data: []

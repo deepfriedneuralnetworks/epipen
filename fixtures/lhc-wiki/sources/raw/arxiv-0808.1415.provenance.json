@@ -1,7 +1,8 @@
 {
   "source_id": "arxiv:0808.1415",
-  "ref": "https://arxiv.org/abs/0808.1415v3",
-  "title": "On the potential catastrophic risk from metastable quantum-black holes produced at particle colliders",
+  "ref": "https://arxiv.org/pdf/0808.1415v3",
+  "title": "arXiv:0808.1415",
   "retrieved_at": "2026-07-17",
-  "sha256": "e47dc82b274235cb87e375c6d6199be9bb1b31de88c59e1365fcb4a623a01365"
+  "sha256": "35c55071536a3ccb7a88e2d8d3d5379de6da26c00d61ce4c59a33635c1f7143d",
+  "retrieval_sha256": "0f41a2c1385df8e03d9d05bc23f011aeb03a888836cb02638875db5dfa88260a"
 }
