@@ -1211,11 +1211,11 @@ def _source_paths(case_id: str) -> dict[str, str]:
     if case_id == "lhc-transport-gap":
         return {
             "arxiv:0806.3381":
-                "../fixtures/lhc-wiki/sources/arxiv-0806.3381.md",
+                "../fixtures/lhc-wiki/sources/raw/arxiv-0806.3381.txt",
             "arxiv:0806.3414":
                 "../fixtures/lhc-wiki/sources/arxiv-0806.3414.md",
             "arxiv:0808.1415":
-                "../fixtures/lhc-wiki/sources/arxiv-0808.1415.md",
+                "../fixtures/lhc-wiki/sources/raw/arxiv-0808.1415.txt",
         }
     return {
         "pubmed:29111915":

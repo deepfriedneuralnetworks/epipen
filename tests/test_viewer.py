@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from epr import pipeline, stages
+from epr import kb, pipeline, stages
 from epr.model import (
     Checks, CorpusSource, ImpactItem, Packet, RunAttempt, RunRecord,
 )
@@ -287,6 +287,89 @@ def viewer_data(html: str) -> dict:
     )
     assert match
     return json.loads(match.group(1))
+
+
+@pytest.fixture(scope="module")
+def committed_viewer_data(tmp_path_factory) -> dict:
+    output = tmp_path_factory.mktemp("committed-viewer") / "index.html"
+    return viewer_data(build(
+        ROOT / "demo" / "manifest.json", output_path=output,
+    ).read_text())
+
+
+def displayed_entity_refs(packet: dict) -> set[str]:
+    refs = {
+        f"claim:{delta['claim_id']}"
+        for delta in packet.get("deltas", [])
+    }
+    refs.update(
+        f"topic:{delta['topic']}"
+        for delta in packet.get("deltas", [])
+        if delta.get("topic")
+    )
+    refs.update(packet.get("scan", {}).get("roots", []))
+    refs.update(
+        item.get("target", "") for item in packet.get("impact", [])
+    )
+    refs.update(
+        item.get("target", "")
+        for item in packet.get("checks", {}).get("model", [])
+    )
+    refs.update(
+        location
+        for item in packet.get("checks", {}).get("hard", [])
+        for location in item.get("locations", [])
+    )
+    trigger_ref = packet.get("trigger", {}).get("ref")
+    if trigger_ref:
+        refs.add(trigger_ref)
+    return {
+        ref for ref in refs
+        if ref.startswith(("claim:", "topic:"))
+    }
+
+
+def test_every_displayed_entity_reference_has_bundled_text(
+    committed_viewer_data,
+):
+    missing = {}
+    for case in committed_viewer_data["cases"]:
+        entities = case["entities"]
+        refs = set()
+        for tier in case["tiers"].values():
+            refs.update(displayed_entity_refs(tier["packet"]))
+        unresolved = sorted(
+            ref for ref in refs
+            if not entities.get(ref, {}).get("text", "").strip()
+        )
+        if unresolved:
+            missing[case["id"]] = unresolved
+    assert missing == {}
+
+
+def test_full_text_lhc_sources_bundle_the_pinned_raw_payload(
+    committed_viewer_data,
+):
+    fixture = ROOT / "fixtures" / "lhc-wiki"
+    state = kb.load(fixture)
+    full_text_ids = {
+        entity.id for entity in state.entities.values()
+        if entity.kind == "source"
+        and entity.front.get("ingest_scope") == "full_text"
+    }
+    assert full_text_ids == {"arxiv:0806.3381", "arxiv:0808.1415"}
+    case = next(
+        item for item in committed_viewer_data["cases"]
+        if item["id"] == "lhc-transport-gap"
+    )
+    for source_id in full_text_ids:
+        raw_path = fixture / "sources" / "raw" / (
+            f"{kb.sanitize_source_id(source_id)}.txt"
+        )
+        bundled = case["sources"][source_id]
+        assert bundled["path"] == raw_path.relative_to(ROOT).as_posix()
+        assert bundled["text"] == raw_path.read_text()
+        assert len(bundled["text"]) > 40_000
 
 
 def add_complete_live_matrix(manifest: Path) -> tuple[Path, Path]:
