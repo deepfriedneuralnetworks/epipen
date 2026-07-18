@@ -8,10 +8,11 @@ fixtures, strict live-receipt replay, and fail-closed complete-matrix
 publication. There is no successful v2 live EPR arm, complete live
 head-to-head, uplift-capable W3 matrix, or scaling curve.
 
-The previous integrated verification is retained as history in
-[`verification_receipt.md`](verification_receipt.md). The final commit, test
-count, and fresh-clone proof for the current W3/scaling additions must be
-recorded there after final integration; this report does not invent them.
+The current integrated verification in
+[`verification_receipt.md`](verification_receipt.md) records 293 passing tests,
+a 12-packet viewer rebake, and a clean no-hardlink fresh checkout of commit
+`2acedafd06def19b7446c4d970fd673d3194ca8b` through `uv sync` and `make demo`.
+The subsequent receipt commit changes documentation only.
 
 ## Workstream status
 

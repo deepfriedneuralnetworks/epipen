@@ -59,7 +59,7 @@ exact quotes, visibility boundaries, and construction disclosures.
 
 Relative to the pre-mission verified MVP commit
 `c5bfe6ae7415f36e5d368a78701c361a3111f16a`, the `demo/live/` name-status
-diff through `1594938f51a1580fbd593a90694a8a67f278cabc` contains 173 additions and
+diff through `2acedafd06def19b7446c4d970fd673d3194ca8b` contains 173 additions and
 zero modifications, renames, or deletions. The machine-readable check is
 `docs/verification/live-append-only.json`.
 
@@ -216,5 +216,33 @@ uv run python viewer/build.py
 The command exited 0. It regenerated the committed packets, ran the complete
 suite, and rebaked the viewer. It required approved read access to the existing
 external `uv` cache after the sandbox denied that cache path; it made no model
-or provider call. The current committed-head fresh-checkout proof is recorded
-separately below once the prose integration commit exists.
+or provider call.
+
+## Current committed-head fresh-checkout proof
+
+A local no-hardlink clone of commit
+`2acedafd06def19b7446c4d970fd673d3194ca8b` was created at
+`/private/tmp/epipr-final-2acedaf.Jbd5sJ/repo`; no uncommitted workspace file
+was copied into it. The required sequence completed:
+
+```text
+$ uv sync
+Using CPython 3.12.11
+Resolved 14 packages
+Installed 7 packages
+
+$ make demo
+built 12 packets across 9 worked examples
+/private/tmp/epipr-final-2acedaf.Jbd5sJ/repo/dist/index.html
+
+$ git status --porcelain=v1
+<no output>
+
+$ git rev-parse HEAD
+2acedafd06def19b7446c4d970fd673d3194ca8b
+```
+
+Both commands exited 0, and the regenerated packet/viewer tree left the clone
+clean. The subsequent receipt commit changes documentation and the
+machine-readable checked-head field only; it does not change packets, inputs,
+viewer code, tests, or live evidence.
