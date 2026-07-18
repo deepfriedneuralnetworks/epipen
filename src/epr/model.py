@@ -187,9 +187,11 @@ class OutputBasisError(ValueError):
     def __init__(
         self, message: str,
         exact_source_hints: tuple[dict[str, object], ...] = (),
+        quote_error_paths: tuple[str, ...] = (),
     ) -> None:
         super().__init__(message)
         self.exact_source_hints = exact_source_hints
+        self.quote_error_paths = quote_error_paths
 
 
 def _validate_output_basis(output: dict[str, object], payload: dict[str, object]) -> None:
@@ -316,6 +318,7 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
         }
 
     errors: list[str] = []
+    quote_error_paths: list[str] = []
     hints_by_value: dict[tuple[str, str, str], dict[str, object]] = {}
     for lane in ("findings", "attacks"):
         items = output.get(lane, [])
@@ -357,6 +360,7 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
                     f"{path}: finding evidence_quote "
                     "is not byte-grounded in its basis refs"
                 )
+                quote_error_paths.append(path)
                 hint = exact_source_hint(quote, validated, path)
                 if hint is not None:
                     basis = hint["basis"]
@@ -378,7 +382,9 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
                 separators=(",", ":"))) > _MAX_EXACT_SOURCE_HINT_JSON_CHARS:
             exact_source_hints = exact_source_hints[:-1]
         raise OutputBasisError(
-            " | ".join(errors), exact_source_hints)
+            " | ".join(errors), exact_source_hints,
+            tuple(quote_error_paths),
+        )
 
 
 def _recomputed_exact_source_hints(
@@ -392,14 +398,16 @@ def _recomputed_exact_source_hints(
 
 def _recomputed_basis_retry_material(
     raw_output: str, payload: dict[str, object], validation_error: str,
-) -> tuple[tuple[dict[str, object], ...], dict[str, object]] | None:
+) -> tuple[
+    tuple[dict[str, object], ...], tuple[str, ...], dict[str, object]
+] | None:
     """Rebuild deterministic correction data from one recorded invalid object."""
     try:
         output = _extract_run_json(raw_output)
         _validate_output_basis(output, payload)
     except OutputBasisError as exc:
         if str(exc) == validation_error:
-            return exc.exact_source_hints, output
+            return exc.exact_source_hints, exc.quote_error_paths, output
     except (ValueError, json.JSONDecodeError):
         pass
     return None
@@ -534,6 +542,7 @@ class RunRecord(Strict):
                 _bounded_previous_invalid_output_json,
                 _hinted_retry_correction_text,
                 _preserving_retry_correction_text,
+                _preserving_retry_correction_text_v1,
                 _retry_correction_text,
             )
             for previous, following in zip(
@@ -564,14 +573,26 @@ class RunRecord(Strict):
                         previous.validation_error,
                     )
                     if retry_material is not None:
-                        exact_source_hints, parsed_output = retry_material
+                        (exact_source_hints, quote_error_paths,
+                         parsed_output) = retry_material
                         previous_output_json = (
                             _bounded_previous_invalid_output_json(parsed_output))
                         if previous_output_json is not None:
+                            preserving_correction_v1 = (
+                                _preserving_retry_correction_text_v1(
+                                    previous.validation_error,
+                                    exact_source_hints,
+                                    previous_invalid_output_json=(
+                                        previous_output_json),
+                                )
+                            )
+                            accepted_inputs.add(
+                                f"{first_input}\n\n{preserving_correction_v1}")
                             preserving_correction = (
                                 _preserving_retry_correction_text(
                                     previous.validation_error,
                                     exact_source_hints,
+                                    quote_error_paths=quote_error_paths,
                                     previous_invalid_output_json=(
                                         previous_output_json),
                                 )

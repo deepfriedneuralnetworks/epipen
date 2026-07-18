@@ -57,6 +57,7 @@ class Runner(Protocol):
 class _HintedRetryCorrection:
     validation_error: str
     exact_source_hints: tuple[dict[str, object], ...] = ()
+    quote_error_paths: tuple[str, ...] = ()
     previous_invalid_output_json: str | None = None
 
 
@@ -131,13 +132,13 @@ def _bounded_previous_invalid_output_json(
     )
 
 
-def _preserving_retry_correction_text(
+def _preserving_retry_correction_text_v1(
     validation_error: str,
     exact_source_hints: tuple[dict[str, object], ...] = (),
     *,
     previous_invalid_output_json: str,
 ) -> str:
-    """Return the v1 prior-output-preserving correction receipt text."""
+    """Return the 1c3 prior-output-preserving text for old receipts."""
     parts = [f"Your previous output did not validate ({validation_error})."]
     if (".evidence_quote:" in validation_error and
             "not byte-grounded in its basis refs" in validation_error):
@@ -178,6 +179,154 @@ def _preserving_retry_correction_text(
     return "\n\n".join(parts)
 
 
+def _partition_quote_error_paths(
+    quote_error_paths: tuple[str, ...],
+    exact_source_hints: tuple[dict[str, object], ...],
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    hinted_paths: set[str] = set()
+    for hint in exact_source_hints:
+        paths = hint.get("paths")
+        if isinstance(paths, list):
+            hinted_paths.update(path for path in paths if isinstance(path, str))
+    ordered_paths = tuple(dict.fromkeys(quote_error_paths))
+    return (
+        tuple(path for path in ordered_paths if path in hinted_paths),
+        tuple(path for path in ordered_paths if path not in hinted_paths),
+    )
+
+
+_QUOTE_PATH_RE = re.compile(
+    r"^(?P<lane>findings|attacks)\[(?P<ordinal>[1-9][0-9]*)\]"
+    r"\.evidence_quote$"
+)
+
+
+def _quote_path_index_guidance(paths: tuple[str, ...]) -> str:
+    locations: list[str] = []
+    for path in paths:
+        match = _QUOTE_PATH_RE.fullmatch(path)
+        if match is not None:
+            locations.append(
+                f"{path} selects {match.group('lane')} JSON array index "
+                f"{int(match.group('ordinal')) - 1}"
+            )
+    return (
+        "Validator path indices are one-based ordinals: "
+        f"{'; '.join(locations)}."
+    )
+
+
+def _preserving_retry_correction_text(
+    validation_error: str,
+    exact_source_hints: tuple[dict[str, object], ...] = (),
+    *,
+    quote_error_paths: tuple[str, ...] = (),
+    previous_invalid_output_json: str,
+) -> str:
+    """Return prior-output correction text with path-specific fallbacks."""
+    correction = _preserving_retry_correction_text_v1(
+        validation_error, exact_source_hints,
+        previous_invalid_output_json=previous_invalid_output_json,
+    )
+    hinted_paths, unhinted_paths = _partition_quote_error_paths(
+        quote_error_paths, exact_source_hints,
+    )
+    hinted_finding_paths = tuple(
+        path for path in hinted_paths if path.startswith("findings[")
+    )
+    hinted_attack_paths = tuple(
+        path for path in hinted_paths if path.startswith("attacks[")
+    )
+    unhinted_finding_paths = tuple(
+        path for path in unhinted_paths if path.startswith("findings[")
+    )
+    unhinted_attack_paths = tuple(
+        path for path in unhinted_paths if path.startswith("attacks[")
+    )
+    guidance: list[str] = []
+    if hinted_finding_paths:
+        guidance.append(
+            "Exact-source candidates are provided for these indexed finding "
+            "quote paths: "
+            f"{json.dumps(hinted_finding_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(hinted_finding_paths)} "
+            "For each listed path, copy that path's provided candidate quote "
+            "value byte-exactly without normalizing case, whitespace, or "
+            "Unicode. If you cannot reproduce the candidate byte-exactly, "
+            "change only that finding to status \"insufficient\" and clear "
+            "its evidence_quote to \"\". Preserve its family and target and "
+            "keep the entire output schema-valid. Do not return a third quote "
+            "form or retain status \"concern\" with a non-candidate quote."
+        )
+    if hinted_attack_paths:
+        guidance.append(
+            "Exact-source candidates are provided for these indexed attack "
+            "quote paths: "
+            f"{json.dumps(hinted_attack_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(hinted_attack_paths)} "
+            "For each listed path, copy that path's provided candidate quote "
+            "value byte-exactly without normalizing case, whitespace, or "
+            "Unicode. If you cannot reproduce the candidate byte-exactly, "
+            "omit only that attack from attacks. Preserve every other attack "
+            "and unlisted value exactly; do not return a third quote form."
+        )
+    if unhinted_finding_paths:
+        guidance.append(
+            "No exact-source candidate is available for these indexed "
+            "finding quote paths: "
+            f"{json.dumps(unhinted_finding_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(unhinted_finding_paths)} "
+            "For each "
+            "listed path, either locate and copy one exact byte-verbatim "
+            "substring from that finding's valid basis refs, or change only "
+            "that finding to status \"insufficient\" and clear its "
+            "evidence_quote to \"\". Preserve its family and target and keep "
+            "the entire output schema-valid. Never retain status \"concern\" "
+            "with an ungrounded evidence_quote."
+        )
+    if unhinted_attack_paths:
+        guidance.append(
+            "No exact-source candidate is available for these indexed attack "
+            "quote paths: "
+            f"{json.dumps(unhinted_attack_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(unhinted_attack_paths)} "
+            "For each "
+            "listed path, either locate and copy one exact byte-verbatim "
+            "substring from that attack's valid basis refs, or omit only that "
+            "attack from attacks. Preserve every other attack and unlisted "
+            "value exactly."
+        )
+    if not guidance:
+        return correction
+    preserve_instruction = (
+        "Make only the indexed corrections named in the validation error. "
+        "Preserve every unlisted field and value exactly as recorded below, "
+        "including item order, already-valid basis receipts, and "
+        "evidence_quote values."
+    )
+    path_aware_preserve_instruction = (
+        "Make only the indexed corrections named in the validation error, "
+        "including any basis-receipt corrections and, where listed above, "
+        "only the associated finding status change or attack omission. "
+        "Preserve every other field and value exactly as recorded below, "
+        "including item order, already-valid basis receipts, and "
+        "evidence_quote values."
+    )
+    guidance_text = "\n\n".join(guidance)
+    correction = correction.replace(
+        f"\n\n{preserve_instruction}",
+        f"\n\n{guidance_text}\n\n{path_aware_preserve_instruction}",
+        1,
+    )
+    return correction.replace(
+        "Omit an unsupported finding/attack only when the output contract "
+        "remains satisfied.",
+        "For every quote path listed above, follow only its path-specific "
+        "copy instruction or fallback.",
+        1,
+    )
+
+
 def build_prompt(stage_prompt: str, payload: dict, schema: type[BaseModel],
                  correction: str | _HintedRetryCorrection | None = None) -> str:
     def json_default(value):
@@ -200,6 +349,7 @@ def build_prompt(stage_prompt: str, payload: dict, schema: type[BaseModel],
             parts.append(
                 _preserving_retry_correction_text(
                     correction.validation_error, correction.exact_source_hints,
+                    quote_error_paths=correction.quote_error_paths,
                     previous_invalid_output_json=(
                         correction.previous_invalid_output_json),
                 )
@@ -310,10 +460,14 @@ def _validate_with_retry(
             )
             correction = (
                 _HintedRetryCorrection(
-                    last_validation_error, e.exact_source_hints,
-                    (_bounded_previous_invalid_output_json(
-                        schema_valid_parsed_output)
-                     if schema_valid_parsed_output is not None else None),
+                    validation_error=last_validation_error,
+                    exact_source_hints=e.exact_source_hints,
+                    quote_error_paths=e.quote_error_paths,
+                    previous_invalid_output_json=(
+                        _bounded_previous_invalid_output_json(
+                            schema_valid_parsed_output)
+                        if schema_valid_parsed_output is not None else None
+                    ),
                 )
                 if isinstance(e, OutputBasisError)
                 else last_validation_error
