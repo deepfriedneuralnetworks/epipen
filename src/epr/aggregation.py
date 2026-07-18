@@ -4,14 +4,22 @@ from __future__ import annotations
 
 from . import stages
 from .model import (Adversary, Attack, Checks, Corroboration, Effort,
-                    ImpactItem, ModelFinding, RunRecord, review_run_groups)
+                    FindingBasis, ImpactItem, ModelFinding, RunRecord,
+                    review_run_groups)
+
+
+def _merged_basis(items) -> list[FindingBasis]:
+    by_key = {(basis.channel, basis.ref): basis
+              for item in items for basis in item.basis}
+    return [by_key[key] for key in sorted(by_key)]
 
 
 def _preferred_finding(findings: list[stages.FindingOut]) -> stages.FindingOut:
     severity = {"blocking": 2, "material": 1, "minor": 0}
-    return min(findings, key=lambda finding: (
+    preferred = min(findings, key=lambda finding: (
         -severity[finding.severity], finding.check, finding.allegation,
         finding.evidence_quote, finding.smallest_fix))
+    return preferred.model_copy(update={"basis": _merged_basis(findings)})
 
 
 def majority_role_findings(
@@ -80,6 +88,7 @@ def group_findings(raw: list[tuple[str, stages.FindingOut]]) -> list[ModelFindin
             severity=representative.severity, allegation=representative.allegation,
             evidence_quote=representative.evidence_quote,
             smallest_fix=representative.smallest_fix,
+            basis=representative.basis,
             corroboration=Corroboration(
                 raised_by=raised_by,
                 dissent=sorted(family_passers.get(family, set()) - set(raised_by)))))
@@ -107,14 +116,22 @@ def dedupe_attacks(attacks: list[tuple[str, Attack]]) -> list[Attack]:
         previous = by_role.get(role)
         if previous is None or worse[clean.outcome] > worse[previous.outcome]:
             by_role[role] = clean
+        elif worse[clean.outcome] == worse[previous.outcome]:
+            preferred = min([previous, clean], key=lambda item: (
+                item.argument, item.evidence_quote))
+            by_role[role] = preferred.model_copy(
+                update={"basis": _merged_basis([previous, clean])})
     out: list[Attack] = []
     for key in sorted(grouped):
         by_role = grouped[key]
         worst_rank = max(worse[attack.outcome] for attack in by_role.values())
         supporters = sorted(role for role, attack in by_role.items()
                             if worse[attack.outcome] == worst_rank)
-        out.append(by_role[supporters[0]].model_copy(
-            deep=True, update={"raised_by": len(supporters)}))
+        selected = [by_role[role] for role in supporters]
+        representative = min(selected, key=lambda item: (
+            item.argument, item.evidence_quote))
+        out.append(representative.model_copy(deep=True, update={
+            "raised_by": len(supporters), "basis": _merged_basis(selected)}))
     return out
 
 

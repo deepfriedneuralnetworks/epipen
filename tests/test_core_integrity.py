@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from epr import checks, ingest, kb, pipeline, stages
+from epr import checks, gitops, ingest, kb, pipeline, stages
 from epr.model import (
     Adversary,
     Attack,
@@ -21,6 +21,7 @@ from epr.model import (
     CoverageRule,
     EvidenceDelta,
     Excerpt,
+    FindingBasis,
     HardCheck,
     Locator,
     LegacyPacketV1,
@@ -29,14 +30,59 @@ from epr.model import (
     OpenQuestion,
     Packet,
     RepoBinding,
+    RunAttempt,
+    RunRecord,
     Scan,
     SourceDelta,
     Trigger,
 )
-from epr.runner import FakeRunner, RunnerResult
+from epr.runner import FakeRunner, RunnerResult, build_prompt
 
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "attention-wiki"
 ROOT = Path(__file__).parent.parent
+
+
+def _traced_result(prompt, payload, schema, output, *, attempts=1):
+    normalized = schema.model_validate(output).model_dump(mode="json")
+    raw = json.dumps(normalized, ensure_ascii=False, sort_keys=True)
+    assembled = build_prompt(prompt, payload, schema)
+    traces = []
+    if attempts == 2:
+        error = "simulated validation retry"
+        failed_raw = "{}"
+        traces.append(RunAttempt(
+            assembled_input=assembled,
+            assembled_input_sha256=hashlib.sha256(assembled.encode()).hexdigest(),
+            raw_output=failed_raw,
+            raw_output_sha256=hashlib.sha256(failed_raw.encode()).hexdigest(),
+            validation_error=error,
+        ))
+        assembled = (
+            f"{assembled}\n\nYour previous output did not validate ({error}). "
+            "Return ONLY the corrected JSON object."
+        )
+    traces.append(RunAttempt(
+        assembled_input=assembled,
+        assembled_input_sha256=hashlib.sha256(assembled.encode()).hexdigest(),
+        raw_output=raw,
+        raw_output_sha256=hashlib.sha256(raw.encode()).hexdigest(),
+        normalized_output_sha256=pipeline._json_hash(normalized),
+    ))
+    return RunnerResult(
+        output=normalized, model="fake", usage=None, attempts=attempts,
+        attempt_traces=tuple(traces),
+    )
+
+
+def _no_change_check_payload(ctx, corpus=()):
+    return stages.check_payload(
+        {
+            "deltas": [], "source_deltas": [], "grounding": [],
+            "no_change": {"is_no_change": True, "reason": "No change."},
+            "trigger": ctx.trigger.model_dump(mode="json"), "targets": [],
+        },
+        {}, [], [], [], {}, {}, list(corpus), review_context="full-kb",
+    )
 
 
 @pytest.fixture()
@@ -257,6 +303,53 @@ def test_run_propose_hydrates_packet_delta_before_applying(
         "FlashAttention remains exact."
 
 
+def test_fixed_candidate_projector_requires_exact_output_and_applies(tmp_path):
+    work = tmp_path / "kb"
+    base = gitops.init_kb(FIXTURE, work)
+    gitops.start_pr(work, "project-fixed")
+    original = kb.load(work).get("claim", "flash-attention-is-exact")
+    candidate = stages.ProposeOutput(deltas=[ClaimDelta(
+        op="modify", claim_id="flash-attention-is-exact",
+        statement=BeforeAfter(after="FlashAttention remains exact in scope."),
+        rationale="A fixed candidate for projection.")])
+
+    class Projector:
+        kind = "codex"
+
+        def __init__(self, output):
+            self.output = output
+            self.payload = None
+
+        def run(self, stage, role, prompt, payload, schema, **kwargs):
+            self.payload = payload
+            return RunnerResult(output=self.output.model_dump(mode="json"),
+                                model="live", usage=None, attempts=1)
+
+    ctx = pipeline.PRContext(
+        work_kb=work, run_dir=tmp_path / "runs", pr_id="project-fixed",
+        title="Project fixed", trigger=Trigger(kind="audit"),
+        effort=pipeline.EFFORT["focused"], base_commit=base)
+    mismatch = Projector(stages.ProposeOutput(
+        no_change=NoChange(reason="Different candidate.")))
+    with pytest.raises(ValueError, match="exactly match fixed candidate"):
+        pipeline.run_project_candidate(ctx, mismatch, candidate)
+    assert kb.load(work).get(
+        "claim", "flash-attention-is-exact").front["statement"] == \
+        original.front["statement"]
+
+    exact = Projector(candidate)
+    projected = pipeline.run_project_candidate(ctx, exact, candidate)
+
+    assert exact.payload == {"candidate": candidate.model_dump(mode="json")}
+    assert projected.deltas[0].statement.before == original.front["statement"]
+    assert kb.load(work).get(
+        "claim", "flash-attention-is-exact").front["statement"] == \
+        "FlashAttention remains exact in scope."
+    assert ctx.runs[-1].stage == "propose"
+    assert ctx.runs[-1].role == "proposer"
+    assert ctx.runs[-1].payload == exact.payload
+
+
 def _finding(status="concern", severity="blocking") -> stages.FindingOut:
     return stages.FindingOut(
         check="overstatement", family="evidence_fidelity", target="claim:x",
@@ -273,6 +366,75 @@ def _sample(*concerns: stages.FindingOut,
         for family in stages.FAMILIES if family not in flagged)
     return stages.CheckPassOutput(
         findings=findings, requested_source_ids=requests or [])
+
+
+def _review_record(payload: dict, output: stages.CheckPassOutput) -> RunRecord:
+    normalized = output.model_dump(mode="json")
+    return RunRecord(
+        stage="check", role="general-reviewer", runner="fake",
+        prompt_version="test", sample_index=0, phase="initial",
+        payload=payload, payload_sha256=pipeline._json_hash(payload),
+        normalized_output=normalized,
+        output_sha256=pipeline._json_hash(normalized))
+
+
+def test_basis_receipts_are_payload_bound_and_survive_aggregation():
+    payload = {
+        "review_context": "full-kb",
+        "packet_draft": {"deltas": [{"claim_id": "x"}]},
+        "cited_source_texts": {"source:cited": "literal cited bytes"},
+        "corpus_manifest": [{"id": "source:manifest"}],
+        "granted_raw_source_texts": {},
+        "context_entities": [],
+        "duplicate_candidates": [],
+        "stale_candidates": [],
+        "lineage_candidates": [],
+    }
+    concern = _finding().model_copy(update={
+        "evidence_quote": "literal cited bytes",
+        "basis": [
+            FindingBasis(channel="corpus_manifest", ref="source:manifest"),
+            FindingBasis(channel="cited_source", ref="source:cited"),
+        ],
+    })
+    record = _review_record(payload, _sample(concern))
+
+    findings, _ = pipeline.aggregate_outputs(
+        [record], pipeline.EFFORT["focused"], False)
+    aggregate = next(item for item in findings if item.status == "concern")
+
+    assert [(basis.channel, basis.ref) for basis in aggregate.basis] == [
+        ("cited_source", "source:cited"),
+        ("corpus_manifest", "source:manifest"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("review_context", "basis"),
+    [
+        ("full-kb", FindingBasis(
+            channel="neighborhood", ref="claim:not-provided")),
+        ("diff-cited", FindingBasis(
+            channel="corpus_manifest", ref="source:hidden-kb-memory")),
+    ],
+)
+def test_basis_receipts_cannot_name_unseen_or_ablated_material(
+        review_context, basis):
+    payload = {
+        "review_context": review_context,
+        "packet_draft": {"deltas": [{"claim_id": "x"}]},
+        "cited_source_texts": {},
+        "corpus_manifest": [],
+        "granted_raw_source_texts": {},
+        "context_entities": [],
+        "duplicate_candidates": [],
+        "stale_candidates": [],
+        "lineage_candidates": [],
+    }
+    concern = _finding().model_copy(update={"basis": [basis]})
+
+    with pytest.raises(ValidationError, match="unseen .* basis ref"):
+        _review_record(payload, _sample(concern))
 
 
 def test_one_of_three_samples_does_not_become_a_role_raise():
@@ -366,6 +528,120 @@ def test_effort_tiers_define_the_full_role_by_sample_matrix():
         assert len(matrix) == roles * samples
 
 
+def _review_arm(tmp_path: Path, mode: str):
+    work = tmp_path / mode
+    gitops.init_kb(FIXTURE, work)
+    base = gitops.start_pr(work, f"context-{mode}")
+    state = kb.load(work)
+    proposal = stages.ProposeOutput(deltas=kb.hydrate_claim_befores(
+        state, [ClaimDelta(
+            op="modify", claim_id="flash-attention-is-exact",
+            statement=BeforeAfter(
+                after="FlashAttention computes exact softmax attention."),
+            rationale="Exercise bounded review context.")]))
+    kb.apply(work, proposal.deltas, proposal.source_deltas)
+    gitops.commit_all(work, "fixed candidate")
+
+    class CaptureRunner:
+        kind = "fake"
+
+        def __init__(self):
+            self.calls = []
+
+        def run(self, stage, role, prompt, payload, schema, *, pass_index=0):
+            self.calls.append((stage, role, pass_index, prompt, payload))
+            if stage == "impact":
+                output = stages.ImpactOutput()
+            elif stage == "check":
+                output = _sample()
+            else:
+                output = stages.AdversaryOutput()
+            return _traced_result(prompt, payload, schema, output)
+
+    runner = CaptureRunner()
+    ctx = pipeline.PRContext(
+        work_kb=work, run_dir=tmp_path / f"runs-{mode}",
+        pr_id=f"context-{mode}", title="Context arm",
+        trigger=Trigger(kind="audit"), effort=pipeline.EFFORT["thorough"],
+        base_commit=base)
+    packet = pipeline.run_review(
+        ctx, runner, proposal, review_context=mode)
+    return packet, runner.calls
+
+
+def test_full_and_ablated_reviews_share_schedule_but_not_kb_memory(tmp_path):
+    full, full_calls = _review_arm(tmp_path, "full-kb")
+    ablated, ablated_calls = _review_arm(tmp_path, "diff-cited")
+
+    def schedule(packet):
+        return [(run.stage, run.role, run.sample_index, run.phase,
+                 run.prompt_version) for run in packet.runs]
+
+    assert schedule(full) == schedule(ablated)
+    assert full.review_context == "full-kb"
+    assert ablated.review_context == "diff-cited"
+    assert full.corpus_manifest
+    assert ablated.corpus_manifest == []
+
+    full_review = [call for call in full_calls if call[0] in {"check", "adversary"}]
+    ablated_review = [
+        call for call in ablated_calls if call[0] in {"check", "adversary"}]
+    assert [(stage, role, index, prompt) for stage, role, index, prompt, _ in full_review] == [
+        (stage, role, index, prompt)
+        for stage, role, index, prompt, _ in ablated_review]
+    full_check = next(payload for stage, _, _, _, payload in full_review
+                      if stage == "check")
+    assert any(entity["kind"] == "claim" and
+               entity["id"] != "flash-attention-is-exact"
+               for entity in full_check["context_entities"])
+
+    for _, _, _, _, payload in ablated_review:
+        assert payload["review_context"] == "diff-cited"
+        assert payload["corpus_manifest"] == []
+        assert payload["context_entities"] == []
+        for lane in ("duplicate_candidates", "stale_candidates",
+                     "lineage_candidates"):
+            assert payload.get(lane, []) == []
+        assert payload.get("coverage_contract", {}) == {}
+        assert payload["granted_raw_source_texts"] == {}
+    full_impact = next(payload for stage, _, _, _, payload in full_calls
+                       if stage == "impact")
+    ablated_impact = next(payload for stage, _, _, _, payload in ablated_calls
+                          if stage == "impact")
+    assert full_impact["explicit"] or full_impact["candidates"]
+    assert ablated_impact["explicit"] == []
+    assert ablated_impact["candidates"] == []
+    assert next(run for run in full.runs if run.stage == "impact").payload == \
+        pipeline._json_snapshot(full_impact)
+    assert next(run for run in ablated.runs if run.stage == "impact").payload == \
+        pipeline._json_snapshot(ablated_impact)
+    assert ablated_review[0][4]["packet_draft"] == full_review[0][4]["packet_draft"]
+    assert ablated_review[0][4]["cited_source_texts"] == \
+        full_review[0][4]["cited_source_texts"]
+    assert ablated_review[0][4]["qualifier_diffs"] == \
+        full_review[0][4]["qualifier_diffs"]
+
+    missing_context = full.artifact_dict()
+    missing_context.pop("review_context")
+    with pytest.raises(ValidationError):
+        Packet.model_validate(missing_context)
+
+    mismatched_context = full.artifact_dict()
+    mismatched_context["review_context"] = "diff-cited"
+    with pytest.raises(ValidationError, match="diff-cited|review_context"):
+        Packet.model_validate(mismatched_context)
+
+    leaked_lane = ablated.artifact_dict()
+    check_run = next(run for run in leaked_lane["runs"]
+                     if run["stage"] == "check")
+    check_run["payload"]["context_entities"] = [
+        {"kind": "claim", "id": "hidden", "path": "claims/hidden.md",
+         "front": {}, "body": "hidden KB memory"}]
+    check_run["payload_sha256"] = pipeline._json_hash(check_run["payload"])
+    with pytest.raises(ValidationError, match="attempt trace|KB-memory lane"):
+        Packet.model_validate(leaked_lane)
+
+
 def _corpus_source(source_id: str, raw_text: str | None) -> CorpusSource:
     return CorpusSource(
         id=source_id, raw_available=raw_text is not None,
@@ -386,9 +662,9 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
         def run(self, stage, role, prompt, payload, schema, *, pass_index=0):
             self.calls.append(payload)
             output = rerun if payload.get("source_grant") else initial
-            return RunnerResult(
-                output=output.model_dump(mode="json"), model="fake",
-                usage=None, attempts=2)
+            return _traced_result(
+                prompt, payload, schema, output, attempts=2
+            )
 
     runner = RequestRunner()
     ctx = pipeline.PRContext(
@@ -401,11 +677,10 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
         _corpus_source("source:c", "C"),
     ]
     pipeline._run_requestable(
-        ctx, runner, stage="check", role="general-reviewer", prompt="prompt",
-        payload={
-            "corpus_manifest": [item.model_dump(mode="json") for item in corpus],
-            "granted_raw_source_texts": {},
-        }, schema=stages.CheckPassOutput,
+        ctx, runner, stage="check", role="general-reviewer",
+        prompt=stages.prompt_text("check", role="general-reviewer"),
+        payload=_no_change_check_payload(ctx, corpus),
+        schema=stages.CheckPassOutput,
         sample_index=0, source_request_cap=2,
         corpus_manifest=corpus,
         available_raw_source_texts={
@@ -423,7 +698,7 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
     assert [run.phase for run in ctx.runs] == ["initial", "source-grant"]
     assert [run.sample_index for run in ctx.runs] == [0, 0]
     assert all(run.attempts == 2 and run.output_sha256 for run in ctx.runs)
-    assert all(run.attempt_trace_status == "unavailable" for run in ctx.runs)
+    assert all(run.attempt_trace_status == "complete" for run in ctx.runs)
     assert all(run.payload_sha256 == pipeline._json_hash(run.payload)
                for run in ctx.runs)
     assert ctx.runs[0].normalized_output["requested_source_ids"] == [
@@ -435,42 +710,42 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
     grant_run = bad_grant["runs"][1]
     grant_run["payload"]["source_grant"]["granted_source_ids"] = ["source:c"]
     grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
-    with pytest.raises(ValidationError, match="derived grant"):
+    with pytest.raises(ValidationError, match="attempt trace|derived grant"):
         Packet.model_validate(bad_grant)
 
     bad_shape = packet.model_dump(mode="json")
     grant_run = bad_shape["runs"][1]
     grant_run["payload"]["source_grant"]["extra"] = "unbound"
     grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
-    with pytest.raises(ValidationError, match="shape is not exact"):
+    with pytest.raises(ValidationError, match="attempt trace|shape is not exact"):
         Packet.model_validate(bad_shape)
 
     bad_raw = packet.model_dump(mode="json")
     grant_run = bad_raw["runs"][1]
     grant_run["payload"]["granted_raw_source_texts"]["source:a"] = "tampered"
     grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
-    with pytest.raises(ValidationError, match="pinned manifest hash"):
+    with pytest.raises(ValidationError, match="attempt trace|pinned manifest hash"):
         Packet.model_validate(bad_raw)
 
     changed_rerun = packet.model_dump(mode="json")
     grant_run = changed_rerun["runs"][1]
     grant_run["payload"]["unbound"] = True
     grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
-    with pytest.raises(ValidationError, match="outside the grant"):
+    with pytest.raises(ValidationError, match="attempt trace|outside the grant"):
         Packet.model_validate(changed_rerun)
 
     bad_manifest = packet.model_dump(mode="json")
     initial_run = bad_manifest["runs"][0]
     initial_run["payload"]["corpus_manifest"] = []
     initial_run["payload_sha256"] = pipeline._json_hash(initial_run["payload"])
-    with pytest.raises(ValidationError, match="corpus manifest"):
+    with pytest.raises(ValidationError, match="attempt trace|corpus manifest"):
         Packet.model_validate(bad_manifest)
 
     initial_grant = packet.model_dump(mode="json")
     initial_run = initial_grant["runs"][0]
     initial_run["payload"]["source_grant"] = {"round": 1}
     initial_run["payload_sha256"] = pipeline._json_hash(initial_run["payload"])
-    with pytest.raises(ValidationError, match="initial sample run"):
+    with pytest.raises(ValidationError, match="attempt trace|initial sample run"):
         Packet.model_validate(initial_grant)
 
 
@@ -607,7 +882,7 @@ def _packet_from_runs(ctx: pipeline.PRContext,
     return Packet(
         pr_id=ctx.pr_id, title=ctx.title, trigger=ctx.trigger,
         repo=RepoBinding(base_commit=ctx.base_commit, branch="epr/test"),
-        effort=effort, runs=ctx.runs,
+        effort=effort, review_context="full-kb", runs=ctx.runs,
         scan=Scan(roots=["claim:x"], source_set=[], hop_limit=1,
                   candidate_limit=8),
         corpus_manifest=corpus or [],
@@ -627,9 +902,8 @@ def test_packet_run_order_and_recomputed_payload_tamper_are_rejected(
         effort=pipeline.EFFORT["focused"], base_commit="base")
     pipeline._run_requestable(
         ctx, FakeRunner(tmp_path), stage="check", role="general-reviewer",
-        prompt="prompt", payload={
-            "stable": "input", "corpus_manifest": [],
-            "granted_raw_source_texts": {}},
+        prompt=stages.prompt_text("check", role="general-reviewer"),
+        payload=_no_change_check_payload(ctx),
         schema=stages.CheckPassOutput, sample_index=0, source_request_cap=0,
         corpus_manifest=[], available_raw_source_texts={})
     packet = _packet_from_runs(ctx)
@@ -638,7 +912,9 @@ def test_packet_run_order_and_recomputed_payload_tamper_are_rejected(
     omitted = packet.model_dump(mode="json")
     omitted["runs"][0]["payload"] = None
     omitted["runs"][0]["payload_sha256"] = None
-    with pytest.raises(ValidationError, match="sampled and auditable"):
+    with pytest.raises(
+        ValidationError, match="current model run|sampled and auditable"
+    ):
         Packet.model_validate(omitted)
 
     unaudited = packet.model_dump(mode="json")
@@ -655,7 +931,7 @@ def test_packet_run_order_and_recomputed_payload_tamper_are_rejected(
 
     rehashed_payload = packet.model_dump(mode="json")
     run = rehashed_payload["runs"][0]
-    run["payload"]["stable"] = "tampered"
+    run["payload"]["qualifier_diffs"] = {"claim:x": ["tampered"]}
     run["payload_sha256"] = pipeline._json_hash(run["payload"])
     with pytest.raises(ValidationError, match="attempt trace"):
         Packet.model_validate(rehashed_payload)
@@ -680,8 +956,8 @@ def test_v2_recomputes_model_adversary_and_disposition_aggregates(tmp_path):
         effort=pipeline.EFFORT["focused"], base_commit="base")
     pipeline._run_requestable(
         ctx, FakeRunner(tmp_path), stage="check", role="general-reviewer",
-        prompt="prompt", payload={"corpus_manifest": [],
-                                    "granted_raw_source_texts": {}},
+        prompt=stages.prompt_text("check", role="general-reviewer"),
+        payload=_no_change_check_payload(ctx),
         schema=stages.CheckPassOutput, sample_index=0, source_request_cap=0,
         corpus_manifest=[], available_raw_source_texts={})
     packet = _packet_from_runs(ctx)

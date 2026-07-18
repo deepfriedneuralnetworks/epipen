@@ -18,7 +18,8 @@ from pydantic import model_validator
 
 from .kb import KB, Entity, sanitize_source_id
 from .model import (Attack, CheckFamily, ClaimDelta, CorpusSource, Excerpt,
-                    NoChange, OpenQuestion, SourceDelta, Strict)
+                    FindingBasis, NoChange, NonBlankText, OpenQuestion,
+                    ReviewContext, SourceDelta, Strict)
 
 PROMPTS_DIR = Path(os.environ.get("EPR_PROMPTS", Path(__file__).parents[2] / "prompts"))
 
@@ -96,6 +97,7 @@ class FindingOut(Strict):
     allegation: str = ""
     evidence_quote: str = ""
     smallest_fix: str = ""
+    basis: list[FindingBasis] = []
 
 
 class CheckPassOutput(Strict):
@@ -117,9 +119,20 @@ class AdversaryOutput(Strict):
     requested_source_ids: list[str] = []
 
 
+class BaselineFinding(Strict):
+    finding_key: str
+    family: CheckFamily
+    target: str
+    severity: Literal["blocking", "material", "minor"]
+    allegation: str
+    evidence_quote: NonBlankText
+    smallest_fix: str
+
+
 class BaselineReview(Strict):
     review_markdown: str
     recommendation: Literal["merge", "request changes", "reject"]
+    findings: list[BaselineFinding] = []
 
 
 # --- payload builders ------------------------------------------------------------
@@ -216,8 +229,11 @@ def check_payload(packet_draft: dict, source_texts: dict[str, str],
                   duplicate_cands: list[dict], stale_cands: list[dict],
                   lineage_cands: list[dict], qualifier_diffs: dict[str, list[str]],
                   coverage: dict, corpus: list[CorpusSource] | None = None,
-                  granted_raw_source_texts: dict[str, str] | None = None) -> dict:
+                  granted_raw_source_texts: dict[str, str] | None = None,
+                  context_entities: list[Entity] | None = None,
+                  review_context: ReviewContext = "full-kb") -> dict:
     return {
+        "review_context": review_context,
         "packet_draft": packet_draft,
         "cited_source_texts": source_texts,
         "corpus_manifest": [item.model_dump(mode="json") for item in (corpus or [])],
@@ -225,6 +241,8 @@ def check_payload(packet_draft: dict, source_texts: dict[str, str],
         "duplicate_candidates": duplicate_cands,
         "stale_candidates": stale_cands,
         "lineage_candidates": lineage_cands,
+        "context_entities": [
+            entity_text(entity, full=False) for entity in (context_entities or [])],
         "qualifier_diffs": qualifier_diffs,
         "coverage_contract": coverage,
     }
@@ -233,11 +251,17 @@ def check_payload(packet_draft: dict, source_texts: dict[str, str],
 def adversary_payload(packet_draft: dict, source_texts: dict[str, str],
                       neighbors: list[Entity],
                       corpus: list[CorpusSource] | None = None,
-                      granted_raw_source_texts: dict[str, str] | None = None) -> dict:
+                      granted_raw_source_texts: dict[str, str] | None = None,
+                      review_context: ReviewContext = "full-kb") -> dict:
     return {
+        "review_context": review_context,
         "packet_draft": packet_draft,
         "cited_source_texts": source_texts,
         "corpus_manifest": [item.model_dump(mode="json") for item in (corpus or [])],
         "granted_raw_source_texts": granted_raw_source_texts or {},
-        "neighborhood": [entity_text(n, full=False) for n in neighbors],
+        "context_entities": [entity_text(n, full=False) for n in neighbors],
     }
+
+
+def project_candidate_payload(candidate: ProposeOutput) -> dict:
+    return {"candidate": candidate.model_dump(mode="json")}

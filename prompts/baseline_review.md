@@ -13,4 +13,10 @@ files it cites. Review it carefully:
 - What, if anything, should be fixed before merging?
 
 Be thorough and specific. Return a `BaselineReview` object with your review as
-markdown text and a recommendation (merge / request changes / reject).
+markdown text, a recommendation (merge / request changes / reject), and a
+structured `findings` list. Use one finding per concrete concern; do not emit a
+finding merely because the recommendation is not merge. Each finding needs a
+short stable `finding_key`, the affected target, severity, allegation, the
+smallest adequate fix, and an `evidence_quote` copied byte-for-byte from the
+diff or cited-source text. If no supported concern exists, return an empty
+findings list. Never infer or invent a quote that is absent from the task input.

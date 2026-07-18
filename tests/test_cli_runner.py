@@ -152,6 +152,35 @@ def test_codex_runner_rejects_unknown_effort():
         runner_mod.CodexRunner(reasoning_effort="xhigh")
 
 
+def test_failed_validation_retries_are_journaled_before_the_run_raises(
+    tmp_path, monkeypatch,
+):
+    replies = iter(['{"wrong": 1}', '{"still_wrong": 2}'])
+
+    def fake_run(cmd, **kwargs):
+        output_path = Path(cmd[cmd.index("--output-last-message") + 1])
+        output_path.write_text(next(replies))
+        return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+    journal = tmp_path / "model-attempts.jsonl"
+    monkeypatch.setenv("EPR_LIVE_ATTEMPT_DIR", str(tmp_path))
+    monkeypatch.setenv("EPR_RUN_JOURNAL", str(journal))
+    monkeypatch.setattr(runner_mod.subprocess, "run", fake_run)
+
+    with pytest.raises(RuntimeError, match="failed validation after retry"):
+        runner_mod.CodexRunner().run(
+            "check", "reviewer", "STAGE CONTRACT", {"input": "data"},
+            TinyOutput,
+        )
+
+    rows = [json.loads(line) for line in journal.read_text().splitlines()]
+    assert len(rows) == 2
+    assert [row["raw_output"] for row in rows] == [
+        '{"wrong": 1}', '{"still_wrong": 2}'
+    ]
+    assert all(row["validation_error"] for row in rows)
+
+
 def test_codex_schema_requires_nullable_and_defaulted_fields_recursively():
     schema = runner_mod._codex_output_schema(ComplexOutput.model_json_schema())
 

@@ -1,13 +1,17 @@
 """A decision must sign and merge the exact branch-tip packet."""
 
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
 from epr import gitops, pipeline, stages
-from epr.model import Checks, DecisionRecord, NoChange, Packet, RunRecord
+from epr.model import (
+    Checks, DecisionRecord, NoChange, Packet, RunAttempt, RunRecord,
+)
+from epr.runner import build_prompt
 
 
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "attention-wiki"
@@ -21,22 +25,46 @@ def _packet(root: Path, pr_id: str) -> Packet:
         "status": "pass", "severity": "minor",
         "allegation": "No grounded concern.",
     } for family in stages.FAMILIES]).model_dump(mode="json")
-    payload = {"corpus_manifest": [], "granted_raw_source_texts": {}}
+    trigger = {"kind": "question", "ref": None, "note": ""}
+    payload = stages.check_payload(
+        {
+            "deltas": [], "source_deltas": [], "grounding": [],
+            "no_change": {
+                "is_no_change": True, "reason": "Nothing to change."
+            },
+            "trigger": trigger, "targets": [],
+        },
+        {}, [], [], [], {}, {}, [], review_context="full-kb",
+    )
+    prompt = stages.prompt_text("check", role=stages.CHECK_ROLES[0])
+    assembled = build_prompt(prompt, payload, stages.CheckPassOutput)
+    raw = json.dumps(output, ensure_ascii=False, sort_keys=True)
+    trace = RunAttempt(
+        assembled_input=assembled,
+        assembled_input_sha256=hashlib.sha256(assembled.encode()).hexdigest(),
+        raw_output=raw,
+        raw_output_sha256=hashlib.sha256(raw.encode()).hexdigest(),
+        normalized_output_sha256=pipeline._json_hash(output),
+    )
     run = RunRecord(
         stage="check", role=stages.CHECK_ROLES[0], runner="fake", model="fixture",
-        prompt_version="deadbeef", sample_index=0, phase="initial",
+        prompt_version=stages.prompt_version(
+            "check", role=stages.CHECK_ROLES[0]),
+        sample_index=0, phase="initial",
         payload=payload, payload_sha256=pipeline._json_hash(payload),
-        output_sha256=pipeline._json_hash(output), normalized_output=output)
+        output_sha256=pipeline._json_hash(output), normalized_output=output,
+        attempt_trace_status="complete", attempt_traces=[trace])
     model_findings, adversary = pipeline.aggregate_outputs(
         [run], effort, False)
     no_change = NoChange(reason="Nothing to change.")
     checks = Checks(model=model_findings)
     proposal = stages.ProposeOutput(no_change=no_change)
     packet = Packet(
-        pr_id=pr_id, title="Bound decision", trigger={"kind": "question"},
+        pr_id=pr_id, title="Bound decision", trigger=trigger,
         repo={"base_commit": base, "branch": f"epr/{pr_id}"}, effort=effort,
-        runs=[run], scan={"roots": [], "source_set": [], "hop_limit": 1,
-                          "candidate_limit": 8},
+        review_context="full-kb", runs=[run],
+        scan={"roots": [], "source_set": [], "hop_limit": 1,
+              "candidate_limit": 8},
         no_change=no_change, checks=checks, adversary=adversary,
         suggested_disposition=pipeline.suggest_disposition(
             checks, adversary, [], proposal),

@@ -24,6 +24,7 @@ PACKET_SCHEMA_VERSION = "epr.v2"
 Stance = Literal["supports", "contradicts", "qualifies", "mentions"]
 ClaimStatus = Literal["established", "contested", "open", "refuted", "emerging", "superseded"]
 Disposition = Literal["merge", "narrow", "request_changes", "open_issue"]
+ReviewContext = Literal["full-kb", "diff-cited"]
 CheckFamily = Literal[
     "evidence_fidelity",
     "scope_preservation",
@@ -38,6 +39,13 @@ ClaimId = Annotated[str, StringConstraints(
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+class FindingBasis(Strict):
+    channel: Literal[
+        "candidate", "cited_source", "corpus_manifest", "granted_source",
+        "neighborhood", "candidate_list"]
+    ref: NonBlankText
 
 
 def _json_sha256(value: object) -> str:
@@ -56,6 +64,185 @@ def _payload_from_assembled_input(value: str) -> object:
         return json.loads(payload_text)
     except (IndexError, json.JSONDecodeError) as exc:
         raise ValueError("run attempt does not contain a reconstructable payload") from exc
+
+
+def _extract_run_json(value: str) -> dict[str, object]:
+    """Mirror the runner's portable JSON extraction for trace verification."""
+    import re
+
+    text = value.strip()
+    fence = re.search(r"```(?:json)?\s*(.*?)```", text, re.DOTALL)
+    if fence:
+        text = fence.group(1).strip()
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        raise ValueError("successful run trace has no JSON object")
+    parsed = json.loads(text[start:end + 1])
+    if not isinstance(parsed, dict):
+        raise ValueError("successful run trace output must be an object")
+    return parsed
+
+
+def _run_stage_contract(stage: str, role: str, payload: dict[str, object],
+                        prompt_hash: str):
+    """Resolve the current prompt and schema for an auditable run record."""
+    from . import stages
+
+    if stage == "propose":
+        schema = stages.ProposeOutput
+        names = ["project_candidate"] if set(payload) == {"candidate"} else [
+            "propose", "challenge"]
+    elif stage == "impact":
+        schema, names = stages.ImpactOutput, ["impact"]
+    elif stage == "check":
+        schema, names = stages.CheckPassOutput, ["check"]
+    elif stage == "adversary":
+        schema, names = stages.AdversaryOutput, ["adversary"]
+    elif stage == "baseline":
+        schema, names = stages.BaselineReview, ["baseline_review"]
+    else:
+        return None
+
+    matches = [name for name in names if stages.prompt_version(
+        name, role if name == "check" else None) == prompt_hash]
+    if len(matches) != 1:
+        raise ValueError("run prompt_version is not the current stage prompt")
+    name = matches[0]
+    return schema, stages.prompt_text(
+        name, role if name == "check" else None)
+
+
+def _canonical_entity_refs(items: object) -> set[str]:
+    refs: set[str] = set()
+    if not isinstance(items, list):
+        return refs
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        kind, entity_id = item.get("kind"), item.get("id")
+        if isinstance(kind, str) and isinstance(entity_id, str):
+            refs.add(f"{kind}:{entity_id}")
+    return refs
+
+
+def _candidate_refs(draft: object) -> set[str]:
+    refs = {"packet"}
+    if not isinstance(draft, dict):
+        return refs
+    for delta in draft.get("deltas", []):
+        if isinstance(delta, dict) and isinstance(delta.get("claim_id"), str):
+            refs.add(f"claim:{delta['claim_id']}")
+    for delta in draft.get("source_deltas", []):
+        if isinstance(delta, dict) and isinstance(delta.get("source_id"), str):
+            refs.add(f"source:{delta['source_id']}")
+    refs.update(_canonical_entity_refs(draft.get("targets", [])))
+    return refs
+
+
+def _candidate_list_refs(payload: dict[str, object]) -> set[str]:
+    refs: set[str] = set()
+    for lane in ("duplicate_candidates", "stale_candidates", "lineage_candidates"):
+        items = payload.get(lane, [])
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            for key, kind in (("claim_id", "claim"), ("duplicate_of", "claim"),
+                              ("source_id", "source"), ("source_a", "source"),
+                              ("source_b", "source")):
+                if isinstance(item.get(key), str):
+                    refs.add(f"{kind}:{item[key]}")
+            if isinstance(item.get("target"), str):
+                refs.add(item["target"])
+    return refs
+
+
+def _validate_output_basis(output: dict[str, object], payload: dict[str, object]) -> None:
+    cited = payload.get("cited_source_texts", {})
+    manifest = payload.get("corpus_manifest", [])
+    granted = payload.get("granted_raw_source_texts", {})
+    allowed = {
+        "candidate": _candidate_refs(payload.get("packet_draft")),
+        "cited_source": set(cited) if isinstance(cited, dict) else set(),
+        "corpus_manifest": {
+            item["id"] for item in manifest
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        } if isinstance(manifest, list) else set(),
+        "granted_source": set(granted) if isinstance(granted, dict) else set(),
+        "neighborhood": _canonical_entity_refs(payload.get("context_entities", [])),
+        "candidate_list": _candidate_list_refs(payload),
+    }
+
+    def strings(value: object):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                if isinstance(key, str):
+                    yield key
+                yield from strings(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from strings(item)
+
+    def values_for(basis: FindingBasis) -> list[object]:
+        if basis.channel == "cited_source":
+            return [cited.get(basis.ref)] if isinstance(cited, dict) else []
+        if basis.channel == "granted_source":
+            return [granted.get(basis.ref)] if isinstance(granted, dict) else []
+        if basis.channel == "corpus_manifest":
+            return [item for item in manifest if isinstance(item, dict)
+                    and item.get("id") == basis.ref]
+        if basis.channel == "neighborhood":
+            return [item for item in payload.get("context_entities", [])
+                    if isinstance(item, dict) and
+                    f"{item.get('kind')}:{item.get('id')}" == basis.ref]
+        if basis.channel == "candidate":
+            draft = payload.get("packet_draft")
+            if not isinstance(draft, dict) or basis.ref == "packet":
+                return [draft]
+            kind, _, entity_id = basis.ref.partition(":")
+            lane, id_key = (("deltas", "claim_id") if kind == "claim" else
+                            ("source_deltas", "source_id"))
+            return [item for item in draft.get(lane, [])
+                    if isinstance(item, dict) and item.get(id_key) == entity_id]
+        if basis.channel == "candidate_list":
+            values: list[object] = []
+            for lane in ("duplicate_candidates", "stale_candidates",
+                         "lineage_candidates"):
+                for item in payload.get(lane, []):
+                    if (isinstance(item, dict) and
+                            basis.ref in _candidate_list_refs({lane: [item]})):
+                        values.append(item)
+            return values
+        return []
+
+    for lane in ("findings", "attacks"):
+        items = output.get(lane, [])
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            raw_bases = item.get("basis", [])
+            if not isinstance(raw_bases, list):
+                raise ValueError("finding basis must be a list")
+            validated: list[FindingBasis] = []
+            for raw_basis in raw_bases:
+                basis = FindingBasis.model_validate(raw_basis)
+                if basis.ref not in allowed[basis.channel]:
+                    raise ValueError(
+                        f"unseen {basis.channel} basis ref {basis.ref!r}")
+                validated.append(basis)
+            quote = item.get("evidence_quote")
+            if validated and isinstance(quote, str) and quote.strip() and not any(
+                    quote in text
+                    for basis in validated
+                    for value in values_for(basis)
+                    for text in strings(value)):
+                raise ValueError(
+                    "finding evidence_quote is not byte-grounded in its basis refs")
 
 
 # --- trigger / provenance ---------------------------------------------------
@@ -153,7 +340,39 @@ class RunRecord(Strict):
                     raise ValueError("validation retry does not bind the recorded correction")
         elif self.attempt_traces:
             raise ValueError("unavailable run trace cannot contain partial attempts")
+        if (self.stage in {"check", "adversary"} and self.payload is not None and
+                self.normalized_output is not None):
+            _validate_output_basis(self.normalized_output, self.payload)
         return self
+
+
+def validate_current_run_contract(run: RunRecord) -> None:
+    """Verify a current run's prompt and raw result, beyond claimed hashes."""
+    if (run.payload is None or run.payload_sha256 is None or
+            run.normalized_output is None or run.output_sha256 is None or
+            run.attempt_trace_status != "complete" or not run.attempt_traces):
+        raise ValueError(
+            "current model run must preserve payload, output, and every attempt")
+    contract = _run_stage_contract(
+        run.stage, run.role, run.payload, run.prompt_version)
+    if contract is None:
+        raise ValueError(f"unsupported current run stage {run.stage!r}")
+    schema, stage_prompt = contract
+    # Import lazily: runner imports this model module.
+    from .runner import build_prompt
+    if run.attempt_traces[0].assembled_input != build_prompt(
+            stage_prompt, run.payload, schema):
+        raise ValueError(
+            "run attempt input does not match the current prompt contract")
+    try:
+        traced_output = schema.model_validate(
+            _extract_run_json(run.attempt_traces[-1].raw_output)
+        ).model_dump(mode="json")
+    except (ValueError, json.JSONDecodeError) as exc:
+        raise ValueError("successful run raw output does not validate") from exc
+    if traced_output != run.normalized_output:
+        raise ValueError(
+            "run normalized output differs from successful raw output")
 
 
 class Effort(Strict):
@@ -342,6 +561,7 @@ class ModelFinding(Strict):
     allegation: str
     evidence_quote: str = ""
     smallest_fix: str = ""
+    basis: list[FindingBasis] = []
     corroboration: Corroboration = Corroboration()
 
 
@@ -356,6 +576,7 @@ class Attack(Strict):
     argument: str
     evidence_quote: str = ""
     outcome: Literal["survived", "weakened", "refuted"]  # outcome of the PROPOSAL under attack
+    basis: list[FindingBasis] = []
     raised_by: int = 1              # independent passes raising it; 1 = minority report, still shown
 
 
@@ -379,6 +600,7 @@ class Packet(Strict):
     trigger: Trigger
     repo: RepoBinding
     effort: Effort
+    review_context: ReviewContext
     runs: list[RunRecord] = []
     scan: Scan
     corpus_manifest: list[CorpusSource] = []
@@ -407,6 +629,60 @@ class Packet(Strict):
     def _review_runs_bind_the_grant_protocol(self) -> "Packet":
         if self.schema_version != PACKET_SCHEMA_VERSION:
             return self
+        allowed_payloads = {
+            "propose": (
+                {"candidate"},
+                {"trigger", "ingested_source_id", "triggering_source_text",
+                 "accepted_source_locators", "target_files", "neighborhood",
+                 "coverage_contract"},
+            ),
+            "impact": ({"deltas", "explicit", "candidates"},),
+            "check": ({
+                "review_context", "packet_draft", "cited_source_texts",
+                "corpus_manifest", "granted_raw_source_texts",
+                "duplicate_candidates", "stale_candidates",
+                "lineage_candidates", "context_entities", "qualifier_diffs",
+                "coverage_contract",
+            },),
+            "adversary": ({
+                "review_context", "packet_draft", "cited_source_texts",
+                "corpus_manifest", "granted_raw_source_texts",
+                "context_entities",
+            },),
+        }
+        expected_draft = {
+            "deltas": [delta.model_dump(mode="json") for delta in self.deltas],
+            "source_deltas": [
+                delta.model_dump(mode="json") for delta in self.source_deltas],
+            "grounding": [item.model_dump(mode="json") for item in self.grounding],
+            "no_change": (
+                self.no_change.model_dump(mode="json") if self.no_change else None),
+            "trigger": self.trigger.model_dump(mode="json"),
+        }
+        for run in self.runs:
+            validate_current_run_contract(run)
+            choices = allowed_payloads.get(run.stage)
+            if choices is None:
+                raise ValueError(f"unsupported v2 run stage {run.stage!r}")
+            keys = set(run.payload)
+            if run.phase == "source-grant":
+                keys.discard("source_grant")
+            if keys not in choices:
+                raise ValueError(f"unexpected {run.stage} payload fields")
+            if run.stage in {"check", "adversary"}:
+                draft = run.payload.get("packet_draft")
+                if not isinstance(draft, dict):
+                    raise ValueError("review run lacks a structured packet draft")
+                base = {key: draft.get(key) for key in expected_draft}
+                if base != expected_draft or set(draft) - {
+                        *expected_draft, "targets"}:
+                    raise ValueError(
+                        "review run packet draft does not match packet semantics")
+                if (self.deltas or self.source_deltas) and "targets" in draft:
+                    raise ValueError("changed packet draft cannot smuggle target context")
+            if self.review_context == "diff-cited" and run.stage == "impact" and (
+                    run.payload.get("explicit") or run.payload.get("candidates")):
+                raise ValueError("diff-cited impact run exposes KB-memory lanes")
         manifest_dump = [source.model_dump(mode="json")
                          for source in self.corpus_manifest]
         if [source.id for source in self.corpus_manifest] != sorted(
@@ -415,8 +691,15 @@ class Packet(Strict):
         manifest = {source.id: source for source in self.corpus_manifest}
         for phases in review_run_groups(self.runs).values():
             for run in phases:
+                if run.payload.get("review_context") != self.review_context:
+                    raise ValueError("sample run review_context does not match packet")
                 if run.payload.get("corpus_manifest") != manifest_dump:
                     raise ValueError("sample run corpus manifest does not match packet")
+                if self.review_context == "diff-cited" and any(run.payload.get(lane) for lane in (
+                        "corpus_manifest", "context_entities", "neighborhood",
+                        "duplicate_candidates", "stale_candidates", "lineage_candidates",
+                        "coverage_contract")):
+                    raise ValueError("diff-cited run exposes a KB-memory lane")
             initial = phases[0]
             initial_payload = initial.payload
             if initial_payload.get("granted_raw_source_texts") != {} or \
@@ -481,7 +764,7 @@ class Packet(Strict):
         # Frozen v1 packets predate worker-context auditing.  They must continue
         # to validate *and* hash to their committed bytes; newly generated packets
         # set these fields explicitly and therefore bind them into the hash.
-        for field in ("corpus_manifest",):
+        for field in ("corpus_manifest", "review_context"):
             if field not in self.model_fields_set:
                 data.pop(field, None)
         for field in ("check_samples", "source_request_cap"):
@@ -497,6 +780,12 @@ class Packet(Strict):
             for field in ("raw_available", "raw_sha256"):
                 if field not in source.model_fields_set:
                     data["corpus_manifest"][index].pop(field, None)
+        for index, finding in enumerate(self.checks.model):
+            if "basis" not in finding.model_fields_set:
+                data["checks"]["model"][index].pop("basis", None)
+        for index, attack in enumerate(self.adversary.attacks):
+            if "basis" not in attack.model_fields_set:
+                data["adversary"]["attacks"][index].pop("basis", None)
         return data
 
     def canonical_json(self) -> str:
@@ -509,6 +798,7 @@ class Packet(Strict):
 class LegacyPacketV1(Packet):
     """Explicit reader for frozen pre-v2 packets; never used for current output."""
     schema_version: Literal["epr.v1"] = SCHEMA_VERSION
+    review_context: Optional[ReviewContext] = None
 
     @model_validator(mode="before")
     @classmethod
@@ -517,8 +807,15 @@ class LegacyPacketV1(Packet):
             return value
         effort = value.get("effort") or {}
         runs = value.get("runs") or []
-        if ("corpus_manifest" in value or "sample_audit" in value or
+        checks = value.get("checks") or {}
+        adversary = value.get("adversary") or {}
+        if ("corpus_manifest" in value or "review_context" in value or
+                "sample_audit" in value or
                 any(field in effort for field in ("check_samples", "source_request_cap")) or
+                any("basis" in finding for finding in checks.get("model", [])
+                    if isinstance(finding, dict)) or
+                any("basis" in attack for attack in adversary.get("attacks", [])
+                    if isinstance(attack, dict)) or
                 any(any(field in run for field in (
                     "sample_index", "phase", "payload", "payload_sha256",
                     "attempts", "output_sha256",

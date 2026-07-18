@@ -3,6 +3,9 @@
 import hashlib
 from pathlib import Path
 
+import pytest
+from pydantic import ValidationError
+
 from epr import kb, pipeline, stages
 from epr.model import Trigger
 from epr.runner import RunnerResult
@@ -59,8 +62,30 @@ def test_corpus_manifest_is_complete_compact_and_in_every_review_payload(tmp_pat
     assert manifest[1].perspective_tags == ["critic"]
     assert manifest[1].lineage == {"dataset": "shared", "group": "lab-b"}
     assert check["corpus_manifest"] == adversary["corpus_manifest"]
+    assert check["review_context"] == "full-kb"
+    assert adversary["review_context"] == "full-kb"
+    assert check["context_entities"] == adversary["context_entities"] == []
     assert check["granted_raw_source_texts"] == {}
     assert adversary["granted_raw_source_texts"] == {}
+
+
+def test_baseline_findings_require_nonblank_quotes_but_may_be_empty():
+    clean = stages.BaselineReview(
+        review_markdown="No material concerns.", recommendation="merge")
+    assert clean.findings == []
+
+    finding = stages.BaselineFinding(
+        finding_key="scope:claim-x", family="scope_preservation",
+        target="claim:x", severity="material", allegation="Scope expanded.",
+        evidence_quote="  exact visible quote  ",
+        smallest_fix="Restore the qualifier.")
+    assert finding.evidence_quote == "exact visible quote"
+
+    with pytest.raises(ValidationError, match="at least 1 character"):
+        stages.BaselineFinding(
+            finding_key="scope:claim-x", family="scope_preservation",
+            target="claim:x", severity="material", allegation="Scope expanded.",
+            evidence_quote="   ", smallest_fix="Restore the qualifier.")
 
 
 def test_check_run_record_binds_the_role_specific_prompt(monkeypatch, tmp_path):

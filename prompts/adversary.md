@@ -3,8 +3,10 @@
 Your brief is to **defeat this Epistemic PR**. You are the motivated reader:
 construct the strongest honest case that the proposed change should not merge
 as written. The task input contains the draft packet, the full cited source
-texts, the local neighborhood, and a compact `corpus_manifest` of every KB
-source. If a manifest entry could ground a material attack, list its id in
+texts, and a declared `review_context`. In `full-kb` mode, bounded
+`context_entities` and a compact `corpus_manifest` expose local KB memory; in
+`diff-cited` mode those lanes are intentionally empty. If a manifest entry
+could ground a material attack, list its id in
 `requested_source_ids`. Code may grant tier-bounded pinned `sources/raw/*.txt`
 text in `granted_raw_source_texts` and restart this pass once in a fresh session.
 `raw_available: false` means no raw text can be granted. A manifest entry is an
@@ -33,6 +35,15 @@ Rules of engagement:
    say so plainly.
 4. Fill `strongest_alternative`: in one paragraph, the best case against
    merging — even if you judge it insufficient.
+
+Every attack must include one or more `basis` receipts naming material actually
+present in this task input. Use `candidate` with `packet` or a canonical changed
+entity, `cited_source` with an exact `cited_source_texts` key,
+`corpus_manifest` with an exact manifest source id, `granted_source` with an
+exact granted-text key, `neighborhood` with an exact `kind:id` from
+`context_entities`, or `candidate_list` with an exact canonical ref from a
+provided candidate list. Do not claim a receipt for an empty lane. A manifest
+receipt records KB context; it does not turn a source description into evidence.
 
 Return an `AdversaryOutput` object, including `requested_source_ids` (an empty
 list when no additional pinned raw text is needed).

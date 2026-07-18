@@ -25,7 +25,7 @@ from .aggregation import (aggregate_outputs, dedupe_attacks as _dedupe_attacks,
                           suggest_disposition)
 from .model import (Adversary, Checks, CoverageContract,
                     CorpusSource, Effort, ImpactItem, ModelFinding, Packet,
-                    RepoBinding, RunRecord, Scan, Trigger,
+                    RepoBinding, ReviewContext, RunRecord, Scan, Trigger,
                     source_request_outcome)
 from .runner import Runner, RunnerResult
 
@@ -74,13 +74,13 @@ def _record(ctx: PRContext, stage: str, role: str, runner: Runner,
         "attempt_trace_status": ("complete" if traces else "unavailable"),
         "attempt_traces": traces,
     }
+    if payload is not None:
+        snapshot = _json_snapshot(payload)
+        record.update(payload=snapshot, payload_sha256=_json_hash(snapshot))
     if sample_index is not None:
         if payload is None:
             raise ValueError("sampled run must record its exact payload")
-        snapshot = _json_snapshot(payload)
-        record.update(
-            sample_index=sample_index, phase=phase or "initial",
-            payload=snapshot, payload_sha256=_json_hash(snapshot))
+        record.update(sample_index=sample_index, phase=phase or "initial")
     ctx.runs.append(RunRecord.model_validate(record))
     return result.output
 
@@ -199,7 +199,10 @@ def run_propose(ctx: PRContext, runner: Runner, *, challenge: bool = False,
     result = runner.run("propose", "proposer", stages.prompt_text(prompt_name),
                         payload, stages.ProposeOutput)
     out = stages.ProposeOutput.model_validate(
-        _record(ctx, "propose", "proposer", runner, result, prompt_name))
+        _record(
+            ctx, "propose", "proposer", runner, result, prompt_name,
+            payload=payload,
+        ))
     raw_dir = ctx.work_kb / "sources" / "raw"
     unbound = sorted(
         d.source_id for d in out.source_deltas
@@ -216,6 +219,37 @@ def run_propose(ctx: PRContext, runner: Runner, *, challenge: bool = False,
         kbmod.apply(ctx.work_kb, out.deltas, out.source_deltas)
         gitops.commit_all(ctx.work_kb, f"epr: {ctx.title}")
     return out
+
+
+def run_project_candidate(
+        ctx: PRContext, runner: Runner, candidate: stages.ProposeOutput,
+) -> stages.ProposeOutput:
+    """Live-project a fixed candidate, then apply only an exact semantic match."""
+    base_kb = kbmod.load(ctx.work_kb)
+    payload = stages.project_candidate_payload(candidate)
+    result = runner.run(
+        "propose", "proposer", stages.prompt_text("project_candidate"), payload,
+        stages.ProposeOutput)
+    projected = stages.ProposeOutput.model_validate(_record(
+        ctx, "propose", "proposer", runner, result, "project_candidate",
+        payload=payload))
+    if projected.model_dump(mode="json") != candidate.model_dump(mode="json"):
+        raise ValueError("live projected proposal does not exactly match fixed candidate")
+
+    raw_dir = ctx.work_kb / "sources" / "raw"
+    unbound = sorted(
+        delta.source_id for delta in projected.source_deltas
+        if delta.op == "add" and not base_kb.get("source", delta.source_id)
+        and not (raw_dir / f"{kbmod.sanitize_source_id(delta.source_id)}.txt").is_file())
+    if unbound:
+        raise ValueError("new source(s) lack raw bytes: " + ", ".join(unbound))
+    projected = projected.model_copy(update={
+        "deltas": kbmod.hydrate_claim_befores(base_kb, projected.deltas),
+    })
+    if projected.deltas or projected.source_deltas:
+        kbmod.apply(ctx.work_kb, projected.deltas, projected.source_deltas)
+        gitops.commit_all(ctx.work_kb, f"epr: {ctx.title}")
+    return projected
 
 
 def _validate_source_binding(base_kb: kbmod.KB, out: stages.ProposeOutput,
@@ -248,13 +282,35 @@ def _validate_source_binding(base_kb: kbmod.KB, out: stages.ProposeOutput,
             f"new source {expected_source_id!r} needs a source_delta before use")
 
 
+def _bounded_context_entities(head_kb: kbmod.KB, explicit, candidates,
+                              limit: int) -> list[kbmod.Entity]:
+    """Prefer directly linked claims, then fill a bounded mixed neighborhood."""
+    ordered = sorted(explicit, key=lambda item: (
+        not item.target.startswith("claim:"), item.hops, item.target,
+        item.relationship)) + list(candidates)
+    out: list[kbmod.Entity] = []
+    seen: set[str] = set()
+    for neighbor in ordered:
+        if neighbor.target in seen or len(out) >= max(0, limit):
+            continue
+        seen.add(neighbor.target)
+        entity = head_kb.get(*neighbor.target.split(":", 1))
+        if entity:
+            out.append(entity)
+    return out
+
+
 def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
-               raw_dir: Path | None = None) -> Packet:
+               raw_dir: Path | None = None,
+               review_context: ReviewContext = "full-kb") -> Packet:
     """Stages 2–6: deterministic build, impact, model checks, adversary,
     aggregation + disposition. Returns the final (unwritten) packet."""
     work = ctx.work_kb
     base_kb = kbmod.load_at(work, ctx.base_commit)
     head_kb = kbmod.load(work)
+    if review_context not in {"full-kb", "diff-cited"}:
+        raise ValueError(f"unsupported review context {review_context!r}")
+    full_context = review_context == "full-kb"
     _require_complete_source_corpus(head_kb)
     touched = gitops.changed_paths(work, ctx.base_commit)
     coverage = load_coverage(work)
@@ -278,7 +334,7 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
     source_texts = _cited_source_texts(
         head_kb, proposal, raw_dir,
         claim_ids=[entity_id for kind, entity_id in review_roots if kind == "claim"])
-    corpus = stages.corpus_manifest(head_kb, raw_dir)
+    corpus = stages.corpus_manifest(head_kb, raw_dir) if full_context else []
     available_raw_source_texts = {
         item.id: raw_text for item in corpus
         if item.raw_available
@@ -291,6 +347,9 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
         exclusions=([f"{truncated} ranked candidates beyond limit"] if truncated else []),
         parse_failures=head_kb.parse_failures,
     )
+    context_entities = _bounded_context_entities(
+        head_kb, explicit_n, candidate_n, ctx.effort.candidate_limit
+    ) if full_context else []
 
     draft = {
         "deltas": [d.model_dump(mode="json") for d in proposal.deltas],
@@ -311,21 +370,26 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
         ents = {f"{e.kind}:{e.id}": e for e in head_kb.entities.values()}
         payload = stages.impact_payload(
             draft["deltas"],
-            [{"target": n.target, "relationship": n.relationship} for n in explicit_n],
-            [{"target": n.target, "relationship": n.relationship} for n in candidate_n],
-            ents)
+            ([{"target": n.target, "relationship": n.relationship}
+              for n in explicit_n] if full_context else []),
+            ([{"target": n.target, "relationship": n.relationship}
+              for n in candidate_n] if full_context else []),
+            ents if full_context else {})
         result = runner.run("impact", "impact", stages.prompt_text("impact"),
                             payload, stages.ImpactOutput)
         out = stages.ImpactOutput.model_validate(
-            _record(ctx, "impact", "impact", runner, result, "impact"))
+            _record(ctx, "impact", "impact", runner, result, "impact",
+                    payload=payload))
         impact_items = _merge_impact(explicit_n, candidate_n, out)
 
     # stage 4: N fresh samples per enabled role; only a within-role majority
     # becomes that role's raise. Distinct-role promotion remains unchanged.
     roles = stages.CHECK_ROLES[:max(1, ctx.effort.check_passes)]
-    payload = stages.check_payload(draft, source_texts, dup_c, stale_c,
-                                   lineage_c, qual_d,
-                                   coverage.model_dump(mode="json"), corpus)
+    payload = stages.check_payload(
+        draft, source_texts, dup_c if full_context else [],
+        stale_c if full_context else [], lineage_c if full_context else [], qual_d,
+        coverage.model_dump(mode="json") if full_context else {}, corpus,
+        context_entities=context_entities, review_context=review_context)
     for role in roles:
         prompt = stages.prompt_text("check", role=role)
         for sample_index in range(ctx.effort.check_samples):
@@ -339,9 +403,9 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
 
     # stage 5: adversary passes
     if ctx.effort.adversary_passes and changed:
-        neighbors = [head_kb.get(*n.target.split(":", 1)) for n in explicit_n]
-        payload = stages.adversary_payload(draft, source_texts,
-                                           [n for n in neighbors if n][:12], corpus)
+        payload = stages.adversary_payload(
+            draft, source_texts, context_entities, corpus,
+            review_context=review_context)
         for i in range(ctx.effort.adversary_passes):
             role = f"adversary-{i+1}"
             _run_requestable(
@@ -365,7 +429,8 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
     return Packet(
         pr_id=ctx.pr_id, title=ctx.title, trigger=ctx.trigger,
         repo=RepoBinding(base_commit=ctx.base_commit, branch=f"epr/{ctx.pr_id}"),
-        effort=ctx.effort, runs=ctx.runs, scan=scan, corpus_manifest=corpus,
+        effort=ctx.effort, review_context=review_context,
+        runs=ctx.runs, scan=scan, corpus_manifest=corpus,
         deltas=proposal.deltas, source_deltas=proposal.source_deltas,
         no_change=proposal.no_change, grounding=proposal.grounding,
         impact=impact_items, checks=checks, adversary=adversary,

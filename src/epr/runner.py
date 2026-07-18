@@ -102,6 +102,28 @@ def _run_attempt(assembled_input: str, raw_output: str,
     )
 
 
+def _journal_attempt(trace: RunAttempt) -> None:
+    """Append a live attempt immediately, including ultimately failed retries."""
+    raw_path = os.environ.get("EPR_RUN_JOURNAL")
+    attempt_root = os.environ.get("EPR_LIVE_ATTEMPT_DIR")
+    if not raw_path:
+        return
+    path = Path(raw_path).resolve()
+    if not attempt_root:
+        raise RuntimeError("EPR_RUN_JOURNAL requires EPR_LIVE_ATTEMPT_DIR")
+    root = Path(attempt_root).resolve()
+    try:
+        path.relative_to(root)
+    except ValueError as exc:
+        raise RuntimeError("EPR_RUN_JOURNAL must stay inside the live attempt") from exc
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(
+            trace.model_dump(mode="json"), ensure_ascii=False, sort_keys=True
+        ))
+        handle.write("\n")
+
+
 def _validate_with_retry(
         schema: type[BaseModel], attempt_fn,
 ) -> tuple[dict, int, tuple[RunAttempt, ...]]:
@@ -113,11 +135,15 @@ def _validate_with_retry(
         try:
             obj = extract_json(raw)
             output = schema.model_validate(obj).model_dump(mode="json")
-            traces.append(_run_attempt(assembled, raw, None, output))
+            trace = _run_attempt(assembled, raw, None, output)
+            traces.append(trace)
+            _journal_attempt(trace)
             return output, attempt, tuple(traces)
         except (ValueError, ValidationError) as e:
             correction = str(e)[:500]
-            traces.append(_run_attempt(assembled, raw, correction))
+            trace = _run_attempt(assembled, raw, correction)
+            traces.append(trace)
+            _journal_attempt(trace)
     raise RuntimeError(f"output failed validation after retry: {correction}")
 
 
