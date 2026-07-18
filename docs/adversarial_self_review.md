@@ -119,7 +119,18 @@ resolution, and the inherited cited sources expose the same caveat. The
 available Eggs S1 pair names its shared author and MRC UCL unit in both complete
 cited raw texts. Restricting either hidden comparison to a KB-only receipt would
 stipulate the desired uplift by refusing to credit a valid ordinary catch.
-`SPEC.md` records both conflicts; neither design is published as context-only.
+The proposed S2 source pair also fails its intended request-only mechanism: the
+cited source deterministically brings an existing shared-source claim into the
+bounded neighborhood, and that claim already quotes the undercutter. Restricting
+credit to the requested raw source would discard a valid neighborhood catch.
+`SPEC.md` records all three conflicts; none is published as the requested
+mechanism.
+
+The scaling plan has a separate structural floor. Focused enables one check
+role, while the unchanged promotion threshold requires two distinct roles.
+Therefore an N=1 model-only concern cannot become a promoted catch regardless
+of judgment quality; a future curve must not describe that forced zero as a
+replication observation.
 
 ### 7. W4 missed its implementation-size budget
 

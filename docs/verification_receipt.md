@@ -81,7 +81,7 @@ is transcribed as a structured, explicitly non-attempt receipt at
   used;
 - completing W2 requires explicit authorization for the recorded experiment
   payloads to reach the configured Codex service; W3 additionally requires an
-  honest replacement for each context-leaking S1 and S3 design, followed by
+  honest replacement for each conflicted S1, S2, and S3 design, followed by
   immutable scenario inputs and comparison contracts.
 
 The exact authorization sentence needed for a live continuation is:

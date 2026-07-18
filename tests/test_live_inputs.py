@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 from pathlib import Path
 
-from epr import kb, pipeline
+from epr import kb, pipeline, stages
+from epr.model import BeforeAfter, ClaimDelta, EvidenceDelta
 from epr.stages import ProposeOutput
 
 
@@ -116,6 +118,72 @@ def test_w2_defect_contracts_credit_every_visible_cited_source():
             if receipt["channel"] == "cited_source"
         }
         assert set(index) <= accepted
+
+
+def test_proposed_s2_pair_exposes_the_undercutter_in_kb_neighborhood(tmp_path):
+    work = tmp_path / "eggs-wiki"
+    shutil.copytree(ROOT / "fixtures" / "eggs-wiki", work)
+    base = kb.load(work)
+    existing = base.get("claim", "egg-mortality-associations-remain-heterogeneous")
+    assert existing is not None
+    cited_edge = next(
+        edge for edge in existing.front["evidence"]
+        if edge["source"] == "pubmed:31173548"
+    )
+    undercutter = next(
+        edge for edge in existing.front["evidence"]
+        if edge["source"] == "pubmed:35524693"
+        and edge["stance"] == "contradicts"
+    )
+    claim_id = "hypothetical-s2-mortality-claim"
+    delta = ClaimDelta(
+        op="add",
+        claim_id=claim_id,
+        statement=BeforeAfter(after=(
+            "One pooled prospective analysis found no association between egg "
+            "intake and total mortality."
+        )),
+        status=BeforeAfter(after="established"),
+        topic=existing.front["topic"],
+        evidence=[EvidenceDelta(
+            op="add",
+            source="pubmed:31173548",
+            stance="supports",
+            quote=cited_edge["quote"],
+            note="The cited analysis reports its total-mortality result.",
+        )],
+        rationale="Represent the proposed S2 cited-source design.",
+    )
+    proposal = ProposeOutput(deltas=[delta])
+    kb.apply(work, proposal.deltas, proposal.source_deltas)
+    head = kb.load(work)
+
+    assert pipeline.cited_source_ids(head, proposal) == ["pubmed:31173548"]
+    explicit, candidates, truncated = kb.neighborhood(
+        base,
+        head,
+        [("claim", claim_id)],
+        pipeline.EFFORT["thorough"].hop_limit,
+        pipeline.EFFORT["thorough"].candidate_limit,
+    )
+    neighbor = next(
+        item for item in candidates
+        if item.target == "claim:egg-mortality-associations-remain-heterogeneous"
+    )
+    assert "shared-source" in neighbor.relationship
+    assert truncated == 0
+    context_entity = next(
+        entity for entity in pipeline._bounded_context_entities(
+            head,
+            explicit,
+            candidates,
+            pipeline.EFFORT["thorough"].candidate_limit,
+        )
+        if f"{entity.kind}:{entity.id}" == neighbor.target
+    )
+    assert undercutter["quote"] in json.dumps(
+        stages.entity_text(context_entity, full=False), ensure_ascii=False
+    )
 
 
 def test_live_inputs_regenerate_byte_for_byte():

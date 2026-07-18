@@ -285,13 +285,21 @@ Rejected or deferred for the MVP:
   the inherited qualifying sources. The available Eggs S1 pair likewise names
   its shared author and MRC UCL unit in both complete cited raw texts. Restricting
   either comparison contract to a KB-only receipt would suppress valid ordinary
-  catches, so neither is bound as a context-only scenario. S2 has a viable
-  omitted-undercutter design, but no partial scenario is published. The three
-  scenario inputs, precommitted comparison hashes, matched N≥3 repetitions, and
-  N=1/3/5 clean/S3 scaling runs do not yet exist. External-transfer authorization
-  is necessary but not sufficient: honest replacement contracts must be built
-  and committed before execution. No scenario packet, results row, viewer
-  outcome, scaling curve, or uplift prose substitutes for them.
+  catches, so neither is bound as a context-only scenario. The proposed S2 pair
+  fails its request-only mechanism for a different reason: a new claim citing
+  `pubmed:31173548` deterministically pulls the existing heterogeneous-mortality
+  claim into the shared-source neighborhood, and that claim already quotes the
+  `pubmed:35524693` undercutter. Crediting only a granted-source receipt would
+  suppress that valid neighborhood catch. The three scenario inputs,
+  precommitted comparison hashes, matched N≥3 repetitions, and N=1/3/5
+  clean/S3 scaling runs do not yet exist. External-transfer authorization is
+  necessary but not sufficient: honest replacement contracts must be built and
+  committed before execution. The current Focused scaling point also has a
+  structural floor: one enabled role cannot promote a model-only concern under
+  the unchanged two-role rule, so an eventual N=1 observation cannot be
+  interpreted as a replication result without that disclosure. No scenario
+  packet, results row, viewer outcome, scaling curve, or uplift prose substitutes
+  for the missing experiments.
 - **W4 source-line budget:** the worker-context behavior is implemented and
   tested, but the implementation commit added 747 net lines under `src/epr`,
   above the mission's approximate 200-line budget. The reproducible arithmetic
