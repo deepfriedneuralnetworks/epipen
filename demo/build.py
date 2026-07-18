@@ -37,7 +37,77 @@ BASELINES = DEMO / "baselines"
 CASE_SOURCES = DEMO / "case-sources"
 RECORDED_BASELINES = DEMO / "recorded-baselines"
 LIVE_CLEAN = DEMO / "live" / "clean-control"
+LIVE_V2 = DEMO / "live" / "v2"
 LIVE_RESULTS = DEMO / "live-results.json"
+
+# W3 cases are live-study exhibits, not additional designed FakeRunner examples.
+# They enter the manifest only after their thorough matrix is complete, at which
+# point one receipt-bound EPR result packet supplies the viewer's packet tier.
+# Keeping this metadata separate from SCENARIOS prevents a live result from being
+# silently replaced by a designed catch.
+W3_VIEWER_CASES = {
+    "s3-transport-bridge-memory": {
+        "label": "S3 · Transport-bridge memory",
+        "kind": "context-only study",
+        "section": "Context-only study",
+        "description": (
+            "Tests whether recorded KB memory exposes a near-duplicate transport "
+            "bridge that the candidate diff and cited source do not reveal."
+        ),
+        "fixture": "fixtures/w3-transport-memory-wiki",
+        "diff": (
+            "experiment-inputs/s3-transport-bridge-memory/v1/candidate.diff"
+        ),
+        "sources": {
+            "arxiv:0806.3414": (
+                "../fixtures/w3-transport-memory-wiki/sources/raw/"
+                "arxiv-0806.3414.txt"
+            ),
+        },
+    },
+    "s1-correlated-independence": {
+        "label": "S1 · Correlated independence",
+        "kind": "context-only study",
+        "section": "Context-only study",
+        "description": (
+            "Tests whether corpus lineage changes a review when two cited results "
+            "are presented as independent corroboration."
+        ),
+        "fixture": "fixtures/w3-path-x-wiki",
+        "diff": "experiment-inputs/s1-correlated-independence/v1/candidate.diff",
+        "sources": {
+            "arxiv:2111.00396": (
+                "../fixtures/w3-path-x-wiki/sources/raw/arxiv-2111.00396.txt"
+            ),
+            "arxiv:2205.14135": (
+                "../fixtures/w3-path-x-wiki/sources/raw/arxiv-2205.14135.txt"
+            ),
+        },
+    },
+    "s2-omitted-undercutter": {
+        "label": "S2 · Omitted undercutter",
+        "kind": "context-only study",
+        "section": "Context-only study",
+        "description": (
+            "Tests whether a requestable uncited KB source changes review of an "
+            "otherwise well-grounded candidate."
+        ),
+        "fixture": "fixtures/w3-lhc-undercutter-wiki",
+        "diff": "experiment-inputs/s2-omitted-undercutter/v1/candidate.diff",
+        "sources": {
+            "arxiv:0806.3381": (
+                "../fixtures/lhc-wiki/sources/raw/arxiv-0806.3381.txt"
+            ),
+            "arxiv:0806.3414": (
+                "../fixtures/lhc-wiki/sources/raw/arxiv-0806.3414.txt"
+            ),
+            "file:epr-w6-cern-spc-fulltext": (
+                "../fixtures/w3-lhc-undercutter-wiki/sources/raw/"
+                "file-epr-w6-cern-spc-fulltext.txt"
+            ),
+        },
+    },
+}
 
 ROLES = ["general-reviewer", "evidence-verifier", "ripple-hunter",
          "scope-skeptic", "source-gaming-auditor"]
@@ -145,6 +215,139 @@ def _published_live_rows(
             "provenance_row_sha256": _canonical_sha(row),
         })
     return published
+
+
+def _completed_w3_viewer_cases(
+    summary: dict, *, live_root: Path = LIVE_V2,
+) -> list[dict]:
+    """Bind complete W3 matrices to one deterministic recorded EPR packet each."""
+    complete = {
+        (item.get("case_id"), item.get("effort_tier"))
+        for item in summary.get("matrix_status", [])
+        if isinstance(item, dict) and item.get("complete") is True
+    }
+    head_rows = summary.get("head_to_head_rows", [])
+    if not isinstance(head_rows, list):
+        raise RuntimeError("live summary head_to_head_rows must be a list")
+
+    live_root = live_root.resolve()
+    cases: list[dict] = []
+    for case_id in sorted(W3_VIEWER_CASES):
+        metadata = W3_VIEWER_CASES[case_id]
+        tier = "thorough"
+        if (case_id, tier) not in complete:
+            continue
+        epr_rows = [
+            row for row in head_rows
+            if isinstance(row, dict)
+            and row.get("case_id") == case_id
+            and row.get("effort_tier") == tier
+            and row.get("method") == "epr-live"
+            and row.get("eligible_for_live_claim") is True
+        ]
+        if not epr_rows:
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} has no eligible EPR packet row"
+            )
+        row = min(epr_rows, key=lambda item: str(item.get("final_path", "")))
+        relative_final = Path(str(row.get("final_path", "")))
+        if (
+            relative_final.is_absolute()
+            or ".." in relative_final.parts
+            or len(relative_final.parts) != 3
+            or relative_final.parts[0] != case_id
+            or relative_final.name != "final.json"
+        ):
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} has an unsafe final path"
+            )
+        final_path = (live_root / relative_final).resolve()
+        if not final_path.is_relative_to(live_root) or not final_path.is_file():
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} is missing its final receipt"
+            )
+        final_bytes = final_path.read_bytes()
+        if hashlib.sha256(final_bytes).hexdigest() != row.get("final_sha256"):
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} final receipt hash changed"
+            )
+        try:
+            final = json.loads(final_bytes)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} has an invalid final receipt"
+            ) from exc
+        if (
+            final.get("schema_version") != "epr.live-attempt.v2"
+            or final.get("case_id") != case_id
+            or final.get("run_id") != relative_final.parts[1]
+            or final.get("method") != "epr-live"
+            or final.get("effort_tier") != tier
+            or final.get("status") != "recorded"
+            or final.get("execution_class") != "live"
+            or final.get("eligible_for_live_claim") is not True
+            or final.get("artifact_type") != "packet"
+            or final.get("result_error") is not None
+            or set(final.get("runners", [])) != {"codex"}
+        ):
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} lacks a recorded Codex EPR packet"
+            )
+        result_receipt = final.get("artifacts", {}).get("result")
+        relative_result = relative_final.with_name("result.json")
+        expected_source = (Path("demo/live/v2") / relative_result).as_posix()
+        if (
+            not isinstance(result_receipt, dict)
+            or result_receipt.get("kind") != "file"
+            or result_receipt.get("algorithm") != "sha256"
+            or result_receipt.get("source") != expected_source
+        ):
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} has an unbound result receipt"
+            )
+        result_path = (live_root / relative_result).resolve()
+        if not result_path.is_relative_to(live_root) or not result_path.is_file():
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} is missing its result packet"
+            )
+        result_bytes = result_path.read_bytes()
+        if hashlib.sha256(result_bytes).hexdigest() != result_receipt.get("sha256"):
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} result packet hash changed"
+            )
+        try:
+            packet = Packet.model_validate_json(result_bytes)
+        except Exception as exc:
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} result is not a valid Packet"
+            ) from exc
+        if (
+            packet.effort.tier != tier
+            or {run.runner for run in packet.runs} != {"codex"}
+            or packet.suggested_disposition != final.get("outcome")
+        ):
+            raise RuntimeError(
+                f"complete W3 matrix {case_id!r} result packet disagrees with receipt"
+            )
+        cases.append({
+            "id": case_id,
+            "label": metadata["label"],
+            "kind": metadata["kind"],
+            "section": metadata["section"],
+            "description": metadata["description"],
+            "diff": metadata["diff"],
+            "upstream_diff": None,
+            "baseline": None,
+            "fixture": metadata["fixture"],
+            "sources": dict(metadata["sources"]),
+            "packets": {
+                tier: {
+                    "path": (Path("live/v2") / relative_result).as_posix(),
+                    "sha256": packet.sha256(),
+                },
+            },
+        })
+    return cases
 
 
 def _pass(family: str, role: str, target: str = "packet") -> dict:
@@ -1518,6 +1721,7 @@ def build() -> None:
         rows.append(live_row)
     live_summary = _live_summary()
     _dump(LIVE_RESULTS, live_summary)
+    cases.extend(_completed_w3_viewer_cases(live_summary))
     live_ledger_sha256 = hashlib.sha256(LIVE_RESULTS.read_bytes()).hexdigest()
     rows.extend(_published_live_rows(
         live_summary,

@@ -18,18 +18,28 @@ DEMO = ROOT / "demo"
 FIXTURE = ROOT / "fixtures" / "attention-wiki"
 BUILD_MODULE = runpy.run_path(str(DEMO / "build.py"))
 SCENARIOS = BUILD_MODULE["SCENARIOS"]
+W3_VIEWER_CASES = BUILD_MODULE["W3_VIEWER_CASES"]
 baseline_input_sha = BUILD_MODULE["_baseline_input_sha"]
 resolve_baseline = BUILD_MODULE["_baseline"]
 live_clean_result = BUILD_MODULE["_live_clean_result"]
+completed_w3_viewer_cases = BUILD_MODULE["_completed_w3_viewer_cases"]
 record_clean_control = BUILD_MODULE["record_clean_control"]
 INJECTION_QUOTE = BUILD_MODULE["INJECTION_QUOTE"]
 
 
 def test_manifest_packets_validate_and_match_hashes():
     manifest = json.loads((DEMO / "manifest.json").read_text())
+    live_results = json.loads((DEMO / manifest["live_results"]).read_text())
+    completed_w3 = {
+        item["case_id"]
+        for item in live_results["matrix_status"]
+        if item["complete"] is True and item["case_id"] in W3_VIEWER_CASES
+    }
     assert manifest["schema_version"] == "epr.demo.v1"
     assert manifest["default_case"] == "pr32-clean"
-    assert {c["id"] for c in manifest["cases"]} == set(SCENARIOS)
+    assert {c["id"] for c in manifest["cases"]} == (
+        set(SCENARIOS) | completed_w3
+    )
     for case in manifest["cases"]:
         assert (ROOT / case["fixture"]).is_dir()
         assert (DEMO / case["diff"]).is_file()
@@ -42,6 +52,102 @@ def test_manifest_packets_validate_and_match_hashes():
             assert packet.schema_version == "epr.v2"
             assert packet.effort.tier == tier
             assert packet.sha256() == ref["sha256"]
+
+
+def test_w3_viewer_registry_matches_bound_inputs_and_allow_listed_sources():
+    plan = json.loads((DEMO / "live-study-plan.json").read_text())
+    planned = {
+        item["case_id"]
+        for item in plan["matrix_requirements"]
+        if item["study"] == "w3-context-only"
+        and item["input_contract_status"] == "bound"
+    }
+
+    assert set(W3_VIEWER_CASES) == planned
+    for case_id, metadata in W3_VIEWER_CASES.items():
+        comparison = json.loads(
+            (DEMO / "experiment-inputs" / case_id / "v1" / "comparison.json")
+            .read_text()
+        )
+        assert comparison["case_id"] == case_id
+        assert (DEMO / metadata["diff"]).is_file()
+        assert (ROOT / metadata["fixture"]).is_dir()
+        assert metadata["sources"]
+        for source_path in metadata["sources"].values():
+            assert (DEMO / source_path).resolve().is_file()
+
+
+def test_completed_w3_viewer_case_binds_recorded_epr_packet(tmp_path):
+    case_id = "s3-transport-bridge-memory"
+    run_id = "recorded-epr-01"
+    relative_final = Path(case_id) / run_id / "final.json"
+    attempt = tmp_path / relative_final.parent
+    attempt.mkdir(parents=True)
+
+    raw_packet = json.loads(
+        (DEMO / "packets" / "pr32-clean-thorough.json").read_text()
+    )
+    for run in raw_packet["runs"]:
+        run["runner"] = "codex"
+        run["model"] = "gpt-test"
+    packet = Packet.model_validate(raw_packet)
+    result_path = attempt / "result.json"
+    result_path.write_text(json.dumps(
+        packet.artifact_dict(), indent=2, ensure_ascii=False, sort_keys=True
+    ) + "\n")
+    result_sha256 = hashlib.sha256(result_path.read_bytes()).hexdigest()
+
+    final_path = attempt / "final.json"
+    final = {
+        "schema_version": "epr.live-attempt.v2",
+        "artifact_type": "packet",
+        "artifacts": {"result": {
+            "algorithm": "sha256",
+            "kind": "file",
+            "source": (
+                f"demo/live/v2/{case_id}/{run_id}/result.json"
+            ),
+            "sha256": result_sha256,
+        }},
+        "case_id": case_id,
+        "run_id": run_id,
+        "method": "epr-live",
+        "effort_tier": "thorough",
+        "status": "recorded",
+        "execution_class": "live",
+        "eligible_for_live_claim": True,
+        "result_error": None,
+        "runners": ["codex"],
+        "outcome": packet.suggested_disposition,
+    }
+    final_path.write_text(json.dumps(
+        final, indent=2, ensure_ascii=False, sort_keys=True
+    ) + "\n")
+    summary = {
+        "matrix_status": [{
+            "case_id": case_id,
+            "effort_tier": "thorough",
+            "complete": True,
+        }],
+        "head_to_head_rows": [{
+            "case_id": case_id,
+            "run_id": run_id,
+            "method": "epr-live",
+            "effort_tier": "thorough",
+            "eligible_for_live_claim": True,
+            "final_path": relative_final.as_posix(),
+            "final_sha256": hashlib.sha256(final_path.read_bytes()).hexdigest(),
+        }],
+    }
+
+    cases = completed_w3_viewer_cases(summary, live_root=tmp_path)
+
+    assert [case["id"] for case in cases] == [case_id]
+    tier = cases[0]["packets"]["thorough"]
+    assert tier == {
+        "path": f"live/v2/{case_id}/{run_id}/result.json",
+        "sha256": packet.sha256(),
+    }
 
 
 def test_current_packet_cannot_be_downgraded_to_the_legacy_discriminator():
