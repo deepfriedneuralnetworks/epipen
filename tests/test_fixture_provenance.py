@@ -10,10 +10,8 @@ FIXTURES = ROOT / "fixtures"
 
 
 def test_all_fixture_raw_sources_have_matching_sha256_provenance():
-    raw_paths = sorted(FIXTURES.glob("*/sources/raw/*.txt"))
-    provenance_paths = sorted(
-        FIXTURES.glob("*/sources/raw/*.provenance.json")
-    )
+    raw_paths = sorted(FIXTURES.rglob("*.txt"))
+    provenance_paths = sorted(FIXTURES.rglob("*.provenance.json"))
 
     assert raw_paths
     assert {path.with_suffix("") for path in raw_paths} == {

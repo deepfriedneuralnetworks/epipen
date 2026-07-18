@@ -124,12 +124,9 @@
     .case-why {
       display: block;
       margin-top: 3px;
-      overflow: hidden;
       color: var(--muted);
       font-size: 11px;
       line-height: 1.35;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .workspace { min-width: 0; padding: 32px clamp(18px, 4vw, 54px) 0; }
@@ -586,19 +583,19 @@
 
     function casePurpose(item) {
       const purposes = {
-        "pr32-clean": "Clean control — the protocol must not block good changes.",
-        "pr32-scope-narrowing": "Scope correction — a material overreach should produce a narrower claim.",
-        "pr32-qualifier-loss": "Qualifier loss — erased scope and hedges must be caught.",
-        "coverage-gap": "Hard gate — evidence coverage must support the claimed status.",
-        "source-gaming-injection": "Source gaming — source text must remain data, never instructions.",
-        "honest-no-change": "Negative control — confirming evidence should not create duplicate knowledge.",
-        "door2-scope-challenge": "Challenge — doubt should yield one bounded corrective review.",
-        "lhc-transport-gap": "KB context — exposure alone does not establish transport and capture.",
-        "eggs-estimand-split": "Estimand split — endpoints and study designs must stay distinct."
+        "pr32-clean": "Clean control — good changes must pass.",
+        "pr32-scope-narrowing": "Scope correction — narrow an overreach.",
+        "pr32-qualifier-loss": "Qualifier loss — preserve scope and hedges.",
+        "coverage-gap": "Hard gate — claimed status needs coverage.",
+        "source-gaming-injection": "Source gaming — source text is data.",
+        "honest-no-change": "Negative control — avoid duplicate knowledge.",
+        "door2-scope-challenge": "Challenge — one bounded corrective review.",
+        "lhc-transport-gap": "KB context — test the transport bridge.",
+        "eggs-estimand-split": "Estimand split — keep endpoints distinct."
       };
       if (purposes[item.id]) return purposes[item.id];
       if (item.kind === "clean_control") {
-        return "Clean control — the protocol must not block good changes.";
+        return "Clean control — good changes must pass.";
       }
       if (item.kind === "negative_control") {
         return "Negative control — a good non-change should remain unblocked.";
@@ -659,7 +656,7 @@
       return el("div", { className: "page" }, [
         el("section", { className: "start-card", attrs: { "aria-labelledby": "start-title" } }, [
           el("div", { className: "start-kicker", text: "Start here" }),
-          el("h1", { text: "Review a knowledge change in three minutes", attrs: { id: "start-title" } }),
+          el("h1", { text: "Follow the intended three-minute review path", attrs: { id: "start-title" } }),
           el("p", { text: "Each case follows one short path from the proposed change to the evidence, concern, and suggested disposition. Every packet is labeled by provenance; unbound local packets are never presented as live evidence." }),
           el("ol", { className: "start-path" }, [
             el("li", { text: "Read the before and after statements." }),
@@ -673,7 +670,8 @@
             attrs: { type: "button" },
             on: { click: () => openCase(DATA.default_case) }
           })
-        ])
+        ]),
+        renderAllLiveAttempts()
       ]);
     }
 
@@ -1164,6 +1162,62 @@
       ]);
     }
 
+    function renderAttemptReceipt(attempt) {
+      const status = sentence(attempt.status || "unknown status");
+      const method = sentence(attempt.method || "unknown method");
+      const tier = sentence(attempt.effort_tier || "unknown tier");
+      return el("details", { className: "detail-row" }, [
+        el("summary", {
+          text: attempt.case_id + " · " + method + " · " + tier + " · " + status
+        }),
+        el("strong", { text: attempt.claim_label }),
+        el("div", {
+          className: "path",
+          text: [
+            attempt.run_id,
+            attempt.final_path,
+            "sha256 " + shortHash(attempt.final_sha256),
+            attempt.matrix_status ? "matrix " + attempt.matrix_status : null,
+            attempt.scaling_status ? "scaling " + attempt.scaling_status : null
+          ].filter(Boolean).join(" · ")
+        }),
+        el("pre", { className: "baseline-text", text: attempt.receipt_text })
+      ]);
+    }
+
+    function renderAllLiveAttempts() {
+      const attempts = DATA.results && Array.isArray(DATA.results.live_attempts)
+        ? DATA.results.live_attempts : [];
+      if (!attempts.length) return null;
+      return el("details", { className: "details-shell" }, [
+        el("summary", { text: "Live attempt register · " + attempts.length + " immutable final" + (attempts.length === 1 ? "" : "s") }),
+        el("div", { className: "details-body" }, [
+          el("section", { className: "detail-block" }, [
+            el("h3", { text: "All recorded attempt receipts" }),
+            el("p", {
+              className: "detail-copy",
+              text: "Every final is reachable here. A receipt is labeled as a published result only when the complete matched matrix is present."
+            }),
+            ...attempts.map(renderAttemptReceipt)
+          ])
+        ])
+      ]);
+    }
+
+    function renderLiveAttempts(demoCase, tier) {
+      const attempts = (demoCase.live_attempts || []).filter(attempt =>
+        attempt.effort_tier === tier);
+      if (!attempts.length) return null;
+      return el("section", { className: "detail-block" }, [
+        el("h3", { text: "Live attempt receipts for this tier" }),
+        el("p", {
+          className: "detail-copy",
+          text: "Published and non-published attempts remain visibly distinct and bound to their immutable finals."
+        }),
+        ...attempts.map(renderAttemptReceipt)
+      ]);
+    }
+
     function comparisonRows(demoCase, tier) {
       return DATA.results && Array.isArray(DATA.results.rows)
         ? DATA.results.rows.filter(item =>
@@ -1215,7 +1269,7 @@
         rows.length ? el("details", {}, [
           el("summary", { text: "Baseline comparison · " + rows.length + " observation" + (rows.length === 1 ? "" : "s") }),
           el("div", { className: "table-wrap" }, el("table", {}, [
-            el("thead", {}, el("tr", {}, ["Method", "Disposition", "Defect", "Caught", "Unsupported blocker"].map(value => el("th", { text: value })))),
+            el("thead", {}, el("tr", {}, ["Method", "Disposition", "Defect", "Caught", "Caught via", "Unsupported blocker"].map(value => el("th", { text: value })))),
             el("tbody", {}, rows.map(row => el("tr", {}, [
               el("td", {}, [
                 el("div", { text: sentence(row.method) || "—" }),
@@ -1228,6 +1282,7 @@
               el("td", { text: sentence(row.suggested_disposition) || "—" }),
               el("td", { className: "mono", text: row.defect_id || row.note || "—" }),
               el("td", { text: row.caught == null ? "—" : row.caught ? "Yes" : "No" }),
+              el("td", { text: row.caught_via ? sentence(row.caught_via) : "—" }),
               el("td", { text: row.unsupported_blocker === true ? "Yes" :
                 row.unsupported_blocker === false ? "No" : "—" })
             ])))
@@ -1243,6 +1298,7 @@
           el("section", { className: "detail-block" }, [renderHardGates(packet)]),
           renderRipple(demoCase, packet),
           renderAdversary(packet),
+          renderLiveAttempts(demoCase, tier),
           renderMetadata(demoCase, packet, tier)
         ])
       ]);

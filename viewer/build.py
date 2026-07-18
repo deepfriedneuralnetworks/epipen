@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -86,6 +88,14 @@ def _safe_json(value: Any) -> str:
         .replace("\u2028", "\\u2028")
         .replace("\u2029", "\\u2029")
     )
+
+
+def _canonical_sha(value: Any) -> str:
+    encoded = json.dumps(
+        value, ensure_ascii=False, allow_nan=False,
+        separators=(",", ":"), sort_keys=True,
+    ).encode()
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def _viewer_packet(packet: Packet) -> dict[str, Any]:
@@ -469,7 +479,10 @@ def _collect_entities(
             list(packet.scan.roots)
             + [item.target for item in packet.impact]
             + [item.target for item in packet.checks.model]
+            + [location for item in packet.checks.hard for location in item.locations]
         )
+        if packet.trigger.ref:
+            references.append(packet.trigger.ref)
         wanted.update(
             ref for ref in references if ref.startswith(("claim:", "topic:"))
         )
@@ -801,6 +814,509 @@ def _clean_control_result_row(
     }
 
 
+def _real_path_within(
+    path: Path, boundary: Path, label: str, *, directory: bool,
+) -> Path:
+    """Resolve one descendant only after checking every lexical path component."""
+    lexical_boundary = Path(os.path.abspath(boundary))
+    lexical_path = Path(os.path.abspath(path))
+    try:
+        relative = lexical_path.relative_to(lexical_boundary)
+    except ValueError as exc:
+        raise BuildError(f"{label} escapes its allow-listed root") from exc
+    current = lexical_boundary
+    if current.is_symlink():
+        raise BuildError(f"{label} cannot use symlinks")
+    for part in relative.parts:
+        current = current / part
+        if current.is_symlink():
+            raise BuildError(f"{label} cannot use symlinks")
+    try:
+        resolved_boundary = lexical_boundary.resolve(strict=True)
+        resolved = lexical_path.resolve(strict=True)
+    except FileNotFoundError as exc:
+        raise BuildError(f"missing {label}: {path}") from exc
+    if not resolved.is_relative_to(resolved_boundary):
+        raise BuildError(f"{label} escapes its allow-listed root")
+    right_kind = resolved.is_dir() if directory else resolved.is_file()
+    if not right_kind:
+        kind = "directory" if directory else "file"
+        raise BuildError(f"{label} is not a real {kind} within its allow-list")
+    return resolved
+
+
+def _real_file_within(path: Path, boundary: Path, label: str) -> Path:
+    return _real_path_within(path, boundary, label, directory=False)
+
+
+def _real_directory_within(path: Path, boundary: Path, label: str) -> Path:
+    return _real_path_within(path, boundary, label, directory=True)
+
+
+def _confined_file_value(root: Path, value: str, label: str) -> Path:
+    raw = Path(value)
+    if raw.is_absolute() or ".." in raw.parts:
+        raise BuildError(f"{label} must be a relative path within the repository")
+    return _real_file_within(_resolve(root, raw), root, label)
+
+
+def _recompute_live_summary(live_root: Path, study_plan: Path) -> dict[str, Any]:
+    module_path = PROJECT_ROOT / "demo" / "summarize_live.py"
+    spec = importlib.util.spec_from_file_location(
+        "epr_viewer_live_summary", module_path
+    )
+    if not spec or not spec.loader:
+        raise BuildError(f"cannot load live-results verifier: {module_path}")
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+        value = module.summarize_live(live_root, study_plan)
+    except Exception as exc:
+        raise BuildError(f"cannot recompute live-results ledger: {exc}") from exc
+    if not isinstance(value, dict):
+        raise BuildError("recomputed live-results ledger is not an object")
+    return value
+
+
+def _load_live_results_ledger(
+    root: Path, manifest: dict[str, Any],
+) -> tuple[Path, str, dict[str, Any], Path] | None:
+    value = manifest.get("live_results")
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value:
+        raise BuildError("live_results must be a non-empty path")
+    path = _confined_file_value(root, value, "live-results ledger")
+    raw = path.read_bytes()
+    try:
+        ledger = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise BuildError(f"invalid live-results ledger {path}: {exc}") from exc
+    if (
+        not isinstance(ledger, dict)
+        or ledger.get("schema_version") != "epr.live-results.v2"
+        or not isinstance(ledger.get("attempts"), list)
+        or not isinstance(ledger.get("head_to_head_rows"), list)
+        or not isinstance(ledger.get("matrix_status"), list)
+        or not isinstance(ledger.get("scaling_status"), list)
+    ):
+        raise BuildError("live-results ledger has the wrong schema")
+
+    study_plan = _real_file_within(
+        root / "demo" / "live-study-plan.json", root, "live study plan"
+    )
+    live_root = _real_directory_within(
+        root / "demo" / "live" / "v2", root, "live attempt root"
+    )
+    recomputed = _recompute_live_summary(live_root, study_plan)
+    if ledger != recomputed:
+        raise BuildError(
+            "live-results ledger is stale or is not derivable from the canonical "
+            "study plan and immutable finals"
+        )
+    return path, hashlib.sha256(raw).hexdigest(), ledger, live_root
+
+
+_HOUSEKEEPING_NAMES = frozenset({
+    ".DS_Store", ".epistemic", ".git", ".pytest_cache", "__pycache__",
+})
+_HOUSEKEEPING_SUFFIXES = frozenset({".pyc", ".pyo"})
+
+
+def _bound_path_hash(path: Path) -> dict[str, Any]:
+    if path.is_file():
+        content = path.read_bytes()
+        return {
+            "kind": "file", "algorithm": "sha256",
+            "sha256": hashlib.sha256(content).hexdigest(),
+            "files": 1, "bytes": len(content),
+        }
+    digest = hashlib.sha256()
+    files = 0
+    byte_count = 0
+    for member in sorted(path.rglob("*"), key=lambda item: item.as_posix()):
+        relative = member.relative_to(path)
+        if (
+            any(part in _HOUSEKEEPING_NAMES for part in relative.parts)
+            or member.suffix in _HOUSEKEEPING_SUFFIXES
+        ):
+            continue
+        if member.is_symlink():
+            raise BuildError("live receipt archive cannot use symlinks")
+        if not member.is_file():
+            continue
+        content = member.read_bytes()
+        digest.update(b"f\0" + relative.as_posix().encode("utf-8") + b"\0")
+        digest.update(str(len(content)).encode("ascii") + b"\0" + content)
+        files += 1
+        byte_count += len(content)
+    return {
+        "kind": "directory", "algorithm": "sha256-tree-v2",
+        "sha256": digest.hexdigest(), "files": files, "bytes": byte_count,
+    }
+
+
+def _validate_receipt_binding(
+    attempt_dir: Path, binding: Any, label: str,
+) -> Path:
+    if not isinstance(binding, dict):
+        raise BuildError(f"live receipt {label} binding must be an object")
+    archive = binding.get("archive")
+    if not isinstance(archive, str) or not archive:
+        raise BuildError(f"live receipt {label} binding lacks an archive path")
+    relative = Path(archive)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise BuildError(f"live receipt {label} archive has an unsafe path")
+    kind = binding.get("kind")
+    if kind == "file":
+        path = _real_file_within(attempt_dir / relative, attempt_dir, label)
+    elif kind == "directory":
+        path = _real_directory_within(attempt_dir / relative, attempt_dir, label)
+    else:
+        raise BuildError(f"live receipt {label} binding has an invalid kind")
+    actual = _bound_path_hash(path)
+    expected_algorithm = binding.get("algorithm")
+    if kind == "directory" and expected_algorithm in {
+        "sha256-tree-v1", "sha256-tree-v2",
+    }:
+        actual["algorithm"] = expected_algorithm
+    expected = {
+        key: binding.get(key)
+        for key in ("kind", "algorithm", "sha256", "files", "bytes")
+    }
+    if expected != actual:
+        raise BuildError(f"live receipt {label} archive hash mismatch")
+    return path
+
+
+def _validate_recorded_final_receipt(final: dict[str, Any], final_path: Path) -> None:
+    if (
+        final.get("phase") != "complete"
+        or not isinstance(final.get("exit_code"), int)
+        or isinstance(final.get("exit_code"), bool)
+        or final.get("exit_code") != 0
+        or final.get("launch_error") is not None
+        or final.get("result_error") is not None
+    ):
+        raise BuildError("live final records an unsuccessful command")
+    attempt_dir = final_path.parent
+    inputs = final.get("inputs")
+    if not isinstance(inputs, dict):
+        raise BuildError("live final inputs must be an object")
+    required_inputs = {
+        "fixture", "candidate", "diff", "cited", "full_context", "comparison",
+    }
+    if not required_inputs.issubset(inputs):
+        raise BuildError("live final lacks the complete recorder input bindings")
+    for label in sorted(required_inputs):
+        _validate_receipt_binding(attempt_dir, inputs[label], f"input {label}")
+
+    outputs = final.get("outputs")
+    if not isinstance(outputs, dict) or not {"stdout", "stderr"}.issubset(outputs):
+        raise BuildError("live final lacks command output bindings")
+    for label in ("stdout", "stderr"):
+        _validate_receipt_binding(attempt_dir, outputs[label], f"output {label}")
+    artifacts = final.get("artifacts")
+    if not isinstance(artifacts, dict) or "result" not in artifacts:
+        raise BuildError("live final lacks its recorded result artifact")
+    _validate_receipt_binding(attempt_dir, artifacts["result"], "result artifact")
+
+    method = final.get("method")
+    expected_exposure = {
+        "fixture": False,
+        "candidate": method != "ordinary-live",
+        "diff": True,
+        "cited": True,
+        "full_context": method == "epr-live",
+        "comparison": False,
+    }
+    context = final.get("context_contract")
+    if (
+        not isinstance(context, dict)
+        or context.get("enforced_by_recorder") is not True
+        or context.get("declared_exposure") != expected_exposure
+    ):
+        raise BuildError("live final has the wrong recorder context contract")
+    if not isinstance(final.get("compute_ledger"), list):
+        raise BuildError("live final lacks a compute ledger")
+
+
+def _derive_live_matrix_row(
+    root: Path,
+    pointer: dict[str, Any],
+    *,
+    ledger_path: Path,
+    ledger_sha256: str,
+    ledger: dict[str, Any],
+    live_root: Path,
+) -> dict[str, Any]:
+    pointer_ledger = pointer.get("provenance_ledger")
+    if not isinstance(pointer_ledger, str):
+        raise BuildError("live result row lacks a ledger path")
+    if _confined_file_value(
+        root, pointer_ledger, "live result ledger pointer"
+    ) != ledger_path:
+        raise BuildError("live result row points at a different ledger")
+    if pointer.get("provenance_ledger_sha256") != ledger_sha256:
+        raise BuildError("live result ledger hash mismatch")
+
+    expected_row_sha = pointer.get("provenance_row_sha256")
+    if not isinstance(expected_row_sha, str):
+        raise BuildError("live result row lacks a canonical row hash")
+    matches = [
+        row for row in ledger["head_to_head_rows"]
+        if isinstance(row, dict) and _canonical_sha(row) == expected_row_sha
+    ]
+    if len(matches) != 1:
+        raise BuildError("live result row is not unique in the complete-matrix ledger")
+    source = matches[0]
+
+    case_id = source.get("case_id")
+    effort_tier = source.get("effort_tier")
+    method = source.get("method")
+    matrix_matches = [
+        item for item in ledger["matrix_status"]
+        if (
+            isinstance(item, dict)
+            and item.get("complete") is True
+            and item.get("case_id") == case_id
+            and item.get("effort_tier") == effort_tier
+            and isinstance(item.get("required_methods"), list)
+            and method in item["required_methods"]
+        )
+    ]
+    if len(matrix_matches) != 1:
+        raise BuildError("live result row lacks one complete matrix")
+    matrix = matrix_matches[0]
+
+    final_relative = Path(str(source.get("final_path", "")))
+    if (
+        len(final_relative.parts) != 3
+        or final_relative.name != "final.json"
+        or final_relative.is_absolute()
+        or ".." in final_relative.parts
+    ):
+        raise BuildError("live result row has an unsafe final path")
+    final_path = _real_file_within(
+        live_root / final_relative, live_root, "live final"
+    )
+    if final_relative.parts[0] != case_id:
+        raise BuildError("live final case directory disagrees with its ledger row")
+    pointer_artifact = pointer.get("provenance_artifact")
+    if (
+        not isinstance(pointer_artifact, str)
+        or _confined_file_value(
+            root, pointer_artifact, "live result artifact pointer"
+        ) != final_path
+    ):
+        raise BuildError("live result row points at a different final")
+    final_raw = final_path.read_bytes()
+    final_sha = hashlib.sha256(final_raw).hexdigest()
+    if (
+        source.get("final_sha256") != final_sha
+        or pointer.get("provenance_sha256") != final_sha
+    ):
+        raise BuildError("live final hash mismatch")
+    try:
+        final = json.loads(final_raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise BuildError(f"invalid live final {final_path}: {exc}") from exc
+
+    expected_artifacts = {
+        "ordinary-live": "ordinary-review",
+        "context-ablation": "packet",
+        "epr-live": "packet",
+    }
+    runners = final.get("runners")
+    if (
+        final.get("schema_version") != "epr.live-attempt.v2"
+        or final.get("status") != "recorded"
+        or final.get("eligible_for_live_claim") is not True
+        or final.get("execution_class") != "live"
+        or final.get("execution_origin") != "command"
+        or method not in expected_artifacts
+        or final.get("artifact_type") != expected_artifacts[method]
+        or final.get("case_id") != case_id
+        or final.get("run_id") != final_relative.parts[1]
+        or final.get("method") != method
+        or final.get("effort_tier") != effort_tier
+        or not isinstance(runners, list)
+        or not runners
+        or any(runner not in {"codex", "openrouter", "claude-code"}
+               for runner in runners)
+    ):
+        raise BuildError("live final does not satisfy the current live provenance contract")
+    _validate_recorded_final_receipt(final, final_path)
+    if source.get("input_binding_fingerprint") != _canonical_sha(final.get("inputs")):
+        raise BuildError("live final input fingerprint mismatch")
+
+    comparisons = final.get("comparisons")
+    if not isinstance(comparisons, list):
+        raise BuildError("live final comparisons must be a list")
+    comparison_index = source.get("comparison_index")
+    if comparison_index is None:
+        if comparisons or any(source.get(field) is not None for field in (
+            "defect_id", "caught", "caught_via", "comparison"
+        )):
+            raise BuildError("clean live row disagrees with its final")
+    else:
+        if (
+            not isinstance(comparison_index, int)
+            or isinstance(comparison_index, bool)
+            or not 0 <= comparison_index < len(comparisons)
+            or source.get("comparison") != comparisons[comparison_index]
+        ):
+            raise BuildError("live comparison row disagrees with its final")
+        comparison = comparisons[comparison_index]
+        if (
+            not isinstance(comparison.get("defect_id"), str)
+            or not comparison.get("defect_id")
+            or not isinstance(comparison.get("caught"), bool)
+            or (
+                comparison.get("caught_via") is not None
+                and not isinstance(comparison.get("caught_via"), str)
+            )
+        ):
+            raise BuildError("live final has a malformed comparison observation")
+        if any(source.get(field) != comparison.get(field) for field in (
+            "defect_id", "caught", "caught_via"
+        )):
+            raise BuildError("live comparison values disagree with final.comparisons")
+
+    labels = {
+        "ordinary-live": "Recorded live ordinary review",
+        "context-ablation": "Recorded live matched-schedule context ablation",
+        "epr-live": "Recorded live Epistemic PR",
+    }
+    outcome = final.get("outcome")
+    interpretation = matrix.get("interpretation")
+    if (
+        not isinstance(interpretation, dict)
+        or not isinstance(interpretation.get("paragraph"), str)
+        or not isinstance(matrix.get("study"), str)
+        or not isinstance(matrix.get("minimum_runs_per_arm"), int)
+        or isinstance(matrix.get("minimum_runs_per_arm"), bool)
+    ):
+        raise BuildError("complete live matrix has malformed derived metadata")
+    derived = {
+        "case_id": case_id,
+        "tier": effort_tier,
+        "method": method,
+        "defect_id": source.get("defect_id"),
+        "caught": source.get("caught"),
+        "caught_via": source.get("caught_via"),
+        "suggested_disposition": outcome,
+        "unsupported_blocker": False if outcome == "merge" else None,
+        "evidence": "complete receipt-bound live matrix",
+        "evidence_class": "live",
+        "evidence_label": labels[method],
+        "note": interpretation["paragraph"],
+        "matrix_study": matrix["study"],
+        "matrix_minimum_runs_per_arm": matrix["minimum_runs_per_arm"],
+        "comparison_index": comparison_index,
+        "provenance_kind": "live_matrix_row",
+        "provenance_artifact": _relative(final_path, root),
+        "provenance_sha256": final_sha,
+        "provenance_ledger": _relative(ledger_path, root),
+        "provenance_ledger_sha256": ledger_sha256,
+        "provenance_row_sha256": expected_row_sha,
+    }
+    return derived
+
+
+def _project_live_attempts(
+    root: Path, ledger: dict[str, Any], live_root: Path,
+) -> list[dict[str, Any]]:
+    published_paths = {
+        str(row.get("final_path"))
+        for row in ledger["head_to_head_rows"]
+        if isinstance(row, dict)
+    }
+    matrix_by_case_tier = {
+        (item.get("case_id"), item.get("effort_tier")): item
+        for item in ledger["matrix_status"]
+        if isinstance(item, dict)
+    }
+    scaling_by_case_tier = {
+        (item.get("case_id"), item.get("effort_tier")): item
+        for item in ledger["scaling_status"]
+        if isinstance(item, dict)
+    }
+    projected: list[dict[str, Any]] = []
+    seen_paths: set[str] = set()
+    for index, attempt in enumerate(ledger["attempts"]):
+        if not isinstance(attempt, dict):
+            raise BuildError(f"live-results attempt {index} must be an object")
+        relative_value = attempt.get("final_path")
+        if not isinstance(relative_value, str):
+            raise BuildError(f"live-results attempt {index} lacks a final path")
+        relative = Path(relative_value)
+        if (
+            len(relative.parts) != 3
+            or relative.name != "final.json"
+            or relative.is_absolute()
+            or ".." in relative.parts
+            or relative_value in seen_paths
+        ):
+            raise BuildError(f"live-results attempt {index} has an unsafe or duplicate final")
+        seen_paths.add(relative_value)
+        final_path = _real_file_within(
+            live_root / relative, live_root, "live attempt final"
+        )
+        raw = final_path.read_bytes()
+        sha256 = hashlib.sha256(raw).hexdigest()
+        try:
+            final = json.loads(raw)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise BuildError(f"invalid live final {final_path}: {exc}") from exc
+        if (
+            attempt.get("final_sha256") != sha256
+            or attempt.get("final") != final
+            or attempt.get("case_id") != relative.parts[0]
+            or attempt.get("run_id") != relative.parts[1]
+            or final.get("case_id") != relative.parts[0]
+            or final.get("run_id") != relative.parts[1]
+        ):
+            raise BuildError("live attempt ledger disagrees with its final receipt")
+
+        published = relative_value in published_paths
+        eligible = attempt.get("eligible_recorded_observation") is True
+        if published:
+            claim_status = "published-complete-matrix"
+            claim_label = "Published only as part of a complete matched matrix"
+        elif eligible:
+            claim_status = "not-published-incomplete-or-scaling"
+            claim_label = "Recorded live attempt; not a published head-to-head result"
+        else:
+            claim_status = "not-eligible"
+            claim_label = "Not eligible for a live result claim"
+        key = (attempt.get("case_id"), attempt.get("effort_tier"))
+        matrix = matrix_by_case_tier.get(key)
+        scaling = scaling_by_case_tier.get(key)
+        projected.append({
+            "case_id": attempt.get("case_id"),
+            "run_id": attempt.get("run_id"),
+            "method": attempt.get("method"),
+            "effort_tier": attempt.get("effort_tier"),
+            "status": attempt.get("status"),
+            "outcome": attempt.get("outcome"),
+            "eligible_for_live_claim": attempt.get("eligible_for_live_claim") is True,
+            "eligible_recorded_observation": eligible,
+            "claim_status": claim_status,
+            "claim_label": claim_label,
+            "matrix_status": matrix.get("status") if isinstance(matrix, dict) else None,
+            "scaling_status": scaling.get("status") if isinstance(scaling, dict) else None,
+            "final_path": _relative(final_path, root),
+            "final_sha256": sha256,
+            "receipt_text": raw.decode("utf-8"),
+        })
+    projected.sort(key=lambda item: (
+        str(item["case_id"]), str(item["effort_tier"]),
+        str(item["method"]), str(item["run_id"]),
+    ))
+    return projected
+
+
 def _load_results(
     root: Path, manifest: dict[str, Any], cases: list[dict[str, Any]],
 ) -> dict[str, Any]:
@@ -813,11 +1329,50 @@ def _load_results(
     if not isinstance(raw, dict) or not isinstance(raw.get("rows"), list):
         raise BuildError("results artifact must contain a rows list")
     case_by_id = {case["id"]: case for case in cases}
+    live_ledger = _load_live_results_ledger(root, manifest)
     rows: list[dict[str, Any]] = []
     seen_receipts: set[tuple[str, str]] = set()
+    seen_live_rows: set[str] = set()
+    expected_live_rows: set[str] = set()
+    live_attempts: list[dict[str, Any]] = []
+    if live_ledger is not None:
+        _, _, ledger, live_root = live_ledger
+        expected_hashes = [
+            _canonical_sha(row)
+            for row in ledger["head_to_head_rows"]
+            if isinstance(row, dict)
+        ]
+        if len(expected_hashes) != len(ledger["head_to_head_rows"]):
+            raise BuildError("live-results ledger has a non-object result row")
+        expected_live_rows = set(expected_hashes)
+        if len(expected_live_rows) != len(expected_hashes):
+            raise BuildError("live-results ledger duplicates a head-to-head row")
+        live_attempts = _project_live_attempts(root, ledger, live_root)
+        for attempt in live_attempts:
+            case = case_by_id.get(attempt["case_id"])
+            if case is not None:
+                case.setdefault("live_attempts", []).append(attempt)
     for index, value in enumerate(raw["rows"]):
         if not isinstance(value, dict):
             raise BuildError(f"results row {index} must be an object")
+        if value.get("provenance_kind") == "live_matrix_row":
+            if live_ledger is None:
+                raise BuildError(f"results row {index} has no live-results ledger")
+            ledger_path, ledger_sha256, ledger, live_root = live_ledger
+            derived = _derive_live_matrix_row(
+                root,
+                value,
+                ledger_path=ledger_path,
+                ledger_sha256=ledger_sha256,
+                ledger=ledger,
+                live_root=live_root,
+            )
+            row_sha = derived["provenance_row_sha256"]
+            if row_sha in seen_live_rows:
+                raise BuildError(f"results row {index} duplicates a live matrix row")
+            seen_live_rows.add(row_sha)
+            rows.append(derived)
+            continue
         if value.get("provenance_kind") == "clean_control":
             artifact_value = value.get("provenance_artifact")
             expected_sha = value.get("provenance_sha256")
@@ -864,7 +1419,19 @@ def _load_results(
             "evidence_class": evidence_class,
             "evidence_label": evidence_label,
         })
-    return {**raw, "rows": rows}
+    if seen_live_rows != expected_live_rows:
+        missing = sorted(expected_live_rows - seen_live_rows)
+        extra = sorted(seen_live_rows - expected_live_rows)
+        raise BuildError(
+            "results rows do not exactly cover the complete live-results ledger "
+            f"(missing={missing}, extra={extra})"
+        )
+    for case in cases:
+        if "live_attempts" in case:
+            case["live_attempts"].sort(key=lambda item: (
+                item["effort_tier"], item["method"], item["run_id"]
+            ))
+    return {**raw, "rows": rows, "live_attempts": live_attempts}
 
 
 def build(

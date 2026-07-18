@@ -16,7 +16,10 @@ import hashlib
 import json
 from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
+from pydantic import (
+    BaseModel, ConfigDict, JsonValue, StringConstraints, model_serializer,
+    model_validator,
+)
 
 SCHEMA_VERSION = "epr.v1"  # DecisionRecord and other frozen v1 records
 PACKET_SCHEMA_VERSION = "epr.v2"
@@ -284,6 +287,33 @@ class RunAttempt(Strict):
         return self
 
 
+class SourceRequestAudit(Strict):
+    """Canonical disposition of every source id requested by one model run."""
+    requested_source_ids: list[str]
+    granted_source_ids: list[str] = []
+    denied_source_reasons: dict[
+        str,
+        Literal[
+            "unknown-source", "raw-unavailable", "cap-exceeded",
+            "no-third-phase",
+        ],
+    ] = {}
+
+    @model_validator(mode="after")
+    def _is_a_sorted_partition(self) -> "SourceRequestAudit":
+        if self.requested_source_ids != sorted(set(self.requested_source_ids)):
+            raise ValueError("source request ids must be sorted and unique")
+        if self.granted_source_ids != sorted(set(self.granted_source_ids)):
+            raise ValueError("granted source ids must be sorted and unique")
+        if list(self.denied_source_reasons) != sorted(self.denied_source_reasons):
+            raise ValueError("denied source reasons must use sorted source ids")
+        granted = set(self.granted_source_ids)
+        denied = set(self.denied_source_reasons)
+        if granted & denied or granted | denied != set(self.requested_source_ids):
+            raise ValueError("source request audit must partition every requested id")
+        return self
+
+
 class RunRecord(Strict):
     stage: str                      # propose | impact | check | adversary
     role: str                       # e.g. general-reviewer, scope-skeptic
@@ -298,6 +328,7 @@ class RunRecord(Strict):
     attempts: int = 1
     output_sha256: Optional[str] = None
     normalized_output: Optional[dict[str, object]] = None
+    source_request_audit: Optional[SourceRequestAudit] = None
     attempt_trace_status: Literal["complete", "unavailable"] = "unavailable"
     attempt_traces: list[RunAttempt] = []
 
@@ -312,6 +343,15 @@ class RunRecord(Strict):
         if self.normalized_output is not None:
             if self.output_sha256 != _json_sha256(self.normalized_output):
                 raise ValueError("run normalized_output/output_sha256 mismatch")
+        if self.source_request_audit is not None:
+            if self.stage not in {"check", "adversary"}:
+                raise ValueError("only review runs may carry a source request audit")
+            requested = (self.normalized_output or {}).get("requested_source_ids")
+            if (not isinstance(requested, list) or
+                    any(not isinstance(source_id, str) for source_id in requested) or
+                    sorted(set(requested)) !=
+                    self.source_request_audit.requested_source_ids):
+                raise ValueError("source request audit does not match model output")
         if self.attempt_trace_status == "complete":
             if len(self.attempt_traces) != self.attempts:
                 raise ValueError("complete run trace must contain every attempt")
@@ -468,6 +508,32 @@ class BeforeAfter(Strict):
     after: Optional[str] = None
 
 
+class TagsBeforeAfter(Strict):
+    before: Optional[list[NonBlankText]] = None
+    after: Optional[list[NonBlankText]] = None
+
+    @model_serializer(mode="wrap")
+    def _omit_unsupplied_sides(self, handler):
+        data = handler(self)
+        for field in ("before", "after"):
+            if field not in self.model_fields_set:
+                data.pop(field, None)
+        return data
+
+
+class ResolutionBeforeAfter(Strict):
+    before: Optional[dict[str, JsonValue]] = None
+    after: Optional[dict[str, JsonValue]] = None
+
+    @model_serializer(mode="wrap")
+    def _omit_unsupplied_sides(self, handler):
+        data = handler(self)
+        for field in ("before", "after"):
+            if field not in self.model_fields_set:
+                data.pop(field, None)
+        return data
+
+
 class EvidenceDelta(Strict):
     op: Literal["add", "remove", "restance"]
     source: str                     # source id, e.g. arxiv:1902.10186
@@ -481,6 +547,8 @@ class ClaimDelta(Strict):
     claim_id: ClaimId
     statement: BeforeAfter = BeforeAfter()
     status: BeforeAfter = BeforeAfter()
+    tags: Optional[TagsBeforeAfter] = None
+    resolution: Optional[ResolutionBeforeAfter] = None
     topic: Optional[NonBlankText] = None  # topic id; topic prose is never model-edited
     evidence: list[EvidenceDelta] = []
     qualifiers_changed: list[str] = []      # hedges/scope terms added or dropped
@@ -495,7 +563,27 @@ class ClaimDelta(Strict):
             raise ValueError("add cannot have statement.before or status.before")
         if self.op == "retire" and self.status.after not in ("refuted", "superseded"):
             raise ValueError("retire requires status.after (refuted/superseded)")
+        metadata = (("tags", self.tags), ("resolution", self.resolution))
+        if self.op == "retire" and any(change is not None for _, change in metadata):
+            raise ValueError("claim metadata mutations require op=add or op=modify")
+        for label, change in metadata:
+            if change is None:
+                continue
+            if change.after is None:
+                raise ValueError(f"{label} mutation requires {label}.after")
+            if self.op == "add" and change.before is not None:
+                raise ValueError(f"add cannot have {label}.before")
         return self
+
+    @model_serializer(mode="wrap")
+    def _omit_absent_metadata(self, handler):
+        """Keep pre-extension deltas byte-compatible when nested in artifacts."""
+        data = handler(self)
+        if self.tags is None:
+            data.pop("tags", None)
+        if self.resolution is None:
+            data.pop("resolution", None)
+        return data
 
 
 class SourceDelta(Strict):
@@ -503,8 +591,20 @@ class SourceDelta(Strict):
     source_id: str
     reliability: Optional[str] = None
     title: Optional[str] = None
+    description: Optional[NonBlankText] = None
+    perspective_tags: Optional[list[NonBlankText]] = None
+    lineage: Optional[dict[str, JsonValue]] = None
     summary: str = ""               # the faithful-extract body to write/append
     note: str = ""                  # what the amendment changes and why
+
+    @model_serializer(mode="wrap")
+    def _omit_absent_metadata(self, handler):
+        """Do not synthesize extension fields in pre-extension candidates."""
+        data = handler(self)
+        for field in ("description", "perspective_tags", "lineage"):
+            if getattr(self, field) is None:
+                data.pop(field, None)
+        return data
 
 
 class NoChange(Strict):
@@ -690,6 +790,37 @@ class Packet(Strict):
             raise ValueError("v2 corpus manifest must be sorted with unique source ids")
         manifest = {source.id: source for source in self.corpus_manifest}
         for phases in review_run_groups(self.runs).values():
+            for phase_index, run in enumerate(phases):
+                output = run.normalized_output or {}
+                raw_requested = output.get("requested_source_ids", [])
+                if phase_index == 0:
+                    audit_requested, audit_granted, audit_denied = \
+                        source_request_outcome(
+                            raw_requested, self.corpus_manifest,
+                            self.effort.source_request_cap)
+                else:
+                    if not isinstance(raw_requested, list) or any(
+                            not isinstance(source_id, str)
+                            for source_id in raw_requested):
+                        raise ValueError(
+                            "requested_source_ids must be a list of strings")
+                    audit_requested = sorted(set(raw_requested))
+                    audit_granted = []
+                    audit_denied = {
+                        source_id: "no-third-phase"
+                        for source_id in audit_requested
+                    }
+                expected_audit = (
+                    SourceRequestAudit(
+                        requested_source_ids=audit_requested,
+                        granted_source_ids=audit_granted,
+                        denied_source_reasons=audit_denied,
+                    )
+                    if audit_requested else None
+                )
+                if run.source_request_audit != expected_audit:
+                    raise ValueError(
+                        "source request audit does not match derived outcome")
             for run in phases:
                 if run.payload.get("review_context") != self.review_context:
                     raise ValueError("sample run review_context does not match packet")
@@ -760,6 +891,9 @@ class Packet(Strict):
     def artifact_dict(self) -> dict:
         data = self.model_dump(mode="json")
         if self.schema_version == PACKET_SCHEMA_VERSION:
+            for index, run in enumerate(self.runs):
+                if "source_request_audit" not in run.model_fields_set:
+                    data["runs"][index].pop("source_request_audit", None)
             return data
         # Frozen v1 packets predate worker-context auditing.  They must continue
         # to validate *and* hash to their committed bytes; newly generated packets
@@ -773,13 +907,18 @@ class Packet(Strict):
         for index, run in enumerate(self.runs):
             for field in ("sample_index", "phase", "payload", "payload_sha256",
                           "attempts", "output_sha256",
-                          "normalized_output", "attempt_trace_status", "attempt_traces"):
+                          "normalized_output", "source_request_audit",
+                          "attempt_trace_status", "attempt_traces"):
                 if field not in run.model_fields_set:
                     data["runs"][index].pop(field, None)
         for index, source in enumerate(self.corpus_manifest):
             for field in ("raw_available", "raw_sha256"):
                 if field not in source.model_fields_set:
                     data["corpus_manifest"][index].pop(field, None)
+        for index, delta in enumerate(self.source_deltas):
+            for field in ("description", "perspective_tags", "lineage"):
+                if field not in delta.model_fields_set:
+                    data["source_deltas"][index].pop(field, None)
         for index, finding in enumerate(self.checks.model):
             if "basis" not in finding.model_fields_set:
                 data["checks"]["model"][index].pop("basis", None)
@@ -807,6 +946,8 @@ class LegacyPacketV1(Packet):
             return value
         effort = value.get("effort") or {}
         runs = value.get("runs") or []
+        deltas = value.get("deltas") or []
+        source_deltas = value.get("source_deltas") or []
         checks = value.get("checks") or {}
         adversary = value.get("adversary") or {}
         if ("corpus_manifest" in value or "review_context" in value or
@@ -816,10 +957,16 @@ class LegacyPacketV1(Packet):
                     if isinstance(finding, dict)) or
                 any("basis" in attack for attack in adversary.get("attacks", [])
                     if isinstance(attack, dict)) or
+                any(any(field in delta for field in ("tags", "resolution"))
+                    for delta in deltas if isinstance(delta, dict)) or
+                any(any(field in delta for field in (
+                    "description", "perspective_tags", "lineage"))
+                    for delta in source_deltas if isinstance(delta, dict)) or
                 any(any(field in run for field in (
                     "sample_index", "phase", "payload", "payload_sha256",
                     "attempts", "output_sha256",
-                    "normalized_output", "attempt_trace_status", "attempt_traces"))
+                    "normalized_output", "source_request_audit",
+                    "attempt_trace_status", "attempt_traces"))
                     for run in runs if isinstance(run, dict))):
             raise ValueError("v2 packet fields cannot be relabeled as frozen epr.v1")
         return value

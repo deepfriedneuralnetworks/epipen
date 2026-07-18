@@ -17,7 +17,7 @@ The file diff is still there. It is no longer the only review object.
 make demo
 ```
 
-This regenerates eleven committed packets across nine exhibits using
+This regenerates twelve committed packets across nine exhibits using
 schema-validated FakeRunner outputs, bakes one self-contained
 `dist/index.html`, and opens it when the platform permits. No API key, server,
 or frontend build is required. Once the locked dependencies are installed, the
@@ -128,8 +128,13 @@ input, not v2 head-to-head evidence, an uplift claim, or a human decision.
 The v2 recorder preserves failures as evidence too. Its first
 [thorough clean-control attempt](demo/live/v2/pr32-clean/20260718-epr-thorough-01/final.json)
 failed before a model response because the sandbox made Codex's state database
-read-only; it is ineligible for a live claim. No successful v2 head-to-head is
-claimed in this README.
+read-only; it is ineligible for a live claim. The generated
+[live-study ledger](demo/live-results.json) therefore contains one failed
+attempt, zero eligible observations, and zero head-to-head rows. Its
+[precommitted plan](demo/live-study-plan.json) binds the five W2 comparison
+inputs and leaves all three W3 input contracts explicitly deferred. No
+successful v2 head-to-head, scaling result, or uplift is claimed in this
+README.
 
 ## How it works
 

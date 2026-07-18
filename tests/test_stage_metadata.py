@@ -7,7 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from epr import kb, pipeline, stages
-from epr.model import Trigger
+from epr.model import SourceDelta, Trigger
 from epr.runner import RunnerResult
 
 
@@ -67,6 +67,49 @@ def test_corpus_manifest_is_complete_compact_and_in_every_review_payload(tmp_pat
     assert check["context_entities"] == adversary["context_entities"] == []
     assert check["granted_raw_source_texts"] == {}
     assert adversary["granted_raw_source_texts"] == {}
+
+
+def test_added_source_preserves_manifest_metadata(tmp_path):
+    (tmp_path / "sources" / "raw").mkdir(parents=True)
+    source_id = "source:correlated"
+    raw_bytes = b"Pinned source bytes.\n"
+    (tmp_path / "sources" / "raw" /
+     f"{kb.sanitize_source_id(source_id)}.txt").write_bytes(raw_bytes)
+
+    kb.apply_source_delta(tmp_path, SourceDelta(
+        op="add",
+        source_id=source_id,
+        title="Correlated follow-up",
+        reliability="peer-reviewed",
+        description="A follow-up analysis of the same recorded cohort.",
+        perspective_tags=["follow-up", "cohort"],
+        lineage={
+            "group": "Example Research Group",
+            "dataset": "cohort-01",
+            "overlap": {"participants": True},
+        },
+        summary="The pinned source reports a follow-up analysis.",
+    ))
+
+    state = kb.load(tmp_path)
+    source = state.get("source", source_id)
+    assert source is not None
+    assert source.front["description"] == (
+        "A follow-up analysis of the same recorded cohort."
+    )
+    assert source.front["perspective_tags"] == ["follow-up", "cohort"]
+    assert source.front["lineage"] == {
+        "group": "Example Research Group",
+        "dataset": "cohort-01",
+        "overlap": {"participants": True},
+    }
+
+    manifest = stages.corpus_manifest(state)
+    assert len(manifest) == 1
+    assert manifest[0].description == source.front["description"]
+    assert manifest[0].perspective_tags == ["cohort", "follow-up"]
+    assert manifest[0].lineage == source.front["lineage"]
+    assert manifest[0].raw_sha256 == hashlib.sha256(raw_bytes).hexdigest()
 
 
 def test_baseline_findings_require_nonblank_quotes_but_may_be_empty():

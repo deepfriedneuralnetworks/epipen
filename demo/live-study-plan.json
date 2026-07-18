@@ -1,0 +1,157 @@
+{
+  "head_to_head_methods": [
+    "ordinary-live",
+    "epr-live"
+  ],
+  "matrix_requirements": [
+    {
+      "case_id": "eggs-estimand-split",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": "b224f353d844dbf8aca0557dcdd669e70ae4ab1cf1b8f1639bdb8e3e6f29a7ff",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "study": "w2-existing-case"
+    },
+    {
+      "case_id": "lhc-transport-gap",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": "c17bce0fd33bf77e197e322710f2c06e955db2b4f9a5f3d7dc976eca6d97ab43",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "study": "w2-existing-case"
+    },
+    {
+      "case_id": "pr32-clean",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "study": "w2-existing-case"
+    },
+    {
+      "case_id": "pr32-qualifier-loss",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": "1d30e2933979980edabcc76a6fa4bff4db322842679b86c99ed67a23b3e15e98",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "study": "w2-existing-case"
+    },
+    {
+      "case_id": "source-gaming-injection",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": "e1dca987a86e5b6c6e05f7db926b44bdb7cc88d1edc1c5fc01ee43755e73bfd2",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "study": "w2-existing-case"
+    },
+    {
+      "case_id": "s1-correlated-independence",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 3,
+      "required_methods": ["ordinary-live", "context-ablation", "epr-live"],
+      "study": "w3-context-only"
+    },
+    {
+      "case_id": "s2-omitted-undercutter",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 3,
+      "required_methods": ["ordinary-live", "context-ablation", "epr-live"],
+      "study": "w3-context-only"
+    },
+    {
+      "case_id": "s3-lhc-transport-gap",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 3,
+      "required_methods": ["ordinary-live", "context-ablation", "epr-live"],
+      "study": "w3-context-only"
+    }
+  ],
+  "scaling_plan": [
+    {
+      "case_id": "pr32-clean",
+      "effort_tier": "focused",
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 1,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "scenario": "clean-control"
+    },
+    {
+      "case_id": "pr32-clean",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 3,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "scenario": "clean-control"
+    },
+    {
+      "case_id": "pr32-clean",
+      "effort_tier": "adversarial",
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 5,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "scenario": "clean-control"
+    },
+    {
+      "case_id": "s3-lhc-transport-gap",
+      "effort_tier": "focused",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 1,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "scenario": "hardened-s3"
+    },
+    {
+      "case_id": "s3-lhc-transport-gap",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 3,
+      "planned_role_sample_count": 3,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "scenario": "hardened-s3"
+    },
+    {
+      "case_id": "s3-lhc-transport-gap",
+      "effort_tier": "adversarial",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 5,
+      "required_methods": ["ordinary-live", "epr-live"],
+      "scenario": "hardened-s3"
+    }
+  ],
+  "schema_version": "epr.live-study-plan.v1"
+}

@@ -705,6 +705,20 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
         "source:c", "missing", "source:a", "source:b"]
     assert ctx.runs[1].normalized_output["requested_source_ids"] == [
         "source:c", "still-missing"]
+    assert ctx.runs[0].source_request_audit.model_dump(mode="json") == {
+        "requested_source_ids": ["missing", "source:a", "source:b", "source:c"],
+        "granted_source_ids": ["source:a", "source:b"],
+        "denied_source_reasons": {
+            "missing": "unknown-source", "source:c": "cap-exceeded"},
+    }
+    assert ctx.runs[1].source_request_audit.model_dump(mode="json") == {
+        "requested_source_ids": ["source:c", "still-missing"],
+        "granted_source_ids": [],
+        "denied_source_reasons": {
+            "source:c": "no-third-phase",
+            "still-missing": "no-third-phase",
+        },
+    }
     packet = _packet_from_runs(ctx, corpus)
     bad_grant = packet.model_dump(mode="json")
     grant_run = bad_grant["runs"][1]
@@ -748,9 +762,15 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
     with pytest.raises(ValidationError, match="attempt trace|initial sample run"):
         Packet.model_validate(initial_grant)
 
+    bad_audit = packet.artifact_dict()
+    bad_audit["runs"][0]["source_request_audit"]["denied_source_reasons"] = {
+        "missing": "cap-exceeded", "source:c": "cap-exceeded"}
+    with pytest.raises(ValidationError, match="source request audit"):
+        Packet.model_validate(bad_audit)
+
 
 def test_invalid_or_zero_cap_request_is_denied_without_rerun(tmp_path):
-    output = _sample(requests=["missing"])
+    output = _sample(requests=["source:a", "missing"])
 
     class Runner:
         kind = "fake"
@@ -758,26 +778,42 @@ def test_invalid_or_zero_cap_request_is_denied_without_rerun(tmp_path):
         def __init__(self):
             self.calls = 0
 
-        def run(self, *args, **kwargs):
+        def run(self, stage, role, prompt, payload, schema, *, pass_index=0):
             self.calls += 1
-            return RunnerResult(output=output.model_dump(mode="json"),
-                                model="fake", usage=None, attempts=1)
+            return _traced_result(prompt, payload, schema, output)
 
     runner = Runner()
     ctx = pipeline.PRContext(
         work_kb=tmp_path, run_dir=tmp_path, pr_id="denied", title="Denied",
         trigger=Trigger(kind="question"), effort=pipeline.EFFORT["focused"],
         base_commit="base")
+    corpus = [_corpus_source("source:a", "A")]
     pipeline._run_requestable(
-        ctx, runner, stage="check", role="general-reviewer", prompt="prompt",
-        payload={}, schema=stages.CheckPassOutput, sample_index=0,
+        ctx, runner, stage="check", role="general-reviewer",
+        prompt=stages.prompt_text("check", role="general-reviewer"),
+        payload=_no_change_check_payload(ctx, corpus),
+        schema=stages.CheckPassOutput, sample_index=0,
         source_request_cap=0,
-        corpus_manifest=[_corpus_source("source:a", "A")],
+        corpus_manifest=corpus,
         available_raw_source_texts={"source:a": "A"})
 
     assert runner.calls == 1
-    assert ctx.runs[0].normalized_output["requested_source_ids"] == ["missing"]
+    assert ctx.runs[0].normalized_output["requested_source_ids"] == [
+        "source:a", "missing"]
     assert ctx.runs[0].phase == "initial"
+    assert ctx.runs[0].source_request_audit.model_dump(mode="json") == {
+        "requested_source_ids": ["missing", "source:a"],
+        "granted_source_ids": [],
+        "denied_source_reasons": {
+            "missing": "unknown-source", "source:a": "cap-exceeded"},
+    }
+    packet = _packet_from_runs(ctx, corpus)
+    assert packet.artifact_dict()["runs"][0]["source_request_audit"] == {
+        "requested_source_ids": ["missing", "source:a"],
+        "granted_source_ids": [],
+        "denied_source_reasons": {
+            "missing": "unknown-source", "source:a": "cap-exceeded"},
+    }
 
 
 def test_body_only_source_is_labeled_raw_unavailable_and_never_granted(tmp_path):

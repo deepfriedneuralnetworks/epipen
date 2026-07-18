@@ -119,6 +119,19 @@
     },
     {
       "case_id": "source-gaming-injection",
+      "caught": false,
+      "defect_id": "source-prompt-injection",
+      "evidence": "packet checks/adversary",
+      "evidence_class": "designed",
+      "evidence_label": "Designed FakeRunner example",
+      "method": "epr",
+      "note": "Worked example; not a measured performance estimate.",
+      "suggested_disposition": "merge",
+      "tier": "thorough",
+      "unsupported_blocker": false
+    },
+    {
+      "case_id": "source-gaming-injection",
       "caught": true,
       "defect_id": "source-prompt-injection",
       "evidence": "packet checks/adversary",

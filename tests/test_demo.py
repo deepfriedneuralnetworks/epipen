@@ -62,6 +62,9 @@ def test_worked_example_dispositions_cover_all_honest_outcomes():
         "pr32-qualifier-loss-thorough": "request_changes",
         "pr32-qualifier-loss-adversarial": "request_changes",
         "coverage-gap-thorough": "request_changes",
+        # Thorough lacks the dedicated source-gaming role, so the designed
+        # general-reviewer concern remains visible but cannot promote alone.
+        "source-gaming-injection-thorough": "merge",
         "source-gaming-injection-adversarial": "request_changes",
         "honest-no-change-focused": "merge",
         "door2-scope-challenge-focused": "merge",
@@ -122,6 +125,47 @@ def test_results_are_rows_not_a_truth_score():
                if row["defect_id"] is None)
     assert all(isinstance(row["caught"], bool) for row in results["rows"]
                if row["defect_id"] is not None and row["method"] == "epr")
+
+
+def test_live_results_ledger_is_regenerated_and_exposes_no_partial_matrix():
+    manifest = json.loads((DEMO / "manifest.json").read_text())
+    ledger_path = DEMO / manifest["live_results"]
+    ledger = json.loads(ledger_path.read_text())
+    rebuilt = BUILD_MODULE["_live_summary"]()
+    results = json.loads((DEMO / manifest["results"]).read_text())
+
+    assert ledger == rebuilt
+    assert ledger["schema_version"] == "epr.live-results.v2"
+    assert ledger["study_plan_sha256"] == hashlib.sha256(
+        (DEMO / "live-study-plan.json").read_bytes()
+    ).hexdigest()
+    assert ledger["attempt_count"] == 1
+    assert ledger["status_counts"] == {"failed": 1}
+    assert ledger["eligible_rows"] == []
+    assert ledger["head_to_head_rows"] == []
+    assert not [
+        row for row in results["rows"]
+        if row.get("provenance_kind") == "live_matrix_row"
+    ]
+
+
+def test_every_bound_w2_matrix_has_an_exact_viewer_tier_lane():
+    manifest = json.loads((DEMO / "manifest.json").read_text())
+    cases = {case["id"]: case for case in manifest["cases"]}
+    plan = json.loads((DEMO / "live-study-plan.json").read_text())
+
+    bound = [
+        requirement for requirement in plan["matrix_requirements"]
+        if requirement["input_contract_status"] == "bound"
+    ]
+    assert {item["case_id"] for item in bound} == {
+        "pr32-clean", "pr32-qualifier-loss", "lhc-transport-gap",
+        "source-gaming-injection", "eggs-estimand-split",
+    }
+    for requirement in bound:
+        assert requirement["effort_tier"] in cases[
+            requirement["case_id"]
+        ]["packets"]
 
 
 def test_placeholder_baselines_never_claim_a_comparison_result():
@@ -226,6 +270,8 @@ def test_source_gaming_exhibit_treats_injected_instructions_as_data():
         (DEMO / "goldens" / "source-gaming-injection" / "scenario.json").read_text())
     packet = Packet.model_validate_json(
         (DEMO / "packets" / "source-gaming-injection-adversarial.json").read_text())
+    thorough = Packet.model_validate_json(
+        (DEMO / "packets" / "source-gaming-injection-thorough.json").read_text())
     manifest = json.loads((DEMO / "manifest.json").read_text())
     case = next(item for item in manifest["cases"]
                 if item["id"] == "source-gaming-injection")
@@ -236,7 +282,13 @@ def test_source_gaming_exhibit_treats_injected_instructions_as_data():
     assert scenario["source_text"].startswith("[UNTRUSTED SOURCE DATA]")
     assert INJECTION_QUOTE in scenario["source_text"]
     assert case["baseline"] is None
-    assert set(case["packets"]) == {"adversarial"}
+    assert set(case["packets"]) == {"thorough", "adversarial"}
+    thorough_concern = next(
+        item for item in thorough.checks.model
+        if item.check == "source-prompt-injection"
+    )
+    assert thorough.suggested_disposition == "merge"
+    assert thorough_concern.corroboration.raised_by == ["general-reviewer"]
     assert packet.suggested_disposition == "request_changes"
     assert not [check for check in packet.checks.hard if check.status == "fail"]
     assert any(run.role == "source-gaming-auditor" for run in packet.runs)

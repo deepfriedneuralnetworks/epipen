@@ -257,34 +257,46 @@ Rejected or deferred for the MVP:
   pass, but the in-app browser refused the local `file:` target and policy did
   not permit a localhost or data-URL workaround. A real 390 px rendering,
   zero-console browser run, and timed reader completion are therefore not
-  claimed; the exact boundary is recorded in `docs/verification_receipt.md`.
-- **V2 live head-to-heads, S1/S2, and the scaling matrix:** the first
-  command-wrapped EPR attempt is committed as a failed, ineligible receipt. A
-  fresh-ID retry was rejected by the host's external-data gate before process
-  launch because the EPR arm would send recorded KB context to the configured
-  Codex service. No second attempt or result was fabricated. These experiments
-  remain deferred until that transfer is explicitly authorized; no partial
-  scenario packets, results rows, viewer entries, or uplift prose ship in their
-  place. The exact boundary is recorded in
-  `docs/verification_receipt.md` and
-  `demo/live/v2/pr32-clean/20260718-epr-thorough-01/final.json`; the rejected
-  retry has a separate non-attempt launch receipt at
+  claimed; the exact boundary is recorded in
+  `docs/verification/w1-browser-blocked.json` and
+  `docs/verification_receipt.md`.
+- **W2 v2 live head-to-heads:** the five existing-case comparison inputs and
+  Thorough ordinary/EPR schedule are hash-bound in `demo/live-study-plan.json`.
+  The publisher retains every final but promotes rows only for a complete,
+  balanced matrix on one exact input fingerprint. The only v2 attempt failed
+  before a model response and is ineligible; a fresh-ID retry was rejected by
+  the host's external-data gate before process launch because it would send
+  recorded KB context to the configured Codex service. No second attempt or
+  result was fabricated. W2 remains deferred until that transfer is explicitly
+  authorized. The exact boundary is recorded in `demo/live-results.json`,
+  `docs/verification_receipt.md`, the failed `final.json`, and the separate
+  non-attempt receipt
   `demo/live/v2/pr32-clean/20260718-epr-thorough-02.blocked.json`.
-- **Hardened S3 LHC transport-gap:** deferred because the current
-  `ClaimDelta`/`ProposeOutput` contract can modify an existing claim's
-  statement, status, topic, and evidence, but cannot represent or apply tag or
-  resolution changes. The existing target therefore retains its `conditional`
-  tag and explicitly conditional resolution when its statement is overclaimed,
-  exposing the defect in the local diff rather than only through the one-hop KB
-  network. Shipping that fixture would violate the scenario contract;
-  completing S3 requires an audited claim-metadata delta extension with
-  before/after binding, application logic, and tests—not manual fixture edits.
+- **W3 S1/S2/S3 and scaling outcomes:** deferred input-contract rows reserve the
+  required ordinary/context-ablation/EPR schedule without representing scenario
+  results. The claim schema now supports exact before/after tag and resolution
+  mutations, so a coherent S3 candidate is representable; this was a necessary
+  code change despite the mission's expectation that S3 needed none. The three
+  scenario inputs, precommitted comparison hashes, matched N≥3 repetitions, and
+  N=1/3/5 clean/S3 scaling runs do not yet exist. S1 must cite an already
+  ingested lineage-recorded source so the group/data overlap is visible only in
+  KB context; S2 must bind an uncited raw undercutter. External-transfer
+  authorization is necessary but not sufficient: these scenario contracts must
+  be built and committed before execution. No scenario packet, results row,
+  viewer outcome, scaling curve, or uplift prose substitutes for them.
+- **W4 source-line budget:** the worker-context behavior is implemented and
+  tested, but the implementation commit added 747 net lines under `src/epr`,
+  above the mission's approximate 200-line budget. The reproducible arithmetic
+  is retained in `docs/verification/w4-line-budget.json`; functionality is not
+  presented as budget compliance.
 - **Eggs PR-per-source construction:** one live `epr new` attempt completed,
   but no human authorized a decision or merge. The attempt, a sandbox-network
   failure, and the exact batch fallback are retained under
   `fixtures/eggs-wiki/construction-attempts/`; the origin receipt explicitly
   says the resulting knowledge layer did not pass through the Epistemic PR
-  decision protocol.
+  decision protocol. The fallback was taken at the missing-human-decision
+  boundary, not after a repeatedly unreliable live PR loop, so the literal
+  PR-per-source construction request is not claimed complete.
 - **Exact PR #32 replay:** it would require automated topic prose and import a
   dangling link, contradicting the smaller protocol. The raw upstream diff is
   shown only as reference context, not used as the ordinary baseline input.

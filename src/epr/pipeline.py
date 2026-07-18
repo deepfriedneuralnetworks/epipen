@@ -26,7 +26,7 @@ from .aggregation import (aggregate_outputs, dedupe_attacks as _dedupe_attacks,
 from .model import (Adversary, Checks, CoverageContract,
                     CorpusSource, Effort, ImpactItem, ModelFinding, Packet,
                     RepoBinding, ReviewContext, RunRecord, Scan, Trigger,
-                    source_request_outcome)
+                    SourceRequestAudit, source_request_outcome)
 from .runner import Runner, RunnerResult
 
 EFFORT = {
@@ -133,6 +133,9 @@ def _run_requestable(ctx: PRContext, runner: Runner, *, stage: str, role: str,
         sample_index=sample_index, phase="initial", payload=payload))
     requested, granted, denied_reasons = source_request_outcome(
         output.requested_source_ids, corpus_manifest, source_request_cap)
+    if requested:
+        ctx.runs[-1] = _bind_source_request_audit(
+            ctx.runs[-1], requested, granted, denied_reasons)
     corpus_by_id = {source.id: source for source in corpus_manifest}
     if any(source_id not in available_raw_source_texts for source_id in granted):
         raise ValueError("corpus manifest advertises unavailable raw source text")
@@ -157,7 +160,27 @@ def _run_requestable(ctx: PRContext, runner: Runner, *, stage: str, role: str,
         output = schema.model_validate(_record(
             ctx, stage, role, runner, result, stage,
             sample_index=sample_index, phase="source-grant", payload=rerun_payload))
+        rerun_requested = sorted(set(output.requested_source_ids))
+        if rerun_requested:
+            ctx.runs[-1] = _bind_source_request_audit(
+                ctx.runs[-1], rerun_requested, [], {
+                    source_id: "no-third-phase"
+                    for source_id in rerun_requested
+                })
     return output
+
+
+def _bind_source_request_audit(
+        run: RunRecord, requested: list[str], granted: list[str],
+        denied_reasons: dict[str, str]) -> RunRecord:
+    """Bind the deterministic request outcome without changing the model run."""
+    value = run.model_dump(mode="json")
+    value["source_request_audit"] = SourceRequestAudit(
+        requested_source_ids=requested,
+        granted_source_ids=granted,
+        denied_source_reasons=denied_reasons,
+    ).model_dump(mode="json")
+    return RunRecord.model_validate(value)
 
 
 def run_propose(ctx: PRContext, runner: Runner, *, challenge: bool = False,

@@ -36,6 +36,11 @@ source, include its source delta; do not invent additional un-ingested sources.
    evidence would resolve it.
 7. You only propose changes to claims and sources. Topic prose pages are
    updated by humans; if one needs updating, note it in an open question.
+8. **Keep claim metadata coherent.** When a claim change makes its tags or
+   resolution stale, supply the complete `after` value for that field. Omit
+   unchanged metadata; any supplied `before` value must exactly match the base.
 
 Return a `ProposeOutput` object. New sources referenced by evidence must appear
-in `source_deltas` (op=add) with a faithful summary.
+in `source_deltas` (op=add) with a faithful summary. Preserve a compact
+description, perspective tags, and group/dataset lineage when the supplied
+bytes establish them; never infer or invent source metadata.

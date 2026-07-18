@@ -1,0 +1,19 @@
+{
+  "attempted_at_utc": "2026-07-18T03:57:46Z",
+  "browser": "Codex In-app Browser",
+  "checked_commit": "c0a6f4eafaadd55111359d34f816a8d8f3073891",
+  "console_inspected": false,
+  "navigation_attempted": true,
+  "navigation_succeeded": false,
+  "page_loaded": false,
+  "policy_boundary": "The browser rejected the local file URL and explicitly prohibited localhost, data-URL, alternate-browser, raw-command, or indirect-navigation workarounds.",
+  "requested_viewport": {
+    "height": 844,
+    "width": 390
+  },
+  "schema_version": "epr.viewer-browser-check.v1",
+  "status": "blocked-before-load",
+  "target": "dist/index.html",
+  "timed_reader_study_performed": false,
+  "visual_inspected": false
+}

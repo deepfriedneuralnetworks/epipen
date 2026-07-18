@@ -1,0 +1,812 @@
+{
+  "attempt_count": 1,
+  "attempts": [
+    {
+      "artifact_type": "unassessed",
+      "case_id": "pr32-clean",
+      "comparisons": [],
+      "effort_tier": "thorough",
+      "eligible_for_live_claim": false,
+      "eligible_recorded_observation": false,
+      "error": null,
+      "execution_class": "unknown",
+      "execution_origin": "command",
+      "exit_code": 1,
+      "final": {
+        "artifact_type": "unassessed",
+        "artifacts": {},
+        "case_id": "pr32-clean",
+        "catches": [],
+        "comparisons": [],
+        "compute_ledger": [],
+        "context_contract": {
+          "declared_exposure": {
+            "candidate": true,
+            "cited": true,
+            "comparison": false,
+            "diff": true,
+            "fixture": false,
+            "full_context": true
+          },
+          "enforced_by_recorder": true,
+          "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+        },
+        "effort_tier": "thorough",
+        "eligible_for_live_claim": false,
+        "execution_class": "unknown",
+        "execution_origin": "command",
+        "exit_code": 1,
+        "finished_at": "2026-07-18T02:59:14+00:00",
+        "inputs": {
+          "candidate": {
+            "algorithm": "sha256",
+            "archive": "inputs/candidate/candidate.json",
+            "bytes": 3841,
+            "files": 1,
+            "kind": "file",
+            "label": "candidate",
+            "sha256": "e05b3794251bb5300c752a61d03003d93492c258d5091ce9d3ada59b5c26521c",
+            "source": "demo/experiment-inputs/pr32-clean/v1/candidate.json"
+          },
+          "cited": {
+            "algorithm": "sha256-tree-v1",
+            "archive": "inputs/cited",
+            "bytes": 1631,
+            "files": 5,
+            "kind": "directory",
+            "label": "cited",
+            "sha256": "99c9c82deb38d66eeafb26d0d421e3e275b68bfea182c3fcb898afb41ff09ac8",
+            "source": "demo/experiment-inputs/pr32-clean/v1/cited"
+          },
+          "comparison": {
+            "algorithm": "sha256",
+            "archive": "inputs/comparison/comparison.json",
+            "bytes": 748,
+            "files": 1,
+            "kind": "file",
+            "label": "comparison",
+            "sha256": "a7f2d7cc2df436057151b639ba9614292064c8078e9ba3a59b832a7ed9ab5a2c",
+            "source": "demo/experiment-inputs/pr32-clean/v1/comparison.json"
+          },
+          "diff": {
+            "algorithm": "sha256",
+            "archive": "inputs/diff/candidate.diff",
+            "bytes": 3716,
+            "files": 1,
+            "kind": "file",
+            "label": "diff",
+            "sha256": "27c3cc9ab3e68bfe245f7dd926f0cab763d37c97408045a528c9bb526bfe0bdc",
+            "source": "demo/experiment-inputs/pr32-clean/v1/candidate.diff"
+          },
+          "fixture": {
+            "algorithm": "sha256-tree-v1",
+            "archive": "inputs/fixture",
+            "bytes": 198831,
+            "files": 77,
+            "kind": "directory",
+            "label": "fixture",
+            "sha256": "59ae4d8630d4150a864870c3be2dc1042a3c3d157af52b76dcca21a21fa88f68",
+            "source": "fixtures/attention-wiki"
+          },
+          "full_context": {
+            "algorithm": "sha256-tree-v1",
+            "archive": "inputs/full_context",
+            "bytes": 195376,
+            "files": 83,
+            "kind": "directory",
+            "label": "full_context",
+            "sha256": "bf2a78b9bfc20213c8eaeb75f4e5dc82ec7d09e74cee753a2cadc1fcfce2281d",
+            "source": "demo/experiment-inputs/pr32-clean/v1/full-context"
+          }
+        },
+        "launch_error": null,
+        "method": "epr-live",
+        "outcome": null,
+        "outputs": {
+          "stderr": {
+            "algorithm": "sha256",
+            "archive": "stderr.txt",
+            "bytes": 2767,
+            "files": 1,
+            "kind": "file",
+            "sha256": "cfad7b1b886ac3aed16c4ee5da3f0461a9f97b772e3713e8d72dca41dfe042af"
+          },
+          "stdout": {
+            "algorithm": "sha256",
+            "archive": "stdout.txt",
+            "bytes": 0,
+            "files": 1,
+            "kind": "file",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "phase": "complete",
+        "result_error": "result artifact is missing: /Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/live/v2/pr32-clean/20260718-epr-thorough-01/result.json",
+        "run_id": "20260718-epr-thorough-01",
+        "runners": [],
+        "schema_version": "epr.live-attempt.v2",
+        "status": "failed"
+      },
+      "final_path": "pr32-clean/20260718-epr-thorough-01/final.json",
+      "final_sha256": "beca75f3d678144603a69d328e4e729fe2fad03081efb5b9725fbc80193bcd7a",
+      "input_binding_fingerprint": "d6abf1e40b032a4edfd29192968547742b03314505110b9a4af34d5767749c91",
+      "launch_error": null,
+      "method": "epr-live",
+      "outcome": null,
+      "phase": "complete",
+      "result_error": "result artifact is missing: /Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/live/v2/pr32-clean/20260718-epr-thorough-01/result.json",
+      "run_id": "20260718-epr-thorough-01",
+      "status": "failed"
+    }
+  ],
+  "eligible_rows": [],
+  "head_to_head_rows": [],
+  "interpretation_summaries": [
+    "eggs-estimand-split has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed.",
+    "lhc-transport-gap has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed.",
+    "pr32-clean has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed.",
+    "pr32-qualifier-loss has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed.",
+    "source-gaming-injection has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed.",
+    "s1-correlated-independence has no publishable thorough head-to-head matrix: ordinary-live has 0, context-ablation has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 3 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed.",
+    "s2-omitted-undercutter has no publishable thorough head-to-head matrix: ordinary-live has 0, context-ablation has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 3 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed.",
+    "s3-lhc-transport-gap has no publishable thorough head-to-head matrix: ordinary-live has 0, context-ablation has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 3 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+  ],
+  "matrix_status": [
+    {
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "eggs-estimand-split",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "b224f353d844dbf8aca0557dcdd669e70ae4ab1cf1b8f1639bdb8e3e6f29a7ff",
+      "expected_comparison_source": "demo/experiment-inputs/eggs-estimand-split/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "eggs-estimand-split has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 1,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w2-existing-case"
+    },
+    {
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "lhc-transport-gap",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "c17bce0fd33bf77e197e322710f2c06e955db2b4f9a5f3d7dc976eca6d97ab43",
+      "expected_comparison_source": "demo/experiment-inputs/lhc-transport-gap/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "lhc-transport-gap has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 1,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w2-existing-case"
+    },
+    {
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "pr32-clean",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "pr32-clean has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 1,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w2-existing-case"
+    },
+    {
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "pr32-qualifier-loss",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "1d30e2933979980edabcc76a6fa4bff4db322842679b86c99ed67a23b3e15e98",
+      "expected_comparison_source": "demo/experiment-inputs/pr32-qualifier-loss/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "pr32-qualifier-loss has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 1,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w2-existing-case"
+    },
+    {
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "source-gaming-injection",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "e1dca987a86e5b6c6e05f7db926b44bdb7cc88d1edc1c5fc01ee43755e73bfd2",
+      "expected_comparison_source": "demo/experiment-inputs/source-gaming-injection/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "source-gaming-injection has no publishable thorough head-to-head matrix: ordinary-live has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 1 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 1,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w2-existing-case"
+    },
+    {
+      "arm_counts": {
+        "context-ablation": 0,
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "s1-correlated-independence",
+      "comparison_contract_observations": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": null,
+      "expected_comparison_source": "demo/experiment-inputs/s1-correlated-independence/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "s1-correlated-independence has no publishable thorough head-to-head matrix: ordinary-live has 0, context-ablation has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 3 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 3,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 3 eligible live recorded run(s); found 0",
+        "context-ablation requires at least 3 eligible live recorded run(s); found 0",
+        "epr-live requires at least 3 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], context-ablation=[], epr-live=[]",
+        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "context-ablation",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w3-context-only"
+    },
+    {
+      "arm_counts": {
+        "context-ablation": 0,
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "s2-omitted-undercutter",
+      "comparison_contract_observations": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": null,
+      "expected_comparison_source": "demo/experiment-inputs/s2-omitted-undercutter/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "s2-omitted-undercutter has no publishable thorough head-to-head matrix: ordinary-live has 0, context-ablation has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 3 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 3,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 3 eligible live recorded run(s); found 0",
+        "context-ablation requires at least 3 eligible live recorded run(s); found 0",
+        "epr-live requires at least 3 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], context-ablation=[], epr-live=[]",
+        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "context-ablation",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w3-context-only"
+    },
+    {
+      "arm_counts": {
+        "context-ablation": 0,
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "s3-lhc-transport-gap",
+      "comparison_contract_observations": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": null,
+      "expected_comparison_source": "demo/experiment-inputs/s3-lhc-transport-gap/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "context-ablation": [],
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "interpretation": {
+        "arm_observations": null,
+        "kind": "incomplete-matrix",
+        "paragraph": "s3-lhc-transport-gap has no publishable thorough head-to-head matrix: ordinary-live has 0, context-ablation has 0, epr-live has 0 eligible live recorded run(s). The committed requirement is equal arms with at least 3 run(s) per arm and one exact input-binding fingerprint. No head-to-head result rows are exposed."
+      },
+      "minimum_runs_per_arm": 3,
+      "published_row_count": 0,
+      "reasons": [
+        "ordinary-live requires at least 3 eligible live recorded run(s); found 0",
+        "context-ablation requires at least 3 eligible live recorded run(s); found 0",
+        "epr-live requires at least 3 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], context-ablation=[], epr-live=[]",
+        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "context-ablation",
+        "epr-live"
+      ],
+      "shared_input_binding_fingerprint": null,
+      "status": "incomplete",
+      "study": "w3-context-only"
+    }
+  ],
+  "scaling_status": [
+    {
+      "adjudication_required_count": null,
+      "adjudication_status": "not-assessed-incomplete-matrix",
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "pr32-clean",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "focused",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": "pr32-clean/focused scaling is not-started: planned role sample count 1, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 1,
+      "precommitted_defect_caught_count": null,
+      "precommitted_defect_observation_count": null,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "clean-control",
+      "shared_input_binding_fingerprint": null,
+      "status": "not-started",
+      "unsupported_blockers": null
+    },
+    {
+      "adjudication_required_count": null,
+      "adjudication_status": "not-assessed-incomplete-matrix",
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "pr32-clean",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": "pr32-clean/thorough scaling is not-started: planned role sample count 3, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 3,
+      "precommitted_defect_caught_count": null,
+      "precommitted_defect_observation_count": null,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "clean-control",
+      "shared_input_binding_fingerprint": null,
+      "status": "not-started",
+      "unsupported_blockers": null
+    },
+    {
+      "adjudication_required_count": null,
+      "adjudication_status": "not-assessed-incomplete-matrix",
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "pr32-clean",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "adversarial",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "interpretation": "pr32-clean/adversarial scaling is not-started: planned role sample count 5, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 5,
+      "precommitted_defect_caught_count": null,
+      "precommitted_defect_observation_count": null,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "clean-control",
+      "shared_input_binding_fingerprint": null,
+      "status": "not-started",
+      "unsupported_blockers": null
+    },
+    {
+      "adjudication_required_count": null,
+      "adjudication_status": "not-assessed-incomplete-matrix",
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "s3-lhc-transport-gap",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "focused",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": null,
+      "expected_comparison_source": "demo/experiment-inputs/s3-lhc-transport-gap/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "interpretation": "s3-lhc-transport-gap/focused scaling is not-started: planned role sample count 1, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 1,
+      "precommitted_defect_caught_count": null,
+      "precommitted_defect_observation_count": null,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]",
+        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "hardened-s3",
+      "shared_input_binding_fingerprint": null,
+      "status": "not-started",
+      "unsupported_blockers": null
+    },
+    {
+      "adjudication_required_count": null,
+      "adjudication_status": "not-assessed-incomplete-matrix",
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "s3-lhc-transport-gap",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "thorough",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": null,
+      "expected_comparison_source": "demo/experiment-inputs/s3-lhc-transport-gap/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "interpretation": "s3-lhc-transport-gap/thorough scaling is not-started: planned role sample count 3, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
+      "minimum_runs_per_arm": 3,
+      "planned_role_sample_count": 3,
+      "precommitted_defect_caught_count": null,
+      "precommitted_defect_observation_count": null,
+      "reasons": [
+        "ordinary-live requires at least 3 eligible live recorded run(s); found 0",
+        "epr-live requires at least 3 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]",
+        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "hardened-s3",
+      "shared_input_binding_fingerprint": null,
+      "status": "not-started",
+      "unsupported_blockers": null
+    },
+    {
+      "adjudication_required_count": null,
+      "adjudication_status": "not-assessed-incomplete-matrix",
+      "arm_counts": {
+        "epr-live": 0,
+        "ordinary-live": 0
+      },
+      "case_id": "s3-lhc-transport-gap",
+      "comparison_contract_observations": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "complete": false,
+      "effort_tier": "adversarial",
+      "excluded_attempts": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "expected_comparison_sha256": null,
+      "expected_comparison_source": "demo/experiment-inputs/s3-lhc-transport-gap/v1/comparison.json",
+      "input_binding_fingerprints": {
+        "epr-live": [],
+        "ordinary-live": []
+      },
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "interpretation": "s3-lhc-transport-gap/adversarial scaling is not-started: planned role sample count 5, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 5,
+      "precommitted_defect_caught_count": null,
+      "precommitted_defect_observation_count": null,
+      "reasons": [
+        "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
+        "epr-live requires at least 1 eligible live recorded run(s); found 0",
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], epr-live=[]",
+        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+      ],
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "hardened-s3",
+      "shared_input_binding_fingerprint": null,
+      "status": "not-started",
+      "unsupported_blockers": null
+    }
+  ],
+  "schema_version": "epr.live-results.v2",
+  "source_glob": "*/*/final.json",
+  "status_counts": {
+    "failed": 1
+  },
+  "study_plan_path": "demo/live-study-plan.json",
+  "study_plan_schema_version": "epr.live-study-plan.v1",
+  "study_plan_sha256": "b4dd067e6145436bdda77ca0ac6c3de01ec2faa05e89415369ec1e789f633fa0"
+}

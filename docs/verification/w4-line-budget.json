@@ -1,0 +1,13 @@
+{
+  "additions": 933,
+  "base_commit": "ad0fbf8325f1ba12b562898ec0f9f8ea160d6cfa",
+  "budget_net_lines": 200,
+  "checked_commit": "55c57275caaf0280463cf741b89cd0474e850368",
+  "deletions": 186,
+  "measurement": "git diff --numstat <base>..<checked> -- src/epr",
+  "net_lines": 747,
+  "path": "src/epr",
+  "schema_version": "epr.source-line-budget-check.v1",
+  "status": "miss",
+  "within_budget": false
+}

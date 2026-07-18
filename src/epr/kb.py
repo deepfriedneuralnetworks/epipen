@@ -24,7 +24,9 @@ from typing import Iterable, Optional
 
 import yaml
 
-from .model import ClaimDelta, SourceDelta
+from .model import (
+    ClaimDelta, ResolutionBeforeAfter, SourceDelta, TagsBeforeAfter,
+)
 
 WIKILINK = re.compile(r"\[\[(claim|source|topic):([^\]\s][^\]]*)\]\]")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.DOTALL)
@@ -168,9 +170,12 @@ def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
             "statement": d.statement.after,
             "topic": d.topic,
             "status": d.status.after or "emerging",
-            "tags": [],
+            "tags": d.tags.after if d.tags is not None else [],
             "evidence": [_ev_entry(e) for e in d.evidence if e.op == "add"],
-            "resolution": {"state": "open", "summary": "", "open_questions": [], "would_resolve": ""},
+            "resolution": d.resolution.after if d.resolution is not None else {
+                "state": "open", "summary": "", "open_questions": [],
+                "would_resolve": "",
+            },
             "related": [],
         }
         body = f"## Discussion\n\n{d.rationale.strip()}\n"
@@ -184,6 +189,10 @@ def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
         front["status"] = d.status.after
     if d.topic is not None:
         front["topic"] = d.topic
+    if d.tags is not None:
+        front["tags"] = d.tags.after
+    if d.resolution is not None:
+        front["resolution"] = d.resolution.after
     evidence = list(front.get("evidence") or [])
     for e in d.evidence:
         if e.op == "add":
@@ -221,6 +230,12 @@ def apply_source_delta(root: Path, d: SourceDelta) -> str:
             "reliability": d.reliability or (
                 "preprint" if d.source_id.startswith("arxiv:") else "anecdotal"),
         }
+        if d.description is not None:
+            front["description"] = d.description
+        if d.perspective_tags is not None:
+            front["perspective_tags"] = d.perspective_tags
+        if d.lineage is not None:
+            front["lineage"] = d.lineage
         body = f"## Summary\n\n{d.summary.strip()}\n"
         path.write_text(render_file(front, body))
         return str(path.relative_to(root))
@@ -232,6 +247,12 @@ def apply_source_delta(root: Path, d: SourceDelta) -> str:
         front["reliability"] = d.reliability
     if d.title:
         front["title"] = d.title
+    if d.description is not None:
+        front["description"] = d.description
+    if d.perspective_tags is not None:
+        front["perspective_tags"] = d.perspective_tags
+    if d.lineage is not None:
+        front["lineage"] = d.lineage
     if d.note or d.summary:
         body = body.rstrip() + f"\n\n## Amendment\n\n{(d.note or d.summary).strip()}\n"
     path.write_text(render_file(front, body))
@@ -280,9 +301,28 @@ def hydrate_claim_befores(base: KB, deltas: Iterable[ClaimDelta]) -> list[ClaimD
                     f"stale {label}.before for {delta.claim_id}: "
                     f"proposal has {supplied!r}, base has {actual!r}")
 
+        metadata_updates = {}
+        for label, change, mutation_type in (
+            ("tags", delta.tags, TagsBeforeAfter),
+            ("resolution", delta.resolution, ResolutionBeforeAfter),
+        ):
+            if change is None:
+                continue
+            actual = existing.front.get(label)
+            hydrated = mutation_type.model_validate({
+                "before": actual, "after": change.after,
+            })
+            if ("before" in change.model_fields_set and
+                    change.before != hydrated.before):
+                raise ValueError(
+                    f"stale {label}.before for {delta.claim_id}: "
+                    f"proposal has {change.before!r}, base has {hydrated.before!r}")
+            metadata_updates[label] = hydrated
+
         out.append(delta.model_copy(update={
             "statement": delta.statement.model_copy(update={"before": actual_statement}),
             "status": delta.status.model_copy(update={"before": actual_status}),
+            **metadata_updates,
         }))
     return out
 
