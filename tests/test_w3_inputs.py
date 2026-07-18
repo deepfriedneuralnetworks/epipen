@@ -29,6 +29,9 @@ PREPARE = _load_module(
 RECORDER = _load_module(
     "epr_record_w3_inputs_test", ROOT / "demo" / "record_live.py"
 )
+ARM = _load_module(
+    "epr_run_w3_live_arm_test", ROOT / "demo" / "run_live_arm.py"
+)
 
 
 def _paths(case_id: str) -> tuple[Path, Path]:
@@ -403,6 +406,38 @@ def test_w3_candidates_replay_with_passing_hard_checks(tmp_path):
             grounding=candidate.grounding,
         )
         assert all(item.status == "pass" for item in hard), hard
+
+
+def test_serialized_w3_candidates_replay_exact_archived_live_projection(tmp_path):
+    for case_id in PREPARE.CASES:
+        fixture, case = _paths(case_id)
+        archived_fixture = tmp_path / case_id / "fixture"
+        RECORDER._copy_snapshot(fixture, archived_fixture)
+        if case_id == PREPARE.S2_CASE:
+            assert not (archived_fixture / "claims").exists()
+
+        work = tmp_path / case_id / "work"
+        gitops.init_kb(archived_fixture, work)
+        base_commit = gitops.start_pr(work, f"serialized-{case_id}")
+        ARM._copy_missing_raw(case / "full-context", work)
+        candidate = ProposeOutput.model_validate_json(
+            (case / "candidate.json").read_text()
+        )
+        for delta in candidate.deltas:
+            if delta.resolution is not None and delta.resolution.after is not None:
+                assert list(delta.resolution.after) == sorted(delta.resolution.after)
+        candidate = candidate.model_copy(update={
+            "deltas": kb.hydrate_claim_befores(kb.load(work), candidate.deltas),
+        })
+        kb.apply(work, candidate.deltas, candidate.source_deltas)
+        gitops.commit_all(work, "serialized W3 live projection")
+
+        ARM._assert_candidate_projection(
+            work,
+            base_commit,
+            case / "candidate.diff",
+            case / "full-context",
+        )
 
 
 def test_w3_fixtures_and_inputs_regenerate_byte_for_byte():

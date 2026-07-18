@@ -128,6 +128,67 @@ def test_add_metadata_semantics_and_types_are_enforced(tmp_path):
         ResolutionBeforeAfter(after={"not_json": {1, 2}})
 
 
+def test_add_claim_creates_missing_claims_directory(tmp_path):
+    claim_root = tmp_path / "kb"
+    claim_root.mkdir()
+    assert not (claim_root / "claims").exists()
+    delta = ClaimDelta(
+        op="add",
+        claim_id="first-archived-claim",
+        statement=BeforeAfter(after="The first archived claim can be projected."),
+        rationale="Recorder snapshots omit empty directories.",
+    )
+
+    touched = kb.apply_claim_delta(claim_root, delta)
+
+    assert touched == "claims/first-archived-claim.md"
+    assert (claim_root / touched).is_file()
+    assert kb.load(claim_root).get("claim", delta.claim_id) is not None
+
+
+def test_resolution_serialization_uses_stable_domain_then_extra_key_order(tmp_path):
+    claim_root = tmp_path / "kb"
+    claim_root.mkdir()
+    shuffled = {
+        "z_extra": "last",
+        "would_resolve": "A direct check.",
+        "open_questions": ["What remains?"],
+        "summary": "Stable resolution ordering.",
+        "state": "open",
+        "a_extra": "first extra",
+    }
+    delta = ClaimDelta(
+        op="add",
+        claim_id="ordered-resolution",
+        statement=BeforeAfter(after="Resolution mappings have a domain order."),
+        resolution=ResolutionBeforeAfter(after=shuffled),
+        rationale="Exercise deterministic YAML serialization.",
+    )
+
+    kb.apply_claim_delta(claim_root, delta)
+    added = kb.load(claim_root).get("claim", delta.claim_id)
+    assert added is not None
+    expected_keys = [
+        "state", "summary", "open_questions", "would_resolve",
+        "a_extra", "z_extra",
+    ]
+    assert list(added.front["resolution"]) == expected_keys
+
+    reversed_keys = {
+        key: shuffled[key]
+        for key in reversed(list(shuffled))
+    }
+    kb.apply_claim_delta(claim_root, ClaimDelta(
+        op="modify",
+        claim_id=delta.claim_id,
+        resolution=ResolutionBeforeAfter(after=reversed_keys),
+        rationale="The input object order must not change rendered YAML.",
+    ))
+    modified = kb.load(claim_root).get("claim", delta.claim_id)
+    assert modified is not None
+    assert list(modified.front["resolution"]) == expected_keys
+
+
 def test_absent_metadata_stays_absent_and_frozen_v1_rejects_new_fields():
     delta = ClaimDelta(
         op="modify", claim_id="flash-attention-is-exact",

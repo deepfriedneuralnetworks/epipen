@@ -30,6 +30,9 @@ from .model import (
 
 WIKILINK = re.compile(r"\[\[(claim|source|topic):([^\]\s][^\]]*)\]\]")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.DOTALL)
+RESOLUTION_KEY_ORDER = (
+    "state", "summary", "open_questions", "would_resolve",
+)
 
 
 def sanitize_source_id(source_id: str) -> str:
@@ -158,6 +161,18 @@ def _contained_path(root: Path, directory: str, filename: str) -> Path:
     return path
 
 
+def _canonical_resolution(value: object) -> object:
+    """Return a stable domain-first ordering for a resolution mapping."""
+    if not isinstance(value, dict):
+        return value
+    domain_keys = [key for key in RESOLUTION_KEY_ORDER if key in value]
+    remaining_keys = sorted(
+        (key for key in value if key not in RESOLUTION_KEY_ORDER),
+        key=str,
+    )
+    return {key: value[key] for key in (*domain_keys, *remaining_keys)}
+
+
 def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
     """Apply one claim delta to disk. Returns the repo-relative path touched."""
     root = root.resolve()
@@ -165,6 +180,7 @@ def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
     if d.op == "add":
         if path.exists():
             raise FileExistsError(f"claim exists: {d.claim_id}")
+        path.parent.mkdir(parents=True, exist_ok=True)
         front = {
             "id": d.claim_id,
             "statement": d.statement.after,
@@ -172,10 +188,12 @@ def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
             "status": d.status.after or "emerging",
             "tags": d.tags.after if d.tags is not None else [],
             "evidence": [_ev_entry(e) for e in d.evidence if e.op == "add"],
-            "resolution": d.resolution.after if d.resolution is not None else {
-                "state": "open", "summary": "", "open_questions": [],
-                "would_resolve": "",
-            },
+            "resolution": _canonical_resolution(
+                d.resolution.after if d.resolution is not None else {
+                    "state": "open", "summary": "", "open_questions": [],
+                    "would_resolve": "",
+                }
+            ),
             "related": [],
         }
         body = f"## Discussion\n\n{d.rationale.strip()}\n"
@@ -193,6 +211,8 @@ def apply_claim_delta(root: Path, d: ClaimDelta) -> str:
         front["tags"] = d.tags.after
     if d.resolution is not None:
         front["resolution"] = d.resolution.after
+    if "resolution" in front:
+        front["resolution"] = _canonical_resolution(front["resolution"])
     evidence = list(front.get("evidence") or [])
     for e in d.evidence:
         if e.op == "add":
