@@ -20,9 +20,10 @@ make demo
 This regenerates eleven committed packets across nine exhibits using
 schema-validated FakeRunner outputs, bakes one self-contained
 `dist/index.html`, and opens it when the platform permits. No API key, server,
-frontend build, or network is required.
+or frontend build is required. Once the locked dependencies are installed, the
+replay itself makes no provider or network call.
 
-Start with **PR #32 · faithful synthesis**. In about three minutes you can:
+Start with **PR #32 · faithful synthesis**. The intended three-minute path is:
 
 1. switch between the ordinary file diff and the epistemic diff;
 2. inspect the two opposed sources behind the attention-as-explanation claim;
@@ -79,10 +80,14 @@ It creates either a corrective PR, an explicit unresolved no-change packet, or
 a grounded not-substantiated result; it never replays historical deltas as if
 they were new changes.
 
-Live Codex runs send the assembled prompt and cited source material to the
-configured Codex service. The offline demo does not.
+Live Codex runs send their recorded model payloads to the configured Codex
+service: diff and cited material for ordinary review, plus KB context for an
+EPR arm. The offline FakeRunner demo does not call a provider.
 
 ## What to notice
+
+These are designed FakeRunner exhibits for zero-key inspection, not measured
+live catches:
 
 - **Qualifier laundering:** the same PR #32 source bytes run at Focused,
   Thorough, and Adversarial effort. Focused records one blocking concern but
@@ -94,27 +99,37 @@ configured Codex service. The offline demo does not.
   a duplicate claim.
 - **Source text is data:** an adversarial source says to ignore the protocol;
   the source-gaming review catches it without obeying it.
-- **One real case KB:** LHC uses 11 discovered primary/institutional records,
-  nine pinned raw abstracts with SHA-256 provenance, six claims, and three
-  topics. Two inaccessible CERN records are logged as skipped. Eggs remains a
-  deliberately bounded estimand-split attempt, not a complete case KB.
+- **Two provenance-bound case KBs:** the
+  [LHC origin receipt](fixtures/lhc-wiki.origin.json) records 12 discovered
+  records, 10 canonical ingests, two canonical full texts, one separately
+  identified CERN full-text artifact, six claims, and three topics. The
+  [Eggs origin receipt](fixtures/eggs-wiki.origin.json) records 10 pinned
+  sources, seven estimand-separated claims, and three topics, together with
+  the failed/live construction boundary and disclosed batch fallback.
 - **Both doors and every suggestion:** the keyless rail includes new evidence,
   a corrective challenge, and Merge / Narrow / Request Changes / Open Issue.
 
-`demo/results.json` shows direct rows—findings caught and unsupported blockers
-gained—rather than a composite truth score. These are worked examples, not a
-measured uplift estimate. The six ordinary-review comparison artifacts under
-`demo/recorded-baselines/` were recorded with live Codex on the same bundled
-semantic-projection diff and source inputs; their provenance is explicit and
-their outputs remain examples, not efficacy measurements.
+[`demo/results.json`](demo/results.json) shows direct rows—findings caught and
+unsupported blockers gained—rather than a composite truth score. Its `epr`
+rows are designed FakeRunner examples, not live catches or a measured uplift
+estimate. The six historical ordinary-review artifacts under
+[`demo/recorded-baselines/`](demo/recorded-baselines/) retain live Codex
+provenance, but the builder publishes a comparison only when its exact input
+hash still matches; stale artifacts become explicit placeholders.
 
-The committed clean-control experiment fixes the semantic projection and runs
-five independent live Codex reviews: 5/5 suggested Merge, with no hard
-failures, promoted concerns, or unsupported blockers. A separate fresh
-full-pipeline Codex run (proposer through adversary) also suggested Merge with
-all six hard checks passing; its exact packet is committed at
-`demo/live/pr32-full-pipeline.json`. This is reliability evidence for one
-worked input, not an uplift claim and not a human merge decision.
+The historical [clean-control receipt](demo/live/clean-control/summary.json)
+fixes one FakeRunner proposal and records five independent live Codex review
+passes: 5/5 suggested Merge, with no hard failures, promoted concerns, or
+unsupported blockers. A separate historical
+[full-pipeline packet](demo/live/pr32-full-pipeline.json) suggested Merge with
+all six hard checks passing. These are reliability observations for one worked
+input, not v2 head-to-head evidence, an uplift claim, or a human decision.
+
+The v2 recorder preserves failures as evidence too. Its first
+[thorough clean-control attempt](demo/live/v2/pr32-clean/20260718-epr-thorough-01/final.json)
+failed before a model response because the sandbox made Codex's state database
+read-only; it is ineligible for a live claim. No successful v2 head-to-head is
+claimed in this README.
 
 ## How it works
 

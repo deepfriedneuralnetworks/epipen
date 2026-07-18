@@ -297,3 +297,24 @@ def test_empty_or_missing_live_root_is_an_empty_deterministic_summary(tmp_path):
         "attempts": [],
         "head_to_head_rows": [],
     }
+
+
+def test_committed_launch_block_is_not_counted_as_a_model_attempt():
+    live_root = ROOT / "demo" / "live" / "v2"
+    blocked_path = (
+        live_root / "pr32-clean" / "20260718-epr-thorough-02.blocked.json"
+    )
+    blocked = json.loads(blocked_path.read_text())
+
+    assert blocked["schema_version"] == "epr.live-launch-block.v1"
+    assert blocked["attempt_created"] is False
+    assert blocked["process_launched"] is False
+    assert blocked["model_response_received"] is False
+    assert not (
+        live_root / "pr32-clean" / "20260718-epr-thorough-02"
+    ).exists()
+
+    summary = summarize_live.summarize_live(live_root)
+    assert summary["attempt_count"] == 1
+    assert summary["status_counts"] == {"failed": 1}
+    assert summary["head_to_head_rows"] == []

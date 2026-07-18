@@ -145,20 +145,20 @@ sample, not manifest entries. Samples use fixed provider settings (OpenRouter
 temperature is `0.2`) rather than a temperature ramp.
 
 Codex maps the tiers to low, medium, and high reasoning effort. Effort expands
-bounded context breadth and improves replication precision; it never increases
-a model vote's authority, lowers the within-role majority, or replaces the
-two-distinct-role promotion rule. Focused can surface and preserve a concern but
-cannot corroborate it alone. Every disposition remains deterministic advice;
-merge authority remains with the separate human decision.
+bounded context breadth and increases replication sampling; improved precision
+is the falsifiable prediction, not a result claimed here. Effort never
+increases a model vote's authority, lowers the within-role majority, or
+replaces the two-distinct-role promotion rule. Focused can surface and preserve
+a concern but cannot corroborate it alone. Every disposition remains
+deterministic advice; merge authority remains with the separate human decision.
 
-The sealed v1 comparison was negative. Across twelve reviews per arm, ordinary
-and structured review each got 5 expected dispositions right and accepted 0/6
-clean changes. Structured review found 20/24 seeded affected IDs versus 21/24,
-while adding 7 unsupported blockers versus 4. A second scaling slice was also
-non-monotonic: extra review raised affected-ID recall from 19/30 to 23/30 but
-raised unsupported blockers from 3 to 6 and reduced correct dispositions from
-5 to 4. This MVP therefore treats effort as a visible scrutiny budget and
-makes no uplift claim.
+The inherited design history describes v1's union scaling as negative, but the
+underlying per-run receipts are not committed in this repository. This version
+therefore does not repeat its numeric summary as an empirical result. The v2
+mechanism names union aggregation as the failure mode, preserves every sample,
+and reduces only by within-role majority plus the unchanged cross-role rule.
+Until the committed live scaling matrix exists, this repository treats effort
+as a visible scrutiny budget and makes no scaling or uplift claim.
 
 ## 6. Threat model
 
@@ -205,30 +205,37 @@ The exhibit also includes:
 - a source-grounded LHC transport-bridge case and a bounded Eggs estimand split
   through the same packet schema and viewer.
 
-Every baseline is a careful ordinary Codex review of the corresponding
-semantic-projection diff and cited-source bundle at matched-or-greater effort.
-The six committed MVP baselines have live Codex provenance; the builder still
-labels any missing future recording as a placeholder and excludes it from
-uplift claims. `demo/results.json` is a traceable table of worked-example
-outcomes, not a benchmark score.
+Each of the six historical baseline files records an ordinary Codex review of
+the semantic-projection diff and cited-source bundle that existed when it was
+run. The builder publishes a comparison only while that exact input hash still
+matches. The current LHC and Eggs inputs changed with their fixture upgrades,
+so those two rows are explicit placeholders until re-recorded and are excluded
+from comparison claims. `demo/results.json` is a traceable table of designed
+worked-example outcomes, not a benchmark score.
 
-Two small live exhibits are committed. Five independent Codex reviews of one
-fixed, validated clean projection suggested Merge 5/5, with zero hard failures,
-promoted findings, or unsupported blockers. A separate fresh full-pipeline
-Codex run completed proposal, impact, three checks, and one adversary pass;
-all six hard checks passed and the deterministic suggestion was Merge. One
-uncorroborated material concern remains visible. The exact packets and hashes
-ship under `demo/live/`. These observations establish that the path works on
-this input; they are not an efficacy estimate. No live `DecisionRecord` was
-created because model suggestions are not human decisions.
+Two historical model-backed exhibits are committed. Five independent live
+Codex review passes over one fixed FakeRunner proposal suggested Merge 5/5,
+with zero hard failures, promoted findings, or unsupported blockers. A separate
+historical full-pipeline Codex run completed proposal, impact, three checks,
+and one adversary pass; all six hard checks passed and the deterministic suggestion was
+Merge. One uncorroborated material concern remains visible. The exact historical
+packets and hashes ship under `demo/live/`; they are not current v2
+head-to-heads or an efficacy estimate. No live `DecisionRecord` was created
+because model suggestions are not human decisions.
 
-The LHC exhibit is no longer grafted onto attention-wiki. Its committed ledger
-accounts for 11 authoritative sources: nine pinned arXiv abstracts entered
-through the normal raw-byte/SHA-256 provenance path and two CERN records were
-explicitly skipped after access failed. Six claims and three topics expose one
-judge-readable crux: exposure alone is not the transport → capture → accretion
-bridge. The MVP uses the plan's batch-validation fallback rather than claiming
-a 20-PR live construction history it does not possess.
+The LHC exhibit is no longer grafted onto attention-wiki. Its committed origin
+and ledger account for 12 discovered records, 10 canonical arXiv ingests, two
+canonical full texts, and one separately identified CERN full-text artifact;
+the remaining CERN retrieval failures stay visible. Six claims and three
+topics expose one judge-readable crux: exposure alone is not the transport →
+capture → accretion bridge. Its knowledge layer is explicitly disclosed as
+one Codex batch pass, not a PR-grown history.
+
+The Eggs fixture records 10 pinned sources with sidecar hashes, seven claims,
+and three topics. One genuine isolated `epr new` attempt is preserved as an
+epr.v1 historical packet without a DecisionRecord. Because no human authorized
+`epr decide` or a merge, the final knowledge layer uses a disclosed batch
+fallback rather than fabricating a PR-per-source history.
 
 ## 8. Decisions taken from the merged plan
 
@@ -246,24 +253,55 @@ Adopted on merit:
 
 Rejected or deferred for the MVP:
 
+- **W1 browser and timing acceptance:** static responsive and hardening tests
+  pass, but the in-app browser refused the local `file:` target and policy did
+  not permit a localhost or data-URL workaround. A real 390 px rendering,
+  zero-console browser run, and timed reader completion are therefore not
+  claimed; the exact boundary is recorded in `docs/verification_receipt.md`.
+- **V2 live head-to-heads, S1/S2, and the scaling matrix:** the first
+  command-wrapped EPR attempt is committed as a failed, ineligible receipt. A
+  fresh-ID retry was rejected by the host's external-data gate before process
+  launch because the EPR arm would send recorded KB context to the configured
+  Codex service. No second attempt or result was fabricated. These experiments
+  remain deferred until that transfer is explicitly authorized; no partial
+  scenario packets, results rows, viewer entries, or uplift prose ship in their
+  place. The exact boundary is recorded in
+  `docs/verification_receipt.md` and
+  `demo/live/v2/pr32-clean/20260718-epr-thorough-01/final.json`; the rejected
+  retry has a separate non-attempt launch receipt at
+  `demo/live/v2/pr32-clean/20260718-epr-thorough-02.blocked.json`.
+- **Hardened S3 LHC transport-gap:** deferred because the current
+  `ClaimDelta`/`ProposeOutput` contract can modify an existing claim's
+  statement, status, topic, and evidence, but cannot represent or apply tag or
+  resolution changes. The existing target therefore retains its `conditional`
+  tag and explicitly conditional resolution when its statement is overclaimed,
+  exposing the defect in the local diff rather than only through the one-hop KB
+  network. Shipping that fixture would violate the scenario contract;
+  completing S3 requires an audited claim-metadata delta extension with
+  before/after binding, application logic, and tests—not manual fixture edits.
+- **Eggs PR-per-source construction:** one live `epr new` attempt completed,
+  but no human authorized a decision or merge. The attempt, a sandbox-network
+  failure, and the exact batch fallback are retained under
+  `fixtures/eggs-wiki/construction-attempts/`; the origin receipt explicitly
+  says the resulting knowledge layer did not pass through the Epistemic PR
+  decision protocol.
 - **Exact PR #32 replay:** it would require automated topic prose and import a
   dangling link, contradicting the smaller protocol. The raw upstream diff is
   shown only as reference context, not used as the ordinary baseline input.
-- **Manual resume plus Claude skill/agent harness:** the inherited resume path
-  had no valid checkpoint state and duplicated orchestration. One Codex-native
-  skill calling the same CLI is smaller and testable.
+- **Manual resume plus a second Claude orchestration harness:** deferred to keep
+  one CLI pipeline. The repository-native Codex skill invokes that same CLI.
 - **Repo-wide Codex configuration:** every live call instead uses explicit,
   isolated, read-only, ephemeral flags so local user configuration cannot
   silently change the protocol.
 - **Live OpenRouter/Claude demos:** adapters remain, but live MVP evidence uses
   Codex as requested. OpenRouter is mocked; unknown usage remains honest.
-- **Twenty-source/20-PR LHC crawl:** nine retrievable primary abstracts already
-  cover every load-bearing edge. Press/FAQ/encyclopedia material and a flaky
-  live PR-per-source history would add ceremony, not a clearer safety argument.
-- **More showcase variants:** the flawed/stale PR #32 variants, three additional
-  synthetic seeds, a separate audit-mode demo, a full Eggs KB, and live
-  effort-scaling are deferred. The present rail demonstrates each catcher once;
-  more cases would dilute the three-minute path.
+- **Twenty-source/20-PR LHC crawl:** the provenance-bound 12-record ledger and
+  full-text load-bearing papers cover the current six-claim slice; it does not
+  pretend to be a 20-PR live construction history.
+- **More showcase variants:** the flawed/stale PR #32 variants, additional
+  synthetic seeds, and a separate audit-mode demo remain deferred. Uplift and
+  effort-scaling scenarios are not represented by partial artifacts: they ship
+  only after both live arms and all required repetitions can be committed.
 - **Global graph, truth score, routing framework, React/Vite, database, or
   separate audit schema:** none improves the judge's first three minutes enough
   to justify the extra concepts.
@@ -278,5 +316,7 @@ reviewer cannot understand the representative change in about three minutes.
 The most important unmeasured question remains the design brief's success
 test: across blinded changes, do thoughtful reviewers catch more epistemic
 defects and miss fewer downstream effects than with a careful ordinary model
-review? This MVP makes that experiment executable; it does not claim the result
-in advance.
+review? This repository implements the hash-bound input, recorder, and
+result-derivation machinery needed for that experiment; the required successful
+live arms and uplift-capable scenarios remain deferred, so it does not claim
+the result in advance.

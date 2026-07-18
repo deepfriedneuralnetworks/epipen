@@ -1,0 +1,14 @@
+{
+  "attempt_created": false,
+  "case_id": "pr32-clean",
+  "effort_tier": "thorough",
+  "gate": "host-external-data-review",
+  "method": "epr-live",
+  "model_response_received": false,
+  "note": "No attempt directory or model result exists. This launch-block receipt records the task-level rejection and is not counted as a model attempt.",
+  "process_launched": false,
+  "reason": "The requested retry would send private repository and fixture contents to a model service that was not established as a trusted internal destination, so the host denied the external data transfer before launch.",
+  "required_authorization": "Explicit authorization for committed experiment payloads (diffs, cited sources, and recorded KB context for EPR arms) to reach the configured Codex model service.",
+  "run_id": "20260718-epr-thorough-02",
+  "schema_version": "epr.live-launch-block.v1"
+}
