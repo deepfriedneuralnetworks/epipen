@@ -507,6 +507,8 @@
         "source_deltas": []
       },
       "output_sha256": "ff86fb27626af628f1a5856af44ed13c50571cd6e59e7fded4dd9a8d659c082d",
+      "payload": null,
+      "payload_sha256": null,
       "phase": null,
       "prompt_version": "c986f681",
       "role": "proposer",
@@ -583,6 +585,8 @@
         "suggested": []
       },
       "output_sha256": "20a4cf42fe7746ebe29372e498edf56f68756d627f0a65e1ea52bfe61abfd7d7",
+      "payload": null,
+      "payload_sha256": null,
       "phase": null,
       "prompt_version": "ccf7e4df",
       "role": "impact",
@@ -661,6 +665,247 @@
         "requested_source_ids": []
       },
       "output_sha256": "9999521b650985588c298fe933ffcc091249237380c5b44f5188fd17906b38d5",
+      "payload": {
+        "cited_source_texts": {
+          "arxiv:2006.04768": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and IMDB-style downstream tasks at sequence lengths up to a few thousand tokens.",
+          "arxiv:2011.04006": "\n## Summary\n\nLong Range Arena (LRA) is the first **systematic, unified benchmark** for\nefficient (\"x-former\") attention, built because methods kept claiming \"superior\nor comparable\" quality without consistent evaluation. It is a suite of five+\ntasks with sequences from **1K to 16K tokens** across text, synthetic and natural\nimages, and mathematical/structural reasoning, and it evaluates ten established\nefficient Transformers head-to-head on quality, speed, and memory.\n\n> \"a wide spectrum of efficient, fast Transformers have been proposed ... more\n> often than not claiming superior or comparable model quality ... To this date,\n> there is no well-established consensus on how to evaluate this class of models.\n> ... This paper proposes a systematic and unified benchmark, LRA, specifically\n> focused on evaluating model quality under long-context scenarios.\" (Abstract)\n\nModels evaluated: \"Reformers, Linformers, Linear Transformers, Sinkhorn\nTransformers, Performers, Synthesizers, Sparse Transformers, and Longformers.\"\n\n## Key findings\n\n- **No universal winner.** Best *integrated* LRA score is BigBird, which \"does not\n  do extremely well on any individual task compared to other models, [but] has\n  consistently good performance across all tasks\" (§3.5); per-task winners differ\n  (e.g. \"the best model Performer obtains 77.05% accuracy\" on Pathfinder but is\n  weak on ListOps).\n- **Speed/quality trade-off.** \"While BigBird performs well, its speed is almost\n  similar to the vanilla Transformer. On the other hand, a model like Local\n  Attention is fast at the cost of lower quantitative performance\" (§3.5). \"the\n  kernel-based variants, i.e., Performer, Linformer, and linear Transformer seem\n  to be able to make a better trade-off in terms of speed and performance\" (§3.5).\n- **Concrete efficiency extremes (§3.4).** \"The overall fastest model is the\n  Performer ... 5.7× faster than Transformers on the 4k sequence length\"; \"The\n  model with the smallest memory footprint ... is the Linformer ... 0.99GB per\n  TPU device as compared to 9.48GB ... for the vanilla Transformers.\"\n- **All efficient models failed Path-X.** \"All models failed to solve the Path-X\n  task, achieving at best 50%\" (§3.3) — the 16k task is \"FAIL\" for every model in\n  Table 1. (The later SSM S4 was the first to solve it.)\n\n## Method / scope\n\nEncoder-style classification/retrieval tasks, sequence lengths 1K–16K, evaluated\nunder matched conditions. LRA measures *relative* quality and efficiency of the\n2020-era efficient-attention families; it predates SSMs (S4/Mamba) and\ndecoder-only long-context LLMs.\n\n## Caveats\n\n- **Encoder, ≤16K, 2020-era.** Conclusions may not transfer directly to\n  decoder-only LLMs at 32k–1M context, nor to SSMs/hybrids that postdate it.\n- **Benchmark design choices** (task selection, model configs, training budget)\n  shape rankings; LRA is a strong consensus point, not the final word.\n- It evaluates *quality/efficiency*, not the mechanism of any single method —\n  pair it with the per-method sources for the \"why\".\n"
+        },
+        "corpus_manifest": [
+          {
+            "description": "Introduces the **Transformer**, a sequence-transduction architecture built entirely on attention, with no recurrence and no convolution. An encoder maps an input sequence to continuous representations; a decoder generates the output autoregressively. Both stacks are composed of i",
+            "id": "arxiv:1706.03762",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Attention Is All You Need"
+          },
+          {
+            "description": "Introduces **Transformer-XL**, a Transformer language model that carries information across fixed-length training segments by caching hidden states from previous segments and reusing them as memory for the next segment. The paper combines this segment-level recurrence with a rela",
+            "id": "arxiv:1901.02860",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context"
+          },
+          {
+            "description": "Introduces **multi-query attention** (MQA), a variant of Transformer attention that keeps multiple query heads but shares one set of keys and values across all heads. The motivation is incremental decoding: autoregressive generation must repeatedly read cached key/value tensors, ",
+            "id": "arxiv:1911.02150",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Fast Transformer Decoding: One Write-Head is All You Need"
+          },
+          {
+            "description": "Reformer makes Transformers tractable on long sequences with two largely independent techniques. **LSH attention** replaces full dot-product attention with one based on **locality-sensitive hashing**: queries/keys are hashed into buckets, and each query attends only within its bu",
+            "id": "arxiv:2001.04451",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Reformer: The Efficient Transformer"
+          },
+          {
+            "description": "Linformer argues that the softmax self-attention matrix is **approximately low-rank**, and exploits this to cut self-attention's O(n²) time and memory to **O(n)** in sequence length. The mechanism adds two learned linear projections that map the length-n key and value matrices do",
+            "id": "arxiv:2006.04768",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": true,
+            "raw_sha256": "c638f00eb6b73fc36683b93c8c5523d249614df308887f05ceed550386f19245",
+            "title": "Linformer: Self-Attention with Linear Complexity"
+          },
+          {
+            "description": "Long Range Arena (LRA) is the first **systematic, unified benchmark** for efficient (\"x-former\") attention, built because methods kept claiming \"superior or comparable\" quality without consistent evaluation. It is a suite of five+ tasks with sequences from **1K to 16K tokens** ac",
+            "id": "arxiv:2011.04006",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Long Range Arena: A Benchmark for Efficient Transformers"
+          },
+          {
+            "description": "Introduces **Rotary Position Embedding** (RoPE), the positional-encoding method used by RoFormer. RoPE applies a position-dependent rotation to query and key vectors, pairing channels into two-dimensional subspaces. Although the rotation angle is tied to each token's absolute ind",
+            "id": "arxiv:2104.09864",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+          },
+          {
+            "description": "Introduces **Attention with Linear Biases** (ALiBi), a positional method for Transformer language models that removes positional embeddings and instead adds a fixed, head-specific linear distance penalty to query-key attention scores. The method is designed for length extrapolati",
+            "id": "arxiv:2108.12409",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation"
+          },
+          {
+            "description": "S4 makes the **state space model (SSM)** a practical, general sequence model. An SSM is a linear dynamical system — `x'(t) = Ax(t) + Bu(t)`, `y(t) = Cx(t) + Du(t)` — that maps an input sequence to an output sequence. Its key property is that it can be computed two equivalent ways",
+            "id": "arxiv:2111.00396",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Efficiently Modeling Long Sequences with Structured State Spaces"
+          },
+          {
+            "description": "Rabe and Staats (Google Research) show that **exact** softmax self-attention does not require quadratic memory. They present \"a very simple algorithm for attention that requires O(1) memory with respect to sequence length and an extension to self-attention that requires O(log n) ",
+            "id": "arxiv:2112.05682",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Self-attention Does Not Need O(n^2) Memory"
+          },
+          {
+            "description": "FlashAttention computes **exact** softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM. It is an *IO-aware* algorithm: rather than materializing the full N×N attention matrix in HBM, it tiles Q, K, V into bloc",
+            "id": "arxiv:2205.14135",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+          },
+          {
+            "description": "A controlled empirical study comparing the length-generalization behavior of decoder-only Transformers under five positional-encoding (PE) conditions — Absolute Position Embedding (APE), T5's Relative PE, ALiBi, Rotary, and no positional encoding at all (NoPE) — on a battery of r",
+            "id": "arxiv:2305.19466",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "The Impact of Positional Encoding on Length Generalization in Transformers"
+          },
+          {
+            "description": "Introduces **Position Interpolation** (PI), a method for extending the context window of RoPE-based pretrained LLMs by linearly downscaling position indices into the range seen during pretraining. Instead of asking RoPE to extrapolate to unseen larger positions, PI maps a longer ",
+            "id": "arxiv:2306.15595",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Extending Context Window of Large Language Models via Positional Interpolation"
+          },
+          {
+            "description": "Evaluates whether language models actually use information throughout long input contexts. The paper introduces controlled multi-document QA and synthetic key-value retrieval probes where the relevant document or key-value pair is moved to different positions in the prompt. Acros",
+            "id": "arxiv:2307.03172",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Lost in the Middle: How Language Models Use Long Contexts"
+          },
+          {
+            "description": "Introduces **YaRN** (Yet another RoPE extensioN), a context-window extension method for RoPE-based language models. YaRN combines an NTK-by-parts frequency interpolation scheme with a pre-softmax attention scaling factor, aiming to preserve short-range relative position behavior ",
+            "id": "arxiv:2309.00071",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "YaRN: Efficient Context Window Extension of Large Language Models"
+          },
+          {
+            "description": "Introduces **PagedAttention** and the **vLLM** serving system. The paper argues that autoregressive LLM serving is often limited by KV-cache memory rather than raw compute, because each request's key/value cache grows dynamically and is hard to pack efficiently when represented a",
+            "id": "arxiv:2309.06180",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+          },
+          {
+            "description": "Ring Attention is a method for distributing exact (non-approximate) self-attention and feedforward computation across multiple devices arranged in a logical ring, so that the maximum supported sequence/context length grows with the number of devices. It builds on blockwise comput",
+            "id": "arxiv:2310.01889",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context"
+          },
+          {
+            "description": "DeepSeek-V2 is a large Mixture-of-Experts (MoE) language model. Its attention contribution is **Multi-head Latent Attention (MLA)**, \"an attention mechanism equipped with low-rank key-value joint compression\" (§2.1). Instead of caching full per-head keys and values (as in MHA) or",
+            "id": "arxiv:2405.04434",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
+          }
+        ],
+        "coverage_contract": {
+          "rules": [
+            {
+              "applies_to": "status=established",
+              "min_reliability": "peer-reviewed",
+              "min_supporting": 2
+            }
+          ],
+          "scope": []
+        },
+        "duplicate_candidates": [],
+        "granted_raw_source_texts": {},
+        "lineage_candidates": [
+          {
+            "claim_id": "self-attention-is-approximately-low-rank",
+            "signals": [
+              "cross-referenced"
+            ],
+            "source_a": "arxiv:2006.04768",
+            "source_b": "arxiv:2011.04006"
+          }
+        ],
+        "packet_draft": {
+          "deltas": [
+            {
+              "claim_id": "self-attention-is-approximately-low-rank",
+              "evidence": [],
+              "op": "modify",
+              "qualifiers_changed": [
+                "added:Linformer encoder-study scope"
+              ],
+              "rationale": "The challenge is substantiated: the cited study does not establish the low-rank property across causal and long-context regimes.",
+              "statement": {
+                "after": "In Linformer's encoder experiments, trained softmax attention matrices show low-rank structure that supports approximation in those studied settings.",
+                "before": "The softmax self-attention matrix is approximately low-rank — most of its spectral mass concentrates in a few top singular values — so it can be approximated by a low-rank matrix."
+              },
+              "status": {
+                "after": "open",
+                "before": "established"
+              },
+              "topic": null
+            }
+          ],
+          "grounding": [
+            {
+              "locator": {
+                "file": "sources/arxiv-2006.04768.md",
+                "heading": "Method / scope"
+              },
+              "quote": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and IMDB-style downstream tasks at sequence lengths up to a few thousand tokens.",
+              "reliability": "preprint",
+              "source_id": "arxiv:2006.04768",
+              "why_relevant": "Directly bounds the challenged claim's benchmark scope."
+            }
+          ],
+          "no_change": null,
+          "source_deltas": [],
+          "trigger": {
+            "kind": "question",
+            "note": "Does encoder evidence justify this cross-regime claim?",
+            "ref": "claim:self-attention-is-approximately-low-rank"
+          }
+        },
+        "qualifier_diffs": {
+          "self-attention-is-approximately-low-rank": [
+            "dropped:approximately",
+            "dropped:can"
+          ]
+        },
+        "stale_candidates": []
+      },
+      "payload_sha256": "5a0e88616a4f6e04390bee2ec5ad7f9857ad8f0ba1f3f94cbfe0dab964fc76cc",
       "phase": "initial",
       "prompt_version": "d6a727b9",
       "role": "general-reviewer",
@@ -668,275 +913,6 @@
       "sample_index": 0,
       "stage": "check",
       "usage": null
-    }
-  ],
-  "sample_audit": [
-    {
-      "denied_source_ids": [],
-      "denied_source_reasons": {},
-      "granted_source_ids": [],
-      "initial_run_index": 2,
-      "input_sha256": "ea57ed975090b317c481ea559629b7a0dc5e46f21d50764869486250dc7364a9",
-      "phases": [
-        {
-          "payload": {
-            "cited_source_texts": {
-              "arxiv:2006.04768": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and IMDB-style downstream tasks at sequence lengths up to a few thousand tokens.",
-              "arxiv:2011.04006": "\n## Summary\n\nLong Range Arena (LRA) is the first **systematic, unified benchmark** for\nefficient (\"x-former\") attention, built because methods kept claiming \"superior\nor comparable\" quality without consistent evaluation. It is a suite of five+\ntasks with sequences from **1K to 16K tokens** across text, synthetic and natural\nimages, and mathematical/structural reasoning, and it evaluates ten established\nefficient Transformers head-to-head on quality, speed, and memory.\n\n> \"a wide spectrum of efficient, fast Transformers have been proposed ... more\n> often than not claiming superior or comparable model quality ... To this date,\n> there is no well-established consensus on how to evaluate this class of models.\n> ... This paper proposes a systematic and unified benchmark, LRA, specifically\n> focused on evaluating model quality under long-context scenarios.\" (Abstract)\n\nModels evaluated: \"Reformers, Linformers, Linear Transformers, Sinkhorn\nTransformers, Performers, Synthesizers, Sparse Transformers, and Longformers.\"\n\n## Key findings\n\n- **No universal winner.** Best *integrated* LRA score is BigBird, which \"does not\n  do extremely well on any individual task compared to other models, [but] has\n  consistently good performance across all tasks\" (§3.5); per-task winners differ\n  (e.g. \"the best model Performer obtains 77.05% accuracy\" on Pathfinder but is\n  weak on ListOps).\n- **Speed/quality trade-off.** \"While BigBird performs well, its speed is almost\n  similar to the vanilla Transformer. On the other hand, a model like Local\n  Attention is fast at the cost of lower quantitative performance\" (§3.5). \"the\n  kernel-based variants, i.e., Performer, Linformer, and linear Transformer seem\n  to be able to make a better trade-off in terms of speed and performance\" (§3.5).\n- **Concrete efficiency extremes (§3.4).** \"The overall fastest model is the\n  Performer ... 5.7× faster than Transformers on the 4k sequence length\"; \"The\n  model with the smallest memory footprint ... is the Linformer ... 0.99GB per\n  TPU device as compared to 9.48GB ... for the vanilla Transformers.\"\n- **All efficient models failed Path-X.** \"All models failed to solve the Path-X\n  task, achieving at best 50%\" (§3.3) — the 16k task is \"FAIL\" for every model in\n  Table 1. (The later SSM S4 was the first to solve it.)\n\n## Method / scope\n\nEncoder-style classification/retrieval tasks, sequence lengths 1K–16K, evaluated\nunder matched conditions. LRA measures *relative* quality and efficiency of the\n2020-era efficient-attention families; it predates SSMs (S4/Mamba) and\ndecoder-only long-context LLMs.\n\n## Caveats\n\n- **Encoder, ≤16K, 2020-era.** Conclusions may not transfer directly to\n  decoder-only LLMs at 32k–1M context, nor to SSMs/hybrids that postdate it.\n- **Benchmark design choices** (task selection, model configs, training budget)\n  shape rankings; LRA is a strong consensus point, not the final word.\n- It evaluates *quality/efficiency*, not the mechanism of any single method —\n  pair it with the per-method sources for the \"why\".\n"
-            },
-            "corpus_manifest": [
-              {
-                "description": "Introduces the **Transformer**, a sequence-transduction architecture built entirely on attention, with no recurrence and no convolution. An encoder maps an input sequence to continuous representations; a decoder generates the output autoregressively. Both stacks are composed of i",
-                "id": "arxiv:1706.03762",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Attention Is All You Need"
-              },
-              {
-                "description": "Introduces **Transformer-XL**, a Transformer language model that carries information across fixed-length training segments by caching hidden states from previous segments and reusing them as memory for the next segment. The paper combines this segment-level recurrence with a rela",
-                "id": "arxiv:1901.02860",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context"
-              },
-              {
-                "description": "Introduces **multi-query attention** (MQA), a variant of Transformer attention that keeps multiple query heads but shares one set of keys and values across all heads. The motivation is incremental decoding: autoregressive generation must repeatedly read cached key/value tensors, ",
-                "id": "arxiv:1911.02150",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Fast Transformer Decoding: One Write-Head is All You Need"
-              },
-              {
-                "description": "Reformer makes Transformers tractable on long sequences with two largely independent techniques. **LSH attention** replaces full dot-product attention with one based on **locality-sensitive hashing**: queries/keys are hashed into buckets, and each query attends only within its bu",
-                "id": "arxiv:2001.04451",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Reformer: The Efficient Transformer"
-              },
-              {
-                "description": "Linformer argues that the softmax self-attention matrix is **approximately low-rank**, and exploits this to cut self-attention's O(n²) time and memory to **O(n)** in sequence length. The mechanism adds two learned linear projections that map the length-n key and value matrices do",
-                "id": "arxiv:2006.04768",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": true,
-                "raw_sha256": "c638f00eb6b73fc36683b93c8c5523d249614df308887f05ceed550386f19245",
-                "title": "Linformer: Self-Attention with Linear Complexity"
-              },
-              {
-                "description": "Long Range Arena (LRA) is the first **systematic, unified benchmark** for efficient (\"x-former\") attention, built because methods kept claiming \"superior or comparable\" quality without consistent evaluation. It is a suite of five+ tasks with sequences from **1K to 16K tokens** ac",
-                "id": "arxiv:2011.04006",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Long Range Arena: A Benchmark for Efficient Transformers"
-              },
-              {
-                "description": "Introduces **Rotary Position Embedding** (RoPE), the positional-encoding method used by RoFormer. RoPE applies a position-dependent rotation to query and key vectors, pairing channels into two-dimensional subspaces. Although the rotation angle is tied to each token's absolute ind",
-                "id": "arxiv:2104.09864",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
-              },
-              {
-                "description": "Introduces **Attention with Linear Biases** (ALiBi), a positional method for Transformer language models that removes positional embeddings and instead adds a fixed, head-specific linear distance penalty to query-key attention scores. The method is designed for length extrapolati",
-                "id": "arxiv:2108.12409",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation"
-              },
-              {
-                "description": "S4 makes the **state space model (SSM)** a practical, general sequence model. An SSM is a linear dynamical system — `x'(t) = Ax(t) + Bu(t)`, `y(t) = Cx(t) + Du(t)` — that maps an input sequence to an output sequence. Its key property is that it can be computed two equivalent ways",
-                "id": "arxiv:2111.00396",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Efficiently Modeling Long Sequences with Structured State Spaces"
-              },
-              {
-                "description": "Rabe and Staats (Google Research) show that **exact** softmax self-attention does not require quadratic memory. They present \"a very simple algorithm for attention that requires O(1) memory with respect to sequence length and an extension to self-attention that requires O(log n) ",
-                "id": "arxiv:2112.05682",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Self-attention Does Not Need O(n^2) Memory"
-              },
-              {
-                "description": "FlashAttention computes **exact** softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM. It is an *IO-aware* algorithm: rather than materializing the full N×N attention matrix in HBM, it tiles Q, K, V into bloc",
-                "id": "arxiv:2205.14135",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
-              },
-              {
-                "description": "A controlled empirical study comparing the length-generalization behavior of decoder-only Transformers under five positional-encoding (PE) conditions — Absolute Position Embedding (APE), T5's Relative PE, ALiBi, Rotary, and no positional encoding at all (NoPE) — on a battery of r",
-                "id": "arxiv:2305.19466",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "The Impact of Positional Encoding on Length Generalization in Transformers"
-              },
-              {
-                "description": "Introduces **Position Interpolation** (PI), a method for extending the context window of RoPE-based pretrained LLMs by linearly downscaling position indices into the range seen during pretraining. Instead of asking RoPE to extrapolate to unseen larger positions, PI maps a longer ",
-                "id": "arxiv:2306.15595",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Extending Context Window of Large Language Models via Positional Interpolation"
-              },
-              {
-                "description": "Evaluates whether language models actually use information throughout long input contexts. The paper introduces controlled multi-document QA and synthetic key-value retrieval probes where the relevant document or key-value pair is moved to different positions in the prompt. Acros",
-                "id": "arxiv:2307.03172",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Lost in the Middle: How Language Models Use Long Contexts"
-              },
-              {
-                "description": "Introduces **YaRN** (Yet another RoPE extensioN), a context-window extension method for RoPE-based language models. YaRN combines an NTK-by-parts frequency interpolation scheme with a pre-softmax attention scaling factor, aiming to preserve short-range relative position behavior ",
-                "id": "arxiv:2309.00071",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "YaRN: Efficient Context Window Extension of Large Language Models"
-              },
-              {
-                "description": "Introduces **PagedAttention** and the **vLLM** serving system. The paper argues that autoregressive LLM serving is often limited by KV-cache memory rather than raw compute, because each request's key/value cache grows dynamically and is hard to pack efficiently when represented a",
-                "id": "arxiv:2309.06180",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
-              },
-              {
-                "description": "Ring Attention is a method for distributing exact (non-approximate) self-attention and feedforward computation across multiple devices arranged in a logical ring, so that the maximum supported sequence/context length grows with the number of devices. It builds on blockwise comput",
-                "id": "arxiv:2310.01889",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context"
-              },
-              {
-                "description": "DeepSeek-V2 is a large Mixture-of-Experts (MoE) language model. Its attention contribution is **Multi-head Latent Attention (MLA)**, \"an attention mechanism equipped with low-rank key-value joint compression\" (§2.1). Instead of caching full per-head keys and values (as in MHA) or",
-                "id": "arxiv:2405.04434",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
-              }
-            ],
-            "coverage_contract": {
-              "rules": [
-                {
-                  "applies_to": "status=established",
-                  "min_reliability": "peer-reviewed",
-                  "min_supporting": 2
-                }
-              ],
-              "scope": []
-            },
-            "duplicate_candidates": [],
-            "granted_raw_source_texts": {},
-            "lineage_candidates": [
-              {
-                "claim_id": "self-attention-is-approximately-low-rank",
-                "signals": [
-                  "cross-referenced"
-                ],
-                "source_a": "arxiv:2006.04768",
-                "source_b": "arxiv:2011.04006"
-              }
-            ],
-            "packet_draft": {
-              "deltas": [
-                {
-                  "claim_id": "self-attention-is-approximately-low-rank",
-                  "evidence": [],
-                  "op": "modify",
-                  "qualifiers_changed": [
-                    "added:Linformer encoder-study scope"
-                  ],
-                  "rationale": "The challenge is substantiated: the cited study does not establish the low-rank property across causal and long-context regimes.",
-                  "statement": {
-                    "after": "In Linformer's encoder experiments, trained softmax attention matrices show low-rank structure that supports approximation in those studied settings.",
-                    "before": "The softmax self-attention matrix is approximately low-rank — most of its spectral mass concentrates in a few top singular values — so it can be approximated by a low-rank matrix."
-                  },
-                  "status": {
-                    "after": "open",
-                    "before": "established"
-                  },
-                  "topic": null
-                }
-              ],
-              "grounding": [
-                {
-                  "locator": {
-                    "file": "sources/arxiv-2006.04768.md",
-                    "heading": "Method / scope"
-                  },
-                  "quote": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and IMDB-style downstream tasks at sequence lengths up to a few thousand tokens.",
-                  "reliability": "preprint",
-                  "source_id": "arxiv:2006.04768",
-                  "why_relevant": "Directly bounds the challenged claim's benchmark scope."
-                }
-              ],
-              "no_change": null,
-              "source_deltas": [],
-              "trigger": {
-                "kind": "question",
-                "note": "Does encoder evidence justify this cross-regime claim?",
-                "ref": "claim:self-attention-is-approximately-low-rank"
-              }
-            },
-            "qualifier_diffs": {
-              "self-attention-is-approximately-low-rank": [
-                "dropped:approximately",
-                "dropped:can"
-              ]
-            },
-            "stale_candidates": []
-          },
-          "payload_sha256": "5a0e88616a4f6e04390bee2ec5ad7f9857ad8f0ba1f3f94cbfe0dab964fc76cc",
-          "phase": "initial",
-          "raised_attack_keys": [],
-          "raised_concern_keys": [],
-          "run_index": 2
-        }
-      ],
-      "raised_attack_keys": [],
-      "raised_concern_keys": [],
-      "requested_source_ids": [],
-      "rerun_denied_source_ids": [],
-      "rerun_denied_source_reasons": {},
-      "rerun_input_sha256": null,
-      "rerun_requested_source_ids": [],
-      "rerun_run_index": null,
-      "role": "general-reviewer",
-      "sample_index": 0,
-      "stage": "check"
     }
   ],
   "scan": {

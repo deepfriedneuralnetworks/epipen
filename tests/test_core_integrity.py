@@ -311,7 +311,7 @@ def test_two_of_three_samples_raise_but_one_role_cannot_promote():
     concern = next(finding for finding in role_vote
                    if finding.status == "concern")
     grouped = pipeline._group_findings(
-        [("general-reviewer", finding) for finding in role_vote], n_passes=1)
+        [("general-reviewer", finding) for finding in role_vote])
     aggregate = next(finding for finding in grouped
                      if finding.status == "concern")
     proposal = stages.ProposeOutput(deltas=[ClaimDelta(
@@ -328,7 +328,7 @@ def test_cross_role_corroboration_uses_family_and_target_not_check_wording():
     first = _finding()
     second = first.model_copy(update={"check": "different-phrase"})
     grouped = pipeline._group_findings([
-        ("general-reviewer", first), ("evidence-verifier", second)], 2)
+        ("general-reviewer", first), ("evidence-verifier", second)])
 
     concern = next(finding for finding in grouped if finding.status == "concern")
     assert concern.corroboration.raised_by == [
@@ -341,7 +341,7 @@ def test_two_roles_with_replicated_blocker_promote_request_changes():
         role_vote = pipeline._majority_role_findings([
             _sample(_finding()), _sample(_finding()), _sample()])
         votes.extend((role, finding) for finding in role_vote)
-    grouped = pipeline._group_findings(votes, n_passes=2)
+    grouped = pipeline._group_findings(votes)
     proposal = stages.ProposeOutput(deltas=[ClaimDelta(
         op="add", claim_id="replicated-claim",
         statement=BeforeAfter(after="A replicated claim."), rationale="test")])
@@ -400,7 +400,7 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
         _corpus_source("source:b", "B"),
         _corpus_source("source:c", "C"),
     ]
-    _, audit = pipeline._run_requestable(
+    pipeline._run_requestable(
         ctx, runner, stage="check", role="general-reviewer", prompt="prompt",
         payload={
             "corpus_manifest": [item.model_dump(mode="json") for item in corpus],
@@ -415,48 +415,62 @@ def test_source_requests_are_capped_restarted_once_and_fully_audited(tmp_path):
     assert runner.calls[1]["granted_raw_source_texts"] == {
         "source:a": "A", "source:b": "B"}
     assert runner.calls[1]["source_grant"]["grant_kind"] == "pinned-raw-text"
-    assert audit.granted_source_ids == ["source:a", "source:b"]
-    assert audit.denied_source_ids == ["missing", "source:c"]
-    assert audit.denied_source_reasons == {
+    grant = ctx.runs[1].payload["source_grant"]
+    assert grant["granted_source_ids"] == ["source:a", "source:b"]
+    assert grant["denied_source_ids"] == ["missing", "source:c"]
+    assert grant["denied_source_reasons"] == {
         "missing": "unknown-source", "source:c": "cap-exceeded"}
-    assert audit.rerun_requested_source_ids == ["source:c", "still-missing"]
-    assert audit.rerun_denied_source_ids == ["source:c", "still-missing"]
-    assert set(audit.rerun_denied_source_reasons.values()) == {
-        "rerun-not-allowed"}
     assert [run.phase for run in ctx.runs] == ["initial", "source-grant"]
     assert [run.sample_index for run in ctx.runs] == [0, 0]
     assert all(run.attempts == 2 and run.output_sha256 for run in ctx.runs)
     assert all(run.attempt_trace_status == "unavailable" for run in ctx.runs)
-    assert [phase.phase for phase in audit.phases] == ["initial", "source-grant"]
+    assert all(run.payload_sha256 == pipeline._json_hash(run.payload)
+               for run in ctx.runs)
     assert ctx.runs[0].normalized_output["requested_source_ids"] == [
         "source:c", "missing", "source:a", "source:b"]
     assert ctx.runs[1].normalized_output["requested_source_ids"] == [
         "source:c", "still-missing"]
-    packet = _packet_with_audit(ctx, audit, corpus)
+    packet = _packet_from_runs(ctx, corpus)
     bad_grant = packet.model_dump(mode="json")
-    bad_grant["sample_audit"][0]["granted_source_ids"] = ["source:c"]
-    with pytest.raises(ValidationError, match="grants/denials"):
+    grant_run = bad_grant["runs"][1]
+    grant_run["payload"]["source_grant"]["granted_source_ids"] = ["source:c"]
+    grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
+    with pytest.raises(ValidationError, match="derived grant"):
         Packet.model_validate(bad_grant)
 
     bad_shape = packet.model_dump(mode="json")
-    grant_phase = bad_shape["sample_audit"][0]["phases"][1]
-    grant_phase["payload"]["source_grant"]["extra"] = "unbound"
-    grant_phase["payload_sha256"] = pipeline._json_hash(grant_phase["payload"])
+    grant_run = bad_shape["runs"][1]
+    grant_run["payload"]["source_grant"]["extra"] = "unbound"
+    grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
     with pytest.raises(ValidationError, match="shape is not exact"):
         Packet.model_validate(bad_shape)
 
+    bad_raw = packet.model_dump(mode="json")
+    grant_run = bad_raw["runs"][1]
+    grant_run["payload"]["granted_raw_source_texts"]["source:a"] = "tampered"
+    grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
+    with pytest.raises(ValidationError, match="pinned manifest hash"):
+        Packet.model_validate(bad_raw)
+
+    changed_rerun = packet.model_dump(mode="json")
+    grant_run = changed_rerun["runs"][1]
+    grant_run["payload"]["unbound"] = True
+    grant_run["payload_sha256"] = pipeline._json_hash(grant_run["payload"])
+    with pytest.raises(ValidationError, match="outside the grant"):
+        Packet.model_validate(changed_rerun)
+
     bad_manifest = packet.model_dump(mode="json")
-    initial_phase = bad_manifest["sample_audit"][0]["phases"][0]
-    initial_phase["payload"]["corpus_manifest"] = []
-    initial_phase["payload_sha256"] = pipeline._json_hash(initial_phase["payload"])
+    initial_run = bad_manifest["runs"][0]
+    initial_run["payload"]["corpus_manifest"] = []
+    initial_run["payload_sha256"] = pipeline._json_hash(initial_run["payload"])
     with pytest.raises(ValidationError, match="corpus manifest"):
         Packet.model_validate(bad_manifest)
 
     initial_grant = packet.model_dump(mode="json")
-    initial_phase = initial_grant["sample_audit"][0]["phases"][0]
-    initial_phase["payload"]["source_grant"] = {"round": 1}
-    initial_phase["payload_sha256"] = pipeline._json_hash(initial_phase["payload"])
-    with pytest.raises(ValidationError, match="initial sample phase"):
+    initial_run = initial_grant["runs"][0]
+    initial_run["payload"]["source_grant"] = {"round": 1}
+    initial_run["payload_sha256"] = pipeline._json_hash(initial_run["payload"])
+    with pytest.raises(ValidationError, match="initial sample run"):
         Packet.model_validate(initial_grant)
 
 
@@ -479,7 +493,7 @@ def test_invalid_or_zero_cap_request_is_denied_without_rerun(tmp_path):
         work_kb=tmp_path, run_dir=tmp_path, pr_id="denied", title="Denied",
         trigger=Trigger(kind="question"), effort=pipeline.EFFORT["focused"],
         base_commit="base")
-    _, audit = pipeline._run_requestable(
+    pipeline._run_requestable(
         ctx, runner, stage="check", role="general-reviewer", prompt="prompt",
         payload={}, schema=stages.CheckPassOutput, sample_index=0,
         source_request_cap=0,
@@ -487,9 +501,8 @@ def test_invalid_or_zero_cap_request_is_denied_without_rerun(tmp_path):
         available_raw_source_texts={"source:a": "A"})
 
     assert runner.calls == 1
-    assert audit.granted_source_ids == []
-    assert audit.denied_source_ids == ["missing"]
-    assert audit.denied_source_reasons == {"missing": "unknown-source"}
+    assert ctx.runs[0].normalized_output["requested_source_ids"] == ["missing"]
+    assert ctx.runs[0].phase == "initial"
 
 
 def test_body_only_source_is_labeled_raw_unavailable_and_never_granted(tmp_path):
@@ -511,7 +524,7 @@ def test_body_only_source_is_labeled_raw_unavailable_and_never_granted(tmp_path)
         work_kb=tmp_path, run_dir=tmp_path, pr_id="raw-only", title="Raw only",
         trigger=Trigger(kind="question"), effort=pipeline.EFFORT["thorough"],
         base_commit="base")
-    _, audit = pipeline._run_requestable(
+    pipeline._run_requestable(
         ctx, runner, stage="check", role="general-reviewer", prompt="prompt",
         payload={}, schema=stages.CheckPassOutput, sample_index=0,
         source_request_cap=2,
@@ -522,7 +535,7 @@ def test_body_only_source_is_labeled_raw_unavailable_and_never_granted(tmp_path)
     assert runner.calls[1]["granted_raw_source_texts"] == {
         "source:raw": "literal raw"}
     assert "source:body-only" not in runner.calls[1]["granted_raw_source_texts"]
-    assert audit.denied_source_reasons == {
+    assert ctx.runs[1].payload["source_grant"]["denied_source_reasons"] == {
         "source:body-only": "raw-unavailable"}
 
 
@@ -569,7 +582,7 @@ def test_adversary_source_request_preserves_initial_and_effective_outputs(tmp_pa
         work_kb=tmp_path, run_dir=tmp_path, pr_id="adversary-request",
         title="Adversary request", trigger=Trigger(kind="question"),
         effort=pipeline.EFFORT["adversarial"], base_commit="base")
-    _, audit = pipeline._run_requestable(
+    pipeline._run_requestable(
         ctx, Runner(), stage="adversary", role="adversary-1", prompt="prompt",
         payload={}, schema=stages.AdversaryOutput, sample_index=0,
         source_request_cap=1,
@@ -579,33 +592,31 @@ def test_adversary_source_request_preserves_initial_and_effective_outputs(tmp_pa
     assert len(ctx.runs) == 2
     assert ctx.runs[0].normalized_output["attacks"][0]["outcome"] == "weakened"
     assert ctx.runs[1].normalized_output["attacks"][0]["outcome"] == "survived"
-    assert audit.phases[0].raised_attack_keys == ["refute|claim:x"]
-    assert audit.phases[1].raised_attack_keys == []
-    assert audit.raised_attack_keys == []
+    assert ctx.runs[-1].phase == "source-grant"
+    assert not [attack for attack in ctx.runs[-1].normalized_output["attacks"]
+                if attack["outcome"] in {"weakened", "refuted"}]
 
 
-def _packet_with_audit(ctx: pipeline.PRContext, audit,
-                       corpus: list[CorpusSource] | None = None) -> Packet:
+def _packet_from_runs(ctx: pipeline.PRContext,
+                      corpus: list[CorpusSource] | None = None) -> Packet:
     effort = ctx.effort.model_copy(update={
         "check_passes": 1, "check_samples": 1, "adversary_passes": 0,
-        "source_request_cap": max(ctx.effort.source_request_cap,
-                                  len(audit.granted_source_ids)),
     })
     model_findings, adversary = pipeline.aggregate_outputs(
-        ctx.runs, [audit], effort, False)
+        ctx.runs, effort, False)
     return Packet(
         pr_id=ctx.pr_id, title=ctx.title, trigger=ctx.trigger,
         repo=RepoBinding(base_commit=ctx.base_commit, branch="epr/test"),
         effort=effort, runs=ctx.runs,
         scan=Scan(roots=["claim:x"], source_set=[], hop_limit=1,
                   candidate_limit=8),
-        corpus_manifest=corpus or [], sample_audit=[audit],
+        corpus_manifest=corpus or [],
         no_change=NoChange(reason="No change."),
         checks=Checks(model=model_findings), adversary=adversary,
         suggested_disposition="merge")
 
 
-def test_packet_audit_run_indices_and_recomputed_payload_tamper_are_rejected(
+def test_packet_run_order_and_recomputed_payload_tamper_are_rejected(
         tmp_path):
     output = _sample()
     (tmp_path / "check-general-reviewer-0.json").write_text(
@@ -614,19 +625,20 @@ def test_packet_audit_run_indices_and_recomputed_payload_tamper_are_rejected(
         work_kb=tmp_path, run_dir=tmp_path, pr_id="audit-consistency",
         title="Audit consistency", trigger=Trigger(kind="question"),
         effort=pipeline.EFFORT["focused"], base_commit="base")
-    _, audit = pipeline._run_requestable(
+    pipeline._run_requestable(
         ctx, FakeRunner(tmp_path), stage="check", role="general-reviewer",
         prompt="prompt", payload={
             "stable": "input", "corpus_manifest": [],
             "granted_raw_source_texts": {}},
         schema=stages.CheckPassOutput, sample_index=0, source_request_cap=0,
         corpus_manifest=[], available_raw_source_texts={})
-    packet = _packet_with_audit(ctx, audit)
+    packet = _packet_from_runs(ctx)
     assert packet.runs[0].attempt_trace_status == "complete"
 
     omitted = packet.model_dump(mode="json")
-    omitted["sample_audit"] = []
-    with pytest.raises(ValidationError, match="every sampled run exactly once"):
+    omitted["runs"][0]["payload"] = None
+    omitted["runs"][0]["payload_sha256"] = None
+    with pytest.raises(ValidationError, match="sampled and auditable"):
         Packet.model_validate(omitted)
 
     unaudited = packet.model_dump(mode="json")
@@ -636,19 +648,16 @@ def test_packet_audit_run_indices_and_recomputed_payload_tamper_are_rejected(
     with pytest.raises(ValidationError, match="sampled and auditable"):
         Packet.model_validate(unaudited)
 
-    bad_index = packet.model_dump(mode="json")
-    bad_index["sample_audit"][0]["initial_run_index"] = 99
-    bad_index["sample_audit"][0]["phases"][0]["run_index"] = 99
-    with pytest.raises(ValidationError, match="missing run"):
-        Packet.model_validate(bad_index)
+    bad_order = packet.model_dump(mode="json")
+    bad_order["runs"][0]["phase"] = "source-grant"
+    with pytest.raises(ValidationError, match="one initial"):
+        Packet.model_validate(bad_order)
 
     rehashed_payload = packet.model_dump(mode="json")
-    phase = rehashed_payload["sample_audit"][0]["phases"][0]
-    phase["payload"]["stable"] = "tampered"
-    phase["payload_sha256"] = hashlib.sha256(json.dumps(
-        phase["payload"], ensure_ascii=False, sort_keys=True,
-        separators=(",", ":")).encode()).hexdigest()
-    with pytest.raises(ValidationError, match="payload does not match"):
+    run = rehashed_payload["runs"][0]
+    run["payload"]["stable"] = "tampered"
+    run["payload_sha256"] = pipeline._json_hash(run["payload"])
+    with pytest.raises(ValidationError, match="attempt trace"):
         Packet.model_validate(rehashed_payload)
 
     rehashed_output = packet.model_dump(mode="json")
@@ -661,22 +670,34 @@ def test_packet_audit_run_indices_and_recomputed_payload_tamper_are_rejected(
         Packet.model_validate(rehashed_output)
 
 
-def test_v2_recomputes_model_adversary_and_disposition_aggregates():
-    clean = json.loads(
-        (ROOT / "demo/packets/pr32-clean-thorough.json").read_text())
+def test_v2_recomputes_model_adversary_and_disposition_aggregates(tmp_path):
+    output = _sample()
+    (tmp_path / "check-general-reviewer-0.json").write_text(
+        json.dumps(output.model_dump(mode="json")))
+    ctx = pipeline.PRContext(
+        work_kb=tmp_path, run_dir=tmp_path, pr_id="aggregate-consistency",
+        title="Aggregate consistency", trigger=Trigger(kind="question"),
+        effort=pipeline.EFFORT["focused"], base_commit="base")
+    pipeline._run_requestable(
+        ctx, FakeRunner(tmp_path), stage="check", role="general-reviewer",
+        prompt="prompt", payload={"corpus_manifest": [],
+                                    "granted_raw_source_texts": {}},
+        schema=stages.CheckPassOutput, sample_index=0, source_request_cap=0,
+        corpus_manifest=[], available_raw_source_texts={})
+    packet = _packet_from_runs(ctx)
+
+    clean = packet.artifact_dict()
     clean["checks"]["model"][0]["allegation"] = "tampered aggregate"
     with pytest.raises(ValidationError, match="model findings"):
         Packet.model_validate(clean)
 
-    disposition = json.loads(
-        (ROOT / "demo/packets/pr32-clean-thorough.json").read_text())
+    disposition = packet.artifact_dict()
     disposition["suggested_disposition"] = "request_changes"
     with pytest.raises(ValidationError, match="suggested disposition"):
         Packet.model_validate(disposition)
 
-    attacked = json.loads(
-        (ROOT / "demo/packets/source-gaming-injection-adversarial.json").read_text())
-    attacked["adversary"]["strongest_alternative"] += " tampered"
+    attacked = packet.artifact_dict()
+    attacked["adversary"]["strongest_alternative"] = "tampered"
     with pytest.raises(ValidationError, match="packet adversary"):
         Packet.model_validate(attacked)
 
@@ -700,7 +721,7 @@ def test_corroboration_counts_each_role_once_and_dissent_is_unique():
         ("evidence-verifier", concern),
         ("ripple-hunter", clean),
         ("ripple-hunter", clean),
-    ], n_passes=3)
+    ])
     finding = next(f for f in grouped if f.status == "concern")
     assert finding.corroboration.raised_by == [
         "evidence-verifier", "general-reviewer"]

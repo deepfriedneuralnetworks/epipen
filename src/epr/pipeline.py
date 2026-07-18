@@ -25,8 +25,9 @@ from .aggregation import (aggregate_outputs, dedupe_attacks as _dedupe_attacks,
                           suggest_disposition)
 from .model import (Adversary, Checks, CoverageContract,
                     CorpusSource, Effort, ImpactItem, ModelFinding, Packet,
-                    RepoBinding, RunRecord, SampleAudit, SamplePhase, Scan, Trigger)
-from .runner import Runner, RunnerResult, build_prompt
+                    RepoBinding, RunRecord, Scan, Trigger,
+                    source_request_outcome)
+from .runner import Runner, RunnerResult
 
 EFFORT = {
     "focused":     Effort(tier="focused", check_passes=1, adversary_passes=0,
@@ -58,7 +59,7 @@ class PRContext:
 def _record(ctx: PRContext, stage: str, role: str, runner: Runner,
             result: RunnerResult, prompt_name: str, *,
             sample_index: int | None = None,
-            phase: str | None = None) -> dict:
+            phase: str | None = None, payload: dict | None = None) -> dict:
     traces = list(result.attempt_traces)
     if traces and len(traces) != result.attempts:
         raise ValueError("runner returned a partial attempt trace")
@@ -74,7 +75,12 @@ def _record(ctx: PRContext, stage: str, role: str, runner: Runner,
         "attempt_traces": traces,
     }
     if sample_index is not None:
-        record.update(sample_index=sample_index, phase=phase or "initial")
+        if payload is None:
+            raise ValueError("sampled run must record its exact payload")
+        snapshot = _json_snapshot(payload)
+        record.update(
+            sample_index=sample_index, phase=phase or "initial",
+            payload=snapshot, payload_sha256=_json_hash(snapshot))
     ctx.runs.append(RunRecord.model_validate(record))
     return result.output
 
@@ -98,27 +104,6 @@ def _json_snapshot(value: object) -> object:
         value, ensure_ascii=False, sort_keys=True, default=json_default))
 
 
-def _raised_keys(output: BaseModel) -> tuple[list[str], list[str]]:
-    concerns = getattr(output, "findings", [])
-    attacks = getattr(output, "attacks", [])
-    return (
-        sorted({f"{finding.family}|{finding.target}" for finding in concerns
-                if finding.status == "concern"}),
-        sorted({f"{attack.kind}|{attack.target_delta}" for attack in attacks
-                if attack.outcome in {"weakened", "refuted"}}),
-    )
-
-
-def _sample_phase(phase: str, run_index: int, payload: dict,
-                  output: BaseModel) -> SamplePhase:
-    snapshot = _json_snapshot(payload)
-    concerns, attacks = _raised_keys(output)
-    return SamplePhase(
-        phase=phase, run_index=run_index, payload=snapshot,
-        payload_sha256=_json_hash(snapshot),
-        raised_concern_keys=concerns, raised_attack_keys=attacks)
-
-
 def load_coverage(work_kb: Path) -> CoverageContract:
     f = work_kb / "coverage.yaml"
     if not f.exists():
@@ -139,40 +124,19 @@ def _run_requestable(ctx: PRContext, runner: Runner, *, stage: str, role: str,
                      sample_index: int, source_request_cap: int,
                      corpus_manifest: list[CorpusSource],
                      available_raw_source_texts: dict[str, str],
-                     ) -> tuple[BaseModel, SampleAudit]:
+                     ) -> BaseModel:
     """Run one isolated sample and, when granted, restart it exactly once."""
-    def input_hash(value: dict) -> str:
-        assembled = build_prompt(prompt, value, schema)
-        return hashlib.sha256(assembled.encode()).hexdigest()
-
-    initial_hash = input_hash(payload)
     result = runner.run(stage, role, prompt, payload, schema,
                         pass_index=sample_index)
-    initial_run_index = len(ctx.runs)
     output = schema.model_validate(_record(
         ctx, stage, role, runner, result, stage,
-        sample_index=sample_index, phase="initial"))
-    phases = [_sample_phase("initial", initial_run_index, payload, output)]
-    requested = sorted(set(output.requested_source_ids))
+        sample_index=sample_index, phase="initial", payload=payload))
+    requested, granted, denied_reasons = source_request_outcome(
+        output.requested_source_ids, corpus_manifest, source_request_cap)
     corpus_by_id = {source.id: source for source in corpus_manifest}
-    granted: list[str] = []
-    denied_reasons: dict[str, str] = {}
-    for source_id in requested:
-        if source_id not in corpus_by_id:
-            denied_reasons[source_id] = "unknown-source"
-        elif source_id not in available_raw_source_texts:
-            denied_reasons[source_id] = "raw-unavailable"
-        elif len(granted) >= max(0, source_request_cap):
-            denied_reasons[source_id] = "cap-exceeded"
-        else:
-            granted.append(source_id)
+    if any(source_id not in available_raw_source_texts for source_id in granted):
+        raise ValueError("corpus manifest advertises unavailable raw source text")
     denied = sorted(denied_reasons)
-    rerun_hash = None
-    rerun_requested: list[str] = []
-    rerun_denied: list[str] = []
-    rerun_denied_reasons: dict[str, str] = {}
-    rerun_run_index = None
-
     if granted:
         rerun_payload = dict(payload)
         rerun_payload["granted_raw_source_texts"] = {
@@ -188,34 +152,12 @@ def _run_requestable(ctx: PRContext, runner: Runner, *, stage: str, role: str,
                 for source_id in granted},
             "round": 1,
         }
-        rerun_hash = input_hash(rerun_payload)
         result = runner.run(stage, role, prompt, rerun_payload, schema,
                             pass_index=sample_index)
-        rerun_run_index = len(ctx.runs)
         output = schema.model_validate(_record(
             ctx, stage, role, runner, result, stage,
-            sample_index=sample_index, phase="source-grant"))
-        phases.append(_sample_phase(
-            "source-grant", rerun_run_index, rerun_payload, output))
-        rerun_requested = sorted(set(output.requested_source_ids))
-        rerun_denied = rerun_requested  # one restart is the hard protocol cap
-        rerun_denied_reasons = {
-            source_id: "rerun-not-allowed" for source_id in rerun_denied}
-
-    concerns, attacks = _raised_keys(output)
-    audit = SampleAudit(
-        stage=stage, role=role, sample_index=sample_index,
-        input_sha256=initial_hash, rerun_input_sha256=rerun_hash,
-        initial_run_index=initial_run_index, rerun_run_index=rerun_run_index,
-        requested_source_ids=requested, granted_source_ids=granted,
-        denied_source_ids=denied, denied_source_reasons=denied_reasons,
-        rerun_requested_source_ids=rerun_requested,
-        rerun_denied_source_ids=rerun_denied,
-        rerun_denied_source_reasons=rerun_denied_reasons,
-        raised_concern_keys=concerns, raised_attack_keys=attacks,
-        phases=phases,
-    )
-    return output, audit
+            sample_index=sample_index, phase="source-grant", payload=rerun_payload))
+    return output
 
 
 def run_propose(ctx: PRContext, runner: Runner, *, challenge: bool = False,
@@ -341,8 +283,6 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
         item.id: raw_text for item in corpus
         if item.raw_available
         if (raw_text := _raw_source_text(head_kb, item.id, raw_dir)) is not None}
-    sample_audit: list[SampleAudit] = []
-
     scan = Scan(
         roots=[f"{k}:{i}" for k, i in review_roots],
         source_set=sorted(source_texts),
@@ -389,14 +329,13 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
     for role in roles:
         prompt = stages.prompt_text("check", role=role)
         for sample_index in range(ctx.effort.check_samples):
-            out, audit = _run_requestable(
+            _run_requestable(
                 ctx, runner, stage="check", role=role, prompt=prompt,
                 payload=payload, schema=stages.CheckPassOutput,
                 sample_index=sample_index,
                 source_request_cap=ctx.effort.source_request_cap,
                 corpus_manifest=corpus,
                 available_raw_source_texts=available_raw_source_texts)
-            sample_audit.append(audit)
 
     # stage 5: adversary passes
     if ctx.effort.adversary_passes and changed:
@@ -405,28 +344,28 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
                                            [n for n in neighbors if n][:12], corpus)
         for i in range(ctx.effort.adversary_passes):
             role = f"adversary-{i+1}"
-            out, audit = _run_requestable(
+            _run_requestable(
                 ctx, runner, stage="adversary", role=role,
                 prompt=stages.prompt_text("adversary"), payload=payload,
                 schema=stages.AdversaryOutput, sample_index=i,
                 source_request_cap=ctx.effort.source_request_cap,
                 corpus_manifest=corpus,
                 available_raw_source_texts=available_raw_source_texts)
-            sample_audit.append(audit)
 
     # stage 6: aggregate + suggested disposition
     model_findings, adversary = aggregate_outputs(
-        ctx.runs, sample_audit, ctx.effort, bool(changed))
+        ctx.runs, ctx.effort, bool(changed))
     checks = Checks(hard=hard, model=model_findings)
     disposition = suggest_disposition(checks, adversary, impact_items, proposal)
     scan.source_set = sorted(set(scan.source_set) | {
-        source_id for audit in sample_audit for source_id in audit.granted_source_ids})
+        source_id
+        for run in ctx.runs if run.phase == "source-grant"
+        for source_id in (run.payload or {})["source_grant"]["granted_source_ids"]})
 
     return Packet(
         pr_id=ctx.pr_id, title=ctx.title, trigger=ctx.trigger,
         repo=RepoBinding(base_commit=ctx.base_commit, branch=f"epr/{ctx.pr_id}"),
-        effort=ctx.effort, runs=ctx.runs, scan=scan,
-        corpus_manifest=corpus, sample_audit=sample_audit,
+        effort=ctx.effort, runs=ctx.runs, scan=scan, corpus_manifest=corpus,
         deltas=proposal.deltas, source_deltas=proposal.source_deltas,
         no_change=proposal.no_change, grounding=proposal.grounding,
         impact=impact_items, checks=checks, adversary=adversary,

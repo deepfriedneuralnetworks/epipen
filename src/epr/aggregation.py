@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from . import stages
 from .model import (Adversary, Attack, Checks, Corroboration, Effort,
-                    ImpactItem, ModelFinding, RunRecord, SampleAudit)
+                    ImpactItem, ModelFinding, RunRecord, review_run_groups)
 
 
 def _preferred_finding(findings: list[stages.FindingOut]) -> stages.FindingOut:
@@ -51,8 +51,7 @@ def majority_role_findings(
     return out
 
 
-def group_findings(raw: list[tuple[str, stages.FindingOut]],
-                   n_passes: int) -> list[ModelFinding]:
+def group_findings(raw: list[tuple[str, stages.FindingOut]]) -> list[ModelFinding]:
     """Corroborate role votes by (family, target), independent of wording."""
     grouped: dict[tuple[str, str], dict[str, stages.FindingOut]] = {}
     family_passers: dict[str, set[str]] = {}
@@ -119,41 +118,35 @@ def dedupe_attacks(attacks: list[tuple[str, Attack]]) -> list[Attack]:
     return out
 
 
-def aggregate_outputs(runs: list[RunRecord], audits: list[SampleAudit],
-                      effort: Effort, has_change: bool
+def aggregate_outputs(runs: list[RunRecord], effort: Effort, has_change: bool
                       ) -> tuple[list[ModelFinding], Adversary]:
-    """Recompute model checks/adversary solely from audited effective outputs."""
-    check_audits = {(audit.role, audit.sample_index): audit for audit in audits
-                    if audit.stage == "check"}
+    """Recompute review aggregates from each ordered sample's effective run."""
+    groups = review_run_groups(runs)
     roles = stages.CHECK_ROLES[:max(1, effort.check_passes)]
-    expected_checks = {(role, sample) for role in roles
-                       for sample in range(effort.check_samples)}
-    if set(check_audits) != expected_checks or len(check_audits) != len(
-            [audit for audit in audits if audit.stage == "check"]):
-        raise ValueError("audited check role/sample matrix mismatch")
+    expected = [("check", role, sample) for role in roles
+                for sample in range(effort.check_samples)]
+    adversary_count = effort.adversary_passes if has_change else 0
+    expected.extend(("adversary", f"adversary-{index + 1}", index)
+                    for index in range(adversary_count))
+    if list(groups) != expected:
+        raise ValueError("review run role/sample matrix or order mismatch")
+    effective = {key: phases[-1] for key, phases in groups.items()}
+
     raw_findings: list[tuple[str, stages.FindingOut]] = []
     for role in roles:
         samples = [stages.CheckPassOutput.model_validate(
-            runs[check_audits[(role, sample)].phases[-1].run_index].normalized_output)
+            effective[("check", role, sample)].normalized_output)
             for sample in range(effort.check_samples)]
         raw_findings.extend((role, finding)
                             for finding in majority_role_findings(samples))
-    model_findings = group_findings(raw_findings, len(roles))
+    model_findings = group_findings(raw_findings)
 
-    adversary_audits = {(audit.role, audit.sample_index): audit for audit in audits
-                        if audit.stage == "adversary"}
-    adversary_count = effort.adversary_passes if has_change else 0
-    expected_adversaries = {(f"adversary-{index + 1}", index)
-                            for index in range(adversary_count)}
-    if set(adversary_audits) != expected_adversaries or len(adversary_audits) != len(
-            [audit for audit in audits if audit.stage == "adversary"]):
-        raise ValueError("audited adversary role/sample matrix mismatch")
     attacks: list[tuple[str, Attack]] = []
     strongest = ""
     for index in range(adversary_count):
         role = f"adversary-{index + 1}"
         output = stages.AdversaryOutput.model_validate(
-            runs[adversary_audits[(role, index)].phases[-1].run_index].normalized_output)
+            effective[("adversary", role, index)].normalized_output)
         attacks.extend((role, attack) for attack in output.attacks)
         strongest = strongest or output.strongest_alternative
     return model_findings, Adversary(
@@ -187,7 +180,7 @@ def suggest_disposition(checks: Checks, adversary: Adversary,
 
 def verify_packet_aggregation(packet) -> None:
     model_findings, adversary = aggregate_outputs(
-        packet.runs, packet.sample_audit, packet.effort,
+        packet.runs, packet.effort,
         bool(packet.deltas or packet.source_deltas))
     if model_findings != packet.checks.model:
         raise ValueError("packet model findings do not match audited outputs")

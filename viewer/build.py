@@ -91,6 +91,7 @@ def _viewer_packet(packet: Packet) -> dict[str, Any]:
     """Project bulky audit evidence to hashes/counts for the offline viewer."""
     data = packet.model_dump(mode="json")
     for run in data.get("runs", []):
+        run.pop("payload", None)
         run.pop("normalized_output", None)
         run["attempt_traces"] = [{
             "assembled_input_sha256": trace.get("assembled_input_sha256"),
@@ -98,9 +99,6 @@ def _viewer_packet(packet: Packet) -> dict[str, Any]:
             "normalized_output_sha256": trace.get("normalized_output_sha256"),
             "validation_error_present": trace.get("validation_error") is not None,
         } for trace in run.get("attempt_traces", [])]
-    for audit in data.get("sample_audit", []):
-        for phase in audit.get("phases", []):
-            phase.pop("payload", None)
     return data
 
 

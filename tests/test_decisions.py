@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from epr import gitops, pipeline, stages
-from epr.model import Checks, DecisionRecord, NoChange, Packet, RunRecord, SampleAudit
+from epr.model import Checks, DecisionRecord, NoChange, Packet, RunRecord
 
 
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "attention-wiki"
@@ -21,20 +21,14 @@ def _packet(root: Path, pr_id: str) -> Packet:
         "status": "pass", "severity": "minor",
         "allegation": "No grounded concern.",
     } for family in stages.FAMILIES]).model_dump(mode="json")
+    payload = {"corpus_manifest": [], "granted_raw_source_texts": {}}
     run = RunRecord(
         stage="check", role=stages.CHECK_ROLES[0], runner="fake", model="fixture",
         prompt_version="deadbeef", sample_index=0, phase="initial",
+        payload=payload, payload_sha256=pipeline._json_hash(payload),
         output_sha256=pipeline._json_hash(output), normalized_output=output)
-    payload = {"corpus_manifest": [], "granted_raw_source_texts": {}}
-    audit = SampleAudit(
-        stage="check", role=stages.CHECK_ROLES[0], sample_index=0,
-        input_sha256="0" * 64, initial_run_index=0,
-        phases=[{
-            "phase": "initial", "run_index": 0, "payload": payload,
-            "payload_sha256": pipeline._json_hash(payload),
-        }])
     model_findings, adversary = pipeline.aggregate_outputs(
-        [run], [audit], effort, False)
+        [run], effort, False)
     no_change = NoChange(reason="Nothing to change.")
     checks = Checks(model=model_findings)
     proposal = stages.ProposeOutput(no_change=no_change)
@@ -42,7 +36,7 @@ def _packet(root: Path, pr_id: str) -> Packet:
         pr_id=pr_id, title="Bound decision", trigger={"kind": "question"},
         repo={"base_commit": base, "branch": f"epr/{pr_id}"}, effort=effort,
         runs=[run], scan={"roots": [], "source_set": [], "hop_limit": 1,
-                          "candidate_limit": 8}, sample_audit=[audit],
+                          "candidate_limit": 8},
         no_change=no_change, checks=checks, adversary=adversary,
         suggested_disposition=pipeline.suggest_disposition(
             checks, adversary, [], proposal),

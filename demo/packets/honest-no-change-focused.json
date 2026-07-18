@@ -366,6 +366,8 @@
         "source_deltas": []
       },
       "output_sha256": "4f486534beff526f4fdc4602b191ba50e3927a71ff44371b4088c2e36b1538d7",
+      "payload": null,
+      "payload_sha256": null,
       "phase": null,
       "prompt_version": "b5bc17e1",
       "role": "proposer",
@@ -444,6 +446,261 @@
         "requested_source_ids": []
       },
       "output_sha256": "9999521b650985588c298fe933ffcc091249237380c5b44f5188fd17906b38d5",
+      "payload": {
+        "cited_source_texts": {
+          "arxiv:2205.14135": "FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM.",
+          "arxiv:2307.08691": ""
+        },
+        "corpus_manifest": [
+          {
+            "description": "Introduces the **Transformer**, a sequence-transduction architecture built entirely on attention, with no recurrence and no convolution. An encoder maps an input sequence to continuous representations; a decoder generates the output autoregressively. Both stacks are composed of i",
+            "id": "arxiv:1706.03762",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Attention Is All You Need"
+          },
+          {
+            "description": "Introduces **Transformer-XL**, a Transformer language model that carries information across fixed-length training segments by caching hidden states from previous segments and reusing them as memory for the next segment. The paper combines this segment-level recurrence with a rela",
+            "id": "arxiv:1901.02860",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context"
+          },
+          {
+            "description": "Introduces **multi-query attention** (MQA), a variant of Transformer attention that keeps multiple query heads but shares one set of keys and values across all heads. The motivation is incremental decoding: autoregressive generation must repeatedly read cached key/value tensors, ",
+            "id": "arxiv:1911.02150",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Fast Transformer Decoding: One Write-Head is All You Need"
+          },
+          {
+            "description": "Reformer makes Transformers tractable on long sequences with two largely independent techniques. **LSH attention** replaces full dot-product attention with one based on **locality-sensitive hashing**: queries/keys are hashed into buckets, and each query attends only within its bu",
+            "id": "arxiv:2001.04451",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Reformer: The Efficient Transformer"
+          },
+          {
+            "description": "Linformer argues that the softmax self-attention matrix is **approximately low-rank**, and exploits this to cut self-attention's O(n²) time and memory to **O(n)** in sequence length. The mechanism adds two learned linear projections that map the length-n key and value matrices do",
+            "id": "arxiv:2006.04768",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Linformer: Self-Attention with Linear Complexity"
+          },
+          {
+            "description": "Long Range Arena (LRA) is the first **systematic, unified benchmark** for efficient (\"x-former\") attention, built because methods kept claiming \"superior or comparable\" quality without consistent evaluation. It is a suite of five+ tasks with sequences from **1K to 16K tokens** ac",
+            "id": "arxiv:2011.04006",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Long Range Arena: A Benchmark for Efficient Transformers"
+          },
+          {
+            "description": "Introduces **Rotary Position Embedding** (RoPE), the positional-encoding method used by RoFormer. RoPE applies a position-dependent rotation to query and key vectors, pairing channels into two-dimensional subspaces. Although the rotation angle is tied to each token's absolute ind",
+            "id": "arxiv:2104.09864",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+          },
+          {
+            "description": "Introduces **Attention with Linear Biases** (ALiBi), a positional method for Transformer language models that removes positional embeddings and instead adds a fixed, head-specific linear distance penalty to query-key attention scores. The method is designed for length extrapolati",
+            "id": "arxiv:2108.12409",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation"
+          },
+          {
+            "description": "S4 makes the **state space model (SSM)** a practical, general sequence model. An SSM is a linear dynamical system — `x'(t) = Ax(t) + Bu(t)`, `y(t) = Cx(t) + Du(t)` — that maps an input sequence to an output sequence. Its key property is that it can be computed two equivalent ways",
+            "id": "arxiv:2111.00396",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Efficiently Modeling Long Sequences with Structured State Spaces"
+          },
+          {
+            "description": "Rabe and Staats (Google Research) show that **exact** softmax self-attention does not require quadratic memory. They present \"a very simple algorithm for attention that requires O(1) memory with respect to sequence length and an extension to self-attention that requires O(log n) ",
+            "id": "arxiv:2112.05682",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Self-attention Does Not Need O(n^2) Memory"
+          },
+          {
+            "description": "FlashAttention computes **exact** softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM. It is an *IO-aware* algorithm: rather than materializing the full N×N attention matrix in HBM, it tiles Q, K, V into bloc",
+            "id": "arxiv:2205.14135",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": true,
+            "raw_sha256": "602e72c28c7f450a576e6a666b75412efca12ddd107c87e32152845d710d4230",
+            "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+          },
+          {
+            "description": "A controlled empirical study comparing the length-generalization behavior of decoder-only Transformers under five positional-encoding (PE) conditions — Absolute Position Embedding (APE), T5's Relative PE, ALiBi, Rotary, and no positional encoding at all (NoPE) — on a battery of r",
+            "id": "arxiv:2305.19466",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "The Impact of Positional Encoding on Length Generalization in Transformers"
+          },
+          {
+            "description": "Introduces **Position Interpolation** (PI), a method for extending the context window of RoPE-based pretrained LLMs by linearly downscaling position indices into the range seen during pretraining. Instead of asking RoPE to extrapolate to unseen larger positions, PI maps a longer ",
+            "id": "arxiv:2306.15595",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Extending Context Window of Large Language Models via Positional Interpolation"
+          },
+          {
+            "description": "Evaluates whether language models actually use information throughout long input contexts. The paper introduces controlled multi-document QA and synthetic key-value retrieval probes where the relevant document or key-value pair is moved to different positions in the prompt. Acros",
+            "id": "arxiv:2307.03172",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Lost in the Middle: How Language Models Use Long Contexts"
+          },
+          {
+            "description": "Introduces **YaRN** (Yet another RoPE extensioN), a context-window extension method for RoPE-based language models. YaRN combines an NTK-by-parts frequency interpolation scheme with a pre-softmax attention scaling factor, aiming to preserve short-range relative position behavior ",
+            "id": "arxiv:2309.00071",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "YaRN: Efficient Context Window Extension of Large Language Models"
+          },
+          {
+            "description": "Introduces **PagedAttention** and the **vLLM** serving system. The paper argues that autoregressive LLM serving is often limited by KV-cache memory rather than raw compute, because each request's key/value cache grows dynamically and is hard to pack efficiently when represented a",
+            "id": "arxiv:2309.06180",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+          },
+          {
+            "description": "Ring Attention is a method for distributing exact (non-approximate) self-attention and feedforward computation across multiple devices arranged in a logical ring, so that the maximum supported sequence/context length grows with the number of devices. It builds on blockwise comput",
+            "id": "arxiv:2310.01889",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context"
+          },
+          {
+            "description": "DeepSeek-V2 is a large Mixture-of-Experts (MoE) language model. Its attention contribution is **Multi-head Latent Attention (MLA)**, \"an attention mechanism equipped with low-rank key-value joint compression\" (§2.1). Instead of caching full per-head keys and values (as in MHA) or",
+            "id": "arxiv:2405.04434",
+            "lineage": {},
+            "perspective_tags": [],
+            "raw_available": false,
+            "raw_sha256": null,
+            "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
+          }
+        ],
+        "coverage_contract": {
+          "rules": [
+            {
+              "applies_to": "status=established",
+              "min_reliability": "peer-reviewed",
+              "min_supporting": 2
+            }
+          ],
+          "scope": []
+        },
+        "duplicate_candidates": [],
+        "granted_raw_source_texts": {},
+        "lineage_candidates": [],
+        "packet_draft": {
+          "deltas": [],
+          "grounding": [
+            {
+              "locator": {
+                "file": "sources/arxiv-2205.14135.md",
+                "heading": "Summary"
+              },
+              "quote": "FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM.",
+              "reliability": "peer-reviewed",
+              "source_id": "arxiv:2205.14135",
+              "why_relevant": "Directly confirms the KB's existing exact-attention claim."
+            }
+          ],
+          "no_change": {
+            "is_no_change": true,
+            "reason": "The source confirms the existing claim that FlashAttention computes exact attention; adding a duplicate would reduce clarity."
+          },
+          "source_deltas": [],
+          "targets": [
+            {
+              "body": "\n## Discussion\n\nThe distinction matters because \"efficient attention\" spans two very different\nfamilies: **approximate** methods (linear/kernel attention, block-sparse\npatterns) that change *what* is computed, and **exact** methods like\nFlashAttention that change only *how* it is computed (memory layout and IO).\nFlashAttention belongs to the second family — accuracy is unchanged; only\nspeed and memory improve, and the gains are IO-bound and hardware-dependent.\n\nThis is an example of an **`established`** claim: multiple high-reliability\nsources agree and there is no substantive counter-evidence. Contrast with a\n**`contested`** claim, where `evidence` carries `contradicts` entries and the\n`resolution` block does the real work of weighing them — see the schema notes in\n[`CONTRIBUTING.md`](../CONTRIBUTING.md).\n",
+              "front": {
+                "evidence": [
+                  {
+                    "note": "Title and §3: output is mathematically identical to standard attention; tiling + online softmax only change the order/locality of computation.",
+                    "quote": "Fast and Memory-Efficient Exact Attention with IO-Awareness",
+                    "source": "arxiv:2205.14135",
+                    "stance": "supports"
+                  },
+                  {
+                    "note": "Reaffirms exactness while improving GPU utilization.",
+                    "quote": "exact attention with better parallelism and work partitioning",
+                    "source": "arxiv:2307.08691",
+                    "stance": "supports"
+                  }
+                ],
+                "id": "flash-attention-is-exact",
+                "related": [
+                  "flash-attention-memory-is-linear",
+                  "online-softmax-enables-streaming-attention"
+                ],
+                "resolution": {
+                  "open_questions": [],
+                  "state": "resolved",
+                  "summary": "Well-established and uncontested: FlashAttention reorders and fuses the attention computation to cut HBM traffic, but the result equals standard attention up to floating-point non-associativity. It is frequently *mis*-grouped with approximate-attention methods (sparse/linear), which is a terminology error, not a genuine scientific disagreement.\n",
+                  "would_resolve": ""
+                },
+                "statement": "FlashAttention computes exact softmax attention — it is an IO/memory optimization, not an approximation.",
+                "status": "established",
+                "tags": [
+                  "flash-attention",
+                  "exact-attention",
+                  "kv-io",
+                  "efficiency"
+                ],
+                "topic": "efficiency/flash-attention"
+              },
+              "id": "flash-attention-is-exact",
+              "kind": "claim",
+              "path": "claims/flash-attention-is-exact.md"
+            }
+          ],
+          "trigger": {
+            "kind": "question",
+            "note": "Does this confirming excerpt require another claim?",
+            "ref": "claim:flash-attention-is-exact"
+          }
+        },
+        "qualifier_diffs": {},
+        "stale_candidates": []
+      },
+      "payload_sha256": "6d1cf1f7e9343fccdd51684cf8b4d52793f852579fcaca938fb3a23c60ffe7e7",
       "phase": "initial",
       "prompt_version": "d6a727b9",
       "role": "general-reviewer",
@@ -451,289 +708,6 @@
       "sample_index": 0,
       "stage": "check",
       "usage": null
-    }
-  ],
-  "sample_audit": [
-    {
-      "denied_source_ids": [],
-      "denied_source_reasons": {},
-      "granted_source_ids": [],
-      "initial_run_index": 1,
-      "input_sha256": "9a47bd43c092d12f282971f97c7d8dee9c838776444d762373635e2536054363",
-      "phases": [
-        {
-          "payload": {
-            "cited_source_texts": {
-              "arxiv:2205.14135": "FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM.",
-              "arxiv:2307.08691": ""
-            },
-            "corpus_manifest": [
-              {
-                "description": "Introduces the **Transformer**, a sequence-transduction architecture built entirely on attention, with no recurrence and no convolution. An encoder maps an input sequence to continuous representations; a decoder generates the output autoregressively. Both stacks are composed of i",
-                "id": "arxiv:1706.03762",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Attention Is All You Need"
-              },
-              {
-                "description": "Introduces **Transformer-XL**, a Transformer language model that carries information across fixed-length training segments by caching hidden states from previous segments and reusing them as memory for the next segment. The paper combines this segment-level recurrence with a rela",
-                "id": "arxiv:1901.02860",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context"
-              },
-              {
-                "description": "Introduces **multi-query attention** (MQA), a variant of Transformer attention that keeps multiple query heads but shares one set of keys and values across all heads. The motivation is incremental decoding: autoregressive generation must repeatedly read cached key/value tensors, ",
-                "id": "arxiv:1911.02150",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Fast Transformer Decoding: One Write-Head is All You Need"
-              },
-              {
-                "description": "Reformer makes Transformers tractable on long sequences with two largely independent techniques. **LSH attention** replaces full dot-product attention with one based on **locality-sensitive hashing**: queries/keys are hashed into buckets, and each query attends only within its bu",
-                "id": "arxiv:2001.04451",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Reformer: The Efficient Transformer"
-              },
-              {
-                "description": "Linformer argues that the softmax self-attention matrix is **approximately low-rank**, and exploits this to cut self-attention's O(n²) time and memory to **O(n)** in sequence length. The mechanism adds two learned linear projections that map the length-n key and value matrices do",
-                "id": "arxiv:2006.04768",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Linformer: Self-Attention with Linear Complexity"
-              },
-              {
-                "description": "Long Range Arena (LRA) is the first **systematic, unified benchmark** for efficient (\"x-former\") attention, built because methods kept claiming \"superior or comparable\" quality without consistent evaluation. It is a suite of five+ tasks with sequences from **1K to 16K tokens** ac",
-                "id": "arxiv:2011.04006",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Long Range Arena: A Benchmark for Efficient Transformers"
-              },
-              {
-                "description": "Introduces **Rotary Position Embedding** (RoPE), the positional-encoding method used by RoFormer. RoPE applies a position-dependent rotation to query and key vectors, pairing channels into two-dimensional subspaces. Although the rotation angle is tied to each token's absolute ind",
-                "id": "arxiv:2104.09864",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
-              },
-              {
-                "description": "Introduces **Attention with Linear Biases** (ALiBi), a positional method for Transformer language models that removes positional embeddings and instead adds a fixed, head-specific linear distance penalty to query-key attention scores. The method is designed for length extrapolati",
-                "id": "arxiv:2108.12409",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation"
-              },
-              {
-                "description": "S4 makes the **state space model (SSM)** a practical, general sequence model. An SSM is a linear dynamical system — `x'(t) = Ax(t) + Bu(t)`, `y(t) = Cx(t) + Du(t)` — that maps an input sequence to an output sequence. Its key property is that it can be computed two equivalent ways",
-                "id": "arxiv:2111.00396",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Efficiently Modeling Long Sequences with Structured State Spaces"
-              },
-              {
-                "description": "Rabe and Staats (Google Research) show that **exact** softmax self-attention does not require quadratic memory. They present \"a very simple algorithm for attention that requires O(1) memory with respect to sequence length and an extension to self-attention that requires O(log n) ",
-                "id": "arxiv:2112.05682",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Self-attention Does Not Need O(n^2) Memory"
-              },
-              {
-                "description": "FlashAttention computes **exact** softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM. It is an *IO-aware* algorithm: rather than materializing the full N×N attention matrix in HBM, it tiles Q, K, V into bloc",
-                "id": "arxiv:2205.14135",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": true,
-                "raw_sha256": "602e72c28c7f450a576e6a666b75412efca12ddd107c87e32152845d710d4230",
-                "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
-              },
-              {
-                "description": "A controlled empirical study comparing the length-generalization behavior of decoder-only Transformers under five positional-encoding (PE) conditions — Absolute Position Embedding (APE), T5's Relative PE, ALiBi, Rotary, and no positional encoding at all (NoPE) — on a battery of r",
-                "id": "arxiv:2305.19466",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "The Impact of Positional Encoding on Length Generalization in Transformers"
-              },
-              {
-                "description": "Introduces **Position Interpolation** (PI), a method for extending the context window of RoPE-based pretrained LLMs by linearly downscaling position indices into the range seen during pretraining. Instead of asking RoPE to extrapolate to unseen larger positions, PI maps a longer ",
-                "id": "arxiv:2306.15595",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Extending Context Window of Large Language Models via Positional Interpolation"
-              },
-              {
-                "description": "Evaluates whether language models actually use information throughout long input contexts. The paper introduces controlled multi-document QA and synthetic key-value retrieval probes where the relevant document or key-value pair is moved to different positions in the prompt. Acros",
-                "id": "arxiv:2307.03172",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Lost in the Middle: How Language Models Use Long Contexts"
-              },
-              {
-                "description": "Introduces **YaRN** (Yet another RoPE extensioN), a context-window extension method for RoPE-based language models. YaRN combines an NTK-by-parts frequency interpolation scheme with a pre-softmax attention scaling factor, aiming to preserve short-range relative position behavior ",
-                "id": "arxiv:2309.00071",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "YaRN: Efficient Context Window Extension of Large Language Models"
-              },
-              {
-                "description": "Introduces **PagedAttention** and the **vLLM** serving system. The paper argues that autoregressive LLM serving is often limited by KV-cache memory rather than raw compute, because each request's key/value cache grows dynamically and is hard to pack efficiently when represented a",
-                "id": "arxiv:2309.06180",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
-              },
-              {
-                "description": "Ring Attention is a method for distributing exact (non-approximate) self-attention and feedforward computation across multiple devices arranged in a logical ring, so that the maximum supported sequence/context length grows with the number of devices. It builds on blockwise comput",
-                "id": "arxiv:2310.01889",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context"
-              },
-              {
-                "description": "DeepSeek-V2 is a large Mixture-of-Experts (MoE) language model. Its attention contribution is **Multi-head Latent Attention (MLA)**, \"an attention mechanism equipped with low-rank key-value joint compression\" (§2.1). Instead of caching full per-head keys and values (as in MHA) or",
-                "id": "arxiv:2405.04434",
-                "lineage": {},
-                "perspective_tags": [],
-                "raw_available": false,
-                "raw_sha256": null,
-                "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
-              }
-            ],
-            "coverage_contract": {
-              "rules": [
-                {
-                  "applies_to": "status=established",
-                  "min_reliability": "peer-reviewed",
-                  "min_supporting": 2
-                }
-              ],
-              "scope": []
-            },
-            "duplicate_candidates": [],
-            "granted_raw_source_texts": {},
-            "lineage_candidates": [],
-            "packet_draft": {
-              "deltas": [],
-              "grounding": [
-                {
-                  "locator": {
-                    "file": "sources/arxiv-2205.14135.md",
-                    "heading": "Summary"
-                  },
-                  "quote": "FlashAttention computes exact softmax attention while reducing the number of memory reads/writes between GPU high-bandwidth memory (HBM) and on-chip SRAM.",
-                  "reliability": "peer-reviewed",
-                  "source_id": "arxiv:2205.14135",
-                  "why_relevant": "Directly confirms the KB's existing exact-attention claim."
-                }
-              ],
-              "no_change": {
-                "is_no_change": true,
-                "reason": "The source confirms the existing claim that FlashAttention computes exact attention; adding a duplicate would reduce clarity."
-              },
-              "source_deltas": [],
-              "targets": [
-                {
-                  "body": "\n## Discussion\n\nThe distinction matters because \"efficient attention\" spans two very different\nfamilies: **approximate** methods (linear/kernel attention, block-sparse\npatterns) that change *what* is computed, and **exact** methods like\nFlashAttention that change only *how* it is computed (memory layout and IO).\nFlashAttention belongs to the second family — accuracy is unchanged; only\nspeed and memory improve, and the gains are IO-bound and hardware-dependent.\n\nThis is an example of an **`established`** claim: multiple high-reliability\nsources agree and there is no substantive counter-evidence. Contrast with a\n**`contested`** claim, where `evidence` carries `contradicts` entries and the\n`resolution` block does the real work of weighing them — see the schema notes in\n[`CONTRIBUTING.md`](../CONTRIBUTING.md).\n",
-                  "front": {
-                    "evidence": [
-                      {
-                        "note": "Title and §3: output is mathematically identical to standard attention; tiling + online softmax only change the order/locality of computation.",
-                        "quote": "Fast and Memory-Efficient Exact Attention with IO-Awareness",
-                        "source": "arxiv:2205.14135",
-                        "stance": "supports"
-                      },
-                      {
-                        "note": "Reaffirms exactness while improving GPU utilization.",
-                        "quote": "exact attention with better parallelism and work partitioning",
-                        "source": "arxiv:2307.08691",
-                        "stance": "supports"
-                      }
-                    ],
-                    "id": "flash-attention-is-exact",
-                    "related": [
-                      "flash-attention-memory-is-linear",
-                      "online-softmax-enables-streaming-attention"
-                    ],
-                    "resolution": {
-                      "open_questions": [],
-                      "state": "resolved",
-                      "summary": "Well-established and uncontested: FlashAttention reorders and fuses the attention computation to cut HBM traffic, but the result equals standard attention up to floating-point non-associativity. It is frequently *mis*-grouped with approximate-attention methods (sparse/linear), which is a terminology error, not a genuine scientific disagreement.\n",
-                      "would_resolve": ""
-                    },
-                    "statement": "FlashAttention computes exact softmax attention — it is an IO/memory optimization, not an approximation.",
-                    "status": "established",
-                    "tags": [
-                      "flash-attention",
-                      "exact-attention",
-                      "kv-io",
-                      "efficiency"
-                    ],
-                    "topic": "efficiency/flash-attention"
-                  },
-                  "id": "flash-attention-is-exact",
-                  "kind": "claim",
-                  "path": "claims/flash-attention-is-exact.md"
-                }
-              ],
-              "trigger": {
-                "kind": "question",
-                "note": "Does this confirming excerpt require another claim?",
-                "ref": "claim:flash-attention-is-exact"
-              }
-            },
-            "qualifier_diffs": {},
-            "stale_candidates": []
-          },
-          "payload_sha256": "6d1cf1f7e9343fccdd51684cf8b4d52793f852579fcaca938fb3a23c60ffe7e7",
-          "phase": "initial",
-          "raised_attack_keys": [],
-          "raised_concern_keys": [],
-          "run_index": 1
-        }
-      ],
-      "raised_attack_keys": [],
-      "raised_concern_keys": [],
-      "requested_source_ids": [],
-      "rerun_denied_source_ids": [],
-      "rerun_denied_source_reasons": {},
-      "rerun_input_sha256": null,
-      "rerun_requested_source_ids": [],
-      "rerun_run_index": null,
-      "role": "general-reviewer",
-      "sample_index": 0,
-      "stage": "check"
     }
   ],
   "scan": {

@@ -112,7 +112,10 @@ def test_codex_runner_uses_isolated_structured_output_and_retries(monkeypatch):
 
     record = RunRecord(
         stage="check", role="reviewer", runner="codex", model=result.model,
-        prompt_version="deadbeef", attempts=result.attempts,
+        prompt_version="deadbeef", payload={"input": "data"},
+        payload_sha256=hashlib.sha256(json.dumps(
+            {"input": "data"}, ensure_ascii=False, sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest(), attempts=result.attempts,
         output_sha256=hashlib.sha256(json.dumps(
             result.output, ensure_ascii=False, sort_keys=True,
             separators=(",", ":")).encode()).hexdigest(),
@@ -134,6 +137,14 @@ def test_codex_runner_uses_isolated_structured_output_and_retries(monkeypatch):
         retry["assembled_input"].encode()).hexdigest()
     with pytest.raises(ValueError, match="changed the run payload"):
         RunRecord.model_validate(changed_payload)
+
+    changed_record = record.model_dump(mode="json")
+    changed_record["payload"]["input"] = "changed"
+    changed_record["payload_sha256"] = hashlib.sha256(json.dumps(
+        changed_record["payload"], ensure_ascii=False, sort_keys=True,
+        separators=(",", ":")).encode()).hexdigest()
+    with pytest.raises(ValueError, match="attempt trace"):
+        RunRecord.model_validate(changed_record)
 
 
 def test_codex_runner_rejects_unknown_effort():
