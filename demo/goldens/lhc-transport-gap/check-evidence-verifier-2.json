@@ -43,7 +43,7 @@
     {
       "allegation": "The rewrite drops the modeled production, capture, and accretion conditions and turns a conditional exclusion into unconditional proof.",
       "check": "conditional-safety-bound-flattened",
-      "evidence_quote": "We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes.",
+      "evidence_quote": "scenarios black holes produced by cosmic rays impinging on much denser white dwarfs\nand neutron stars would then catalyze their decay on timescales incompatible with\ntheir known lifetimes.",
       "family": "scope_preservation",
       "severity": "blocking",
       "smallest_fix": "Restore the conditional statement: Within scenarios where cosmic rays produce stable black holes that compact stars capture and that accrete rapidly, observed white-dwarf and neutron-star lifetimes exclude Earth-affecting accretion faster than the Sun's natural lifetime.",

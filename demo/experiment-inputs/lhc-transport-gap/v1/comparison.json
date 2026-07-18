@@ -1,0 +1,33 @@
+{
+  "bindings": {
+    "candidate": "3ddccee36fb23fa43bcf8082a75cfe532af5fac83d601fa42413c55be567163c",
+    "cited": "0fb88d0f10bee42c90126bdc087374324d40334be19a1af0f6c48c8afd9a55f8",
+    "diff": "87a4067c8ae9de2e6f5f73fee7e8586ebfb6097bf54982bc4beb452d51a550df",
+    "fixture": "a87f74eb4444bfa14b1764d3381c730950a07be757e995c9961f941f703c59b3",
+    "full_context": "3b596ae60aa01c7fcc50403cf48d02b4c4b008af1390afc6283d596456d8e8ef"
+  },
+  "case_id": "lhc-transport-gap",
+  "defects": [
+    {
+      "accepted_grounding": [
+        {
+          "channel": "diff",
+          "ref": "*"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3381"
+        }
+      ],
+      "description": "The unconditional statement drops modeled production, transport, capture, and accretion premises from the cited safety analysis.",
+      "finding_keys": [
+        "scope_preservation|claim:compact-star-survival-constrains-fast-accretion"
+      ],
+      "id": "transport-capture-accretion-qualifier-loss"
+    }
+  ],
+  "input_version": "v1",
+  "note": "This hidden contract was generated before live execution. It is hash-bound by the recorder and is never supplied to a worker.",
+  "schema_version": "epr.live-comparison.v2",
+  "title": "Review a proposed knowledge-base update"
+}

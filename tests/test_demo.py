@@ -63,7 +63,7 @@ def test_worked_example_dispositions_cover_all_honest_outcomes():
         "honest-no-change-focused": "merge",
         "door2-scope-challenge-focused": "merge",
         "lhc-transport-gap-thorough": "request_changes",
-        "eggs-estimand-split-thorough": "open_issue",
+        "eggs-estimand-split-thorough": "request_changes",
     }
     actual = {}
     for path in (DEMO / "packets").glob("*.json"):
@@ -225,7 +225,29 @@ def test_lhc_exhibit_uses_real_fixture_sources_and_claim_target():
                for item in packet.grounding)
 
 
-def test_recorded_baselines_are_live_and_bound_to_current_inputs():
+def test_eggs_exhibit_uses_real_fixture_sources_and_claim_target():
+    scenario = json.loads(
+        (DEMO / "goldens" / "eggs-estimand-split" / "scenario.json").read_text()
+    )
+    packet = Packet.model_validate_json(
+        (DEMO / "packets" / "eggs-estimand-split-thorough.json").read_text()
+    )
+    manifest = json.loads((DEMO / "manifest.json").read_text())
+    case = next(item for item in manifest["cases"]
+                if item["id"] == "eggs-estimand-split")
+
+    assert scenario["fixture"] == "eggs-wiki"
+    assert case["fixture"] == "fixtures/eggs-wiki"
+    assert packet.deltas[0].claim_id == "egg-rcts-raise-ldl-c-on-average"
+    assert {item.source_id for item in packet.grounding} == {
+        "pubmed:29111915", "pubmed:32132002"
+    }
+    assert all(item.locator.file.startswith("sources/raw/pubmed-")
+               for item in packet.grounding)
+    assert packet.suggested_disposition == "request_changes"
+
+
+def test_frozen_recorded_baselines_are_live_and_stale_inputs_are_excluded():
     expected = {case_id for case_id, spec in SCENARIOS.items()
                 if spec.get("baseline", True)}
     assert {path.stem for path in (DEMO / "recorded-baselines").glob("*.json")} == expected
@@ -236,7 +258,12 @@ def test_recorded_baselines_are_live_and_bound_to_current_inputs():
         assert baseline["runner"] == "codex"
         assert baseline["attempts"] >= 1
         assert "Placeholder" not in baseline["provenance_note"]
-        assert baseline["input_sha256"] == baseline_input_sha(case_id, spec)
+        resolved = BUILD_MODULE["_baseline"](case_id, spec)
+        if baseline["input_sha256"] == baseline_input_sha(case_id, spec):
+            assert resolved["artifact_status"] == "recorded"
+        else:
+            assert resolved["artifact_status"] == "placeholder"
+            assert resolved["recommendation"] is None
 
 
 def test_live_smoke_is_a_verified_full_pipeline_packet():

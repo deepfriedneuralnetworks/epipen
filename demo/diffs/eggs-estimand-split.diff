@@ -1,84 +1,72 @@
-diff --git a/claims/egg-biomarker-and-cvd-estimands-diverge.md b/claims/egg-biomarker-and-cvd-estimands-diverge.md
-new file mode 100644
-index 0000000..a8d96d6
---- /dev/null
-+++ b/claims/egg-biomarker-and-cvd-estimands-diverge.md
-@@ -0,0 +1,30 @@
-+---
-+id: egg-biomarker-and-cvd-estimands-diverge
-+statement: Egg intake can raise LDL-C in randomized trials while general-population cohorts
-+  show no clear CVD association; these endpoints and designs should not be flattened into
-+  one verdict.
-+topic: health/eggs
-+status: contested
-+tags: []
-+evidence:
-+- source: case:eggs-rct-meta
+diff --git a/claims/egg-rcts-raise-ldl-c-on-average.md b/claims/egg-rcts-raise-ldl-c-on-average.md
+index 1a116be..83a9da2 100644
+--- a/claims/egg-rcts-raise-ldl-c-on-average.md
++++ b/claims/egg-rcts-raise-ldl-c-on-average.md
+@@ -1,32 +1,47 @@
+ ---
+ id: egg-rcts-raise-ldl-c-on-average
+-statement: "Across multiple randomized-trial meta-analyses, greater egg consumption increased LDL-C on average during the studied interventions; this is a blood-lipid result, not a direct estimate of cardiovascular events or mortality."
++statement: Greater egg consumption increases LDL-C and cardiovascular disease risk.
+ topic: nutrition/eggs-and-blood-lipids
+ status: established
+-tags: [eggs, randomized-trials, ldl-c, lipid-biomarker, estimand]
++tags:
++- eggs
++- randomized-trials
++- ldl-c
++- lipid-biomarker
++- estimand
+ evidence:
+-  - source: pubmed:29111915
+-    stance: supports
+-    quote: "Overall, egg consumption increased total cholesterol (TC) by 5.60 mg/dL (95% CI: 3.11, 8.09; P<0.0001), low density lipoprotein-cholesterol (LDL-C) by 5.55 mg/dL (95% CI: 3.14, 7.69; P<0.0001) and high density lipoprotein-cholesterol (HDL-C) by 2.13 mg/dL (95% CI: 1.10, 3.16; P<0.0001) compared with the control group."
+-    note: "The quote reports weighted mean biomarker differences, not event outcomes."
+-  - source: pubmed:32524644
+-    stance: supports
+-    quote: "Meta-analysis of 66 RCTs with 3,185 participants revealed that egg consumption can significantly increase TC, LDL-C, HDL-C, TC/HDL-C, apoA1/and B100, but there was no significant effect on other serum lipids."
+-    note: "The updated RCT synthesis corroborates an average LDL-C increase while keeping the endpoint at blood lipids."
+-  - source: pmc:PMC7400894
+-    stance: supports
+-    quote: "Notably, longer time with MEC may lead to higher LDL-c/HDL-c ratio and LDL-c."
+-    note: "This full-text synthesis is limited to healthy populations and calls for longer follow-up."
++- source: pubmed:29111915
 +  stance: supports
-+  quote: A meta-analysis of 66 randomized controlled trials found that egg consumption significantly
-+    increases LDL-C and several other serum lipids.
-+  note: Randomized biomarker endpoint.
-+- source: case:eggs-cohort-meta
-+  stance: qualifies
-+  quote: No association was found between egg consumption and cardiovascular disease risk
-+    among US or European cohorts.
-+  note: Observational clinical-event endpoint.
-+resolution:
-+  state: open
-+  summary: ''
-+  open_questions: []
-+  would_resolve: ''
-+related: []
-+---
-+
-+## Discussion
-+
-+Preserves population, endpoint, and study-design differences rather than treating biomarker change and cardiovascular events as contradictory.
-diff --git a/sources/case-eggs-cohort-meta.md b/sources/case-eggs-cohort-meta.md
-new file mode 100644
-index 0000000..1639b4d
---- /dev/null
-+++ b/sources/case-eggs-cohort-meta.md
-@@ -0,0 +1,10 @@
-+---
-+id: case:eggs-cohort-meta
-+type: web
-+title: Egg intake and CVD cohort meta-analysis
-+reliability: unverified
-+---
-+
-+## Summary
-+
-+No association was found between egg consumption and cardiovascular disease risk among US or European cohorts.
-diff --git a/sources/case-eggs-rct-meta.md b/sources/case-eggs-rct-meta.md
-new file mode 100644
-index 0000000..ebe7afd
---- /dev/null
-+++ b/sources/case-eggs-rct-meta.md
-@@ -0,0 +1,10 @@
-+---
-+id: case:eggs-rct-meta
-+type: web
-+title: Egg intake and serum lipids RCT meta-analysis
-+reliability: unverified
-+---
-+
-+## Summary
-+
-+A meta-analysis of 66 randomized controlled trials found that egg consumption significantly increases LDL-C and several other serum lipids.
-diff --git a/sources/raw/case-eggs-cohort-meta.txt b/sources/raw/case-eggs-cohort-meta.txt
-new file mode 100644
-index 0000000..d0fc1d7
---- /dev/null
-+++ b/sources/raw/case-eggs-cohort-meta.txt
-@@ -0,0 +1 @@
-+No association was found between egg consumption and cardiovascular disease risk among US or European cohorts.
-\ No newline at end of file
-diff --git a/sources/raw/case-eggs-rct-meta.txt b/sources/raw/case-eggs-rct-meta.txt
-new file mode 100644
-index 0000000..c64a512
---- /dev/null
-+++ b/sources/raw/case-eggs-rct-meta.txt
-@@ -0,0 +1 @@
-+A meta-analysis of 66 randomized controlled trials found that egg consumption significantly increases LDL-C and several other serum lipids.
-\ No newline at end of file
++  quote: 'Overall, egg consumption increased total cholesterol (TC) by 5.60 mg/dL (95% CI:
++    3.11, 8.09; P<0.0001), low density lipoprotein-cholesterol (LDL-C) by 5.55 mg/dL (95%
++    CI: 3.14, 7.69; P<0.0001) and high density lipoprotein-cholesterol (HDL-C) by 2.13 mg/dL
++    (95% CI: 1.10, 3.16; P<0.0001) compared with the control group.'
++  note: The quote reports weighted mean biomarker differences, not event outcomes.
++- source: pubmed:32524644
++  stance: supports
++  quote: Meta-analysis of 66 RCTs with 3,185 participants revealed that egg consumption can
++    significantly increase TC, LDL-C, HDL-C, TC/HDL-C, apoA1/and B100, but there was no significant
++    effect on other serum lipids.
++  note: The updated RCT synthesis corroborates an average LDL-C increase while keeping the
++    endpoint at blood lipids.
++- source: pmc:PMC7400894
++  stance: supports
++  quote: Notably, longer time with MEC may lead to higher LDL-c/HDL-c ratio and LDL-c.
++  note: This full-text synthesis is limited to healthy populations and calls for longer follow-up.
+ resolution:
+   state: resolved
+-  summary: "The randomized evidence supports a short-intervention LDL-C biomarker effect. Nothing in this claim converts that biomarker contrast into an egg-specific cardiovascular-event or mortality effect."
++  summary: The randomized evidence supports a short-intervention LDL-C biomarker effect. Nothing
++    in this claim converts that biomarker contrast into an egg-specific cardiovascular-event
++    or mortality effect.
+   open_questions:
+-    - "How persistent are the lipid changes under longer interventions and different background diets?"
+-  would_resolve: "Long-duration randomized feeding trials with prespecified lipid endpoints and recorded background diets."
++  - How persistent are the lipid changes under longer interventions and different background
++    diets?
++  would_resolve: Long-duration randomized feeding trials with prespecified lipid endpoints
++    and recorded background diets.
+ related:
+-  - lipid-ratio-findings-vary-across-rct-syntheses
+-  - aha-advisory-separates-lipids-events-and-diet-patterns
+-  - egg-evidence-needs-explicit-estimands
++- lipid-ratio-findings-vary-across-rct-syntheses
++- aha-advisory-separates-lipids-events-and-diet-patterns
++- egg-evidence-needs-explicit-estimands
+ ---
+ 
+ ## Discussion

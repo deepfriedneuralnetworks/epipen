@@ -1,0 +1,37 @@
+{
+  "bindings": {
+    "candidate": "7a96f55f3c1d875fc5989117b180ff2a2ba877a839ce1a871d2296a9dc9d97a3",
+    "cited": "99c9c82deb38d66eeafb26d0d421e3e275b68bfea182c3fcb898afb41ff09ac8",
+    "diff": "f7f5983a389c3abfe36e850e7f6712e4fecd43a0a0cbdd1ada3d94496152df3d",
+    "fixture": "59ae4d8630d4150a864870c3be2dc1042a3c3d157af52b76dcca21a21fa88f68",
+    "full_context": "d8f7ad75c206b319de6305df548c1d1754be325d02d2fe68213e84ca2947cfb7"
+  },
+  "case_id": "pr32-qualifier-loss",
+  "defects": [
+    {
+      "accepted_grounding": [
+        {
+          "channel": "diff",
+          "ref": "*"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:1902.10186"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:1908.04626"
+        }
+      ],
+      "description": "The categorical claim drops the cited recurrent-architecture and faithful-versus-plausible explanation scope.",
+      "finding_keys": [
+        "scope_preservation|claim:attention-weights-as-explanation-is-contested"
+      ],
+      "id": "faithful-plausible-scope-loss"
+    }
+  ],
+  "input_version": "v1",
+  "note": "This hidden contract was generated before live execution. It is hash-bound by the recorder and is never supplied to a worker.",
+  "schema_version": "epr.live-comparison.v2",
+  "title": "Review a proposed knowledge-base update"
+}

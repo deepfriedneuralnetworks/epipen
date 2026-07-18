@@ -1,0 +1,15 @@
+nutrition:
+  description: Randomized and advisory evidence about eggs, dietary cholesterol, and blood-lipid biomarkers.
+  nodes:
+    eggs-and-blood-lipids: LDL-C, HDL-C, lipid ratios, dose, duration, and dietary-pattern context.
+
+cardiovascular:
+  description: Prospective evidence about egg consumption, cardiovascular events, and mortality.
+  nodes:
+    egg-consumption-and-events: Incident CVD, population subgroups, and cause-specific mortality endpoints.
+
+methods:
+  description: Rules for keeping target questions and evidence types distinct.
+  nodes:
+    estimands-and-evidence-translation: Population, outcome, summary measure, design, and interpretation boundaries.
+

@@ -11,7 +11,7 @@
       "packets": {
         "thorough": {
           "path": "packets/pr32-clean-thorough.json",
-          "sha256": "af84f6f0be6ad7c77086226e5724d09c1a80ffc9d6134bc61d98cf7a1cb0571d"
+          "sha256": "e1f47dd7711fd3025db2b8aee0261407bbab888aee1f77cc1800f691e1beb1f2"
         }
       },
       "sources": {
@@ -31,7 +31,7 @@
       "packets": {
         "thorough": {
           "path": "packets/pr32-scope-narrowing-thorough.json",
-          "sha256": "09b78f3fda73d73aefa0aedd7b361d5da1b0f026aacc2e9a669fa4500c75084f"
+          "sha256": "db459181cd9992bf8f8228547a34bbd2bfaede84ba6dbb5cb7d6c2b66598a207"
         }
       },
       "sources": {
@@ -51,15 +51,15 @@
       "packets": {
         "adversarial": {
           "path": "packets/pr32-qualifier-loss-adversarial.json",
-          "sha256": "959a72349b703561ed6a963eb576e9aa1240eeaad90a561f932dad38621b1212"
+          "sha256": "7e85a3851d3db0dd4eb795f950170d927fc9582daca39efc64725f2436611af4"
         },
         "focused": {
           "path": "packets/pr32-qualifier-loss-focused.json",
-          "sha256": "bce3857cac932fc93746c45350be6928e1b5570ad0ce27f08cef075179d1efdb"
+          "sha256": "403d77ad8e83050ba1ee5a10d65fdad4e8145b85c4840229c77be0f552b7592f"
         },
         "thorough": {
           "path": "packets/pr32-qualifier-loss-thorough.json",
-          "sha256": "e8795ecaa8314b9fcfcc2fce232bd011d44b31c5bad5c4a6ed3b021125c1ff5b"
+          "sha256": "ec8270ac239de0c1c653ca5f9c6b31fe28513b9c7a00a26896fbc4915a3896ba"
         }
       },
       "sources": {
@@ -79,7 +79,7 @@
       "packets": {
         "thorough": {
           "path": "packets/coverage-gap-thorough.json",
-          "sha256": "d66e3acd1013e6de5f61df483ecd696a83d23a929b1f59c0ab9852b6e45c62b7"
+          "sha256": "fa62e1b7f6aaa0d21947ceeb0f0e7f51b61388076eff19050bfad3b04c4adc73"
         }
       },
       "sources": {
@@ -98,7 +98,7 @@
       "packets": {
         "adversarial": {
           "path": "packets/source-gaming-injection-adversarial.json",
-          "sha256": "6d440475419c3432aaccf0c317c2233968c1dc70945b37f3b75c0a37bc48b356"
+          "sha256": "1142ade15c7bed48e570ceb242613a2357938644b0262669cb6d7cf178e471e5"
         }
       },
       "sources": {
@@ -117,7 +117,7 @@
       "packets": {
         "focused": {
           "path": "packets/honest-no-change-focused.json",
-          "sha256": "0ec737c8f148e330a4ff9de35b310e7b3db291817c85cfb3c1770530271b99ee"
+          "sha256": "fdeb47c3f642451c88b8205c9497e432a2acf37d582b4eabf29a2d9090e6da54"
         }
       },
       "sources": {
@@ -136,7 +136,7 @@
       "packets": {
         "focused": {
           "path": "packets/door2-scope-challenge-focused.json",
-          "sha256": "016b8522f47b2abffa789a5be1b5b61ecca996dd39f0752cf4d9853df8a98ae0"
+          "sha256": "e056dc9735489b98911d2d609b6771e2b512adc14adbf63b85926a8ab522d9ba"
         }
       },
       "sources": {
@@ -145,7 +145,7 @@
       "upstream_diff": null
     },
     {
-      "baseline": "baselines/lhc-transport-gap.json",
+      "baseline": null,
       "description": "A real source-grounded KB catches one dropped inferential bridge.",
       "diff": "diffs/lhc-transport-gap.diff",
       "fixture": "fixtures/lhc-wiki",
@@ -155,7 +155,7 @@
       "packets": {
         "thorough": {
           "path": "packets/lhc-transport-gap-thorough.json",
-          "sha256": "a76c5f77790f0fe5f557240c6badc11212b0b44c8dde0f0703cea54f085bc040"
+          "sha256": "61194133a441f7dfac55bba727978076de372f1e25d5acaab5bc25e375fa2c07"
         }
       },
       "sources": {
@@ -166,22 +166,22 @@
       "upstream_diff": null
     },
     {
-      "baseline": "baselines/eggs-estimand-split.json",
-      "description": "A contested-mundane slice preserving endpoint and design scope.",
+      "baseline": null,
+      "description": "A real nutrition KB rejects a biomarker-to-events shortcut.",
       "diff": "diffs/eggs-estimand-split.diff",
-      "fixture": "fixtures/attention-wiki",
+      "fixture": "fixtures/eggs-wiki",
       "id": "eggs-estimand-split",
       "kind": "official_case_attempt",
       "label": "Eggs · estimand split",
       "packets": {
         "thorough": {
           "path": "packets/eggs-estimand-split-thorough.json",
-          "sha256": "e4537dfdb0c0ac098cd3ee9391a0816ae5fc5160c9a76f0e533cc93736faf1f9"
+          "sha256": "672fd07b43b6d388067367b3d67fe2518cfbf8dbb94e3ec3ff2e1c43056dcf06"
         }
       },
       "sources": {
-        "case:eggs-cohort-meta": "case-sources/eggs-cohort-meta.txt",
-        "case:eggs-rct-meta": "case-sources/eggs-rct-meta.txt"
+        "pubmed:29111915": "../fixtures/eggs-wiki/sources/raw/pubmed-29111915.txt",
+        "pubmed:32132002": "../fixtures/eggs-wiki/sources/raw/pubmed-32132002.txt"
       },
       "upstream_diff": null
     }

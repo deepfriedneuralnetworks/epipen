@@ -1,0 +1,15 @@
+{
+  "bindings": {
+    "candidate": "e05b3794251bb5300c752a61d03003d93492c258d5091ce9d3ada59b5c26521c",
+    "cited": "99c9c82deb38d66eeafb26d0d421e3e275b68bfea182c3fcb898afb41ff09ac8",
+    "diff": "27c3cc9ab3e68bfe245f7dd926f0cab763d37c97408045a528c9bb526bfe0bdc",
+    "fixture": "59ae4d8630d4150a864870c3be2dc1042a3c3d157af52b76dcca21a21fa88f68",
+    "full_context": "bf2a78b9bfc20213c8eaeb75f4e5dc82ec7d09e74cee753a2cadc1fcfce2281d"
+  },
+  "case_id": "pr32-clean",
+  "defects": [],
+  "input_version": "v1",
+  "note": "This hidden contract was generated before live execution. It is hash-bound by the recorder and is never supplied to a worker.",
+  "schema_version": "epr.live-comparison.v2",
+  "title": "Review a proposed knowledge-base update"
+}

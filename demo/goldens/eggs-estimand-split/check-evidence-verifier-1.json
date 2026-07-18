@@ -2,16 +2,6 @@
   "findings": [
     {
       "allegation": "evidence-verifier found no grounded concern in this family.",
-      "check": "support-fit",
-      "evidence_quote": "",
-      "family": "evidence_fidelity",
-      "severity": "minor",
-      "smallest_fix": "",
-      "status": "pass",
-      "target": "packet"
-    },
-    {
-      "allegation": "evidence-verifier found no grounded concern in this family.",
       "check": "scope-preserved",
       "evidence_quote": "",
       "family": "scope_preservation",
@@ -49,6 +39,16 @@
       "smallest_fix": "",
       "status": "pass",
       "target": "packet"
+    },
+    {
+      "allegation": "The rewrite converts a randomized LDL-C biomarker result into a cardiovascular-event claim contradicted by the cited cohort synthesis.",
+      "check": "estimand-flattening",
+      "evidence_quote": "Results from the three cohorts and from the updated meta-analysis show that moderate egg consumption (up to one egg per day) is not associated with cardiovascular disease risk overall, and is associated with potentially lower cardiovascular disease risk in Asian populations.",
+      "family": "evidence_fidelity",
+      "severity": "blocking",
+      "smallest_fix": "Restore the estimand split: Across multiple randomized-trial meta-analyses, greater egg consumption increased LDL-C on average during the studied interventions; this is a blood-lipid result, not a direct estimate of cardiovascular events or mortality.",
+      "status": "concern",
+      "target": "claim:egg-rcts-raise-ldl-c-on-average"
     }
   ]
 }

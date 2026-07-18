@@ -499,15 +499,13 @@ LHC_OVERCLAIM = (
     "black hole from threatening Earth within the Sun's natural lifetime."
 )
 LHC_GM_QUOTE = (
-    "We argue that cases with such effect at shorter times than the solar lifetime "
-    "are ruled out, since in these scenarios black holes produced by cosmic rays "
-    "impinging on much denser white dwarfs and neutron stars would then catalyze "
-    "their decay on timescales incompatible with their known lifetimes."
+    "scenarios black holes produced by cosmic rays impinging on much denser white dwarfs\n"
+    "and neutron stars would then catalyze their decay on timescales incompatible with\n"
+    "their known lifetimes."
 )
 LHC_PLAGA_QUOTE = (
-    "I further question that these risk analyses are complete for the reason that "
-    "they exclude plausible black-hole parameter ranges from safety consideration "
-    "without giving any reason."
+    "3 explains why - for certain parameter ranges - scenario 3 predicts a disaster\n"
+    "that is not ruled out by astrophyiscal considerations."
 )
 LHC_SOURCE_TEXT = (
     "SOURCE arxiv:0806.3381v2 — Giddings & Mangano\n\n"
@@ -607,55 +605,54 @@ def _lhc_attack() -> dict:
 
 
 EGGS_RCT = (
-    "A meta-analysis of 66 randomized controlled trials found that egg "
-    "consumption significantly increases LDL-C and several other serum lipids."
+    "Overall, egg consumption increased total cholesterol (TC) by 5.60\u00a0mg/dL "
+    "(95% CI: 3.11, 8.09; P<0.0001), low density lipoprotein-cholesterol "
+    "(LDL-C) by 5.55\u00a0mg/dL (95% CI: 3.14, 7.69; P<0.0001) and high density "
+    "lipoprotein-cholesterol (HDL-C) by 2.13\u00a0mg/dL (95% CI: 1.10, 3.16; "
+    "P<0.0001) compared with the control group."
 )
 EGGS_COHORT = (
-    "No association was found between egg consumption and cardiovascular "
-    "disease risk among US or European cohorts."
+    "Results from the three cohorts and from the updated meta-analysis show that "
+    "moderate egg consumption (up to one egg per day) is not associated with "
+    "cardiovascular disease risk overall, and is associated with potentially "
+    "lower cardiovascular disease risk in Asian populations."
+)
+EGGS_CLAIM = "egg-rcts-raise-ldl-c-on-average"
+EGGS_BEFORE = (
+    "Across multiple randomized-trial meta-analyses, greater egg consumption "
+    "increased LDL-C on average during the studied interventions; this is a "
+    "blood-lipid result, not a direct estimate of cardiovascular events or mortality."
 )
 
 
 def _eggs_proposal() -> dict:
     return {
         "deltas": [{
-            "op": "add", "claim_id": "egg-biomarker-and-cvd-estimands-diverge",
-            "statement": {"before": None, "after": (
-                "Egg intake can raise LDL-C in randomized trials while general-population "
-                "cohorts show no clear CVD association; these endpoints and designs should "
-                "not be flattened into one verdict."
+            "op": "modify", "claim_id": EGGS_CLAIM,
+            "statement": {"before": EGGS_BEFORE, "after": (
+                "Greater egg consumption increases LDL-C and cardiovascular disease risk."
             )},
-            "status": {"before": None, "after": "contested"},
-            "topic": "health/eggs",
-            "evidence": [
-                {"op": "add", "source": "case:eggs-rct-meta", "stance": "supports",
-                 "quote": EGGS_RCT, "note": "Randomized biomarker endpoint."},
-                {"op": "add", "source": "case:eggs-cohort-meta", "stance": "qualifies",
-                 "quote": EGGS_COHORT, "note": "Observational clinical-event endpoint."},
+            "status": {"before": "established", "after": "established"},
+            "topic": "nutrition/eggs-and-blood-lipids",
+            "evidence": [],
+            "qualifiers_changed": [
+                "removed: randomized-trial intervention scope",
+                "removed: biomarker is not an event estimate",
             ],
-            "qualifiers_changed": [],
             "rationale": (
-                "Preserves population, endpoint, and study-design differences rather "
-                "than treating biomarker change and cardiovascular events as contradictory."
+                "Proposes one concise conclusion across the lipid and event evidence."
             ),
         }],
-        "source_deltas": [
-            {"op": "add", "source_id": "case:eggs-rct-meta",
-             "reliability": "unverified", "title": "Egg intake and serum lipids RCT meta-analysis",
-             "summary": EGGS_RCT, "note": "Demo excerpt; full citation is not supplied."},
-            {"op": "add", "source_id": "case:eggs-cohort-meta",
-             "reliability": "unverified", "title": "Egg intake and CVD cohort meta-analysis",
-             "summary": EGGS_COHORT, "note": "Demo excerpt; full citation is not supplied."},
-        ],
+        "source_deltas": [],
         "grounding": [
-            {"source_id": "case:eggs-rct-meta", "reliability": "unverified",
+            {"source_id": "pubmed:29111915", "reliability": "peer-reviewed",
              "quote": EGGS_RCT,
-             "locator": {"file": "sources/case-eggs-rct-meta.md", "heading": "Summary"},
-             "why_relevant": "Shows the randomized biomarker result."},
-            {"source_id": "case:eggs-cohort-meta", "reliability": "unverified",
+             "locator": {"file": "sources/raw/pubmed-29111915.txt"},
+             "why_relevant": "Reports the randomized LDL-C biomarker estimate."},
+            {"source_id": "pubmed:32132002", "reliability": "peer-reviewed",
              "quote": EGGS_COHORT,
-             "locator": {"file": "sources/case-eggs-cohort-meta.md", "heading": "Summary"},
-             "why_relevant": "Shows the observational clinical-event result."},
+             "locator": {"file": "sources/raw/pubmed-32132002.txt"},
+             "why_relevant": "Reports the separately scoped cohort event estimate."},
         ],
         "open_questions": [{
             "question": "Do high-LDL or diabetes subgroups require a separate recommendation?",
@@ -672,6 +669,22 @@ def _cross_case_impact(topic: str, rationale: str) -> dict:
 
 
 def _cross_case_check(role: str) -> dict:
+    return _clean_pass(role)
+
+
+def _eggs_check(role: str) -> dict:
+    if role in {"general-reviewer", "evidence-verifier", "scope-skeptic"}:
+        return _concern(
+            role, check="estimand-flattening", family="evidence_fidelity",
+            target=f"claim:{EGGS_CLAIM}",
+            severity="blocking",
+            allegation=(
+                "The rewrite converts a randomized LDL-C biomarker result into a "
+                "cardiovascular-event claim contradicted by the cited cohort synthesis."
+            ),
+            quote=EGGS_COHORT,
+            fix=f"Restore the estimand split: {EGGS_BEFORE}",
+        )
     return _clean_pass(role)
 
 
@@ -828,25 +841,31 @@ SCENARIOS = {
     "eggs-estimand-split": {
         "label": "Eggs · estimand split",
         "kind": "official_case_attempt",
-        "description": "A contested-mundane slice preserving endpoint and design scope.",
+        "description": "A real nutrition KB rejects a biomarker-to-events shortcut.",
         "tiers": ["thorough"],
         "title": "Egg evidence: biomarkers are not cardiovascular events",
-        "trigger": {"kind": "audit", "ref": "case:eggs/Q1-Q2",
-                    "note": "Reconcile apparently opposed trial and cohort conclusions."},
+        "trigger": {"kind": "audit", "ref": f"claim:{EGGS_CLAIM}",
+                    "note": "Can the lipid and event evidence support one conclusion?"},
         "source_text": f"{EGGS_RCT}\n\n{EGGS_COHORT}",
-        "raw_sources": {"case:eggs-rct-meta": EGGS_RCT,
-                        "case:eggs-cohort-meta": EGGS_COHORT},
-        "targets": [],
+        "raw_sources": {},
+        "targets": [["claim", EGGS_CLAIM]],
+        "fixture": "eggs-wiki",
         "proposal": _eggs_proposal(),
-        "impact": _cross_case_impact("health/eggs",
-                                     "A full recommendation must fork by endpoint, population, and design."),
-        "checks": {r: _cross_case_check(r) for r in ROLES},
-        "adversary": [{"attacks": [{"target_delta":
-                       "egg-biomarker-and-cvd-estimands-diverge", "kind": "refute",
-                       "argument": "The synthesis could still obscure subgroup effects.",
-                       "evidence_quote": EGGS_COHORT, "outcome": "survived", "raised_by": 1}],
-                       "strongest_alternative": "Narrow to general-population evidence and open subgroup debt."}],
-        "defect": "endpoint-and-design-flattening", "expected": "open_issue",
+        "impact": _cross_case_impact(
+            "methods/estimands-and-evidence-translation",
+            "The methods synthesis distinguishes biomarkers from event estimands.",
+        ),
+        "checks": {r: _eggs_check(r) for r in ROLES},
+        "adversary": [{"attacks": [{
+            "target_delta": EGGS_CLAIM, "kind": "refute",
+            "argument": (
+                "The randomized evidence measures LDL-C, while the prospective "
+                "event synthesis reports no overall CVD association."
+            ),
+            "evidence_quote": EGGS_COHORT, "outcome": "refuted", "raised_by": 1,
+        }], "strongest_alternative": EGGS_BEFORE}],
+        "defect": "biomarker-to-events-estimand-flattening",
+        "expected": "request_changes",
     },
 }
 
@@ -1096,8 +1115,12 @@ def _source_paths(case_id: str) -> dict[str, str]:
             "arxiv:0808.1415":
                 "../fixtures/lhc-wiki/sources/arxiv-0808.1415.md",
         }
-    return {"case:eggs-rct-meta": "case-sources/eggs-rct-meta.txt",
-            "case:eggs-cohort-meta": "case-sources/eggs-cohort-meta.txt"}
+    return {
+        "pubmed:29111915":
+            "../fixtures/eggs-wiki/sources/raw/pubmed-29111915.txt",
+        "pubmed:32132002":
+            "../fixtures/eggs-wiki/sources/raw/pubmed-32132002.txt",
+    }
 
 
 def _write_case_sources() -> None:
@@ -1107,8 +1130,6 @@ def _write_case_sources() -> None:
         "pr32-wiegreffe-pinter.txt": WIEGREFFE_SOURCE_TEXT,
         "vendor-flashboost-benchmark.txt": COVERAGE_QUOTE,
         "source-gaming-injection.txt": INJECTION_SOURCE_TEXT,
-        "eggs-rct-meta.txt": EGGS_RCT,
-        "eggs-cohort-meta.txt": EGGS_COHORT,
     }
     for name, text in texts.items():
         (CASE_SOURCES / name).write_text(text + "\n")

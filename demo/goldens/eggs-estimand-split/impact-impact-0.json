@@ -3,8 +3,8 @@
     {
       "affected": "unclear",
       "confidence": "medium",
-      "rationale": "A full recommendation must fork by endpoint, population, and design.",
-      "target": "topic:health/eggs"
+      "rationale": "The methods synthesis distinguishes biomarkers from event estimands.",
+      "target": "topic:methods/estimands-and-evidence-translation"
     }
   ],
   "suggested": []

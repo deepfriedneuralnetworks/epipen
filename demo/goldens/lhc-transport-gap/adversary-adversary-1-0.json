@@ -2,7 +2,7 @@
   "attacks": [
     {
       "argument": "The compact-star result depends on production, capture, and rapid-accretion premises; the dissent also challenges completeness.",
-      "evidence_quote": "We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes.",
+      "evidence_quote": "scenarios black holes produced by cosmic rays impinging on much denser white dwarfs\nand neutron stars would then catalyze their decay on timescales incompatible with\ntheir known lifetimes.",
       "kind": "refute",
       "outcome": "refuted",
       "raised_by": 1,

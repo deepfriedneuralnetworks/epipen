@@ -25,7 +25,7 @@
         "file": "sources/raw/arxiv-0806.3381.txt",
         "heading": null
       },
-      "quote": "We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes.",
+      "quote": "scenarios black holes produced by cosmic rays impinging on much denser white dwarfs\nand neutron stars would then catalyze their decay on timescales incompatible with\ntheir known lifetimes.",
       "reliability": "peer-reviewed",
       "source_id": "arxiv:0806.3381",
       "why_relevant": "States the scenario conditions inside the exclusion."
@@ -35,7 +35,7 @@
         "file": "sources/raw/arxiv-0808.1415.txt",
         "heading": null
       },
-      "quote": "I further question that these risk analyses are complete for the reason that they exclude plausible black-hole parameter ranges from safety consideration without giving any reason.",
+      "quote": "3 explains why - for certain parameter ranges - scenario 3 predicts a disaster\nthat is not ruled out by astrophyiscal considerations.",
       "reliability": "preprint",
       "source_id": "arxiv:0808.1415",
       "why_relevant": "Preserves the direct completeness challenge."

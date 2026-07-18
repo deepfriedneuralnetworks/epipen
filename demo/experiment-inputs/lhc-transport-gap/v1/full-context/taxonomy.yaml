@@ -1,0 +1,7 @@
+safety:
+  description: Evidence and argument structure in catastrophic-risk assessments for colliders.
+  nodes:
+    lhc-micro-black-holes: Hypothetical stable or metastable micro-black holes and the LHC safety case.
+    natural-exposure-and-capture: How cosmic-ray exposure, transport, capture, and accretion connect.
+    risk-assessment-methodology: Argument reliability, decision thresholds, and institutional review.
+
