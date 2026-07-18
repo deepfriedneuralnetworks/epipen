@@ -13,7 +13,7 @@ def test_all_fixture_raw_sources_have_matching_sha256_provenance():
     raw_paths = sorted(FIXTURES.rglob("*.txt"))
     provenance_paths = sorted(FIXTURES.rglob("*.provenance.json"))
 
-    assert raw_paths
+    assert len(raw_paths) == 22
     assert {path.with_suffix("") for path in raw_paths} == {
         path.with_suffix("").with_suffix("") for path in provenance_paths
     }

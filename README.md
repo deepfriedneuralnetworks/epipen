@@ -180,3 +180,8 @@ and checks hostile text cannot escape the baked JSON island.
 Read [SPEC.md](SPEC.md) for the two-page workflow, threat model, effort rules,
 tradeoffs, and explicit deferrals. The merged implementation plan remains in
 [`docs/implementation_plan.md`](docs/implementation_plan.md) as design history.
+For the current empirical boundary, start with the
+[`judge report`](docs/judge_report.md), then inspect the
+[`claims audit`](docs/claims_audit.md),
+[`adversarial self-review`](docs/adversarial_self_review.md), and
+[`verification receipt`](docs/verification_receipt.md).
