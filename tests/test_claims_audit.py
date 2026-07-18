@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs" / "claims_audit.md"
 BROWSER_BLOCK = ROOT / "docs" / "verification" / "w1-browser-blocked.json"
+BROWSER_BLOCK_RETRY = (
+    ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-02.json"
+)
 LIVE_APPEND_ONLY = ROOT / "docs" / "verification" / "live-append-only.json"
 W4_LINE_BUDGET = ROOT / "docs" / "verification" / "w4-line-budget.json"
 
@@ -45,6 +48,22 @@ def test_browser_block_receipt_cannot_masquerade_as_viewport_acceptance():
     assert receipt["console_inspected"] is False
     assert receipt["visual_inspected"] is False
     assert receipt["timed_reader_study_performed"] is False
+
+
+def test_browser_retry_receipt_preserves_the_second_blocked_attempt():
+    receipt = json.loads(BROWSER_BLOCK_RETRY.read_text())
+
+    assert receipt["schema_version"] == "epr.viewer-browser-check.v2"
+    assert receipt["attempt_number"] == 2
+    assert receipt["checked_commit"] == "760d054b44bc61bf43bacbbcc89b3d1310164bc3"
+    assert receipt["status"] == "blocked-before-load"
+    assert receipt["navigation_attempted"] is True
+    assert receipt["navigation_succeeded"] is False
+    assert receipt["page_loaded"] is False
+    assert receipt["console_inspected"] is False
+    assert receipt["visual_inspected"] is False
+    assert receipt["timed_reader_study_performed"] is False
+    assert receipt["workarounds_attempted"] == []
 
 
 def test_live_append_only_receipt_matches_git_name_status():
