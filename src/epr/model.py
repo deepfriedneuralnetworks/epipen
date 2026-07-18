@@ -543,6 +543,7 @@ class RunRecord(Strict):
                 _hinted_retry_correction_text,
                 _preserving_retry_correction_text,
                 _preserving_retry_correction_text_v1,
+                _preserving_retry_correction_text_v2,
                 _retry_correction_text,
             )
             for previous, following in zip(
@@ -588,6 +589,17 @@ class RunRecord(Strict):
                             )
                             accepted_inputs.add(
                                 f"{first_input}\n\n{preserving_correction_v1}")
+                            preserving_correction_v2 = (
+                                _preserving_retry_correction_text_v2(
+                                    previous.validation_error,
+                                    exact_source_hints,
+                                    quote_error_paths=quote_error_paths,
+                                    previous_invalid_output_json=(
+                                        previous_output_json),
+                                )
+                            )
+                            accepted_inputs.add(
+                                f"{first_input}\n\n{preserving_correction_v2}")
                             preserving_correction = (
                                 _preserving_retry_correction_text(
                                     previous.validation_error,

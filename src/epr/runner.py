@@ -216,14 +216,14 @@ def _quote_path_index_guidance(paths: tuple[str, ...]) -> str:
     )
 
 
-def _preserving_retry_correction_text(
+def _preserving_retry_correction_text_v2(
     validation_error: str,
     exact_source_hints: tuple[dict[str, object], ...] = (),
     *,
     quote_error_paths: tuple[str, ...] = (),
     previous_invalid_output_json: str,
 ) -> str:
-    """Return prior-output correction text with path-specific fallbacks."""
+    """Return the b8 path-aware text preserved for old receipts."""
     correction = _preserving_retry_correction_text_v1(
         validation_error, exact_source_hints,
         previous_invalid_output_json=previous_invalid_output_json,
@@ -325,6 +325,78 @@ def _preserving_retry_correction_text(
         "copy instruction or fallback.",
         1,
     )
+
+
+def _preserving_retry_correction_text(
+    validation_error: str,
+    exact_source_hints: tuple[dict[str, object], ...] = (),
+    *,
+    quote_error_paths: tuple[str, ...] = (),
+    previous_invalid_output_json: str,
+) -> str:
+    """Return path-aware correction text with conservative no-hint actions."""
+    correction = _preserving_retry_correction_text_v2(
+        validation_error, exact_source_hints,
+        quote_error_paths=quote_error_paths,
+        previous_invalid_output_json=previous_invalid_output_json,
+    )
+    _, unhinted_paths = _partition_quote_error_paths(
+        quote_error_paths, exact_source_hints,
+    )
+    unhinted_finding_paths = tuple(
+        path for path in unhinted_paths if path.startswith("findings[")
+    )
+    unhinted_attack_paths = tuple(
+        path for path in unhinted_paths if path.startswith("attacks[")
+    )
+    if unhinted_finding_paths:
+        old_guidance = (
+            "No exact-source candidate is available for these indexed "
+            "finding quote paths: "
+            f"{json.dumps(unhinted_finding_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(unhinted_finding_paths)} "
+            "For each listed path, either locate and copy one exact "
+            "byte-verbatim substring from that finding's valid basis refs, "
+            "or change only that finding to status \"insufficient\" and clear "
+            "its evidence_quote to \"\". Preserve its family and target and "
+            "keep the entire output schema-valid. Never retain status "
+            "\"concern\" with an ungrounded evidence_quote."
+        )
+        new_guidance = (
+            "No exact-source candidate is available for these indexed "
+            "finding quote paths: "
+            f"{json.dumps(unhinted_finding_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(unhinted_finding_paths)} "
+            "For each listed path, the only allowed correction is to change "
+            "only that finding to status \"insufficient\" and clear its "
+            "evidence_quote to \"\". Do not locate, choose, copy, or return "
+            "any replacement evidence_quote. Preserve its family and target "
+            "and keep the entire output schema-valid."
+        )
+        correction = correction.replace(old_guidance, new_guidance, 1)
+    if unhinted_attack_paths:
+        old_guidance = (
+            "No exact-source candidate is available for these indexed attack "
+            "quote paths: "
+            f"{json.dumps(unhinted_attack_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(unhinted_attack_paths)} "
+            "For each listed path, either locate and copy one exact "
+            "byte-verbatim substring from that attack's valid basis refs, or "
+            "omit only that attack from attacks. Preserve every other attack "
+            "and unlisted value exactly."
+        )
+        new_guidance = (
+            "No exact-source candidate is available for these indexed attack "
+            "quote paths: "
+            f"{json.dumps(unhinted_attack_paths, ensure_ascii=True, separators=(',', ':'))}. "
+            f"{_quote_path_index_guidance(unhinted_attack_paths)} "
+            "For each listed path, the only allowed correction is to omit "
+            "only that attack from attacks. Do not locate, choose, copy, or "
+            "return any replacement evidence_quote. Preserve every other "
+            "attack and unlisted value exactly."
+        )
+        correction = correction.replace(old_guidance, new_guidance, 1)
+    return correction
 
 
 def build_prompt(stage_prompt: str, payload: dict, schema: type[BaseModel],

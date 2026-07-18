@@ -445,7 +445,7 @@ def test_quote_retry_preserves_valid_canonical_refs_from_previous_output(
     assert result.output == corrected_prior
 
 
-def test_no_hint_finding_retry_can_downgrade_only_indexed_s1_finding(
+def test_no_hint_finding_retry_requires_s1_08_downgrade_only(
     monkeypatch,
 ):
     source_text = "S4 and FlashAttention share Christopher Ré as an author."
@@ -510,9 +510,13 @@ def test_no_hint_finding_retry_can_downgrade_only_indexed_s1_finding(
     )
     assert "DETERMINISTIC EXACT-SOURCE CANDIDATES" not in second.assembled_input
     assert '["findings[3].evidence_quote"]' in second.assembled_input
+    assert "the only allowed correction" in second.assembled_input
     assert 'status "insufficient"' in second.assembled_input
     assert 'evidence_quote to ""' in second.assembled_input
-    assert "Never retain status \"concern\"" in second.assembled_input
+    assert "Do not locate, choose, copy, or return any replacement" in (
+        second.assembled_input
+    )
+    assert "either locate and copy" not in second.assembled_input
     assert "Preserve its family and target" in second.assembled_input
     assert "Omit an unsupported finding/attack" not in second.assembled_input
     assert result.attempts == 2
@@ -539,6 +543,8 @@ def test_no_hint_guidance_still_requires_indexed_basis_corrections():
 
     assert "including any basis-receipt corrections" in correction
     assert "Make only the indexed quote corrections" not in correction
+    assert "the only allowed correction" in correction
+    assert "either locate and copy" not in correction
 
 
 def test_quote_retry_guidance_preserves_json_decoded_newlines(monkeypatch):
@@ -708,6 +714,10 @@ def test_hinted_finding_fallback_is_exact_and_index_unambiguous(
         error, hints, quote_error_paths=(path,),
         previous_invalid_output_json='{"findings":[]}',
     )
+    assert correction == runner_mod._preserving_retry_correction_text_v2(
+        error, hints, quote_error_paths=(path,),
+        previous_invalid_output_json='{"findings":[]}',
+    )
 
     assert "Exact-source candidates are provided" in correction
     assert f"{path} selects findings JSON array index {array_index}" in correction
@@ -732,6 +742,10 @@ def test_hinted_attack_fallback_is_exact_or_omit_only_that_attack():
         "quote": "depends\non the HBM gap",
     },)
     correction = runner_mod._preserving_retry_correction_text(
+        error, hints, quote_error_paths=(path,),
+        previous_invalid_output_json='{"attacks":[]}',
+    )
+    assert correction == runner_mod._preserving_retry_correction_text_v2(
         error, hints, quote_error_paths=(path,),
         previous_invalid_output_json='{"attacks":[]}',
     )
@@ -835,7 +849,12 @@ def test_no_hint_attack_retry_can_omit_only_indexed_attack(monkeypatch):
         "byte-grounded in its basis refs"
     )
     assert '["attacks[2].evidence_quote"]' in second.assembled_input
+    assert "the only allowed correction is to omit" in second.assembled_input
     assert "omit only that attack from attacks" in second.assembled_input
+    assert "Do not locate, choose, copy, or return any replacement" in (
+        second.assembled_input
+    )
+    assert "either locate and copy" not in second.assembled_input
     assert "Preserve every other attack" in second.assembled_input
     assert "DETERMINISTIC EXACT-SOURCE CANDIDATES" not in second.assembled_input
     assert result.attempts == 2
@@ -1336,9 +1355,16 @@ def test_live_runners_retry_payload_grounding_errors_and_journal_exact_traces(
             error, previous_invalid_output_json=previous_output_json,
         )
     )
+    preserving_b8_correction = (
+        runner_mod._preserving_retry_correction_text_v2(
+            error, quote_error_paths=("findings[1].evidence_quote",),
+            previous_invalid_output_json=previous_output_json,
+        )
+    )
+    assert "either locate and copy" in preserving_b8_correction
     for historical_correction in (
         legacy_correction, c36_correction, hinted_21d_correction,
-        preserving_1c3_correction,
+        preserving_1c3_correction, preserving_b8_correction,
     ):
         historical_record = record.model_dump(mode="json")
         historical_input = (
