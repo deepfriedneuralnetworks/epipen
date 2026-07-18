@@ -134,7 +134,10 @@ def _copy_context(work: Path, destination: Path) -> None:
     shutil.copytree(
         work,
         destination,
-        ignore=shutil.ignore_patterns(".git", ".epistemic", "__pycache__"),
+        ignore=shutil.ignore_patterns(
+            ".DS_Store", ".git", ".epistemic", ".pytest_cache",
+            "__pycache__", "*.pyc", "*.pyo",
+        ),
     )
 
 

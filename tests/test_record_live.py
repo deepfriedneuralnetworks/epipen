@@ -114,6 +114,59 @@ def basic_inputs(
     return paths
 
 
+def test_directory_hash_and_snapshot_exclude_local_housekeeping(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "recorded.txt").write_text("committed input\n")
+    (source / ".DS_Store").write_bytes(b"machine one")
+    nested = source / "nested"
+    nested.mkdir()
+    (nested / ".DS_Store").write_bytes(b"nested machine data")
+    cache = source / "__pycache__"
+    cache.mkdir()
+    (cache / "module.pyc").write_bytes(b"local bytecode")
+    (source / "module.pyo").write_bytes(b"optimized bytecode")
+    metadata = source / ".git"
+    metadata.mkdir()
+    (metadata / "index").write_bytes(b"local repository state")
+
+    expected = record_live.hash_path(source)
+    (source / ".DS_Store").write_bytes(b"machine two")
+    (nested / ".DS_Store").write_bytes(b"different nested data")
+    (cache / "module.pyc").write_bytes(b"different bytecode")
+    assert record_live.hash_path(source) == expected
+    assert expected["algorithm"] == "sha256-tree-v2"
+    assert expected["files"] == 1
+
+    snapshot = tmp_path / "snapshot"
+    record_live._copy_snapshot(source, snapshot)
+    assert (snapshot / "recorded.txt").read_text() == "committed input\n"
+    assert not (snapshot / ".DS_Store").exists()
+    assert not (snapshot / "nested" / ".DS_Store").exists()
+    assert not (snapshot / "__pycache__").exists()
+    assert not (snapshot / ".git").exists()
+    assert not (snapshot / "module.pyo").exists()
+    assert record_live.hash_path(snapshot) == expected
+
+    (source / "recorded.txt").write_text("changed committed input\n")
+    assert record_live.hash_path(source)["sha256"] != expected["sha256"]
+
+
+def test_directory_hash_rejects_recordable_symlinks(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    target = source / "target.txt"
+    target.write_text("evidence\n")
+    link = source / "linked.txt"
+    try:
+        link.symlink_to(target)
+    except OSError:
+        pytest.skip("symlinks are unavailable on this platform")
+
+    with pytest.raises(record_live.RecorderError, match="symlink inputs"):
+        record_live.hash_path(source)
+
+
 def ordinary_defect() -> dict[str, Any]:
     return {
         "id": "ordinary-supported-defect",
@@ -428,6 +481,20 @@ def test_strict_ordinary_is_eligible_and_comparison_is_hidden_until_exit(tmp_pat
     assert len(final["compute_ledger"]) == 1
     assert (attempt / final["inputs"]["comparison"]["archive"]).is_file()
     assert json.loads((attempt / "artifacts" / "result.json").read_text()) == artifact
+
+
+def test_recorder_ignores_housekeeping_added_after_comparison(tmp_path):
+    paths = basic_inputs(tmp_path)
+    (paths["fixture"] / ".DS_Store").write_bytes(b"local Finder state")
+    artifact = strict_ordinary_artifact(paths)
+
+    attempt, final = record(
+        tmp_path, paths, run_id="housekeeping-01", artifact=artifact
+    )
+
+    assert final["status"] == "recorded"
+    assert final["inputs"]["fixture"]["algorithm"] == "sha256-tree-v2"
+    assert not (attempt / "inputs" / "fixture" / ".DS_Store").exists()
 
 
 @pytest.mark.parametrize("schema_version", ["epr.v1", None])

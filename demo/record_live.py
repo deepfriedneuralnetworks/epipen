@@ -48,6 +48,14 @@ LIVE_RUNNERS = {"codex", "openrouter", "claude-code"}
 SAFE_COMPONENT = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 COMPARISON_SCHEMA = "epr.live-comparison.v2"
 ORDINARY_SCHEMA = "epr.ordinary-review.v2"
+HOUSEKEEPING_NAMES = frozenset({
+    ".DS_Store",
+    ".epistemic",
+    ".git",
+    ".pytest_cache",
+    "__pycache__",
+})
+HOUSEKEEPING_SUFFIXES = frozenset({".pyc", ".pyo"})
 
 
 class RecorderError(RuntimeError):
@@ -76,12 +84,20 @@ def _tree_members(path: Path) -> list[Path]:
         return [path]
     if not path.is_dir():
         raise RecorderError(f"live recorder input is missing: {path}")
-    members = sorted(
-        path.rglob("*"), key=lambda item: item.relative_to(path).as_posix()
-    )
-    symlinks = [item for item in members if item.is_symlink()]
-    if symlinks:
-        raise RecorderError(f"symlink inputs are not recordable: {symlinks[0]}")
+    members: list[Path] = []
+    for item in sorted(
+        path.rglob("*"), key=lambda value: value.relative_to(path).as_posix()
+    ):
+        relative = item.relative_to(path)
+        if (
+            any(part in HOUSEKEEPING_NAMES for part in relative.parts)
+            or item.suffix in HOUSEKEEPING_SUFFIXES
+        ):
+            continue
+        if item.is_symlink():
+            raise RecorderError(f"symlink inputs are not recordable: {item}")
+        if item.is_file():
+            members.append(item)
     return members
 
 
@@ -104,16 +120,14 @@ def hash_path(raw_path: str | Path) -> dict[str, Any]:
     byte_count = 0
     for member in members:
         relative = member.relative_to(path).as_posix()
-        kind = b"d" if member.is_dir() else b"f"
-        digest.update(kind + b"\0" + relative.encode("utf-8") + b"\0")
-        if member.is_file():
-            content = member.read_bytes()
-            digest.update(str(len(content)).encode("ascii") + b"\0" + content)
-            files += 1
-            byte_count += len(content)
+        content = member.read_bytes()
+        digest.update(b"f\0" + relative.encode("utf-8") + b"\0")
+        digest.update(str(len(content)).encode("ascii") + b"\0" + content)
+        files += 1
+        byte_count += len(content)
     return {
         "kind": "directory",
-        "algorithm": "sha256-tree-v1",
+        "algorithm": "sha256-tree-v2",
         "sha256": digest.hexdigest(),
         "files": files,
         "bytes": byte_count,
@@ -159,17 +173,19 @@ def _copy_snapshot(source: Path, destination: Path) -> None:
     for member in _tree_members(source):
         relative = member.relative_to(source)
         target = destination / relative
-        if member.is_dir():
-            target.mkdir()
-        elif member.is_file():
-            _write_bytes_new(target, member.read_bytes())
+        target.parent.mkdir(parents=True, exist_ok=True)
+        _write_bytes_new(target, member.read_bytes())
 
 
 def _archive_binding(attempt_dir: Path, source: Path, binding: Mapping[str, Any]) -> None:
     destination = attempt_dir / str(binding["archive"])
     _copy_snapshot(source, destination)
     copied = hash_path(destination)
-    if copied["sha256"] != binding["sha256"]:
+    expected = {
+        key: binding[key]
+        for key in ("kind", "algorithm", "sha256", "files", "bytes")
+    }
+    if copied != expected:
         raise RecorderError(
             f"{binding['label']} changed while it was being snapshotted"
         )

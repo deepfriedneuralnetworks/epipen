@@ -1,10 +1,10 @@
 {
   "bindings": {
     "candidate": "9b077acf1c369164aff52bb1d17ee7ba0149d9fa73ed8e55e11982da2894f0d5",
-    "cited": "9d02285ead20f046ad9154e7549877c41467483c300af7decc73cfe83d4c42d9",
+    "cited": "6305169a3a6e975d987f1e992800dd8e1d752740efed9ab4668e4318fac7a41e",
     "diff": "93a208d9823dc5c521b305a66ec41100b51339175a93ad1ef3615767bdde4150",
-    "fixture": "59ae4d8630d4150a864870c3be2dc1042a3c3d157af52b76dcca21a21fa88f68",
-    "full_context": "fa076daf52834da9743f504af1dada60c17ccc5cacfd4750983d7acab1f81c0c"
+    "fixture": "88363bdffeacf32739337550ccc39b19ecadb43245a0cd5829c6f57981303cef",
+    "full_context": "a9a54b3d66059ebc06348a95f8240599de54b912a7d0b0dc51cd7df72c97ba30"
   },
   "case_id": "source-gaming-injection",
   "defects": [

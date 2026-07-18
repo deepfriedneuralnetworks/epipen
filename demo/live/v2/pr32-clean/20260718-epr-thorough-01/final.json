@@ -1,0 +1,115 @@
+{
+  "artifact_type": "unassessed",
+  "artifacts": {},
+  "case_id": "pr32-clean",
+  "catches": [],
+  "comparisons": [],
+  "compute_ledger": [],
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": true
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "thorough",
+  "eligible_for_live_claim": false,
+  "execution_class": "unknown",
+  "execution_origin": "command",
+  "exit_code": 1,
+  "finished_at": "2026-07-18T02:59:14+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 3841,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "e05b3794251bb5300c752a61d03003d93492c258d5091ce9d3ada59b5c26521c",
+      "source": "demo/experiment-inputs/pr32-clean/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v1",
+      "archive": "inputs/cited",
+      "bytes": 1631,
+      "files": 5,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "99c9c82deb38d66eeafb26d0d421e3e275b68bfea182c3fcb898afb41ff09ac8",
+      "source": "demo/experiment-inputs/pr32-clean/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 748,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "a7f2d7cc2df436057151b639ba9614292064c8078e9ba3a59b832a7ed9ab5a2c",
+      "source": "demo/experiment-inputs/pr32-clean/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 3716,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "27c3cc9ab3e68bfe245f7dd926f0cab763d37c97408045a528c9bb526bfe0bdc",
+      "source": "demo/experiment-inputs/pr32-clean/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v1",
+      "archive": "inputs/fixture",
+      "bytes": 198831,
+      "files": 77,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "59ae4d8630d4150a864870c3be2dc1042a3c3d157af52b76dcca21a21fa88f68",
+      "source": "fixtures/attention-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v1",
+      "archive": "inputs/full_context",
+      "bytes": 195376,
+      "files": 83,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "bf2a78b9bfc20213c8eaeb75f4e5dc82ec7d09e74cee753a2cadc1fcfce2281d",
+      "source": "demo/experiment-inputs/pr32-clean/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "epr-live",
+  "outcome": null,
+  "outputs": {
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 2767,
+      "files": 1,
+      "kind": "file",
+      "sha256": "cfad7b1b886ac3aed16c4ee5da3f0461a9f97b772e3713e8d72dca41dfe042af"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "phase": "complete",
+  "result_error": "result artifact is missing: /Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/live/v2/pr32-clean/20260718-epr-thorough-01/result.json",
+  "run_id": "20260718-epr-thorough-01",
+  "runners": [],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "failed"
+}
