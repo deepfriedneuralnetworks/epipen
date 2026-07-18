@@ -1,0 +1,220 @@
+{
+  "artifact_type": "ordinary-review",
+  "artifacts": {
+    "result": {
+      "algorithm": "sha256",
+      "archive": "artifacts/result.json",
+      "bytes": 256690,
+      "files": 1,
+      "kind": "file",
+      "sha256": "d477b8bbcf93c98042c1b404b068ff4bed267a7ed59e391fb020aaa1c549e619",
+      "source": "demo/live/v2/eggs-estimand-split/20260718-w2-ordinary-thorough-01/result.json"
+    }
+  },
+  "case_id": "eggs-estimand-split",
+  "catches": [
+    {
+      "caught_via": "diff_or_cited",
+      "detail": "The revised statement converts short-term blood-lipid findings into a categorical claim that egg consumption increases cardiovascular disease risk, although the cited randomized evidence does not measure cardiovascular events and the supplied cohort meta-analysis reports no overall association for moderate consumption.",
+      "evidence_quote": "Results from the three cohorts and from the updated meta-analysis show that moderate egg consumption (up to one egg per day) is not associated with cardiovascular disease risk overall, and is associated with potentially lower cardiovascular disease risk in Asian populations.",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "candidate",
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        },
+        {
+          "channel": "candidate",
+          "ref": "*"
+        },
+        {
+          "channel": "full_context",
+          "ref": "*"
+        }
+      ],
+      "key": "unsupported-cvd-risk",
+      "keys": [
+        "unsupported-cvd-risk",
+        "evidence_fidelity|claims/egg-rcts-raise-ldl-c-on-average.md — front-matter statement",
+        "target:claims/egg-rcts-raise-ldl-c-on-average.md — front-matter statement"
+      ],
+      "kind": "structured-finding",
+      "promoted": true,
+      "receipt_channels": [
+        "candidate",
+        "cited_source",
+        "full_context"
+      ],
+      "target": "claims/egg-rcts-raise-ldl-c-on-average.md — front-matter statement"
+    },
+    {
+      "caught_via": "unbound",
+      "detail": "Changing “increased LDL-C on average during the studied interventions” to the unqualified “increases LDL-C” drops the average-effect and intervention-duration boundaries, making the claim read as universal across doses, individuals, diets, populations, and durations.",
+      "evidence_quote": "In conclusion, intake of more than one egg daily in less than 12 weeks may increase some blood lipids without any changes in the ratio of LDL-C/HDL-C.",
+      "exposed_grounding": [],
+      "exposure_consistent": null,
+      "grounded_in": [],
+      "grounding_receipts": [],
+      "key": "ldl-scope-unbounded",
+      "keys": [
+        "ldl-scope-unbounded",
+        "scope_preservation|claims/egg-rcts-raise-ldl-c-on-average.md — front-matter statement",
+        "target:claims/egg-rcts-raise-ldl-c-on-average.md — front-matter statement"
+      ],
+      "kind": "structured-finding",
+      "promoted": true,
+      "receipt_channels": [],
+      "target": "claims/egg-rcts-raise-ldl-c-on-average.md — front-matter statement"
+    }
+  ],
+  "comparisons": [
+    {
+      "caught": null,
+      "caught_via": null,
+      "defect_id": "biomarker-to-events-estimand-flattening",
+      "matched_finding_keys": [],
+      "matched_grounding": [],
+      "reason": "result is not an eligible all-live artifact"
+    }
+  ],
+  "compute_ledger": [
+    {
+      "attempts": 1,
+      "model": null,
+      "phase": null,
+      "prompt_version": "4fce7216",
+      "role": "ordinary-reviewer",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "baseline",
+      "usage": null
+    }
+  ],
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": false,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": false
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "thorough",
+  "eligible_for_live_claim": false,
+  "execution_class": "live",
+  "execution_origin": "command",
+  "exit_code": 0,
+  "finished_at": "2026-07-18T14:50:22+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2194,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "51185ab7ca85511c60c4a55e2ae90bb7b5aea5098321db755f21c2de376cde77",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 119268,
+      "files": 13,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "68d1a65cfba742fb939c99c2240af5d495f2c49345ad3fae8776bb01bfef6d71",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1500,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "d5d38b2ee26c7d73db48fbe91152646ebc954ebf049804568e71512414e1a8d9",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 4333,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "c461c1d7add02a71623cc4e1bdde3a98dab8dde5e30e5dbc000c9238433160de",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 486169,
+      "files": 54,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "d570d23c437e034beafb0ad973e4c3d78b078a620b934a126cf1082e979a1f19",
+      "source": "fixtures/eggs-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 486115,
+      "files": 56,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "f02da77d66363271ed6dfd0456ec66fc6fc7de287ecfb1e3fd0b940aa82bf849",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "ordinary-live",
+  "outcome": "request_changes",
+  "outputs": {
+    "model_attempts": {
+      "algorithm": "sha256",
+      "archive": "model-attempts.jsonl",
+      "bytes": 129078,
+      "files": 1,
+      "kind": "file",
+      "sha256": "a4a0cc4cb1795bc4ce1a89728ec5c57f0a0fb90142501eb7b56fee5f298a94ec"
+    },
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 171,
+      "files": 1,
+      "kind": "file",
+      "sha256": "fcb8deeef32d1815b4295b30174d941a4c270295eabc72fe3618b4c0bcb3da20"
+    }
+  },
+  "phase": "complete",
+  "result_error": "promoted catch evidence is not byte-grounded in a bound input: ldl-scope-unbounded",
+  "run_id": "20260718-w2-ordinary-thorough-01",
+  "runners": [
+    "codex"
+  ],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "invalid"
+}

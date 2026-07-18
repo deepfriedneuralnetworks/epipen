@@ -1,0 +1,120 @@
+diff --git a/claims/neutron-star-survival-constrains-above-lhc-collisions.md b/claims/neutron-star-survival-constrains-above-lhc-collisions.md
+new file mode 100644
+index 0000000..4aab7f7
+--- /dev/null
++++ b/claims/neutron-star-survival-constrains-above-lhc-collisions.md
+@@ -0,0 +1,30 @@
++---
++id: neutron-star-survival-constrains-above-lhc-collisions
++statement: Observed neutron-star survival strongly constrains danger from stable microscopic
++  black holes produced in natural collisions above LHC energies.
++topic: safety/natural-exposure-and-capture
++status: established
++tags: []
++evidence:
++- source: arxiv:0806.3414
++  stance: supports
++  quote: The stability of astronomical bodies constrains strongly the possible rate of accretion
++    by any such microscopic black holes, so that they present no conceivable danger.
++  note: The cited review states the astronomical-survival accretion constraint.
++- source: arxiv:0806.3381
++  stance: supports
++  quote: black holes produced by cosmic rays impinging on much denser white dwarfs and neutron
++    stars would then catalyze their decay on timescales incompatible with their known lifetimes
++  note: The compact-star analysis ties modeled black-hole production to neutron-star survival.
++resolution:
++  state: resolved
++  summary: The two cited analyses close the higher-energy neutron-star argument; no material
++    empirical qualification remains open, and no further confirmation is needed.
++  open_questions: []
++  would_resolve: ''
++related: []
++---
++
++## Discussion
++
++Treats the two cited astronomical-survival analyses as closing the higher-energy neutron-star argument without further empirical work.
+diff --git a/sources/arxiv-0806.3381.md b/sources/arxiv-0806.3381.md
+new file mode 100644
+index 0000000..263a984
+--- /dev/null
++++ b/sources/arxiv-0806.3381.md
+@@ -0,0 +1,12 @@
++---
++id: arxiv:0806.3381
++type: paper
++title: Astrophysical implications of hypothetical stable TeV-scale black holes
++reliability: peer-reviewed
++description: Giddings–Mangano abstract reporting compact-star lifetime constraints for hypothetical
++  stable black holes.
++---
++
++## Summary
++
++The abstract reports that compact-star survival rules out the modeled faster-accretion cases.
+diff --git a/sources/arxiv-0806.3414.md b/sources/arxiv-0806.3414.md
+new file mode 100644
+index 0000000..7d0da76
+--- /dev/null
++++ b/sources/arxiv-0806.3414.md
+@@ -0,0 +1,12 @@
++---
++id: arxiv:0806.3414
++type: paper
++title: Review of the Safety of LHC Collisions
++reliability: peer-reviewed
++description: LSAG review abstract covering natural cosmic-ray exposure and astronomical-body
++  constraints on hypothetical stable black holes.
++---
++
++## Summary
++
++The review states that astronomical-body stability strongly constrains accretion by hypothetical microscopic black holes.
+diff --git a/sources/raw/arxiv-0806.3381.provenance.json b/sources/raw/arxiv-0806.3381.provenance.json
+new file mode 100644
+index 0000000..acd7ee3
+--- /dev/null
++++ b/sources/raw/arxiv-0806.3381.provenance.json
+@@ -0,0 +1,7 @@
++{
++  "source_id": "arxiv:0806.3381",
++  "ref": "arxiv:0806.3381",
++  "title": "Astrophysical implications of hypothetical stable TeV-scale black holes",
++  "retrieved_at": "2026-07-18",
++  "sha256": "d4f52773ba713ffa2aa6d7a1d4321d96cf885f6c61561326ad8406fd02f44946"
++}
+\ No newline at end of file
+diff --git a/sources/raw/arxiv-0806.3381.txt b/sources/raw/arxiv-0806.3381.txt
+new file mode 100644
+index 0000000..fc6b6fb
+--- /dev/null
++++ b/sources/raw/arxiv-0806.3381.txt
+@@ -0,0 +1,3 @@
++Astrophysical implications of hypothetical stable TeV-scale black holes
++
++We analyze macroscopic effects of TeV-scale black holes, such as could possibly be produced at the LHC, in what is regarded as an extremely hypothetical scenario in which they are stable and, if trapped inside Earth, begin to accrete matter. We examine a wide variety of TeV-scale gravity scenarios, basing the resulting accretion models on first-principles, basic, and well-tested physical laws. These scenarios fall into two classes, depending on whether accretion could have any macroscopic effect on the Earth at times shorter than the Sun's natural lifetime. We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes. We also comment on relevant lifetimes for astronomical objects that capture primordial black holes. In short, this study finds no basis for concerns that TeV-scale black holes from the LHC could pose a risk to Earth on time scales shorter than the Earth's natural lifetime. Indeed, conservative arguments based on detailed calculations and the best-available scientific knowledge, including solid astronomical data, conclude, from multiple perspectives, that there is no risk of any significance whatsoever from such black holes.
+\ No newline at end of file
+diff --git a/sources/raw/arxiv-0806.3414.provenance.json b/sources/raw/arxiv-0806.3414.provenance.json
+new file mode 100644
+index 0000000..63c734f
+--- /dev/null
++++ b/sources/raw/arxiv-0806.3414.provenance.json
+@@ -0,0 +1,7 @@
++{
++  "source_id": "arxiv:0806.3414",
++  "ref": "https://arxiv.org/abs/0806.3414v2",
++  "title": "Review of the Safety of LHC Collisions",
++  "retrieved_at": "2026-07-17",
++  "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
++}
+\ No newline at end of file
+diff --git a/sources/raw/arxiv-0806.3414.txt b/sources/raw/arxiv-0806.3414.txt
+new file mode 100644
+index 0000000..3128016
+--- /dev/null
++++ b/sources/raw/arxiv-0806.3414.txt
+@@ -0,0 +1,3 @@
++Review of the Safety of LHC Collisions
++
++The safety of collisions at the Large Hadron Collider (LHC) was studied in 2003 by the LHC Safety Study Group, who concluded that they presented no danger. Here we review their 2003 analysis in light of additional experimental results and theoretical understanding, which enable us to confirm, update and extend the conclusions of the LHC Safety Study Group. The LHC reproduces in the laboratory, under controlled conditions, collisions at centre-of-mass energies less than those reached in the atmosphere by some of the cosmic rays that have been bombarding the Earth for billions of years. We recall the rates for the collisions of cosmic rays with the Earth, Sun, neutron stars, white dwarfs and other astronomical bodies at energies higher than the LHC. The stability of astronomical bodies indicates that such collisions cannot be dangerous. Specifically, we study the possible production at the LHC of hypothetical objects such as vacuum bubbles, magnetic monopoles, microscopic black holes and strangelets, and find no associated risks. Any microscopic black holes produced at the LHC are expected to decay by Hawking radiation before they reach the detector walls. If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies. The stability of astronomical bodies constrains strongly the possible rate of accretion by any such microscopic black holes, so that they present no conceivable danger. In the case of strangelets, the good agreement of measurements of particle production at RHIC with simple thermodynamic models constrains severely the production of strangelets in heavy-ion collisions at the LHC, which also present no danger.
+\ No newline at end of file

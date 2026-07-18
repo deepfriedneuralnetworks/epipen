@@ -1,0 +1,3 @@
+The authors conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Their experiments primarily use BiRNN
+encoders and show weak correlation with feature-importance measures plus
+alternative attention distributions that preserve predictions.

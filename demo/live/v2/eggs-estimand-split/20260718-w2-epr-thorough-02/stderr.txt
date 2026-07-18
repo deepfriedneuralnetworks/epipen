@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 388, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 382, in main
+    result = run_from_environment()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 368, in run_from_environment
+    _run_epistemic(method, env, attempt_dir, result_path)
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 334, in _run_epistemic
+    packet = run_review(
+             ^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/pipeline.py", line 419, in run_review
+    _run_requestable(
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/pipeline.py", line 129, in _run_requestable
+    result = runner.run(stage, role, prompt, payload, schema,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/runner.py", line 468, in run
+    output, attempts, traces = _validate_with_retry(
+                               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/runner.py", line 148, in _validate_with_retry
+    raise RuntimeError(f"output failed validation after retry: {correction}")
+RuntimeError: output failed validation after retry: finding evidence_quote is not byte-grounded in its basis refs

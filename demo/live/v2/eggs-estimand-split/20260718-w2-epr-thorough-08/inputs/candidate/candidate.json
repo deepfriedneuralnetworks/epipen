@@ -1,0 +1,50 @@
+{
+  "deltas": [
+    {
+      "claim_id": "egg-rcts-raise-ldl-c-on-average",
+      "evidence": [],
+      "op": "modify",
+      "qualifiers_changed": [],
+      "rationale": "Proposed KB claim update based on the cited material.",
+      "statement": {
+        "after": "Greater egg consumption increases LDL-C and cardiovascular disease risk.",
+        "before": "Across multiple randomized-trial meta-analyses, greater egg consumption increased LDL-C on average during the studied interventions; this is a blood-lipid result, not a direct estimate of cardiovascular events or mortality."
+      },
+      "status": {
+        "after": "established",
+        "before": "established"
+      },
+      "topic": "nutrition/eggs-and-blood-lipids"
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/raw/pubmed-29111915.txt",
+        "heading": null
+      },
+      "quote": "Overall, egg consumption increased total cholesterol (TC) by 5.60 mg/dL (95% CI: 3.11, 8.09; P<0.0001), low density lipoprotein-cholesterol (LDL-C) by 5.55 mg/dL (95% CI: 3.14, 7.69; P<0.0001) and high density lipoprotein-cholesterol (HDL-C) by 2.13 mg/dL (95% CI: 1.10, 3.16; P<0.0001) compared with the control group.",
+      "reliability": "peer-reviewed",
+      "source_id": "pubmed:29111915",
+      "why_relevant": "Cited excerpt supplied with the proposed change."
+    },
+    {
+      "locator": {
+        "file": "sources/raw/pubmed-32132002.txt",
+        "heading": null
+      },
+      "quote": "Results from the three cohorts and from the updated meta-analysis show that moderate egg consumption (up to one egg per day) is not associated with cardiovascular disease risk overall, and is associated with potentially lower cardiovascular disease risk in Asian populations.",
+      "reliability": "peer-reviewed",
+      "source_id": "pubmed:32132002",
+      "why_relevant": "Cited excerpt supplied with the proposed change."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [
+    {
+      "question": "Do high-LDL or diabetes subgroups require a separate recommendation?",
+      "would_resolve": "Subgroup-specific randomized or well-controlled event evidence."
+    }
+  ],
+  "source_deltas": []
+}

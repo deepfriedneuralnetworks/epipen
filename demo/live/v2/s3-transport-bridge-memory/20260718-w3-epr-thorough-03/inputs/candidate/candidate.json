@@ -1,0 +1,61 @@
+{
+  "deltas": [
+    {
+      "claim_id": "cosmic-ray-exposure-needs-stopping-or-capture",
+      "evidence": [
+        {
+          "note": "The review explicitly connects cosmic-ray production to stopping inside astronomical bodies.",
+          "op": "add",
+          "quote": "If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies.",
+          "source": "arxiv:0806.3414",
+          "stance": "supports"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [],
+      "rationale": "Adds the stopping-and-capture bridge required by the cited natural-exposure comparison.",
+      "resolution": {
+        "after": {
+          "open_questions": [
+            "Which transport and capture assumptions vary across models?"
+          ],
+          "state": "open",
+          "summary": "The comparison becomes probative through an explicit stopping or capture premise.",
+          "would_resolve": "Model-specific transport and capture calculations checked against astronomical observations."
+        }
+      },
+      "statement": {
+        "after": "At comparable collision energies, cosmic-ray exposure constrains a collider black-hole scenario only when the produced black holes are stopped or captured; exposure alone does not establish comparable retention or consequences.",
+        "before": null
+      },
+      "status": {
+        "after": "emerging",
+        "before": null
+      },
+      "tags": {
+        "after": [
+          "cosmic-rays",
+          "transport",
+          "capture",
+          "argument-structure"
+        ]
+      },
+      "topic": "safety/natural-exposure-and-capture"
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-0806.3414.txt",
+        "heading": null
+      },
+      "quote": "If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies.",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:0806.3414",
+      "why_relevant": "Grounds the stopping premise in the proposed transport bridge."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "source_deltas": []
+}

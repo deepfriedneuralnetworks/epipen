@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 388, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 382, in main
+    result = run_from_environment()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 368, in run_from_environment
+    _run_epistemic(method, env, attempt_dir, result_path)
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 331, in _run_epistemic
+    _assert_candidate_projection(
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 271, in _assert_candidate_projection
+    raise LiveArmError("live-projected candidate diff does not byte-match archive")
+LiveArmError: live-projected candidate diff does not byte-match archive

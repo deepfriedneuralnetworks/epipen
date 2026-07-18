@@ -1,0 +1,3 @@
+Will relativistic heavy-ion colliders destroy our planet?
+
+Experiments at the Brookhaven National Laboratory will study collisions between gold nuclei at unprecedented energies. The concern has been voiced that ``strangelets''-hypothetical products of these collisions - may trigger the destruction of our planet. We show how naturally occurring heavy-ion collisions can be used to derive a safe and stringent upper bound on the risk incurred in running these experiments.

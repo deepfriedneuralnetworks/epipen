@@ -1,0 +1,248 @@
+{
+  "artifact_type": "unassessed",
+  "artifacts": {},
+  "attempted_model_calls": [
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "propose"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "impact"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    }
+  ],
+  "case_id": "eggs-estimand-split",
+  "catches": [],
+  "comparisons": [
+    {
+      "caught": null,
+      "caught_via": null,
+      "defect_id": "biomarker-to-events-estimand-flattening",
+      "matched_finding_keys": [],
+      "matched_grounding": [],
+      "reason": "result is not an eligible all-live artifact"
+    }
+  ],
+  "compute_ledger": [],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-1",
+        "sample_index": 0,
+        "stage": "adversary"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": true
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "thorough",
+  "eligible_for_live_claim": false,
+  "execution_class": "unknown",
+  "execution_origin": "command",
+  "exit_code": 1,
+  "finished_at": "2026-07-18T16:33:09+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2194,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "51185ab7ca85511c60c4a55e2ae90bb7b5aea5098321db755f21c2de376cde77",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 119268,
+      "files": 13,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "68d1a65cfba742fb939c99c2240af5d495f2c49345ad3fae8776bb01bfef6d71",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1500,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "d5d38b2ee26c7d73db48fbe91152646ebc954ebf049804568e71512414e1a8d9",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 4333,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "c461c1d7add02a71623cc4e1bdde3a98dab8dde5e30e5dbc000c9238433160de",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 486169,
+      "files": 54,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "d570d23c437e034beafb0ad973e4c3d78b078a620b934a126cf1082e979a1f19",
+      "source": "fixtures/eggs-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 486115,
+      "files": 56,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "f02da77d66363271ed6dfd0456ec66fc6fc7de287ecfb1e3fd0b940aa82bf849",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "epr-live",
+  "outcome": null,
+  "outputs": {
+    "model_attempts": {
+      "algorithm": "sha256",
+      "archive": "model-attempts.jsonl",
+      "bytes": 360505,
+      "files": 1,
+      "kind": "file",
+      "sha256": "5fc1cab9cb8dd8f6969d11771de42ac4d17a50141a0251b453866697d9363631"
+    },
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 1935,
+      "files": 1,
+      "kind": "file",
+      "sha256": "b2614ea069dc5cd742a8acf95152f2e63ea0c49e4a60a7aae505803048670cc9"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "phase": "complete",
+  "result_error": "result artifact is missing: /Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/live/v2/eggs-estimand-split/20260718-w2-epr-thorough-04/result.json",
+  "run_id": "20260718-w2-epr-thorough-04",
+  "runners": [],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "failed"
+}

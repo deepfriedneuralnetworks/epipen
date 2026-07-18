@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 377, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 371, in main
+    result = run_from_environment()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 357, in run_from_environment
+    _run_epistemic(method, env, attempt_dir, result_path)
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 319, in _run_epistemic
+    projected = run_project_candidate(context, runner, candidate)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/pipeline.py", line 253, in run_project_candidate
+    result = runner.run(
+             ^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/runner.py", line 365, in run
+    output, attempts, traces = _validate_with_retry(schema, attempt)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/runner.py", line 134, in _validate_with_retry
+    assembled, raw = attempt_fn(correction)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/runner.py", line 359, in attempt
+    raise RuntimeError(
+RuntimeError: codex CLI failed (1): le": "Reliability"}, "source_id": {"title": "Source Id", "type": "string"}, "summary": {"default": "", "title": "Summary", "type": "string"}, "title": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Title"}}, "required": ["op", "source_id"], "title": "SourceDelta", "type": "object"}, "TagsBeforeAfter": {"additionalProperties": false, "properties": {"after": {"anyOf": [{"items": {"minLength": 1, "type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "title": "After"}, "before": {"anyOf": [{"items": {"minLength": 1, "type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "title": "Before"}}, "title": "TagsBeforeAfter", "type": "object"}}, "additionalProperties": false, "properties": {"deltas": {"default": [], "items": {"$ref": "#/$defs/ClaimDelta"}, "title": "Deltas", "type": "array"}, "grounding": {"default": [], "items": {"$ref": "#/$defs/Excerpt"}, "title": "Grounding", "type": "array"}, "no_change": {"anyOf": [{"$ref": "#/$defs/NoChange"}, {"type": "null"}], "default": null}, "open_questions": {"default": [], "items": {"$ref": "#/$defs/OpenQuestion"}, "title": "Open Questions", "type": "array"}, "source_deltas": {"default": [], "items": {"$ref": "#/$defs/SourceDelta"}, "title": "Source Deltas", "type": "array"}}, "title": "ProposeOutput", "type": "object"}
+
+Emit only the JSON object: no prose, no markdown fences, no explanation.
+ERROR: {
+  "type": "error",
+  "error": {
+    "type": "invalid_request_error",
+    "code": "invalid_json_schema",
+    "message": "Invalid schema for response_format 'codex_output_schema': In context=(), schema must have a 'type' key.",
+    "param": "text.format.schema"
+  },
+  "status": 400
+}
+ERROR: {
+  "type": "error",
+  "error": {
+    "type": "invalid_request_error",
+    "code": "invalid_json_schema",
+    "message": "Invalid schema for response_format 'codex_output_schema': In context=(), schema must have a 'type' key.",
+    "param": "text.format.schema"
+  },
+  "status": 400
+}

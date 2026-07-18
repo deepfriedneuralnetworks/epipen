@@ -1,0 +1,232 @@
+32524644
+2021
+06
+21
+2021
+06
+21
+1745-4514
+44
+8
+2020
+Aug
+J Food Biochem
+The responses of different dosages of egg consumption on blood lipid profile: An updated systematic review and meta-analysis of randomized clinical trials.
+e13263
+e13263
+10.1111/jfbc.13263
+Diverse notions exist regarding egg intake, which is one of the main sources of dietary cholesterol, and its effect on blood lipids. We conducted this study to update the previous meta-analysis for their flaw in calculated effect size. PubMed, Scopus, ISI, and Cochrane were searched up to April 2019, for relevant randomized controlled clinical trials. Mean changes in total cholesterol (TC), LDL-cholesterol (LDL-C), HDL-cholesterol (HDL-C), triglyceride (TG), very low-density lipoprotein cholesterol (VLDL-C), LDL-C/HDL-C, TC/HDL-C, apolipoprotein (apo)A1, and apoB100 were assessed. Meta-analysis of 66 RCTs with 3,185 participants revealed that egg consumption can significantly increase TC, LDL-C, HDL-C, TC/HDL-C, apoA1/and B100, but there was no significant effect on other serum lipids. Dose-response analysis showed a linear effect for TC, HDL-C, ApoA1, ApoB100, and nonlinear for LDL-C, and TC/HDL-C. In conclusion, intake of more than one egg daily in less than 12 weeks may increase some blood lipids without any changes in the ratio of LDL-C/HDL-C. PRACTICAL APPLICATIONS: There are controversies reports for egg intake, which is one of the main sources of dietary cholesterol. This study provides comprehensive information about the effect of the number of eggs consumed per day (dietary cholesterol) on blood lipids for nutritionists, physicians, researchers, and the general population. In this regard, our results indicated that there is a linear correlation between consumption of greater than one egg per day in a short time (no long time) and increasing lipid profiles which may increase the risk of cardiovascular diseases. However, consumption of one egg daily can be safe and this can be a useful recommendation for prevention of cardiovascular disease and promotion of healthy life which indeed are the potential or actual uses of this research.
+© 2020 Wiley Periodicals LLC.
+Khalighi Sikaroudi
+Masoumeh
+M
+0000-0002-1829-4591
+Department of Nutrition, School of Public Health, Iran University of Medical Sciences, Tehran, Iran.
+Soltani
+Sepideh
+S
+0000-0002-1591-2569
+Nutrition and Food Security Research Center, Shahid Sadoughi University of Medical Sciences, Yazd, Iran.
+Kolahdouz-Mohammadi
+Roya
+R
+0000-0001-6117-1143
+Department of Nutrition, School of Public Health, Iran University of Medical Sciences, Tehran, Iran.
+Clayton
+Zachary Stephen
+ZS
+Department of Integrative Physiology, University of Colorado Boulder, Boulder, CO, USA.
+Fernandez
+Maria Luz
+ML
+0000-0002-1835-0792
+Department of Nutirional Sciences, University of Connecticut, Storrs, CT, USA.
+Varse
+Fatemeh
+F
+0000-0002-6165-4177
+Department of Epidemiology, School of Public Health, Iran University of Medical Sciences, Tehran, Iran.
+Shidfar
+Farzad
+F
+0000-0002-3179-0610
+Department of Nutrition, School of Public Health, Iran University of Medical Sciences, Tehran, Iran.
+eng
+T32 DK007135
+DK
+NIDDK NIH HHS
+United States
+Journal Article
+Meta-Analysis
+Research Support, N.I.H., Extramural
+Systematic Review
+2020
+06
+11
+United States
+J Food Biochem
+7706045
+0145-8884
+0
+Cholesterol, HDL
+0
+Cholesterol, LDL
+0
+Lipids
+0
+Triglycerides
+IM
+Cholesterol, HDL
+Cholesterol, LDL
+Humans
+Lipids
+Randomized Controlled Trials as Topic
+Triglycerides
+adult
+apolipoproteins
+egg consumption
+lipid profile
+meta-analysis
+2020
+1
+17
+2020
+4
+1
+2020
+4
+4
+2020
+6
+12
+6
+0
+2021
+6
+22
+6
+0
+2020
+6
+12
+6
+0
+ppublish
+32524644
+10.1111/jfbc.13263
+REFERENCES
+Alexander, D. D., Miller, P. E., Vargas, A. J., Weed, D. L., & Cohen, S. S. (2016, November 16). Meta-analysis of egg consumption and risk of coronary heart disease and stroke. Journal of the American College of Nutrition, 35(8), 704-716. https://doi.org/10.1080/07315724.2016.1152928
+Aljohi, H., Dopler-Nelson, M., Cifuentes, M., & Wilson, T. A. (2019, March). The consumption of 12 Eggs per week for 1 year does not alter fasting serum markers of cardiovascular disease in older adults with early macular degeneration. Journal of Nutrition & Intermediary Metabolism, 1(15), 35-41. https://doi.org/10.1016/j.jnim.2018.11.004
+Alphonse, P. A. S., Ramprasath, V., & Jones, P. J. H. (2017). Effect of dietary cholesterol and plant sterol consumption on plasma lipid responsiveness and cholesterol trafficking in healthy individuals. British Journal of Nutrition, 117(1), 56-66. https://doi.org/10.1017/S0007114516004530
+Applebaum-Bowden, D., Haffner, S. M., Hartsook, E., Luk, K. H., Albers, J. J., & Hazzard, W. R. (1984, March). Down-regulation of the low-density lipoprotein receptor by dietary cholesterol. American Journal of Clinical Nutrition, 39(3), 360-367. https://doi.org/10.1093/ajcn/39.3.360
+Ballesteros, M., Valenzuela, F., Robles, A., Artalejo, E., Aguilar, D., Andersen, C., … Fernandez, M. (2015, May 11). One egg per day improves inflammation when compared to an oatmeal-based breakfast without increasing other cardiometabolic risk factors in diabetic patients. Nutrients, 7(5), 3449-3463. https://doi.org/10.3390/nu7053449
+Baszczuk, A., Musialik, K., Kopczyński, J., Thielemann, A., Kopczyński, Z., Kęsy, L., & Dopierała, G. (2014, March 1). Hyperhomocysteinemia, lipid and lipoprotein disturbances in patients with primary hypertension. Advances in Medical Sciences, 59(1), 68-73. https://doi.org/10.1016/j.advms.2013.08.001
+Baumgartner, S., Kelly, E. R., van der Made, S., Berendschot, T. T. J. M., Husche, C., Lütjohann, D., & Plat, J. (2013, October). The influence of consuming an egg or an egg-yolk buttermilk drink for 12 wk on serum lipids, inflammation, and liver function markers in human volunteers. Nutrition (Burbank, Los Angeles County, California), 29(10), 1237-1244. https://doi.org/10.1016/j.nut.2013.03.020
+Berger, S., Raman, G., Vishwanathan, R., Jacques, P. F., & Johnson, E. J. (2015, August 1). Dietary cholesterol and cardiovascular disease: A systematic review and meta-analysis. American Journal of Clinical Nutrition, 102(2), 276-294. https://doi.org/10.3945/ajcn.114.100305
+Beynen, A. C., Katan, M. B., & Van Zutphen, L. F. (1987). Hypo- and hyperresponders: Individual differences in the response of serum cholesterol concentration to changes in diet. Advances in Lipid Research, 22, 115-171.
+Blanco-Molina, A., Castro, G., Martín-Escalante, D., Bravo, D., López-Miranda, J., Castro, P., … Pérez-Jiménez, F. (1998, November). Effects of different dietary cholesterol concentrations on lipoprotein plasma concentrations and on cholesterol efflux from Fu5AH cells. American Journal of Clinical Nutrition, 68(5), 1028-1033. https://doi.org/10.1093/ajcn/68.5.1028
+Blesso, C. N., Andersen, C. J., Barona, J., Volek, J. S., & Fernandez, M. L. (2013a). Whole egg consumption improves lipoprotein profiles and insulin sensitivity to a greater extent than yolk-free egg substitute in individuals with metabolic syndrome. Metabolism: Clinical and Experimental, 62(3), 400-410. https://doi.org/10.1016/j.metabol.2012.08.014
+Blesso, C. N., Andersen, C. J., Barona, J., Volek, J. S., & Fernandez, M. L. (2013b). Whole egg consumption improves lipoprotein profiles and insulin sensitivity to a greater extent than yolk-free egg substitute in individuals with metabolic syndrome. Metabolism, 62(3), 400-410. https://doi.org/10.1016/j.metabol.2012.08.014
+Boucher, P., Seree, E., Vidon, C., de Souza, A. C., Villard, P. H., Chambon, R., … Vallon, J. J. (2000, August 4). Dietary lipids affect human ethanol-inducible CYP2E1 gene expression in vivo in mononuclear cells. Life Sciences, 67(11), 1307-1316. https://doi.org/10.1016/S0024-3205(00)00721-9
+Bowman, M. P., Van Doren, J., Taper, L. J., Thye, F. W., & Ritchey, S. J. (1988, May). Effect of dietary fat and cholesterol on plasma lipids and lipoprotein fractions in normolipidemic men. Journal of Nutrition, 118(5), 555-560. https://doi.org/10.1093/jn/118.5.555
+Bronsgeest-Schoute, D. C., Hermus, R. J., Dallinga-Thie, G. M., & Hautvast, J. G. (1979a, November). Dependence of the effects of dietary cholesterol and experimental conditions on serum lipids in man. III. The effect on serum cholesterol of removal of eggs from the diet of free-living habitually egg-eating people. American Journal of Clinical Nutrition, 32(11), 2193-2197.
+Bronsgeest-Schoute, D. C., Hermus, R. J., Dallinga-Thie, G. M., & Hautvast, J. G. (1979b, November 1). Dependence of the effects of dietary cholesterol and experimental conditions on serum lipids in man II. Effects of dietary cholesterol in a linoleic acid-poor diet. American Journal of Clinical Nutrition, 32(11), 2188-2192.
+Burns-Whitmore, B., Haddad, E., Sabaté, J., & Rajaram, S. (2014, March). Effects of supplementing n-3 fatty acid enriched eggs and walnuts on cardiovascular disease risk markers in healthy free-living lacto-ovo-vegetarians: A randomized, crossover, free-living intervention study. Nutrition Journal, 27(13), 29. https://doi.org/10.1186/1475-2891-13-29
+Buzzard, I. M., McRoberts, M. R., Driscoll, D. L., & Bowering, J. (1982, July). Effect of dietary eggs and ascorbic acid on plasma lipid and lipoprotein cholesterol levels in healthy young men. American Journal of Clinical Nutrition, 36(1), 94-105. https://doi.org/10.1093/ajcn/36.1.94
+César, T. B., Oliveira, M. R. M., Mesquita, C. H., & Maranhão, R. C. (2006, April). High cholesterol intake modifies chylomicron metabolism in normolipidemic young men. Journal of Nutrition, 136(4), 971-976. https://doi.org/10.1093/jn/136.4.971
+Chakrabarty, G., Bijlani, R. L., Mahapatra, S. C., Mehta, N., Lakshmy, R., Vashisht, S., & Manchanda, S. C. (2002, October). The effect of ingestion of egg on serum lipid profile in healthy young free-living subjects. Indian Journal of Physiology and Pharmacology, 46(4), 492-498.
+Chakrabarty, G., Manjunatha, S., Bijlani, R. L., Ray, R. B., Mahapatra, S. C., Mehta, N., & Manchanda, S. C. (2004, July). The effect of ingestion of egg on the serum lipid profile of healthy young Indians. Indian Journal of Physiology and Pharmacology, 48(3), 286-292.
+Chenoweth, W., Ullmann, M., Simpson, R., & Leveille, G. (1981, December). Influence of dietary cholesterol and fat on serum lipids in men. Journal of Nutrition, 111(12), 2069-2080. https://doi.org/10.1093/jn/111.12.2069
+Clark, R. M., Herron, K. L., Waters, D., & Fernandez, M. L. (2006, March). Hypo- and hyperresponse to egg cholesterol predicts plasma lutein and beta-carotene concentrations in men and women. Journal of Nutrition, 136(3), 601-607.
+Clayton, Z. S., Fusco, E., & Kern, M. (2017, May). Egg consumption and heart health: A review. Nutrition, 1(37), 79-85. https://doi.org/10.1016/j.nut.2016.12.014
+Clifton, P. M., Kestin, M., Abbey, M., Drysdale, M., & Nestel, P. J. (1990, June). Relationship between sensitivity to dietary fat and dietary cholesterol. Arteriosclerosis (Dallas TX), 10(3), 394-401. https://doi.org/10.1161/01.ATV.10.3.394
+Cohen, D. E., & Fisher, E. A. (2013, November). Lipoprotein metabolism, dyslipidemia and nonalcoholic fatty liver disease. Seminars in Liver Disease, 33(4), 380-388. https://doi.org/10.1055/s-0033-1358519
+Cohn, J. S., Kamili, A., Wat, E., Chung, R. W. S., & Tandy, S. (2010, February 8). Dietary phospholipids and intestinal cholesterol absorption. Nutrients, 2(2), 116-127. https://doi.org/10.3390/nu2020116
+Crossover study-An overview | ScienceDirect topics. (n.d.). Retrieved from https://www.sciencedirect.com/topics/neuroscience/crossover-study
+Daoud, E., Scheede-Bergdahl, C., & Bergdahl, A. (2014, October 10). Effects of dietary macronutrients on plasma lipid levels and the consequence for cardiovascular disease. Journal of Cardiovascular Development and Disease, 1(3), 201-213. https://doi.org/10.3390/jcdd1030201
+De Oliveira e Silva, E. R., Seidman, C. E., Tian, J. J., Hudgins, L. C., Sacks, F. M., & Breslow, J. L. (1996). Effects of shrimp consumption on plasma lipoproteins. American Journal of Clinical Nutrition, 64(5), 712-717.
+de Souza, R. J., Mente, A., Maroleanu, A., Cozma, A. I., Ha, V., Kishibe, T., … Anand, S. S. (2015, August). Intake of saturated and trans unsaturated fatty acids and risk of all cause mortality, cardiovascular disease, and type 2 diabetes: Systematic review and meta-analysis of observational studies. BMJ, 12(351), h3978. https://doi.org/10.1136/bmj.h3978
+DerSimonian, R., & Laird, N. (1986, September). Meta-analysis in clinical trials. Controlled Clinical Trials, 7(3), 177-188. https://doi.org/10.1016/0197-2456(86)90046-2
+DiMarco, D. M., Missimer, A., Murillo, A. G., Lemos, B. S., Malysheva, O. V., Caudill, M. A., … Fernandez, M. L. (2017). Intake of up to 3 eggs/day increases HDL cholesterol and plasma choline while plasma trimethylamine-N-oxide is unchanged in a healthy population. Lipids, 52(3), 255-263. https://doi.org/10.1007/s11745-017-4230-9
+DiMarco, D. M., Norris, G. H., Millar, C. L., Blesso, C. N., & Fernandez, M. L. (2017). Intake of up to 3 eggs per day is associated with changes in HDL function and increased plasma antioxidants in healthy, young adults. Journal of Nutrition, 147(3), 323-329. https://doi.org/10.3945/jn.116.241877
+Djoussé, L., Kamineni, A., Nelson, T. L., Carnethon, M., Mozaffarian, D., Siscovick, D., & Mukamal, K. J. (2010, August 1). Egg consumption and risk of type 2 diabetes in older adults. American Journal of Clinical Nutrition, 92(2), 422-427. https://doi.org/10.3945/ajcn.2010.29406
+Duane, W. C. (1993, August). Effects of lovastatin and dietary cholesterol on sterol homeostasis in healthy human subjects. Journal of Clinical Investigation, 92(2), 911-918. https://doi.org/10.1172/JCI116666
+Eckel, R. H., Jakicic, J. M., Ard, J. D., de Jesus, J. M., Miller, N. H., Hubbard, V. S., … Yanovski, S. Z. (2014, June). 2013 AHA/ACC guideline on lifestyle management to reduce cardiovascular risk. Journal of the American College of Cardiology, 63(25), 2960-2984.
+Edington, J., Geekie, M., Carter, R., Benfield, L., Fisher, K., Ball, M., & Mann, J. (1987, February 7). Effect of dietary cholesterol on plasma cholesterol concentration in subjects following reduced fat, high fibre diet. British Medical Journal (Clinical Research Ed.), 294(6568), 333-336. https://doi.org/10.1136/bmj.294.6568.333
+Egger, M., Smith, G. D., Schneider, M., & Minder, C. (1997, September 13). Bias in meta-analysis detected by a simple, graphical test. BMJ, 315(7109), 629-634. https://doi.org/10.1136/bmj.315.7109.629
+Fernandez, M. L., & West, K. L. (2005, September). Mechanisms by which dietary fatty acids modulate plasma lipids. Journal of Nutrition, 135(9), 2075-2078. https://doi.org/10.1093/jn/135.9.2075
+Flynn, M. A., Anderson, A., Rutledge, M., Nolph, G. B., Krause, G., & Ellersieck, M. R. (1984, April). Eggs, serum lipids, emotional stress, and blood pressure in medical students. Archives of Environmental Health, 39(2), 90-95. https://doi.org/10.1080/00039896.1984.10545841
+Flynn, M. A., Nolph, G. B., Flynn, T. C., Kahrs, R., & Krause, G. (1979, May). Effect of dietary egg on human serum cholesterol and triglycerides. American Journal of Clinical Nutrition, 32(5), 1051-1057. https://doi.org/10.1093/ajcn/32.5.1051
+Flynn, M. A., Nolph, G. B., Osio, Y., Sun, G. Y., Lanning, B., Krause, G., & Dally, J. C. (1986, November). Serum lipids and eggs. Journal of the American Dietetic Association, 86(11), 1541-1548.
+Fuller, N. R., Caterson, I. D., Sainsbury, A., Denyer, G., Fong, M., Gerofi, J., … Markovic, T. P. (2015). The effect of a high-egg diet on cardiovascular risk factors in people with type 2 diabetes: The Diabetes and Egg (DIABEGG) study-a 3-mo randomized controlled trial. American Journal of Clinical Nutrition, 101(4), 705-713. https://doi.org/10.3945/ajcn.114.096925
+Fuller, N. R., Sainsbury, A., Caterson, I. D., & Markovic, T. P. (2015). Egg consumption and human cardio-metabolic health in people with and without diabetes. Nutrients, 7(9), 7399-7420. https://doi.org/10.3390/nu7095344
+Ginsberg, H. N., Karmally, W., Siddiqui, M., Holleran, S., Tall, A. R., Blaner, W. S., & Ramakrishnan, R. (1995, February). Increases in dietary cholesterol are associated with modest increases in both LDL and HDL cholesterol in healthy young women. Arteriosclerosis, Thrombosis, and Vascular Biology, 15(2), 169-178. https://doi.org/10.1161/01.ATV.15.2.169
+Ginsberg, H. N., Karmally, W., Siddiqui, M., Holleran, S., Tall, A. R., Rumsey, S. C., … Ramakrishnan, R. (1994, April). A dose-response study of the effects of dietary cholesterol on fasting and postprandial lipid and lipoprotein metabolism in healthy young men. Arteriosclerosis and Thrombosis: A Journal of Vascular Biology, 14(4), 576-586. https://doi.org/10.1161/01.ATV.14.4.576
+Goodrow, E. F., Wilson, T. A., Houde, S. C., Vishwanathan, R., Scollin, P. A., Handelman, G., & Nicolosi, R. J. (2006, October). Consumption of one egg per day increases serum lutein and zeaxanthin concentrations in older adults without altering serum lipid and lipoprotein cholesterol concentrations. Journal of Nutrition, 136(10), 2519-2524. https://doi.org/10.1093/jn/136.10.2519
+Graham, I., Atar, D., Borch-Johnsen, K., Boysen, G., Burell, G., Cifkova, R., & Zamorano, J. L. (2007, September). European guidelines on cardiovascular disease prevention in clinical practice: Executive summary. Fourth Joint Task Force of the European Society of Cardiology and other societies on cardiovascular disease prevention in clinical practice (constituted by representatives of nine societies and by invited experts). European Journal of Cardiovascular Prevention & Rehabilitation, 14(Suppl. 2), E1-E40.
+Greene, C. M., Waters, D., Clark, R. M., Contois, J. H., & Fernandez, M. L. (2006, January). Plasma LDL and HDL characteristics and carotenoid content are positively influenced by egg consumption in an elderly population 1. Nutrition and Metabolism, 6(3), 6.
+Greene, C. M., Zern, T. L., Wood, R. J., Shrestha, S., Aggarwal, D., Sharman, M. J., … Fernandez, M. L. (2005, December). Maintenance of the LDL cholesterol:HDL cholesterol ratio in an elderly population given a dietary cholesterol challenge. Journal of Nutrition, 135(12), 2793-2798. https://doi.org/10.1093/jn/135.12.2793
+Griffin, J. D., & Lichtenstein, A. H. (2013, December). Dietary cholesterol and plasma lipoprotein profiles: Randomized-controlled trials. Current Nutrition Reports, 2(4), 274-282. https://doi.org/10.1007/s13668-013-0064-0
+Harman, N. L., Leeds, A. R., & Griffin, B. A. (2008, September). Increased dietary cholesterol does not increase plasma low density lipoprotein when accompanied by an energy-restricted diet and weight loss. European Journal of Nutrition, 47(6), 287-293. https://doi.org/10.1007/s00394-008-0730-y
+Herron, K. L., Lofgren, I. E., Adiconis, X., Ordovas, J. M., & Fernandez, M. L. (2006, January). Associations between plasma lipid parameters and APOC3 and APOA4 genotypes in a healthy population are independent of dietary cholesterol intake. Atherosclerosis, 184(1), 113-120. https://doi.org/10.1016/j.atherosclerosis.2005.03.023
+Herron, K. L., Lofgren, I. E., Sharman, M., Volek, J. S., & Fernandez, M. L. (2004, June). High intake of cholesterol results in less atherogenic low-density lipoprotein particles in men and women independent of response classification. Metabolism, 53(6), 823-830. https://doi.org/10.1016/j.metabol.2003.12.030
+Herron, K. L., Vega-Lopez, S., Conde, K., Ramjiganesh, T., Roy, S., Shachter, N. S., & Fernandez, M. L. (2002, June). Pre-menopausal women, classified as hypo- or hyperresponders, do not alter their LDL/HDL ratio following a high dietary cholesterol challenge. Journal of the American College of Nutrition, 21(3), 250-258. https://doi.org/10.1080/07315724.2002.10719218
+Herron, K. L., Vega-Lopez, S., Conde, K., Ramjiganesh, T., Shachter, N. S., & Fernandez, M. L. (2003, April). Men classified as hypo- or hyperresponders to dietary cholesterol feeding exhibit differences in lipoprotein metabolism. Journal of Nutrition, 133(4), 1036-1042. https://doi.org/10.1093/jn/133.4.1036
+Higgins, J. P. T., Green, S. (Eds.), & The Cochrane Collaboration. (2009). Cochrane handbook for systematic reviews of interventions version 5.0.2. Retrieved from www.cochrane-handbook.org
+Higgins, J. P. T., Thompson, S. G., Deeks, J. J., & Altman, D. G. (2003, September 6). Measuring inconsistency in meta-analyses. BMJ, 327(7414), 557-560. https://doi.org/10.1136/bmj.327.7414.557
+Houston, D. K., Ding, J., Lee, J. S., Garcia, M., Kanaya, A. M., Tylavsky, F. A., … Kritchevsky, S. B. (2011, June 1). Dietary fat and cholesterol and risk of cardiovascular disease in older adults: The Health ABC Study. Nutrition, Metabolism and Cardiovascular Diseases, 21(6), 430-437. https://doi.org/10.1016/j.numecd.2009.11.007
+Hu, F. B., Stampfer, M. J., Rimm, E. B., Manson, J. E., Ascherio, A., Colditz, G. A., … Hennekens, C. H. (1999, April 21). A prospective study of egg consumption and risk of cardiovascular disease in men and women. JAMA, 281(15), 1387-1394. https://doi.org/10.1001/jama.281.15.1387
+Jellinger, P. S., Handelsman, Y., Rosenblit, P. D., Bloomgarden, Z. T., Fonseca, V. A., Garber, A. J., … Davidson, M. (2017, April). American Association of Clinical Endocrinologists and American College of Endocrinology guidelines for management of dyslipidemia and prevention of cardiovascular disease. Endocrine Practice, 23(Suppl. 2), 1-87. https://doi.org/10.4158/EP171764.APPGL
+Kannel, W. B., Castelli, W. P., Gordon, T., & McNamara, P. M. (1971, January). Serum cholesterol, lipoproteins, and the risk of coronary heart disease, the Framingham study. Annals of Internal Medicine, 74(1), 1-12. https://doi.org/10.7326/0003-4819-74-1-1
+Katan, M. B., Beynen, A. C., de Vries, J. H., & Nobels, A. (1986, February). Existence of consistent hypo- and hyperresponders to dietary cholesterol in man. American Journal of Epidemiology, 123(2), 221-234.
+Katz, D. L., Gnanaraj, J., Treu, J. A., Ma, Y., Kavak, Y., & Njike, V. Y. (2015, January). Effects of egg ingestion on endothelial function in adults with coronary artery disease: A randomized, controlled, crossover trial. American Heart Journal, 169(1), 162-169. https://doi.org/10.1016/j.ahj.2014.10.001
+Kestin, M., Clifton, P. M., Rouse, I. L., & Nestel, P. J. (1989, September). Effect of dietary cholesterol in normolipidemic subjects is not modified by nature and amount of dietary fat. American Journal of Clinical Nutrition, 50(3), 528-532. https://doi.org/10.1093/ajcn/50.3.528
+Khawaja, O., Singh, H., Luni, F., Kabour, A., Ali, S. S., Taleb, M., … Djoussé, L. (2017, March 27). Egg consumption and incidence of heart failure: A meta-analysis of prospective cohort studies. Frontiers in Nutrition, 4, 10. Retrieved from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5367008/
+Knopp, R. H., Retzlaff, B., Fish, B., Walden, C., Wallick, S., Anderson, M., … Kahn, S. E. (2003, August 1). Effects of insulin resistance and obesity on lipoproteins and sensitivity to egg feeding. Arteriosclerosis, Thrombosis, and Vascular Biology, 23(8), 1437-1443. https://doi.org/10.1161/01.ATV.0000082461.77557.C7
+Knopp, R. H., Retzlaff, B. M., Walden, C. E., Dowdy, A. A., Tsunehara, C. H., Austin, M. A., & Nguyen, T. (1997, December). A double-blind, randomized, controlled trial of the effects of two eggs per day in moderately hypercholesterolemic and combined hyperlipidemic subjects taught the NCEP step I diet. Journal of the American College of Nutrition, 16(6), 551-561.
+Leiviskä, J., Sundvall, J., Jauhiainen, M., & Laatikainen, T. (2014). Apolipoprotein A-I and B in laboratory diagnostics of dyslipidemia-What benefits do we gain compared with cholesterol measurements? Duodecim Laaketieteellinen Aikakauskirja., 130(22-23), 2331-2337.
+Lewis, N. M., Schalch, K., & Scheideler, S. E. (2000, March). Serum lipid response to n-3 fatty acid enriched eggs in persons with hypercholesterolemia. Journal of the American Dietetic Association, 100(3), 365-367. https://doi.org/10.1016/S0002-8223(00)00111-5
+Li, Y., Zhou, C., Zhou, X., & Li, L. (2013, August 1). Egg consumption and risk of cardiovascular diseases and diabetes: A meta-analysis. Atherosclerosis, 229(2), 524-530. https://doi.org/10.1016/j.atherosclerosis.2013.04.003
+Martin, L. J., Connelly, P. W., Nancoo, D., Wood, N., Zhang, Z. J., Maguire, G., … McPherson, R. (1993, March). Cholesteryl ester transfer protein and high density lipoprotein responses to cholesterol feeding in men: Relationship to apolipoprotein E genotype. Journal of Lipid Research, 34(3), 437-446.
+McNamara, D. J. (2000, October). The impact of egg limitations on coronary heart disease risk: Do the numbers add up? Journal of the American College of Nutrition, 19(Suppl. 5), 540S-548S. https://doi.org/10.1080/07315724.2000.10718978
+McNamara, D. J., Kolb, R., Parker, T. S., Batwin, H., Samuel, P., Brown, C. D., & Ahrens, E. H. (1987, June). Heterogeneity of cholesterol homeostasis in man. Response to changes in dietary fat quality and cholesterol quantity. Journal of Clinical Investigation, 79(6), 1729-1739. https://doi.org/10.1172/JCI113013
+Moher, D., Liberati, A., Tetzlaff, J., Altman, D. G., & PRISMA Group. (2009, July 21). Preferred reporting items for systematic reviews and meta-analyses: The PRISMA statement. PLoS Medicine, 6(7), e1000097.
+Mutungi, G., Ratliff, J., Puglisi, M., Torres-Gonzalez, M., Vaishnav, U., Leite, J. O., … Fernandez, M. L. (2008, February). Dietary cholesterol from eggs increases plasma HDL cholesterol in overweight men consuming a carbohydrate-restricted diet. Journal of Nutrition, 138(2), 272-276. https://doi.org/10.1093/jn/138.2.272
+Mutungi, G., Torres-Gonzalez, M., McGrane, M. M., Volek, J. S., & Fernandez, M. L. (2007, November). Carbohydrate restriction and dietary cholesterol modulate the expression of HMG-CoA reductase and the LDL receptor in mononuclear cells from adult men. Lipids in Health and Disease, 28(6), 34. https://doi.org/10.1186/1476-511X-6-34
+Mutungi, G., Waters, D., Ratliff, J., Puglisi, M., Clark, R. M., Volek, J. S., & Fernandez, M. L. (2010). Eggs distinctly modulate plasma carotenoid and lipoprotein subclasses in adult men following a carbohydrate-restricted diet. Journal of Nutritional Biochemistry, 21(4), 261-267. https://doi.org/10.1016/j.jnutbio.2008.12.011
+Njike, V., Faridi, Z., Dutta, S., Gonzalez-Simon, A. L., & Katz, D. L. (2010, July). Daily egg consumption in hyperlipidemic adults-Effects on endothelial function and cardiovascular risk. Nutrition Journal, 2(9), 28. https://doi.org/10.1186/1475-2891-9-28
+O’Brien, B. C., & Reiser, R. (1980, December 1). Human plasma lipid responses to red meat, poultry, fish, and eggs. American Journal of Clinical Nutrition, 33(12), 2573-2580. https://doi.org/10.1093/ajcn/33.12.2573
+Packard, C. J., McKinney, L., Carr, K., & Shepherd, J. (1983, July). Cholesterol feeding increases low density lipoprotein synthesis. Journal of Clinical Investigation, 72(1), 45-51. https://doi.org/10.1172/JCI110983
+Palmisano, B. T., Zhu, L., Eckel, R. H., & Stafford, J. M. (2018). Sex differences in lipid and lipoprotein metabolism. Molecular Metabolism, 15, 45-55. https://doi.org/10.1016/j.molmet.2018.05.008
+Pearce, K. L., Clifton, P. M., & Noakes, M. (2011, February). Egg consumption as part of an energy-restricted high-protein diet improves blood lipid and blood glucose profiles in individuals with type 2 diabetes. British Journal of Nutrition, 105(4), 584-592. https://doi.org/10.1017/S0007114510003983
+Porter, M. W., Yamanaka, W., Carlson, S. D., & Flynn, M. A. (1977, April). Effect of dietary egg on serum cholesterol and triglyceride of human males. American Journal of Clinical Nutrition, 30(4), 490-495. https://doi.org/10.1093/ajcn/30.4.490
+Pourafshar, S., Akhavan, N. S., George, K. S., Foley, E. M., Johnson, S. A., Keshavarz, B., … Arjmandi, B. H. (2018, August 15). Egg consumption may improve factors associated with glycemic control and insulin sensitivity in adults with pre- and type II diabetes. Food & Function, 9(8), 4469-4479. https://doi.org/10.1039/C8FO00194D
+Prospective Studies Collaboration, Lewington, S., Whitlock, G., Clarke, R., Sherliker, P., Emberson, J., … Collins, R. (2007, December 1). Blood cholesterol and vascular mortality by age, sex, and blood pressure: A meta-analysis of individual data from 61 prospective studies with 55,000 vascular deaths. Lancet, 370(9602), 1829-1839.
+Putadechakum, S., Phanachet, P., Pakpeankitwattana, V., Klangjareonchai, T., & Roongpisuthipong, C. (2013). Effect of daily egg ingestion with Thai food on serum lipids in hyperlipidemic adults. ISRN Nutrition, 2013, 1-5. https://doi.org/10.5402/2013/580213
+Roberts, S. L., McMurry, M. P., & Connor, W. E. (1981, October). Does egg feeding (i.e., dietary cholesterol) affect plasma cholesterol levels in humans? The results of a double-blind study. American Journal of Clinical Nutrition, 34(10), 2092-2099. https://doi.org/10.1093/ajcn/34.10.2092
+Romano, G., Tilly-Kiesi, M. K., Patti, L., Taskinen, M.-R., Pacioni, D., Cassader, M., … Rivellese, A. A. (1998, February). Effects of dietary cholesterol on plasma lipoproteins and their subclasses in IDDM patients. Diabetologia, 41(2), 193-200. https://doi.org/10.1007/s001250050889
+Rouhani, M. H., Rashidi-Pourfard, N., Salehi-Abargouei, A., Karimi, M., & Haghighatdoost, F. (2018, February 17). Effects of egg consumption on blood lipids: A systematic review and meta-analysis of randomized clinical trials. Journal of the American College of Nutrition, 37(2), 99-110. https://doi.org/10.1080/07315724.2017.1366878
+Rueda, J. M., & Khosla, P. (2013, December 16). Impact of breakfasts (with or without eggs) on body weight regulation and blood lipids in university students over a 14-week semester. Nutrients, 5(12), 5097-5113. https://doi.org/10.3390/nu5125097
+Rugge, B., Balshem, H., Sehgal, R., Relevo, R., Gorman, P., & Helfand, M. (2011). Lipid conversion factors. Agency for Healthcare Research and Quality (US). Retrieved from https://www.ncbi.nlm.nih.gov/books/NBK83505/
+Sacks, F. M., Lichtenstein, A. H., Wu, J. H. Y., Appel, L. J., Creager, M. A., Kris-Etherton, P. M., … Van Horn, Linda V. (2017, July). Dietary fats and cardiovascular disease: A presidential advisory from the American Heart Association. Circulation 136(3), e1-e23. https://doi.org/10.1161/CIR.0000000000000510
+Sacks, F. M., Miller, L., Sutherland, M., Albers, J. J., Salazar, J., Foster, J. M., … Kass, E. H. (1984, March 24). Ingestion of egg raises plasma low density lipoproteins in free-living subjects. Lancet, 1(8378), 647-649. https://doi.org/10.1016/S0140-6736(84)92168-8
+Schnohr, P., Thomsen, O. O., Riis Hansen, P., Boberg-Ans, G., Lawaetz, H., & Weeke, T. (1994, March). Egg consumption and high-density-lipoprotein cholesterol. Journal of Internal Medicine, 235(3), 249-251. https://doi.org/10.1111/j.1365-2796.1994.tb01068.x
+Schünemann, H., Brożek, J., Guyatt, G., & Oxman, A. (2013). GRADE handbook for grading quality of evidence and strength of recommendations. The GRADE Working Group. Retrieved from https://gdt.gradepro.org/app/handbook/handbook.html
+Schwab, U. S., Ausman, L. M., Vogel, S., Li, Z., Lammi-Keefe, C. J., Goldin, B. R., … Lichtenstein, A. H. (2000, March). Dietary cholesterol increases the susceptibility of low density lipoprotein to oxidative modification. Atherosclerosis, 149(1), 83-90. https://doi.org/10.1016/S0021-9150(99)00310-X
+Severins, N., Mensink, R. P., & Plat, J. (2015, February). Effects of lutein-enriched egg yolk in buttermilk or skimmed milk on serum lipids & lipoproteins of mildly hypercholesterolemic subjects. Nutrition, Metabolism & Cardiovascular Diseases, 25(2), 210-217.
+Shin, J. Y., Xun, P., Nakamura, Y., & He, K. (2013, July 1). Egg consumption in relation to risk of cardiovascular disease and diabetes: A systematic review and meta-analysis. American Journal of Clinical Nutrition, 98(1), 146-159. https://doi.org/10.3945/ajcn.112.051318
+Sutherland, W. H., Ball, M. J., & Walker, H. (1997, March). The effect of increased egg consumption on plasma cholesteryl ester transfer activity in healthy subjects. European Journal of Clinical Nutrition, 51(3), 172-176. https://doi.org/10.1038/sj.ejcn.1600379
+Tanchoco, C. C., Infante, L. N., Rodriguez, M. P., Aquino, M. G. C., & Orense, C. L. (2011). The effect of egg consumption on lipid profile among selected 30-60 year-old Filipino adults. Philippine Journal of Science, 140(1), 51-58.
+Techakriengkrai, T., Klangjareonchai, T., Pakpeankitwattana, V., Sritara, P., & Roongpisuthipong, C. (2012). The effect of ingestion of egg and low density lipoprotein (LDL) oxidation on serum lipid profiles in hypercholesterolemic women. Songklanakarin Journal of Science and Technology, 34(2), 173-178.
+Tietge, U. J. F. (2014, February). Hyperlipidemia and cardiovascular disease: Inflammation, dyslipidemia, and atherosclerosis. Current Opinion in Lipidology, 25(1), 94-95. https://doi.org/10.1097/MOL.0000000000000051
+Tirosh, A., Shai, I., Bitzur, R., Kochba, I., Tekes-Manova, D., Israeli, E., … Rudich, A. (2008, October). Changes in triglyceride levels over time and risk of type 2 diabetes in young men. Diabetes Care, 31(10), 2032-2037. https://doi.org/10.2337/dc08-0825
+van der Made, S. M., Kelly, E. R., Berendschot, T. T. J. M., Kijlstra, A., Lütjohann, D., & Plat, J. (2014, September). Consuming a buttermilk drink containing lutein-enriched egg yolk daily for 1 year increased plasma lutein but did not affect serum lipid or lipoprotein concentrations in adults with early signs of age-related macular degeneration. Journal of Nutrition, 144(9), 1370-1377. https://doi.org/10.3945/jn.114.195503
+Vishwanathan, R., Goodrow-Kotyla, E. F., Wooten, B. R., Wilson, T. A., & Nicolosi, R. J. (2009, November). Consumption of 2 and 4 egg yolks/d for 5 wk increases macular pigment concentrations in older adults with low macular pigment taking cholesterol-lowering statins. American Journal of Clinical Nutrition, 90(5), 1272-1279. https://doi.org/10.3945/ajcn.2009.28013
+Vorster, H. H., Benadé, A. J., Barnard, H. C., Locke, M. M., Silvis, N., Venter, C. S., … Marais, M. P. (1992, February). Egg intake does not change plasma lipoprotein and coagulation profiles. American Journal of Clinical Nutrition, 55(2), 400-410. https://doi.org/10.1093/ajcn/55.2.400
+Waters, D., Clark, R. M., Greene, C. M., Contois, J. H., & Fernandez, M. L. (2007, April). Change in plasma lutein after egg consumption is positively associated with plasma cholesterol and lipoprotein size but negatively correlated with body size in postmenopausal women. Journal of Nutrition, 137(4), 959-963. https://doi.org/10.1093/jn/137.4.959
+Watson, R. R., & De Meester, F. (Eds.). (2015). Handbook of eggs in human function. Wageningen Academic Publishers. Retrieved from http://www.wageningenacademic.com/doi/book/10.3920/978-90-8686-804-9
+Weggemans, R. M., Zock, P. L., & Katan, M. B. (2001, May). Dietary cholesterol from eggs increases the ratio of total cholesterol to high-density lipoprotein cholesterol in humans: A meta-analysis. American Journal of Clinical Nutrition, 73(5), 885-891. https://doi.org/10.1093/ajcn/73.5.885
+Wenzel, A. J., Gerweck, C., Barbato, D., Nicolosi, R. J., Handelman, G. J., & Curran-Celentano, J. (2006, October). A 12-wk egg intervention increases serum zeaxanthin and macular pigment optical density in women. Journal of Nutrition, 136(10), 2568-2573. https://doi.org/10.1093/jn/136.10.2568
+Wright, C. S., Zhou, J., Sayer, R. D., Kim, J. E., & Campbell, W. W. (2018). Effects of a high-protein diet including whole eggs on muscle composition and indices of cardiometabolic health and systemic inflammation in older adults with overweight or obesity: A randomized controlled trial. Nutrients, 10(7), 946. Retrieved from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6073477/
+Zanni, E. E., Zannis, V. I., Blum, C. B., Herbert, P. N., & Breslow, J. L. (1987, May). Effect of egg cholesterol and dietary fats on plasma lipids, lipoproteins, and apoproteins of normal women consuming natural diets. Journal of Lipid Research, 28(5), 518-527.
+Zhang, J., Fan, P., Liu, H., Bai, H., Wang, Y., & Zhang, F. (2012, August). Apolipoprotein A-I and B levels, dyslipidemia and metabolic syndrome in south-west Chinese women with PCOS. Human Reproduction (Oxford, England), 27(8), 2484-2493. https://doi.org/10.1093/humrep/des191

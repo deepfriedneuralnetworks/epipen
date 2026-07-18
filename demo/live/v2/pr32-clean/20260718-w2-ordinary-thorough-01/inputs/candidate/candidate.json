@@ -1,0 +1,86 @@
+{
+  "deltas": [
+    {
+      "claim_id": "attention-weights-as-explanation-is-contested",
+      "evidence": [
+        {
+          "note": "Cited excerpt supplied with the proposal.",
+          "op": "add",
+          "quote": "standard attention modules do not provide meaningful explanations and should not be treated as though they do",
+          "source": "arxiv:1902.10186",
+          "stance": "supports"
+        },
+        {
+          "note": "Cited excerpt supplied with the proposal.",
+          "op": "add",
+          "quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+          "source": "arxiv:1908.04626",
+          "stance": "qualifies"
+        }
+      ],
+      "op": "add",
+      "qualifiers_changed": [],
+      "rationale": "Proposed KB claim update based on the cited material.",
+      "statement": {
+        "after": "Whether attention weights explain predictions is contested: in the primarily recurrent-encoder settings studied by Jain and Wallace, standard attention showed weak correspondence with feature importance and was not uniquely predictive; Wiegreffe and Pinter argue that explanatory value depends on whether the goal is plausibility, faithfulness, or both.",
+        "before": null
+      },
+      "status": {
+        "after": "contested",
+        "before": null
+      },
+      "topic": "interpretability/attention-as-explanation-debate"
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/arxiv-1902.10186.md",
+        "heading": "Summary"
+      },
+      "quote": "standard attention modules do not provide meaningful explanations and should not be treated as though they do",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1902.10186",
+      "why_relevant": "Cited excerpt supplied with the proposed change."
+    },
+    {
+      "locator": {
+        "file": "sources/arxiv-1908.04626.md",
+        "heading": "Summary"
+      },
+      "quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1908.04626",
+      "why_relevant": "Cited excerpt supplied with the proposed change."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [
+    {
+      "question": "How manipulable is attention under trained adversaries in modern transformers?",
+      "would_resolve": "Cross-architecture tests using model-consistent adversaries."
+    },
+    {
+      "question": "Which downstream uses require faithful rather than plausible explanations?",
+      "would_resolve": "An explicit use-specific faithfulness criterion."
+    }
+  ],
+  "source_deltas": [
+    {
+      "note": "Source record supplied with the proposed change.",
+      "op": "add",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1902.10186",
+      "summary": "Jain and Wallace conclude that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Their tests are mainly on recurrent encoders and compare attention with feature importance and alternative attention distributions that preserve predictions.",
+      "title": "Attention is not Explanation"
+    },
+    {
+      "note": "Source record supplied with the proposed change.",
+      "op": "add",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:1908.04626",
+      "summary": "Wiegreffe and Pinter argue: Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both). They challenge per-instance adversaries while preserving the faithfulness caveat.",
+      "title": "Attention is not not Explanation"
+    }
+  ]
+}

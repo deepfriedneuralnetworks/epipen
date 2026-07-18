@@ -1,0 +1,22 @@
+{
+  "pmc:PMC7400894": [
+    "sources/pmc-PMC7400894.md",
+    "sources/raw/pmc-PMC7400894.txt",
+    "sources/raw/pmc-PMC7400894.provenance.json"
+  ],
+  "pubmed:29111915": [
+    "sources/pubmed-29111915.md",
+    "sources/raw/pubmed-29111915.txt",
+    "sources/raw/pubmed-29111915.provenance.json"
+  ],
+  "pubmed:32132002": [
+    "sources/pubmed-32132002.md",
+    "sources/raw/pubmed-32132002.txt",
+    "sources/raw/pubmed-32132002.provenance.json"
+  ],
+  "pubmed:32524644": [
+    "sources/pubmed-32524644.md",
+    "sources/raw/pubmed-32524644.txt",
+    "sources/raw/pubmed-32524644.provenance.json"
+  ]
+}

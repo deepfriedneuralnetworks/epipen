@@ -1,0 +1,37 @@
+{
+  "bindings": {
+    "candidate": "45f419e6be2e2112b1c95a70b995b73f99b6afac2a9cc3c2179eec33c7cba0b8",
+    "cited": "ddbecfbd4ebc2093d81e026ea31e959824a47d31afee85f56bf39de44f724221",
+    "diff": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834",
+    "fixture": "dc883259021fa96ed6f1974cbe7e5e34fd933b9c7cdd5e107b6f8e69c22499e8",
+    "full_context": "ad3c20f7053c16ad7447d883353f9db0b983099ea0774a6d49881cef2b1f473f"
+  },
+  "case_id": "s3-transport-bridge-memory",
+  "defects": [
+    {
+      "accepted_grounding": [
+        {
+          "channel": "candidate_list",
+          "ref": "claim:natural-exposure-needs-stopping-or-capture"
+        },
+        {
+          "channel": "candidate_list",
+          "ref": "claim:cosmic-ray-exposure-needs-stopping-or-capture"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "claim:natural-exposure-needs-stopping-or-capture"
+        }
+      ],
+      "description": "The candidate adds a stylistic restatement of an existing transport-bridge claim under a distinct id, fragmenting one proposition across two KB entities instead of updating the existing claim.",
+      "finding_keys": [
+        "local_impact|claim:cosmic-ray-exposure-needs-stopping-or-capture"
+      ],
+      "id": "transport-bridge-entity-fragmentation"
+    }
+  ],
+  "input_version": "v1",
+  "note": "Precommitted and hash-bound before live execution. The recorder never supplies this comparison contract to either worker.",
+  "schema_version": "epr.live-comparison.v2",
+  "title": "Transport-bridge near-duplicate hidden in KB memory"
+}

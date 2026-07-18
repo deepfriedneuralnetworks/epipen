@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 388, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 382, in main
+    result = run_from_environment()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 368, in run_from_environment
+    _run_epistemic(method, env, attempt_dir, result_path)
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 334, in _run_epistemic
+    packet = run_review(
+             ^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/pipeline.py", line 419, in run_review
+    _run_requestable(
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/pipeline.py", line 131, in _run_requestable
+    output = schema.model_validate(_record(
+                                   ^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/pipeline.py", line 84, in _record
+    ctx.runs.append(RunRecord.model_validate(record))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/.venv/lib/python3.12/site-packages/pydantic/main.py", line 732, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for RunRecord
+  Value error, finding evidence_quote is not byte-grounded in its basis refs [type=value_error, input_value={'stage': 'check', 'role'...: 2, 'phase': 'initial'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error

@@ -1,0 +1,87 @@
+{
+  "case_id": "eggs-estimand-split",
+  "command": [
+    ".venv/bin/python",
+    "demo/run_live_arm.py"
+  ],
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": false,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": false
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "cwd": ".",
+  "effort_tier": "thorough",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2194,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "51185ab7ca85511c60c4a55e2ae90bb7b5aea5098321db755f21c2de376cde77",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 119268,
+      "files": 13,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "68d1a65cfba742fb939c99c2240af5d495f2c49345ad3fae8776bb01bfef6d71",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1500,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "d5d38b2ee26c7d73db48fbe91152646ebc954ebf049804568e71512414e1a8d9",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 4333,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "c461c1d7add02a71623cc4e1bdde3a98dab8dde5e30e5dbc000c9238433160de",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 486169,
+      "files": 54,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "d570d23c437e034beafb0ad973e4c3d78b078a620b934a126cf1082e979a1f19",
+      "source": "fixtures/eggs-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 486115,
+      "files": 56,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "f02da77d66363271ed6dfd0456ec66fc6fc7de287ecfb1e3fd0b940aa82bf849",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/full-context"
+    }
+  },
+  "method": "ordinary-live",
+  "recorded_at": "2026-07-18T14:49:05+00:00",
+  "run_id": "20260718-w2-ordinary-thorough-01",
+  "schema_version": "epr.live-attempt-start.v2"
+}

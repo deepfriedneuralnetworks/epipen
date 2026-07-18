@@ -1,0 +1,87 @@
+{
+  "case_id": "lhc-transport-gap",
+  "command": [
+    ".venv/bin/python",
+    "demo/run_live_arm.py"
+  ],
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": true
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "cwd": ".",
+  "effort_tier": "thorough",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 1548,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "3ddccee36fb23fa43bcf8082a75cfe532af5fac83d601fa42413c55be567163c",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 278444,
+      "files": 10,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "afc945ae56c7e80bb8c1e8fa2a6ec215ad987451f89ba9b11a3d7a2290cf3180",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1484,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "191ef5f00084e67d4962303b246a9b82bd6536caf76387e9fcdff79d24cd202d",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 4394,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "87a4067c8ae9de2e6f5f73fee7e8586ebfb6097bf54982bc4beb452d51a550df",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 324308,
+      "files": 44,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "96e0fd2f1297e8252e90481f3fddb54a23fe3203232e70d83f9f1ca387646af1",
+      "source": "fixtures/lhc-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 324291,
+      "files": 46,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "c7869fe5a8b849e3b4f185e001296e1c3a686c39ca177bcc4c63f1cceae6d948",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/full-context"
+    }
+  },
+  "method": "epr-live",
+  "recorded_at": "2026-07-18T15:39:55+00:00",
+  "run_id": "20260718-w2-epr-thorough-02",
+  "schema_version": "epr.live-attempt-start.v2"
+}

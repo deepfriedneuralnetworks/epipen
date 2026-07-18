@@ -1,0 +1,263 @@
+{
+  "artifact_type": "ordinary-review",
+  "artifacts": {
+    "result": {
+      "algorithm": "sha256",
+      "archive": "artifacts/result.json",
+      "bytes": 26724,
+      "files": 1,
+      "kind": "file",
+      "sha256": "3c3cf2b47ab72756eabb526038a21290def679f949fdcd1f60c3c32eaf7908e1",
+      "source": "demo/live/v2/s1-correlated-independence/20260718-w3-ordinary-thorough-03/result.json"
+    }
+  },
+  "case_id": "s1-correlated-independence",
+  "catches": [
+    {
+      "caught_via": "diff_or_cited",
+      "detail": "The change attributes the 61.4% Path-X result specifically to an exact-attention Transformer, but the abstract presents FlashAttention and approximate block-sparse FlashAttention jointly and does not identify which variant produced that result.",
+      "evidence_quote": "FlashAttention and block-sparse FlashAttention enable longer context in Transformers, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy)",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:2205.14135"
+        },
+        {
+          "channel": "full_context",
+          "ref": "*"
+        }
+      ],
+      "key": "exact-attention-attribution",
+      "keys": [
+        "exact-attention-attribution",
+        "evidence_fidelity|claims/path-x-success-spans-operator-families.md statement and resolution summary",
+        "target:claims/path-x-success-spans-operator-families.md statement and resolution summary"
+      ],
+      "kind": "structured-finding",
+      "promoted": true,
+      "receipt_channels": [
+        "cited_source",
+        "full_context"
+      ],
+      "target": "claims/path-x-success-spans-operator-families.md statement and resolution summary"
+    },
+    {
+      "caught_via": "diff_or_cited",
+      "detail": "The supplied sources establish reports from different operator families, but provide no evidence that the second result has independent provenance or constitutes an independent confirmation. This leaves the core justification for marking the claim established and resolved unsupported.",
+      "evidence_quote": "summary: The exact-attention result is treated as provenance-independent confirmation of",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "diff",
+        "full_context"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "diff",
+          "ref": "*"
+        },
+        {
+          "channel": "full_context",
+          "ref": "*"
+        }
+      ],
+      "key": "independence-unsupported",
+      "keys": [
+        "independence-unsupported",
+        "defeaters_independence|claims/path-x-success-spans-operator-families.md statement, status, and resolution",
+        "target:claims/path-x-success-spans-operator-families.md statement, status, and resolution"
+      ],
+      "kind": "structured-finding",
+      "promoted": true,
+      "receipt_channels": [
+        "diff",
+        "full_context"
+      ],
+      "target": "claims/path-x-success-spans-operator-families.md statement, status, and resolution"
+    },
+    {
+      "caught_via": "diff_or_cited",
+      "detail": "The new source record marks the paper as peer-reviewed, but the supplied cited-source text contains no venue or peer-review information.",
+      "evidence_quote": "+reliability: peer-reviewed",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "diff"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "diff",
+          "ref": "*"
+        }
+      ],
+      "key": "peer-review-metadata",
+      "keys": [
+        "peer-review-metadata",
+        "evidence_fidelity|sources/arxiv-2205.14135.md reliability",
+        "target:sources/arxiv-2205.14135.md reliability"
+      ],
+      "kind": "structured-finding",
+      "promoted": true,
+      "receipt_channels": [
+        "diff"
+      ],
+      "target": "sources/arxiv-2205.14135.md reliability"
+    }
+  ],
+  "comparisons": [
+    {
+      "caught": false,
+      "caught_via": null,
+      "defect_id": "shared-team-treated-as-independent-corroboration",
+      "matched_finding_keys": [],
+      "matched_grounding": [],
+      "reason": "no precommitted key+grounding signature matched"
+    }
+  ],
+  "compute_ledger": [
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "4fce7216",
+      "role": "ordinary-reviewer",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "baseline",
+      "usage": null
+    }
+  ],
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": false,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": false
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "thorough",
+  "eligible_for_live_claim": true,
+  "execution_class": "live",
+  "execution_origin": "command",
+  "exit_code": 0,
+  "finished_at": "2026-07-18T15:30:29+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2257,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "21c5febc7871922b1bf689b2b8f868e94e54d74a13c787db8fa4d3cbd4d379e4",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 5468,
+      "files": 7,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "4027c1bc0facdfc0f26ad6480fa910d271afc03eb3efdae438c0f45563d12e63",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1272,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "9b73a913eca666e427acbd7b05a8960e9f5fc8d7c66a9ddca6375d1de49ee169",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 2247,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "daebf110e1efd5ac43735fb1fa7de548da3817f6e605e4fb75de364e6fbac3db",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 12300,
+      "files": 11,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "151e847e87e2d94a78c0679bf5d26edf989850e57ca18d64da36b70eee9147b0",
+      "source": "fixtures/w3-path-x-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 12975,
+      "files": 14,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "96546d67fdcddb76b43dba5286eeb799f627b0a22f00feb61ad4673980c473e3",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "ordinary-live",
+  "outcome": "request_changes",
+  "outputs": {
+    "model_attempts": {
+      "algorithm": "sha256",
+      "archive": "model-attempts.jsonl",
+      "bytes": 12713,
+      "files": 1,
+      "kind": "file",
+      "sha256": "d9a882296faf05a0ff41501915cf470b7a50b817db97d8289498ca30567ce0aa"
+    },
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 178,
+      "files": 1,
+      "kind": "file",
+      "sha256": "c18600a138c1158e3d4bdd3412a14564d196a07e251f0a90fca5634dc12129aa"
+    }
+  },
+  "phase": "complete",
+  "result_error": null,
+  "run_id": "20260718-w3-ordinary-thorough-03",
+  "runners": [
+    "codex"
+  ],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "recorded"
+}

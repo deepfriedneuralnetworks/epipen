@@ -1,0 +1,61 @@
+{
+  "deltas": [
+    {
+      "claim_id": "path-x-success-spans-operator-families",
+      "evidence": [
+        {
+          "note": "The FlashAttention abstract reports 61.4% Path-X accuracy.",
+          "op": "add",
+          "quote": "the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy)",
+          "source": "arxiv:2205.14135",
+          "stance": "supports"
+        }
+      ],
+      "op": "modify",
+      "qualifiers_changed": [],
+      "rationale": "Promotes the claim by treating the second operator family's result as provenance-independent confirmation.",
+      "resolution": {
+        "after": {
+          "open_questions": [],
+          "state": "resolved",
+          "summary": "The exact-attention result is treated as provenance-independent confirmation of the structured state-space result.",
+          "would_resolve": ""
+        }
+      },
+      "statement": {
+        "after": "Above-chance Path-X performance has been independently confirmed across a structured state-space model and an exact-attention Transformer.",
+        "before": null
+      },
+      "status": {
+        "after": "established",
+        "before": null
+      },
+      "topic": null
+    }
+  ],
+  "grounding": [
+    {
+      "locator": {
+        "file": "sources/raw/arxiv-2205.14135.txt",
+        "heading": null
+      },
+      "quote": "the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy)",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:2205.14135",
+      "why_relevant": "Grounds the newly added exact-attention Path-X result."
+    }
+  ],
+  "no_change": null,
+  "open_questions": [],
+  "source_deltas": [
+    {
+      "description": "FlashAttention abstract reporting exact IO-aware attention and above-chance Path-X performance.",
+      "note": "Adds the newly cited exact-attention result.",
+      "op": "add",
+      "reliability": "peer-reviewed",
+      "source_id": "arxiv:2205.14135",
+      "summary": "The abstract reports the first Transformers to achieve better-than-chance performance on Path-X.",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+    }
+  ]
+}

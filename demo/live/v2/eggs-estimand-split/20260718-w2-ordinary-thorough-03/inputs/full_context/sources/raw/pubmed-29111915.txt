@@ -1,0 +1,119 @@
+29111915
+2019
+03
+26
+2019
+03
+26
+1541-1087
+37
+2
+2018
+Feb
+J Am Coll Nutr
+Effects of Egg Consumption on Blood Lipids: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.
+99
+110
+99-110
+10.1080/07315724.2017.1366878
+It is widely agreed that egg consumption only modestly influences serum lipid concentrations. However, there is no meta-analysis summarizing existing randomized controlled trials.
+The purpose of this study was to conduct a meta-analysis of published randomized controlled trials to explore the quantitative effect of egg consumption on serum lipid concentrations.
+Online databases including MEDLINE, Proquest and Google Scholar were systematically searched. Studies that were published after 2000 and compared serum lipids concentrations in egg-consumers and non egg-consumers were included. The data were obtained from 28 studies. Weighted mean differences were calculated as the ultimate effect using random effects model.
+Overall, egg consumption increased total cholesterol (TC) by 5.60 mg/dL (95% CI: 3.11, 8.09; P<0.0001), low density lipoprotein-cholesterol (LDL-C) by 5.55 mg/dL (95% CI: 3.14, 7.69; P<0.0001) and high density lipoprotein-cholesterol (HDL-C) by 2.13 mg/dL (95% CI: 1.10, 3.16; P<0.0001) compared with the control group. Heterogeneity found between studies was explained partly by study design and participant response to dietary cholesterol. No effect of increased egg consumption on LDL-C:HDL-C and TC:HDL-C ratios, and triglyceride (TG) concentrations were found. No association was observed between number of eggs consumed per day or study duration and any of the serum lipid markers.
+Consumption of egg increases total cholesterol, LDL-C and HDL-C, but not LDL-C:HDL-C, TC:HDL-C and TG compared with low egg control diets. To assess the risk of coronary events, future studies should focus on the postprandial effect of egg consumption and effects on coronary risk.
+Rouhani
+Mohammad Hossein
+MH
+a Food Security Research Center, Isfahan University of Medical Sciences , Isfahan , Iran.
+b Department of Community Nutrition , School of Nutrition and Food Science, Isfahan University of Medical Sciences , Isfahan , Iran.
+Rashidi-Pourfard
+Nafiseh
+N
+c Shahid Motahari Hospital , Fooladshahr , Isfahan , Iran.
+Salehi-Abargouei
+Amin
+A
+d Nutrition and Food Security Research Center, Shahid Sadoughi University of Medical Sciences , Yazd , Iran.
+e Department of Nutrition , Faculty of Health, Shahid Sadoughi University of Medical Sciences , Yazd , Iran.
+Karimi
+Majid
+M
+c Shahid Motahari Hospital , Fooladshahr , Isfahan , Iran.
+Haghighatdoost
+Fahimeh
+F
+a Food Security Research Center, Isfahan University of Medical Sciences , Isfahan , Iran.
+b Department of Community Nutrition , School of Nutrition and Food Science, Isfahan University of Medical Sciences , Isfahan , Iran.
+eng
+Journal Article
+Meta-Analysis
+Research Support, Non-U.S. Gov't
+Systematic Review
+2017
+11
+07
+United States
+J Am Coll Nutr
+8215879
+0731-5724
+0
+Cholesterol, HDL
+0
+Cholesterol, LDL
+0
+Lipids
+0
+Triglycerides
+97C5T2UQ7J
+Cholesterol
+IM
+Adolescent
+Adult
+Aged
+Cardiovascular Diseases
+prevention & control
+Child
+Cholesterol
+blood
+Cholesterol, HDL
+blood
+Cholesterol, LDL
+blood
+Diet
+Dyslipidemias
+prevention & control
+Eggs
+adverse effects
+Female
+Humans
+Lipids
+blood
+MEDLINE
+Male
+Middle Aged
+Randomized Controlled Trials as Topic
+Triglycerides
+blood
+Cholesterol
+dyslipidemia
+egg
+high-density lipoprotein cholesterol
+lipids
+2017
+11
+8
+6
+0
+2019
+3
+27
+6
+0
+2017
+11
+8
+6
+0
+ppublish
+29111915
+10.1080/07315724.2017.1366878

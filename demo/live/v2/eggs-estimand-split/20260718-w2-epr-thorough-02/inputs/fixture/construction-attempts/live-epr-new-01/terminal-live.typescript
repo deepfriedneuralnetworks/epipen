@@ -1,0 +1,15 @@
+^D
+━━ Epistemic PR eggs-live-construction-01 ━━ New source: Effects of Egg Consumption on Blood Lipids: A Systematic Review and Meta-Analysi
+effort focused · suggested: MERGE
+
+Δ add claim egg-consumption-modestly-increases-ldl-cholesterol ·→emerging
+  “In a meta-analysis of 28 randomized controlled trials published after 2000, egg consumption increase”
+  This is the smallest directly supported claim: it records one prespecified serum-lipid endpoint without extrapolating to cardiovascular even
+
+checks: 6/6 hard pass · 0 model concern(s)
+impact: 1 affected — topic:nutrition/eggs-and-blood-lipids
+  ? Does the reported modest LDL-C increase translate into a change in coronary-event risk?
+  ? What participant characteristics and egg doses account for heterogeneity in lipid responses?
+
+packet: /private/tmp/epr-eggs-w5-live-20260718-01/work/kb/.epistemic/packets/eggs-live-construction-01.json
+next: epr decide eggs-live-construction-01 merge|narrow|request_changes|open_issue

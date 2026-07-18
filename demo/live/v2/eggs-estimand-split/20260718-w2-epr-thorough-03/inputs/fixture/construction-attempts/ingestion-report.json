@@ -1,0 +1,133 @@
+{
+  "publisher_pdf_attempts": [
+    {
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ref": "https://www.ahajournals.org/doi/epdf/10.1161/CIR.0000000000000743",
+      "status": "failed"
+    },
+    {
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ref": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000743",
+      "status": "failed"
+    },
+    {
+      "ref": "https://professional.heart.org/en/science-news/dietary-cholesterol-and-cardiovascular-risk/top-things-to-know",
+      "status": "retrieved-authoritative-fallback"
+    }
+  ],
+  "retrieved_at": "2026-07-18",
+  "schema_version": "epr.eggs-ingestion.v1",
+  "source_count": 10,
+  "sources": [
+    {
+      "raw_bytes": 3528,
+      "raw_path": "sources/raw/pubmed-29111915.txt",
+      "raw_sha256": "d68c80835c61a9b2201dc6da217e378dd833442ea38749f018379d1abbe9f96f",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29111915&retmode=xml",
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:29111915",
+      "validated_identifiers": [
+        "29111915"
+      ]
+    },
+    {
+      "raw_bytes": 36412,
+      "raw_path": "sources/raw/pubmed-32524644.txt",
+      "raw_sha256": "4a5f2a7cc3bbd6bd7e6555d9b502260e660e87bb929100b1023d5c758d938219",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32524644&retmode=xml",
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:32524644",
+      "validated_identifiers": [
+        "32524644"
+      ]
+    },
+    {
+      "raw_bytes": 17969,
+      "raw_path": "sources/raw/pubmed-23676423.txt",
+      "raw_sha256": "1c9a6c2332fed326fbc35ecd27ff717f2777c09b52954defd6790b2d213362dc",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23676423&retmode=xml",
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:23676423",
+      "validated_identifiers": [
+        "23676423"
+      ]
+    },
+    {
+      "raw_bytes": 24063,
+      "raw_path": "sources/raw/pubmed-32132002.txt",
+      "raw_sha256": "fef9befebf3a6c3265863903615fb7e29673f58acbe7d1742c2dfaaf940037bc",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32132002&retmode=xml",
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:32132002",
+      "validated_identifiers": [
+        "32132002"
+      ]
+    },
+    {
+      "raw_bytes": 4793,
+      "raw_path": "sources/raw/pubmed-35524693.txt",
+      "raw_sha256": "c58e6459be9f4495b97b54132e0ef2fee72f8ff25e421fb1c735872939c5c2ac",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35524693&retmode=xml",
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:35524693",
+      "validated_identifiers": [
+        "35524693"
+      ]
+    },
+    {
+      "raw_bytes": 4560,
+      "raw_path": "sources/raw/pubmed-31173548.txt",
+      "raw_sha256": "8f3b5ea00c0ce9977005b6ccc01ee177368f35aa5f1e23725895aced8f3ddfcf",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31173548&retmode=xml",
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:31173548",
+      "validated_identifiers": [
+        "31173548"
+      ]
+    },
+    {
+      "raw_bytes": 48152,
+      "raw_path": "sources/raw/pmc-PMC7400894.txt",
+      "raw_sha256": "59a3b19c8fb444aef9e50fa3acc11eae58a20a6aaeb4e39d7e8ab21133b5dd38",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7400894&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC7400894",
+      "validated_identifiers": [
+        "PMC7400894"
+      ]
+    },
+    {
+      "raw_bytes": 36666,
+      "raw_path": "sources/raw/pmc-PMC8724703.txt",
+      "raw_sha256": "6c31ce974e6cc95c088c957dcbc304ad0d72c36491d70cfd1302afa724e9eb9d",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC8724703&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC8724703",
+      "validated_identifiers": [
+        "PMC8724703"
+      ]
+    },
+    {
+      "raw_bytes": 49516,
+      "raw_path": "sources/raw/pmc-PMC10236519.txt",
+      "raw_sha256": "69e33778373d05874246d41d4719f28b744718d8acff80cb68da4d028ca754d6",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC10236519&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC10236519",
+      "validated_identifiers": [
+        "PMC10236519"
+      ]
+    },
+    {
+      "raw_bytes": 4700,
+      "raw_path": "sources/raw/aha-dietary-cholesterol-cardiovascular-risk.txt",
+      "raw_sha256": "86adee8b65f22e4632a90319d60a2a8c99b2be22950fa42d4046bfa832dedffc",
+      "ref": "https://professional.heart.org/en/science-news/dietary-cholesterol-and-cardiovascular-risk/top-things-to-know",
+      "retrieval_kind": "aha-professional-heart-daily-summary",
+      "source_id": "aha:dietary-cholesterol-cardiovascular-risk",
+      "validated_identifiers": [
+        "10.1161/CIR.0000000000000743"
+      ]
+    }
+  ]
+}

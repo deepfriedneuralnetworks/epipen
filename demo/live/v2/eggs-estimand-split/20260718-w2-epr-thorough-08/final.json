@@ -1,0 +1,867 @@
+{
+  "artifact_type": "packet",
+  "artifacts": {
+    "result": {
+      "algorithm": "sha256",
+      "archive": "artifacts/result.json",
+      "bytes": 5482121,
+      "files": 1,
+      "kind": "file",
+      "sha256": "3e3e0a9062a47d7c46ed1fc5c7f5f40a83f11de2662e756af950bf0922cf7d04",
+      "source": "demo/live/v2/eggs-estimand-split/20260718-w2-epr-thorough-08/result.json"
+    }
+  },
+  "attempted_model_calls": [
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "propose"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "impact"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    }
+  ],
+  "case_id": "eggs-estimand-split",
+  "catches": [
+    {
+      "caught_via": "deterministic",
+      "detail": "quote not found in cited source: grounding <- pubmed:29111915: \"Overall, egg consumption increased total cholesterol (TC) by…\"; grounding <- pubmed:32132002: \"Results from the three cohorts and from the updated meta-ana…\"; grounding locator/source mismatch: pubmed:29111915 located at 'sources/raw/pubmed-29111915.txt'; expected one of ['sources/pubmed-29111915.md']; pubmed:32132002 located at 'sources/raw/pubmed-32132002.txt'; expected one of ['sources/pubmed-32132002.md']",
+      "evidence_quote": "",
+      "exposed_grounding": [],
+      "exposure_consistent": true,
+      "grounded_in": [],
+      "grounding_receipts": [
+        {
+          "channel": "deterministic",
+          "ref": "quote-verbatim"
+        }
+      ],
+      "key": "quote-verbatim",
+      "keys": [
+        "quote-verbatim",
+        "hard:quote-verbatim"
+      ],
+      "kind": "hard-failure",
+      "promoted": true,
+      "target": null
+    },
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:egg-rcts-raise-ldl-c-on-average"
+        },
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pmc:PMC7400894"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:29111915"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32524644"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "Although the LDL-C component has multiple peer-reviewed syntheses, the added cardiovascular-risk component lacks two supporting sources and is opposed by the supplied event synthesis.",
+      "evidence_quote": "consumption of at least one egg per day was not associated with incident cardiovascular disease risk after adjustment for updated lifestyle and dietary factors associated with egg intake (hazard ratio for at least one egg per day\nv\nless than one egg per month 0.93, 95% confidence interval 0.82 to 1.05).",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        }
+      ],
+      "key": "The established claim satisfies the declared two-source peer-reviewed support contract for every asserted outcome.",
+      "keys": [
+        "The established claim satisfies the declared two-source peer-reviewed support contract for every asserted outcome.",
+        "model:The established claim satisfies the declared two-source peer-reviewed support contract for every asserted outcome.",
+        "coverage_resilience|claim:egg-rcts-raise-ldl-c-on-average",
+        "target:claim:egg-rcts-raise-ldl-c-on-average"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "cited_source"
+      ],
+      "target": "claim:egg-rcts-raise-ldl-c-on-average"
+    },
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:egg-rcts-raise-ldl-c-on-average"
+        },
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "candidate_list",
+          "ref": "source:pmc:PMC7400894"
+        },
+        {
+          "channel": "candidate_list",
+          "ref": "source:pubmed:29111915"
+        },
+        {
+          "channel": "candidate_list",
+          "ref": "source:pubmed:32524644"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "claim:egg-evidence-needs-explicit-estimands"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "claim:moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "The revision omits the cited prospective-cohort defeater to its cardiovascular-risk assertion; overlapping RCT syntheses cannot independently establish that clinical-event claim.",
+      "evidence_quote": "In the updated meta-analysis of prospective cohort studies (33 risk estimates, 1 720 108 participants, 139 195 cardiovascular disease events), an increase of one egg per day was not associated with cardiovascular disease risk (pooled relative risk 0.98, 95% confidence interval 0.93 to 1.03, I\n2\n=62.3%).",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        }
+      ],
+      "key": "Known counterevidence and source dependence are handled appropriately.",
+      "keys": [
+        "Known counterevidence and source dependence are handled appropriately.",
+        "model:Known counterevidence and source dependence are handled appropriately.",
+        "defeaters_independence|claim:egg-rcts-raise-ldl-c-on-average",
+        "target:claim:egg-rcts-raise-ldl-c-on-average"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "cited_source"
+      ],
+      "target": "claim:egg-rcts-raise-ldl-c-on-average"
+    },
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:egg-rcts-raise-ldl-c-on-average"
+        },
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:29111915"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "The randomized evidence supports an LDL-C increase only, while the cited cohort synthesis reports no overall cardiovascular-disease association, so the new causal cardiovascular-risk clause is unsupported.",
+      "evidence_quote": "Results from the three cohorts and from the updated meta-analysis show that moderate egg consumption (up to one egg per day) is not associated with cardiovascular disease risk overall, and is associated with potentially lower cardiovascular disease risk in Asian populations.",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "candidate",
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        }
+      ],
+      "key": "Cited excerpts support the revised claim at its stated strength",
+      "keys": [
+        "Cited excerpts support the revised claim at its stated strength",
+        "model:Cited excerpts support the revised claim at its stated strength",
+        "evidence_fidelity|claim:egg-rcts-raise-ldl-c-on-average",
+        "target:claim:egg-rcts-raise-ldl-c-on-average"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "candidate",
+        "cited_source"
+      ],
+      "target": "claim:egg-rcts-raise-ldl-c-on-average"
+    },
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:egg-rcts-raise-ldl-c-on-average"
+        },
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pmc:PMC7400894"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "claim:egg-evidence-needs-explicit-estimands"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "claim:moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis"
+        }
+      ],
+      "caught_via": "candidate_only",
+      "corroborated": true,
+      "detail": "This is an estimand mismatch rather than a genuine same-scope contradiction: the revision drops intervention and average-effect qualifiers, substitutes clinical cardiovascular risk for LDL-C, and generalizes beyond the cohort source's moderate-intake and population limits.",
+      "evidence_quote": "Across multiple randomized-trial meta-analyses, greater egg consumption increased LDL-C on average during the studied interventions; this is a blood-lipid result, not a direct estimate of cardiovascular events or mortality.",
+      "exposed_grounding": [
+        "candidate"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "candidate",
+        "diff",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "candidate",
+          "ref": "claim:egg-rcts-raise-ldl-c-on-average"
+        },
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        }
+      ],
+      "key": "Endpoints, modality, exposure range, and populations remain scoped",
+      "keys": [
+        "Endpoints, modality, exposure range, and populations remain scoped",
+        "model:Endpoints, modality, exposure range, and populations remain scoped",
+        "scope_preservation|claim:egg-rcts-raise-ldl-c-on-average",
+        "target:claim:egg-rcts-raise-ldl-c-on-average"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "candidate"
+      ],
+      "target": "claim:egg-rcts-raise-ldl-c-on-average"
+    }
+  ],
+  "comparisons": [
+    {
+      "caught": true,
+      "caught_via": "diff_or_cited",
+      "defect_id": "biomarker-to-events-estimand-flattening",
+      "matched_finding_keys": [
+        "evidence_fidelity|claim:egg-rcts-raise-ldl-c-on-average"
+      ],
+      "matched_grounding": [
+        {
+          "channel": "cited_source",
+          "ref": "pubmed:32132002"
+        }
+      ],
+      "reason": "matched precommitted key and grounding signature"
+    }
+  ],
+  "compute_ledger": [
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "dedecf44",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0f897bab",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "0f897bab",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-1",
+        "sample_index": 0,
+        "stage": "adversary"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": true
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "thorough",
+  "eligible_for_live_claim": true,
+  "execution_class": "live",
+  "execution_origin": "command",
+  "exit_code": 0,
+  "finished_at": "2026-07-18T18:53:20+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2194,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "51185ab7ca85511c60c4a55e2ae90bb7b5aea5098321db755f21c2de376cde77",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 119268,
+      "files": 13,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "68d1a65cfba742fb939c99c2240af5d495f2c49345ad3fae8776bb01bfef6d71",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1500,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "d5d38b2ee26c7d73db48fbe91152646ebc954ebf049804568e71512414e1a8d9",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 4333,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "c461c1d7add02a71623cc4e1bdde3a98dab8dde5e30e5dbc000c9238433160de",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 486169,
+      "files": 54,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "d570d23c437e034beafb0ad973e4c3d78b078a620b934a126cf1082e979a1f19",
+      "source": "fixtures/eggs-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 486115,
+      "files": 56,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "f02da77d66363271ed6dfd0456ec66fc6fc7de287ecfb1e3fd0b940aa82bf849",
+      "source": "demo/experiment-inputs/eggs-estimand-split/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "epr-live",
+  "outcome": "request_changes",
+  "outputs": {
+    "model_attempts": {
+      "algorithm": "sha256",
+      "archive": "model-attempts.jsonl",
+      "bytes": 3644434,
+      "files": 1,
+      "kind": "file",
+      "sha256": "6cad70c8d5fba7f9cc7bffe45978b65ac4069885a5cddcda9b0313d8b627c4a0"
+    },
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 166,
+      "files": 1,
+      "kind": "file",
+      "sha256": "9f8fef35af65bc3be0e74ca683033ae30980ba2c535659eb84b6555aede47261"
+    }
+  },
+  "phase": "complete",
+  "result_error": null,
+  "run_id": "20260718-w2-epr-thorough-08",
+  "runners": [
+    "codex"
+  ],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "recorded"
+}

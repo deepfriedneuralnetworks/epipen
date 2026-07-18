@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 388, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 382, in main
+    result = run_from_environment()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 368, in run_from_environment
+    _run_epistemic(method, env, attempt_dir, result_path)
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/run_live_arm.py", line 330, in _run_epistemic
+    projected = run_project_candidate(context, runner, candidate)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/pipeline.py", line 273, in run_project_candidate
+    kbmod.apply(ctx.work_kb, projected.deltas, projected.source_deltas)
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/kb.py", line 268, in apply
+    touched += [apply_claim_delta(root, d) for d in claim_deltas]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/src/epr/kb.py", line 182, in apply_claim_delta
+    path.write_text(render_file(front, body))
+  File "/Users/hkamdar/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hkamdar/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/1y/2kkr6vl93zj67dgdj___9ckr0000gn/T/epr-live-arm-h0ldku8l/kb/claims/neutron-star-survival-constrains-above-lhc-collisions.md'

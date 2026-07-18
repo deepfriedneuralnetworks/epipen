@@ -1,0 +1,401 @@
+32132002
+2020
+03
+12
+2022
+04
+29
+1756-1833
+368
+2020
+Mar
+04
+BMJ
+Egg consumption and risk of cardiovascular disease: three large prospective US cohort studies, systematic review, and updated meta-analysis.
+m513
+m513
+m513
+10.1136/bmj.m513
+To evaluate the association between egg intake and cardiovascular disease risk among women and men in the United States, and to conduct a meta-analysis of prospective cohort studies.
+Prospective cohort study, and a systematic review and meta-analysis of prospective cohort studies.
+Nurses' Health Study (NHS, 1980-2012), NHS II (1991-2013), Health Professionals' Follow-Up Study (HPFS, 1986-2012).
+Cohort analyses included 83 349 women from NHS, 90 214 women from NHS II, and 42 055 men from HPFS who were free of cardiovascular disease, type 2 diabetes, and cancer at baseline.
+Incident cardiovascular disease, which included non-fatal myocardial infarction, fatal coronary heart disease, and stroke.
+Over up to 32 years of follow-up (>5.54 million person years), 14 806 participants with incident cardiovascular disease were identified in the three cohorts. Participants with a higher egg intake had a higher body mass index, were less likely to be treated with statins, and consumed more red meats. Most people consumed between one and less than five eggs per week. In the pooled multivariable analysis, consumption of at least one egg per day was not associated with incident cardiovascular disease risk after adjustment for updated lifestyle and dietary factors associated with egg intake (hazard ratio for at least one egg per day
+v
+less than one egg per month 0.93, 95% confidence interval 0.82 to 1.05). In the updated meta-analysis of prospective cohort studies (33 risk estimates, 1 720 108 participants, 139 195 cardiovascular disease events), an increase of one egg per day was not associated with cardiovascular disease risk (pooled relative risk 0.98, 95% confidence interval 0.93 to 1.03, I
+2
+=62.3%). Results were similar for coronary heart disease (21 risk estimates, 1 411 261 participants, 59 713 coronary heart disease events; 0.96, 0.91 to 1.03, I
+2
+=38.2%), and stroke (22 risk estimates, 1 059 315 participants, 53 617 stroke events; 0.99, 0.91 to 1.07, I
+2
+=71.5%). In analyses stratified by geographical location (P for interaction=0.07), no association was found between egg consumption and cardiovascular disease risk among US cohorts (1.01, 0.96 to 1.06, I
+2
+=30.8%) or European cohorts (1.05, 0.92 to 1.19, I
+2
+=64.7%), but an inverse association was seen in Asian cohorts (0.92, 0.85 to 0.99, I
+2
+=44.8%).
+Results from the three cohorts and from the updated meta-analysis show that moderate egg consumption (up to one egg per day) is not associated with cardiovascular disease risk overall, and is associated with potentially lower cardiovascular disease risk in Asian populations.
+PROSPERO CRD42019129650.
+Published by the BMJ Publishing Group Limited. For permission to use (where not already granted under a licence) please go to http://group.bmj.com/group/rights-licensing/permissions.
+Drouin-Chartier
+Jean-Philippe
+JP
+0000-0002-6733-4801
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA drouinchartier@hsph.harvard.edu.
+Chen
+Siyu
+S
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Li
+Yanping
+Y
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Schwab
+Amanda L
+AL
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Stampfer
+Meir J
+MJ
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Department of Epidemiology, Harvard T H Chan School of Public Health, Boston, MA, USA.
+Channing Division of Network Medicine, Department of Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USA.
+Sacks
+Frank M
+FM
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Channing Division of Network Medicine, Department of Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USA.
+Rosner
+Bernard
+B
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Channing Division of Network Medicine, Department of Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USA.
+Department of Biostatistics, Harvard T H Chan School of Public Health, Boston, MA, USA.
+Willett
+Walter C
+WC
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Department of Epidemiology, Harvard T H Chan School of Public Health, Boston, MA, USA.
+Channing Division of Network Medicine, Department of Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USA.
+Hu
+Frank B
+FB
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Department of Epidemiology, Harvard T H Chan School of Public Health, Boston, MA, USA.
+Channing Division of Network Medicine, Department of Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USA.
+Bhupathiraju
+Shilpa N
+SN
+Department of Nutrition, Harvard T H Chan School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.
+Channing Division of Network Medicine, Department of Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USA.
+eng
+R01 HL034594
+HL
+NHLBI NIH HHS
+United States
+K01 DK107804
+DK
+NIDDK NIH HHS
+United States
+P01 CA087969
+CA
+NCI NIH HHS
+United States
+U01 CA176726
+CA
+NCI NIH HHS
+United States
+U01 CA167552
+CA
+NCI NIH HHS
+United States
+CIHR
+Canada
+UM1 CA186107
+CA
+NCI NIH HHS
+United States
+R01 HL035464
+HL
+NHLBI NIH HHS
+United States
+R01 DK112940
+DK
+NIDDK NIH HHS
+United States
+R01 HL088521
+HL
+NHLBI NIH HHS
+United States
+UM1 CA176726
+CA
+NCI NIH HHS
+United States
+R01 HL118264
+HL
+NHLBI NIH HHS
+United States
+R01 HL060712
+HL
+NHLBI NIH HHS
+United States
+Journal Article
+Meta-Analysis
+Research Support, N.I.H., Extramural
+Research Support, Non-U.S. Gov't
+Systematic Review
+2020
+03
+04
+England
+BMJ
+8900488
+0959-8138
+IM
+BMJ. 2020 Mar 4;368:m744. doi: 10.1136/bmj.m744.
+32131997
+MMW Fortschr Med. 2020 Jul;162(13):37. doi: 10.1007/s15006-020-0690-6.
+32662004
+Cardiovascular Diseases
+etiology
+Cohort Studies
+Eggs
+adverse effects
+Humans
+Prospective Studies
+United States
+Competing interests: All authors have completed the ICMJE uniform disclosure form at www.icmje.org/coi_disclosure.pdf and declare: support from the National Institutes of Health and Canadian Institutes of Health Research for the submitted work; JPDC received speaker and consulting honorariums from the Dairy Farmers of Canada, outside the submitted work; YL received grants from California Walnut Commission, outside the submitted work; FBH received research support from the California Walnut Commission and honorariums for lectures from Metagenics and Standard Process and honorariums from Diet Quality Photo Navigation, outside the submitted work; no financial relationships with any organizations that might have an interest in the submitted work in the previous three years; no other relationships or activities that could appear to have influenced the submitted work.
+2020
+3
+6
+6
+0
+2020
+3
+7
+6
+0
+2020
+3
+13
+6
+0
+2020
+3
+4
+epublish
+32132002
+PMC7190072
+10.1136/bmj.m513
+Prevention CfDCa. Heart Disease Factors 2017 [updated November 28, 2017. Available from: https://www.cdc.gov/heartdisease/facts.htm.
+Krauss RM, Eckel RH, Howard B, et al. AHA Dietary Guidelines: revision 2000: a statement for healthcare professionals from the Nutrition Committee of the American Heart Association. Circulation 2000;102:2284-99. 10.1161/01.CIR.102.18.2284
+10.1161/01.CIR.102.18.2284
+11056107
+USDA. Scientific Report of the 2015 Dietary Guidelines Advisory Committee. 2015. https://ods.od.nih.gov/pubs/2015_dgac_scientific_report.pdf
+Kuang H, Yang F, Zhang Y, Wang T, Chen G. The impact of egg nutrient composition and its consumption on cholesterol homeostasis. Cholesterol 2018;2018:6303810. 10.1155/2018/6303810
+10.1155/2018/6303810
+PMC6126094
+30210871
+Diez-Espino J, Basterra-Gortari FJ, Salas-Salvado J, Buil-Cosiales P, Corella D, Schroder H, et al. Egg consumption and cardiovascular disease according to diabetic status: the PREDIMED study. Clinical nutrition (Edinburgh, Scotland). 2017;36(4):1015-21.
+27448949
+Djoussé L, Gaziano JM. Egg consumption in relation to cardiovascular disease and mortality: the Physicians’ Health Study. Am J Clin Nutr 2008;87:964-9. 10.1093/ajcn/87.4.964
+10.1093/ajcn/87.4.964
+PMC2386667
+18400720
+Hu FB, Stampfer MJ, Rimm EB, et al. A prospective study of egg consumption and risk of cardiovascular disease in men and women. JAMA 1999;281:1387-94. 10.1001/jama.281.15.1387
+10.1001/jama.281.15.1387
+10217054
+Zhong VW, Van Horn L, Cornelis MC, et al. Associations of dietary cholesterol or egg consumption with incident cardiovascular disease and mortality. JAMA 2019;321:1081-95. 10.1001/jama.2019.1572
+10.1001/jama.2019.1572
+PMC6439941
+30874756
+Guo J, Hobbs DA, Cockcroft JR, et al. Association between egg consumption and cardiovascular disease events, diabetes and all-cause mortality. Eur J Nutr 2018;57:2943-52. 10.1007/s00394-017-1566-0
+10.1007/s00394-017-1566-0
+PMC6267402
+29098427
+Qin C, Lv J, Guo Y, et al. China Kadoorie Biobank Collaborative Group Associations of egg consumption with cardiovascular disease in a cohort study of 0.5 million Chinese adults. Heart 2018;104:1756-63. 10.1136/heartjnl-2017-312651
+10.1136/heartjnl-2017-312651
+PMC6241631
+29785957
+Key TJ, Appleby PN, Bradbury KE, et al. Consumption of meat, fish, dairy products, eggs and risk of ischemic heart disease: a prospective study of 7198 incident cases among 409 885 participants in the Pan-European EPIC cohort. Circulation 2019;139:2835-45. 10.1161/CIRCULATIONAHA.118.038813.
+10.1161/CIRCULATIONAHA.118.038813
+PMC6629175
+31006335
+Goldberg S, Gardener H, Tiozzo E, et al. Egg consumption and carotid atherosclerosis in the Northern Manhattan study. Atherosclerosis 2014;235:273-80. 10.1016/j.atherosclerosis.2014.04.019
+10.1016/j.atherosclerosis.2014.04.019
+PMC4136506
+24887016
+Shin JY, Xun P, He K. Egg consumption and risk of cardiovascular disease: Meta-analysis. Diabetes 2012;61:A379-80.
+Li Y, Zhou C, Zhou X, Li L. Egg consumption and risk of cardiovascular diseases and diabetes: a meta-analysis. Atherosclerosis 2013;229:524-30. 10.1016/j.atherosclerosis.2013.04.003
+10.1016/j.atherosclerosis.2013.04.003
+23643053
+Alexander DD, Miller PE, Vargas AJ, Weed DL, Cohen SS. Meta-analysis of egg consumption and risk of coronary heart disease and stroke. J Am Coll Nutr 2016;35:704-16. 10.1080/07315724.2016.1152928
+10.1080/07315724.2016.1152928
+27710205
+Bechthold A, Boeing H, Schwedhelm C, et al. Food groups and risk of coronary heart disease, stroke and heart failure: a systematic review and dose-response meta-analysis of prospective studies. Crit Rev Food Sci Nutr 2019;59:1071-90.
+29039970
+Khawaja O, Singh H, Luni F, et al. Egg consumption and incidence of heart failure: a meta-analysis of prospective cohort studies. Front Nutr 2017;4:10. 10.3389/fnut.2017.00010
+10.3389/fnut.2017.00010
+PMC5367008
+28396858
+Willett W, Rockström J, Loken B, et al. Food in the Anthropocene: the EAT-Lancet Commission on healthy diets from sustainable food systems. Lancet 2019;393:447-92. 10.1016/S0140-6736(18)31788-4
+10.1016/S0140-6736(18)31788-4
+30660336
+Belanger CF, Hennekens CH, Rosner B, Speizer FE. The Nurses’ Health Study. Am J Nurs 1978;78:1039-40.
+248266
+Bao Y, Bertoia ML, Lenart EB, et al. Origin, methods, and evolution of the three Nurses’ Health Studies. Am J Public Health 2016;106:1573-81. 10.2105/AJPH.2016.303338
+10.2105/AJPH.2016.303338
+PMC4981810
+27459450
+Hu FB, Stampfer MJ, Rimm E, et al. Dietary fat and coronary heart disease: a comparison of approaches for adjusting for total energy intake and modeling repeated dietary measurements. Am J Epidemiol 1999;149:531-40. 10.1093/oxfordjournals.aje.a009849
+10.1093/oxfordjournals.aje.a009849
+10084242
+Willett WC. Reproducibility and validity of food-frequency questionnaires. Nutritional Epidemiology. 2nd ed Oxford University Press, 1998.
+Rimm EB, Giovannucci EL, Stampfer MJ, Colditz GA, Litin LB, Willett WC. Reproducibility and validity of an expanded self-administered semiquantitative food frequency questionnaire among male health professionals. Am J Epidemiol 1992;135:1114-26, discussion 1127-36. 10.1093/oxfordjournals.aje.a116211
+10.1093/oxfordjournals.aje.a116211
+1632423
+Willett WC, Sampson L, Browne ML, et al. The use of a self-administered questionnaire to assess diet four years in the past. Am J Epidemiol 1988;127:188-99. 10.1093/oxfordjournals.aje.a114780
+10.1093/oxfordjournals.aje.a114780
+3337073
+Salvini S, Hunter DJ, Sampson L, et al. Food-based validation of a dietary questionnaire: the effects of week-to-week variation in food consumption. Int J Epidemiol 1989;18:858-67. 10.1093/ije/18.4.858
+10.1093/ije/18.4.858
+2621022
+Feskanich D, Rimm EB, Giovannucci EL, et al. Reproducibility and validity of food intake measurements from a semiquantitative food frequency questionnaire. J Am Diet Assoc 1993;93:790-6. 10.1016/0002-8223(93)91754-E
+10.1016/0002-8223(93)91754-E
+8320406
+World Health Organization Regional Office for Europe Ischemic Heart Disease Registers: Report of the Fifth Working Group (including a Second Revision of the Operating Protocol). Copenhagen, Denmark; 26-29 April. 1971. https://locatorplus.gov/cgi-bin/Pwebrecon.cgi?DB=local&v1=1&ti=1,1&Search_Arg=0410334&Search_Code=0359&CNT=20&SID=1
+Walker AE, Robins M, Weinfeld FD. The National Survey of Stroke. Clinical findings. Stroke 1981;12(Suppl 1):I13-44.
+7222164
+Bamford J, Sandercock P, Dennis M, Burn J, Warlow C. Classification and natural history of clinically identifiable subtypes of cerebral infarction. Lancet 1991;337:1521-6. 10.1016/0140-6736(91)93206-O
+10.1016/0140-6736(91)93206-O
+1675378
+Stampfer MJ, Willett WC, Speizer FE, et al. Test of the National Death Index. Am J Epidemiol 1984;119:837-9. 10.1093/oxfordjournals.aje.a113804
+10.1093/oxfordjournals.aje.a113804
+6720679
+Willett WC, Green A, Stampfer MJ, et al. Relative and absolute excess risks of coronary heart disease among women who smoke cigarettes. N Engl J Med 1987;317:1303-9. 10.1056/NEJM198711193172102
+10.1056/NEJM198711193172102
+3683458
+Rimm EB, Stampfer MJ, Colditz GA, Chute CG, Litin LB, Willett WC. Validity of self-reported waist and hip circumferences in men and women. Epidemiology 1990;1:466-73. 10.1097/00001648-199011000-00009
+10.1097/00001648-199011000-00009
+2090285
+Giovannucci E, Colditz G, Stampfer MJ, et al. The assessment of alcohol consumption by a simple self-administered questionnaire. Am J Epidemiol 1991;133:810-7. 10.1093/oxfordjournals.aje.a115960
+10.1093/oxfordjournals.aje.a115960
+2021148
+Chasan-Taber S, Rimm EB, Stampfer MJ, et al. Reproducibility and validity of a self-administered physical activity questionnaire for male health professionals. Epidemiology 1996;7:81-6. 10.1097/00001648-199601000-00014
+10.1097/00001648-199601000-00014
+8664406
+Greenland S, Longnecker MP. Methods for trend estimation from summarized dose-response data, with applications to meta-analysis. Am J Epidemiol 1992;135:1301-9. 10.1093/oxfordjournals.aje.a116237
+10.1093/oxfordjournals.aje.a116237
+1626547
+Bernstein AM, Sun Q, Hu FB, Stampfer MJ, Manson JE, Willett WC. Major dietary protein sources and risk of coronary heart disease in women. Circulation 2010;122:876-83. 10.1161/CIRCULATIONAHA.109.915165
+10.1161/CIRCULATIONAHA.109.915165
+PMC2946797
+20713902
+Song M, Giovannucci E. Substitution analysis in nutritional epidemiology: proceed with caution. Eur J Epidemiol 2018;33:137-40. 10.1007/s10654-018-0371-2
+10.1007/s10654-018-0371-2
+29478107
+Chiuve SE, Fung TT, Rimm EB, et al. Alternative dietary indices both strongly predict risk of chronic disease. J Nutr 2012;142:1009-18. 10.3945/jn.111.157222
+10.3945/jn.111.157222
+PMC3738221
+22513989
+Shekelle RB, Stamler J, Paul O, Shryock AM, Liu S, Lepper M. Dietary lipids and serum cholesterol level: change in diet confounds the cross-sectional association. Am J Epidemiol 1982;115:506-14. 10.1093/oxfordjournals.aje.a113332
+10.1093/oxfordjournals.aje.a113332
+7041632
+VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. Ann Intern Med 2017;167:268-74. 10.7326/M16-2607
+10.7326/M16-2607
+28693043
+Moher D, Liberati A, Tetzlaff J, Altman DG, PRISMA Group Preferred reporting items for systematic reviews and meta-analyses: the PRISMA statement. PLoS Med 2009;6:e1000097. 10.1371/journal.pmed.1000097
+10.1371/journal.pmed.1000097
+PMC2707599
+19621072
+Wells GASB, O’Connell D, Peterson J, Welch V, Losos M, Tugwell P. The Newcastle–Ottawa Scale (NOS) for assessing the quality if nonrandomized studies in meta-analyses. 2009 http://www.ohri.ca/PROGRAMS/CLINICAL_EPIDEMIOLOGY/OXFORD.ASP.
+Orsini N. From floated to conventional confidence intervals for the relative risks based on published dose-response data. Comput Methods Programs Biomed 2010;98:90-3. 10.1016/j.cmpb.2009.11.005
+10.1016/j.cmpb.2009.11.005
+19959250
+Orsini NBR, Greenland S. Generalized least squares for trend estimation of summarized dose-response data. Stata J 2006;6:40-57 10.1177/1536867X0600600103.
+10.1177/1536867X0600600103
+Zazpe I, Beunza JJ, Bes-Rastrollo M, et al. SUN Project Investigators Egg consumption and risk of cardiovascular disease in the SUN Project. Eur J Clin Nutr 2011;65:676-82. 10.1038/ejcn.2011.30
+10.1038/ejcn.2011.30
+21427738
+Houston DK, Ding J, Lee JS, et al. Health ABC Study Dietary fat and cholesterol and risk of cardiovascular disease in older adults: the Health ABC Study. Nutr Metab Cardiovasc Dis 2011;21:430-7. 10.1016/j.numecd.2009.11.007
+10.1016/j.numecd.2009.11.007
+PMC2911502
+20338738
+Larsson SC, Åkesson A, Wolk A. Egg consumption and risk of heart failure, myocardial infarction, and stroke: results from 2 prospective cohorts. Am J Clin Nutr 2015;102:1007-13. 10.3945/ajcn.115.119263
+10.3945/ajcn.115.119263
+26399866
+Virtanen JK, Mursu J, Virtanen HE, et al. Associations of egg and cholesterol intakes with carotid intima-media thickness and risk of incident coronary artery disease according to apolipoprotein E phenotype in men: the Kuopio Ischaemic Heart Disease Risk Factor Study. Am J Clin Nutr 2016;103:895-901. 10.3945/ajcn.115.122317
+10.3945/ajcn.115.122317
+26864369
+Higgins JP, Green S. Cochrane Handbook for Systematic Reviews of Interventions. John Wiley & Sons, 2011.
+Abdollahi AM, Virtanen HEK, Voutilainen S, et al. Egg consumption, cholesterol intake, and risk of incident stroke in men: the Kuopio Ischaemic Heart Disease Risk Factor Study. Am J Clin Nutr 2019;110:169-76. 10.1093/ajcn/nqz066
+10.1093/ajcn/nqz066
+31095282
+Farvid MS, Malekshah AF, Pourshams A, et al. Dietary protein sources and all-cause and cause-specific mortality: the Golestan Cohort Study in Iran. Am J Prev Med 2017;52:237-48. 10.1016/j.amepre.2016.10.041
+10.1016/j.amepre.2016.10.041
+PMC5360102
+28109460
+Jang J, Shin MJ, Kim OY, Park K. Longitudinal association between egg consumption and the risk of cardiovascular disease: interaction with type 2 diabetes mellitus. Nutr Diabetes 2018;8:20. 10.1038/s41387-018-0033-1
+10.1038/s41387-018-0033-1
+PMC5916923
+29695709
+Mann JI, Appleby PN, Key TJ, Thorogood M. Dietary determinants of ischaemic heart disease in health conscious individuals. Heart 1997;78:450-5. 10.1136/hrt.78.5.450
+10.1136/hrt.78.5.450
+PMC1892297
+9415002
+Misirli G, Benetou V, Lagiou P, Bamia C, Trichopoulos D, Trichopoulou A. Relation of the traditional Mediterranean diet to cerebrovascular disease in a Mediterranean population. Am J Epidemiol 2012;176:1185-92. 10.1093/aje/kws205
+10.1093/aje/kws205
+23186748
+Nakamura Y, Iso H, Kita Y, et al. Egg consumption, serum total cholesterol concentrations and coronary heart disease incidence: Japan Public Health Center-based prospective study. Br J Nutr 2006;96:921-8. 10.1017/BJN20061937
+10.1017/BJN20061937
+17092383
+Nakamura Y, Okamura T, Kita Y, et al. NIPPON DATA90 Research Group Re-evaluation of the associations of egg intake with serum total cholesterol and cause-specific and total mortality in Japanese women. Eur J Clin Nutr 2018;72:841-7. 10.1038/s41430-017-0051-4
+10.1038/s41430-017-0051-4
+29288244
+Nakamura Y, Okamura T, Tamaki S, et al. NIPPON DATA80 Research Group Egg consumption, serum cholesterol, and cause-specific and all-cause mortality: the National Integrated Project for Prospective Observation of Non-communicable Disease and Its Trends in the Aged, 1980 (NIPPON DATA80). Am J Clin Nutr 2004;80:58-63. 10.1093/ajcn/80.1.58
+10.1093/ajcn/80.1.58
+15213028
+Qureshi AI, Suri FK, Ahmed S, Nasar A, Divani AA, Kirmani JF. Regular egg consumption does not increase the risk of stroke and cardiovascular diseases. Med Sci Monit 2007;13:CR1-8.
+17179903
+Sauvaget C, Nagano J, Allen N, Grant EJ, Beral V. Intake of animal products and stroke mortality in the Hiroshima/Nagasaki Life Span Study. Int J Epidemiol 2003;32:536-43. 10.1093/ije/dyg151
+10.1093/ije/dyg151
+12913025
+Scrafford CG, Tran NL, Barraj LM, Mink PJ. Egg consumption and CHD and stroke mortality: a prospective study of US adults. Public Health Nutr 2011;14:261-70. 10.1017/S1368980010001874
+10.1017/S1368980010001874
+20633314
+Trichopoulou A, Psaltopoulou T, Orfanos P, Trichopoulos D. Diet and physical activity in relation to overall mortality amongst adult diabetics in a general population cohort. J Intern Med 2006;259:583-91. 10.1111/j.1365-2796.2006.01638.x
+10.1111/j.1365-2796.2006.01638.x
+16704559
+van den Brandt PA. Red meat, processed meat, and other dietary protein sources and risk of overall and cause-specific mortality in The Netherlands Cohort Study. Eur J Epidemiol 2019;34:351-69. 10.1007/s10654-019-00483-9
+10.1007/s10654-019-00483-9
+PMC6451725
+30673923
+Wang JB, Fan JH, Dawsey SM, et al. Dietary components and risk of total, cancer and cardiovascular disease mortality in the Linxian Nutrition Intervention Trials cohort in China. Sci Rep 2016;6:22619. 10.1038/srep22619
+10.1038/srep22619
+PMC4778051
+26939909
+Xu L, Lam TH, Jiang CQ, et al. Egg consumption and the risk of cardiovascular disease and all-cause mortality: Guangzhou Biobank Cohort Study and meta-analyses. Eur J Nutr 2019;58:785-96.
+29680985
+Yaemsiri S, Sen S, Tinker L, Rosamond W, Wassertheil-Smoller S, He K. Trans fat, aspirin, and ischemic stroke in postmenopausal women. Ann Neurol 2012;72:704-15. 10.1002/ana.23555
+10.1002/ana.23555
+PMC3371162
+22383309
+Qin C, Yu C, Li L, China Kadoorie Biobank Collaborative Group Regarding associations of egg consumption with cardiovascular disease in a cohort study of 0.5 million Chinese adults. Heart 2018;104:1803. 10.1136/heartjnl-2018-313781
+10.1136/heartjnl-2018-313781
+30309864
+Eshel G, Shepon A, Makov T, Milo R. Land, irrigation water, greenhouse gas, and reactive nitrogen burdens of meat, eggs, and dairy production in the United States. Proc Natl Acad Sci U S A 2014;111:11996-2001. 10.1073/pnas.1402183111
+10.1073/pnas.1402183111
+PMC4143028
+25049416
+Vergès B. Pathophysiology of diabetic dyslipidaemia: where are we? Diabetologia 2015;58:886-99. 10.1007/s00125-015-3525-8
+10.1007/s00125-015-3525-8
+PMC4392164
+25725623
+Richard C, Cristall L, Fleming E, et al. Impact of Egg Consumption on Cardiovascular Risk Factors in Individuals with Type 2 Diabetes and at Risk for Developing Diabetes: A Systematic Review of Randomized Nutritional Intervention Studies. Can J Diabetes 2017;41:453-63. 10.1016/j.jcjd.2016.12.002
+10.1016/j.jcjd.2016.12.002
+28359773
+Fuller NR, Sainsbury A, Caterson ID, et al. Effect of a high-egg diet on cardiometabolic risk factors in people with type 2 diabetes: the Diabetes and Egg (DIABEGG) Study-randomized weight-loss and follow-up phase. Am J Clin Nutr 2018;107:921-31. 10.1093/ajcn/nqy048
+10.1093/ajcn/nqy048
+29741558

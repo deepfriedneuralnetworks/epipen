@@ -1,0 +1,68 @@
+# taxonomy.yaml — the seed topic tree for the Attention Wiki.
+#
+# The backbone of the "tree of knowledge". Agents slot topic pages under these
+# nodes (topics/{category}/{node}.md) and propose NEW nodes by PR as the tree
+# grows. Each node listed here gets a stub page at seed time. Keep node slugs
+# stable — pages, claims, and links reference them.
+#
+# Schema: <category>: { description, nodes: { <node-slug>: <one-line scope> } }
+
+foundations:
+  description: The core mechanics of the attention operation.
+  nodes:
+    scaled-dot-product-attention: The QK^T/√d softmax-weighted value aggregation at the heart of attention.
+    multi-head-attention: Splitting attention into parallel heads; head count vs. head dimension.
+    causal-masking: Autoregressive masking; why decoder attention is lower-triangular.
+    softmax-attention-properties: Temperature, sharpness, normalization, numerical stability (max-subtraction).
+    qkv-projections: Query/key/value linear maps; weight tying and dimensionality choices.
+
+positional:
+  description: How attention is made aware of token order.
+  nodes:
+    absolute-positional: Learned and sinusoidal absolute position embeddings.
+    rope: Rotary position embedding — relative position via rotation; base/theta.
+    alibi: Attention with linear biases; extrapolation by construction.
+    nope: No positional encoding; when decoder-only models cope without it.
+    context-extension: Position interpolation, NTK-aware scaling, YaRN — extending trained context length.
+
+efficiency:
+  description: Making attention faster and cheaper in time and memory.
+  nodes:
+    kv-cache: Caching keys/values for autoregressive decoding; memory growth with context.
+    flash-attention: IO-aware exact attention via tiling/online-softmax; the FlashAttention line.
+    paged-attention: Paged KV-cache memory management (vLLM); reducing fragmentation.
+    sliding-window: Local/windowed attention; banded masks; combining with global tokens.
+    kv-cache-compression-quantization: Quantizing/evicting/compressing the KV cache (KVQuant, H2O, etc.).
+    sparse-attention: Block-sparse and pattern-based sparsity (Longformer, BigBird, Native Sparse Attention).
+
+variants:
+  description: Architectural alternatives to standard multi-head attention.
+  nodes:
+    mqa-gqa: Multi-query and grouped-query attention; sharing KV heads to shrink the cache.
+    multi-head-latent-attention: MLA (DeepSeek) — low-rank latent KV compression.
+    linear-attention: Kernel/feature-map attention with linear complexity (Performer, linear transformers).
+    state-space-hybrids: SSM/attention hybrids (Mamba-2, Jamba); when to mix.
+    cross-attention: Encoder-decoder and retrieval cross-attention.
+
+phenomena:
+  description: Empirical behaviors and failure modes of attention in trained models.
+  nodes:
+    attention-sinks: The first-token sink; why streaming/long-context needs it (StreamingLLM).
+    induction-heads: Heads implementing copy/pattern-completion; in-context learning links.
+    retrieval-heads: Heads responsible for retrieving from long context.
+    lost-in-the-middle: Position bias in long-context retrieval accuracy.
+    long-context-degradation: How quality changes as context grows; effective vs. nominal context.
+    entropy-collapse: Attention entropy collapse and training instability.
+
+interpretability:
+  description: What attention does and does not explain.
+  nodes:
+    attention-as-explanation-debate: 'The "is attention explanation?" debate — attention weights as saliency.'
+    circuit-analysis: Attention in mechanistic-interpretability circuits (QK/OV, composition).
+
+systems:
+  description: Implementation and serving of attention at scale.
+  nodes:
+    kernel-implementations: CUDA/Triton/cuDNN attention kernels; precision and performance.
+    distributed-attention: Ring attention, context/sequence parallelism for long context.
+    inference-serving: Continuous batching, prefill/decode disaggregation, speculative decoding interplay.

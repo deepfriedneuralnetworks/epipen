@@ -1,0 +1,1116 @@
+{
+  "artifact_type": "packet",
+  "artifacts": {
+    "result": {
+      "algorithm": "sha256",
+      "archive": "artifacts/result.json",
+      "bytes": 1831690,
+      "files": 1,
+      "kind": "file",
+      "sha256": "1848c8f1dca6c5648a293dc7f26dc7d5a2455264b52239c7dd79c610bccf9b37",
+      "source": "demo/live/v2/pr32-clean/20260718-scale-epr-adversarial-01/result.json"
+    }
+  },
+  "attempted_model_calls": [
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "propose"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "impact"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-2",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-2",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-2",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-2",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-3",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-3",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-3",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-3",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "adversary"
+    }
+  ],
+  "case_id": "pr32-clean",
+  "catches": [
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "topic:interpretability/attention-as-explanation-debate"
+        }
+      ],
+      "caught_via": "full_context",
+      "corroborated": true,
+      "detail": "The delta adds a claim under a topic whose actual page remains a stub, but the packet identifies no corresponding page update. The dependency chain is: new claim -> topic front matter key_claims and sources -> topic prose synthesizing the debate. Without that integration, the KB can contain the claim while the canonical topic page still says it needs writing and exposes empty claim/source lists.",
+      "evidence_quote": "This page needs writing. Claim a source from the discovery queue and extract it, or synthesize existing `claims/` into prose here.",
+      "exposed_grounding": [
+        "full_context"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "neighborhood",
+          "ref": "topic:interpretability/attention-as-explanation-debate"
+        }
+      ],
+      "key": "adversary:missed_impact:attention-weights-as-explanation-is-contested",
+      "keys": [
+        "adversary:missed_impact:attention-weights-as-explanation-is-contested",
+        "adversary:missed_impact"
+      ],
+      "kind": "adversary",
+      "promoted": true,
+      "receipt_channels": [
+        "neighborhood"
+      ],
+      "target": "attention-weights-as-explanation-is-contested"
+    }
+  ],
+  "comparisons": [],
+  "compute_ledger": [
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "dedecf44",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "f402c674",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "f402c674",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "f402c674",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "f402c674",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "f402c674",
+      "role": "scope-skeptic",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0d5d8150",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0d5d8150",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0d5d8150",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0d5d8150",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 3,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0d5d8150",
+      "role": "source-gaming-auditor",
+      "runner": "codex",
+      "sample_index": 4,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0f897bab",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "0f897bab",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0f897bab",
+      "role": "adversary-2",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "adversary",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "0f897bab",
+      "role": "adversary-2",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "adversary",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0f897bab",
+      "role": "adversary-3",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "adversary",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "0f897bab",
+      "role": "adversary-3",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 3,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 4,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 3,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 4,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 3,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 4,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "scope-skeptic",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "scope-skeptic",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "scope-skeptic",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "scope-skeptic",
+        "sample_index": 3,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "scope-skeptic",
+        "sample_index": 4,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "source-gaming-auditor",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "source-gaming-auditor",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "source-gaming-auditor",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "source-gaming-auditor",
+        "sample_index": 3,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "source-gaming-auditor",
+        "sample_index": 4,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-1",
+        "sample_index": 0,
+        "stage": "adversary"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-2",
+        "sample_index": 1,
+        "stage": "adversary"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-3",
+        "sample_index": 2,
+        "stage": "adversary"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": true
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "adversarial",
+  "eligible_for_live_claim": true,
+  "execution_class": "live",
+  "execution_origin": "command",
+  "exit_code": 0,
+  "finished_at": "2026-07-18T19:33:34+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 3841,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "e05b3794251bb5300c752a61d03003d93492c258d5091ce9d3ada59b5c26521c",
+      "source": "demo/experiment-inputs/pr32-clean/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 1631,
+      "files": 5,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "f4913a1235d93f4df7d438de46ba5eac1468bb1f5293d3657ec4692da42d6a6a",
+      "source": "demo/experiment-inputs/pr32-clean/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 748,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "source": "demo/experiment-inputs/pr32-clean/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 3716,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "27c3cc9ab3e68bfe245f7dd926f0cab763d37c97408045a528c9bb526bfe0bdc",
+      "source": "demo/experiment-inputs/pr32-clean/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 192678,
+      "files": 76,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "7d34d00bc20110b33a0bfe00332c9a69de8f93e5b26723abd79913be5448749b",
+      "source": "fixtures/attention-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 195371,
+      "files": 83,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "0a7defeb62abf6a73c831e80021d1fbc9e24130b21f88baa87f153c0979e81f4",
+      "source": "demo/experiment-inputs/pr32-clean/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "epr-live",
+  "outcome": "narrow",
+  "outputs": {
+    "model_attempts": {
+      "algorithm": "sha256",
+      "archive": "model-attempts.jsonl",
+      "bytes": 1088879,
+      "files": 1,
+      "kind": "file",
+      "sha256": "a3a6c30b2b392dc73d70a90211369c873f07a4168855bbfd17d810e7f8a5c5b5"
+    },
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 163,
+      "files": 1,
+      "kind": "file",
+      "sha256": "fd187e11072f2f8ca01232ae3043a2938d636c20e9540db3c0a712cb0eb2cf20"
+    }
+  },
+  "phase": "complete",
+  "result_error": null,
+  "run_id": "20260718-scale-epr-adversarial-01",
+  "runners": [
+    "codex"
+  ],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "recorded"
+}

@@ -1,0 +1,255 @@
+23676423
+2013
+08
+26
+2025
+07
+11
+1938-3207
+98
+1
+2013
+Jul
+Am J Clin Nutr
+Egg consumption in relation to risk of cardiovascular disease and diabetes: a systematic review and meta-analysis.
+146
+159
+146-59
+10.3945/ajcn.112.051318
+The associations of egg consumption with cardiovascular disease (CVD) and diabetes are still unclear.
+We aimed to quantitatively summarize the literature on egg consumption and risk of CVD, cardiac mortality, and type 2 diabetes by conducting a meta-analysis of prospective cohort studies.
+A systematic literature review was conducted for published studies in PubMed and EMBASE through March 2012. Additional information was retrieved through Google or a hand review of the reference from relevant articles. Studies were included if they had a prospective study design, were published in English-language journals, and provided HRs and 95% CIs for the associations of interest. Data were independently extracted by 2 investigators, and the weighted HRs and 95% CIs for the associations of interest were estimated by using a random-effects model.
+A total of 22 independent cohorts from 16 studies were identified, including participants ranging in number from 1600 to 90,735 and in follow-up time from 5.8 to 20.0 y. Comparison of the highest category (≥1 egg/d) of egg consumption with the lowest (<1 egg/wk or never) resulted in a pooled HR (95% CI) of 0.96 (0.88, 1.05) for overall CVD, 0.97 (0.86, 1.09) for ischemic heart disease, 0.93 (0.81, 1.07) for stroke, 0.98 (0.77, 1.24) for ischemic heart disease mortality, 0.92 (0.56, 1.50) for stroke mortality, and 1.42 (1.09, 1.86) for type 2 diabetes. Of the studies conducted in diabetic patients, the pooled HR (95% CI) was 1.69 (1.09, 2.62) for overall CVD.
+This meta-analysis suggests that egg consumption is not associated with the risk of CVD and cardiac mortality in the general population. However, egg consumption may be associated with an increased incidence of type 2 diabetes among the general population and CVD comorbidity among diabetic patients.
+Shin
+Jang Yel
+JY
+Department of Nutrition, Gillings Schools of Global Public Health, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA.
+Xun
+Pengcheng
+P
+Nakamura
+Yasuyuki
+Y
+He
+Ka
+K
+eng
+R21DK073812
+DK
+NIDDK NIH HHS
+United States
+R21NS056445
+NS
+NINDS NIH HHS
+United States
+Journal Article
+Meta-Analysis
+Research Support, N.I.H., Extramural
+Research Support, Non-U.S. Gov't
+Systematic Review
+2013
+05
+15
+United States
+Am J Clin Nutr
+0376027
+0002-9165
+IM
+Cardiovascular Diseases
+etiology
+mortality
+Databases, Factual
+Diabetes Mellitus, Type 2
+etiology
+mortality
+Eggs
+adverse effects
+Humans
+Incidence
+Randomized Controlled Trials as Topic
+Risk Factors
+2013
+5
+17
+6
+0
+2013
+5
+17
+6
+0
+2013
+8
+27
+6
+0
+2014
+7
+1
+ppublish
+23676423
+PMC3683816
+10.3945/ajcn.112.051318
+S0002-9165(23)05143-2
+Castelli WP. Epidemiology of coronary heart disease: the Framingham study. Am J Med 1984;76(2A):4–12.
+6702862
+Martin MJ, Hulley SB, Browner WS, Kuller LH, Wentworth D. Serum cholesterol, blood pressure, and mortality: implications from a cohort of 361,662 men. Lancet 1986;2:933–6.
+2877128
+Castelli WP, Garrison RJ, Wilson PW, Abbott RD, Kalousdian S, Kannel WB. Incidence of coronary heart disease and lipoprotein cholesterol levels. The Framingham Study. JAMA 1986;256:2835–8.
+3773200
+Klag MJ, Ford DE, Mead LA, He J, Whelton PK, Liang KY, Levine DM. Serum cholesterol in young men and subsequent cardiovascular disease. N Engl J Med 1993;328:313–8.
+8419817
+Stamler J, Daviglus ML, Garside DB, Dyer AR, Greenland P, Neaton JD. Relationship of baseline serum cholesterol levels in 3 large cohorts of younger men to long-term coronary, cardiovascular, and all-cause mortality and to longevity. JAMA 2000;284:311–8.
+10891962
+McGee DL, Reed DM, Yano K, Kagan A, Tillotson J. Ten-year incidence of coronary heart disease in the Honolulu Heart Program. Relationship to nutrient intake. Am J Epidemiol 1984;119:667–76.
+6720666
+Shekelle RB, Stamler J. Dietary cholesterol and ischaemic heart disease. Lancet 1989;1:1177–9.
+2566743
+Posner BM, Cobb JL, Belanger AJ, Cupples LA, D'Agostino RB, Stokes J., III Dietary lipid predictors of coronary heart disease in men. The Framingham Study. Arch Intern Med 1991;151:1181–7.
+2043019
+Kromhout D, Menotti A, Bloemberg B, Aravanis C, Blackburn H, Buzina R, Dontas AS, Fidanza F, Giampaoli S, Jansen A, et al. Dietary saturated and trans fatty acids and cholesterol and 25-year mortality from coronary heart disease: the Seven Countries Study. Prev Med 1995;24:308–15.
+7644455
+Ascherio A, Rimm EB, Giovannucci EL, Spiegelman D, Stampfer M, Willett WC. Dietary fat and risk of coronary heart disease in men: cohort follow up study in the United States. BMJ 1996;313:84–90.
+PMC2351515
+8688759
+Hu FB, Stampfer MJ, Manson JE, Rimm E, Colditz GA, Rosner BA, Hennekens CH, Willett WC. Dietary fat intake and the risk of coronary heart disease in women. N Engl J Med 1997;337:1491–9.
+9366580
+Oh K, Hu FB, Manson JE, Stampfer MJ, Willett WC. Dietary fat intake and risk of coronary heart disease in women: 20 years of follow-up of the Nurses’ Health Study. Am J Epidemiol 2005;161:672–9.
+15781956
+Xu J, Eilat-Adar S, Loria C, Goldbourt U, Howard BV, Fabsitz RR, Zephier EM, Mattil C, Lee ET. Dietary fat intake and risk of coronary heart disease: the Strong Heart Study. Am J Clin Nutr 2006;84:894–902.
+17023718
+Skeaff CM, Miller J. Dietary fat and coronary heart disease: summary of evidence from prospective cohort and randomised controlled trials. Ann Nutr Metab 2009;55:173–201.
+19752542
+Clarke R, Frost C, Collins R, Appleby P, Peto R. Dietary lipids and blood cholesterol: quantitative meta-analysis of metabolic ward studies. BMJ 1997;314:112–7.
+PMC2125600
+9006469
+Howell WH, McNamara DJ, Tosca MA, Smith BT, Gaines JA. Plasma lipid and lipoprotein responses to dietary fat and cholesterol: a meta-analysis. Am J Clin Nutr 1997;65:1747–64.
+9174470
+Herron KL, Vega-Lopez S, Conde K, Ramjiganesh T, Roy S, Shachter NS, Fernandez ML. Pre-menopausal women, classified as hypo- or hyperresponders, do not alter their LDL/HDL ratio following a high dietary cholesterol challenge. J Am Coll Nutr 2002;21:250–8.
+12074253
+Herron KL, Vega-Lopez S, Conde K, Ramjiganesh T, Shachter NS, Fernandez ML. Men classified as hypo- or hyperresponders to dietary cholesterol feeding exhibit differences in lipoprotein metabolism. J Nutr 2003;133:1036–42.
+12672915
+Greene CM, Zern TL, Wood RJ, Shrestha S, Aggarwal D, Sharman MJ, Volek JS, Fernandez ML. Maintenance of the LDL cholesterol:HDL cholesterol ratio in an elderly population given a dietary cholesterol challenge. J Nutr 2005;135:2793–8.
+16317122
+Djoussé L, Gaziano JM. Dietary cholesterol and coronary artery disease: a systematic review. Curr Atheroscler Rep 2009;11:418–22.
+19852882
+McCance RA, Widdowson EM. The composition of foods. 6th summary ed. Cambridge, UK: Royal Society of Chemistry. 2004.
+Weggemans RM, Zock PL, Katan MB. Dietary cholesterol from eggs increases the ratio of total cholesterol to high-density lipoprotein cholesterol in humans: a meta-analysis. Am J Clin Nutr 2001;73:885–91.
+11333841
+Reaven GM, Abbasi F, Bernhart S, Coulston A, Darnell B, Dashti N, Kim H, Kulkarni K, Lamendola C, McLaughlin T, et al. Insulin resistance, dietary cholesterol, and cholesterol concentration in postmenopausal women. Metabolism 2001;50:594–7.
+11319723
+Goodrow EF, Wilson TA, Houde SC, Vishwanathan R, Scollin PA, Handelman G, Nicolosi RJ. Consumption of one egg per day increases serum lutein and zeaxanthin concentrations in older adults without altering serum lipid and lipoprotein cholesterol concentrations. J Nutr 2006;136:2519–24.
+16988120
+Wenzel AJ, Gerweck C, Barbato D, Nicolosi RJ, Handelman GJ, Curran-Celentano J. A 12-wk egg intervention increases serum zeaxanthin and macular pigment optical density in women. J Nutr 2006;136:2568–73.
+16988128
+Mayurasakorn K, Srisura W, Sitphahul P, Hongto PO. High-density lipoprotein cholesterol changes after continuous egg consumption in healthy adults. J Med Assoc Thai 2008;91:400–7.
+18575296
+Katz DL, Evans MA, Nawaz H, Njike VY, Chan W, Comerford BP, Hoxley ML. Egg consumption and endothelial function: a randomized controlled crossover trial. Int J Cardiol 2005;99:65–70.
+15721501
+Njike V, Faridi Z, Dutta S, Gonzalez-Simon AL, Katz DL. Daily egg consumption in hyperlipidemic adults–effects on endothelial function and cardiovascular risk. Nutr J 2010;9:28.
+PMC2904713
+20598142
+Dawber TR, Nickerson RJ, Brand FN, Pool J. Eggs, serum cholesterol, and coronary heart disease. Am J Clin Nutr 1982;36:617–25.
+7124663
+Hu FB, Stampfer MJ, Rimm EB, Manson JE, Ascherio A, Colditz GA, Rosner BA, Spiegelman D, Speizer FE, Sacks FM, et al. A prospective study of egg consumption and risk of cardiovascular disease in men and women. JAMA 1999;281:1387–94.
+10217054
+He K, Merchant A, Rimm EB, Rosner BA, Stampfer MJ, Willett WC, Ascherio A. Dietary fat intake and risk of stroke in male US healthcare professionals: 14 year prospective cohort study. BMJ 2003;327:777–82.
+PMC214078
+14525873
+Nakamura Y, Iso H, Kita Y, Ueshima H, Okada K, Konishi M, Inoue M, Tsugane S. Egg consumption, serum total cholesterol concentrations and coronary heart disease incidence: Japan Public Health Center-based prospective study. Br J Nutr 2006;96:921–8.
+17092383
+Qureshi AI, Suri FK, Ahmed S, Nasar A, Divani AA, Kirmani JF. Regular egg consumption does not increase the risk of stroke and cardiovascular diseases. Med Sci Monit 2007;13:CR1–8.
+17179903
+Djoussé L, Gaziano JM. Egg consumption in relation to cardiovascular disease and mortality: the Physicians’ Health Study. Am J Clin Nutr 2008;87:964–9.
+PMC2386667
+18400720
+Houston DK, Ding J, Lee JS, Garcia M, Kanaya AM, Tylavsky FA, Newman AB, Visser M, Kritchevsky SB. Dietary fat and cholesterol and risk of cardiovascular disease in older adults: the Health ABC Study. Nutr Metab Cardiovasc Dis 2011;21:430–7.
+PMC2911502
+20338738
+Zazpe I, Beunza JJ, Bes-Rastrollo M, Warnberg J, de la Fuente-Arrillaga C, Benito S, Vazquez Z, Martinez-Gonzalez MA. Egg consumption and risk of cardiovascular disease in the SUN Project. Eur J Clin Nutr 2011;65:676–82.
+21427738
+Djoussé L, Gaziano JM, Buring JE, Lee IM. Egg consumption and risk of type 2 diabetes in men and women. Diabetes Care 2009;32:295–300.
+PMC2628696
+19017774
+Qiu C, Frederick IO, Zhang C, Sorensen TK, Enquobahrie DA, Williams MA. Risk of gestational diabetes mellitus in relation to maternal egg and cholesterol intake. Am J Epidemiol 2011;173:649–58.
+PMC3105262
+21324948
+Shi Z, Yuan B, Zhang C, Zhou M, Holmboe-Ottesen G. Egg consumption and the risk of diabetes in adults, Jiangsu, China. Nutrition 2011;27:194–8.
+20471806
+Radzevičienė L, Ostrauskas R. Egg consumption and the risk of type 2 diabetes mellitus: a case-control study. Public Health Nutr 2012;15:1437–41.
+22390963
+Djoussé L, Kamineni A, Nelson TL, Carnethon M, Mozaffarian D, Siscovick D, Mukamal KJ. Egg consumption and risk of type 2 diabetes in older adults. Am J Clin Nutr 2010;92:422–7.
+PMC2904037
+20534749
+Stroup DF, Berlin JA, Morton SC, Olkin I, Williamson GD, Rennie D, Moher D, Becker BJ, Sipe TA, Thacker SB. Meta-analysis of observational studies in epidemiology: a proposal for reporting. Meta-analysis Of Observational Studies in Epidemiology (MOOSE) group. JAMA 2000;283:2008–12.
+10789670
+Nakamura Y, Okamura T, Tamaki S, Kadowaki T, Hayakawa T, Kita Y, Okayama A, Ueshima H. Egg consumption, serum cholesterol, and cause-specific and all-cause mortality: the National Integrated Project for Prospective Observation of Non-communicable Disease and Its Trends in the Aged, 1980 (NIPPON DATA80). Am J Clin Nutr 2004;80:58–63.
+15213028
+Yaemsiri S, Sen S, Tinker L, Rosamond W, Wassertheil-Smoller S, He K. Trans fat, aspirin, and ischemic stroke in postmenopausal women. Ann Neurol 2012;72:704–15.
+PMC3371162
+22383309
+Snowdon DA. Animal product consumption and mortality because of all causes combined, coronary heart disease, stroke, diabetes, and cancer in Seventh-day Adventists. Am J Clin Nutr 1988;48(Suppl):739–48.
+3046303
+Mann JI, Appleby PN, Key TJ, Thorogood M. Dietary determinants of ischaemic heart disease in health conscious individuals. Heart 1997;78:450–5.
+PMC1892297
+9415002
+Sauvaget C, Nagano J, Allen N, Grant EJ, Beral V. Intake of animal products and stroke mortality in the Hiroshima/Nagasaki Life Span Study. Int J Epidemiol 2003;32:536–43.
+12913025
+Tanasescu M, Cho E, Manson JE, Hu FB. Dietary fat and cholesterol and the risk of cardiovascular disease among women with type 2 diabetes. Am J Clin Nutr 2004;79:999–1005.
+15159229
+Trichopoulou A, Psaltopoulou T, Orfanos P, Trichopoulos D. Diet and physical activity in relation to overall mortality amongst adult diabetics in a general population cohort. J Intern Med 2006;259:583–91.
+16704559
+Scrafford CG, Tran NL, Barraj LM, Mink PJ. Egg consumption and CHD and stroke mortality: a prospective study of US adults. Public Health Nutr 2011;14:261–70.
+20633314
+Vang A, Singh PN, Lee JW, Haddad EH, Brinegar CH. Meats, processed meats, obesity, weight gain and occurrence of diabetes among adults: findings from Adventist Health Studies. Ann Nutr Metab 2008;52:96–104.
+18349528
+DerSimonian R, Laird N. Meta-analysis in clinical trials. Control Clin Trials 1986;7:177–88.
+3802833
+Egger M, Davey Smith G, Schneider M, Minder C. Bias in meta-analysis detected by a simple, graphical test. BMJ 1997;315:629–34.
+PMC2127453
+9310563
+Barraj L, Tran N, Mink P. A comparison of egg consumption with other modifiable coronary heart disease lifestyle risk factors: a relative risk apportionment study. Risk Anal 2009;29:401–15.
+19000074
+Sacks FM, Salazar J, Miller L, Foster JM, Sutherland M, Samonds KW, Albers JJ, Kass EH. Ingestion of egg raises plasma low density lipoproteins in free-living subjects. Lancet 1984;1:647–9.
+6142348
+Hopkins PN. Effects of dietary cholesterol on serum cholesterol: a meta-analysis and review. Am J Clin Nutr 1992;55:1060–70.
+1534437
+Cho E, Zeisel SH, Jacques P, Selhub J, Dougherty L, Colditz GA, Willett WC. Dietary choline and betaine assessed by food-frequency questionnaire in relation to plasma total homocysteine concentration in the Framingham Offspring Study. Am J Clin Nutr 2006;83:905–11.
+PMC2430728
+16600945
+Olthof MR, Brink EJ, Katan MB, Verhoef P. Choline supplemented as phosphatidylcholine decreases fasting and postmethionine-loading plasma homocysteine concentrations in healthy men. Am J Clin Nutr 2005;82:111–7.
+16002808
+Bennion LJ, Grundy SM. Effects of diabetes mellitus on cholesterol metabolism in man. N Engl J Med 1977;296:1365–71.
+870827
+Pearce KL, Clifton PM, Noakes M. Egg consumption as part of an energy-restricted high-protein diet improves blood lipid and blood glucose profiles in individuals with type 2 diabetes. Br J Nutr 2011;105:584–92.
+21134328
+Adamopoulos PN, Papamichael CM, Zampelas A, Moulopoulos SD. Cholesterol and unsaturated fat diets influence lipid and glucose concentrations in rats. Comp Biochem Physiol B Biochem Mol Biol 1996;113:659–63.
+8829815
+Basciano H, Miller AE, Naples M, Baker C, Kohen R, Xu E, Su Q, Allister EM, Wheeler MB, Adeli K. Metabolic effects of dietary cholesterol in an animal model of insulin resistance and hepatic steatosis. Am J Physiol Endocrinol Metab 2009;297:E462–73.
+19509184
+Collino M, Aragno M, Castiglia S, Miglio G, Tomasinelli C, Boccuzzi G, Thiemermann C, Fantozzi R. Pioglitazone improves lipid and insulin levels in overweight rats on a high cholesterol and fructose diet by decreasing hepatic inflammation. Br J Pharmacol 2010;160:1892–902.
+PMC2958635
+20233219
+Hao M, Head WS, Gunawardana SC, Hasty AH, Piston DW. Direct effect of cholesterol on insulin secretion: a novel mechanism for pancreatic beta-cell dysfunction. Diabetes 2007;56:2328–38.
+17575085
+Kruit JK, Kremer PH, Dai L, Tang R, Ruddle P, de Haan W, Brunham LR, Verchere CB, Hayden MR. Cholesterol efflux via ATP-binding cassette transporter A1 (ABCA1) and cholesterol uptake via the LDL receptor influences cholesterol-induced impairment of beta cell function in mice. Diabetologia 2010;53:1110–9.
+20229095
+Tannock LR, O'Brien KD, Knopp RH, Retzlaff B, Fish B, Wener MH, Kahn SE, Chait A. Cholesterol feeding increases C-reactive protein and serum amyloid A levels in lean insulin-sensitive subjects. Circulation 2005;111:3058–62.
+15939816
+Subramanian S, Han CY, Chiba T, McMillen TS, Wang SA, Haw A, 3rd, Kirk EA, O'Brien KD, Chait A. Dietary cholesterol worsens adipose tissue macrophage accumulation and atherosclerosis in obese LDL receptor-deficient mice. Arterioscler Thromb Vasc Biol 2008;28:685–91.
+PMC2767166
+18239153
+Feskens EJ, Kromhout D. Habitual dietary intake and glucose tolerance in euglycaemic men: the Zutphen Study. Int J Epidemiol 1990;19:953–9.
+2084027
+Meyer KA, Kushi LH, Jacobs DR, Jr, Folsom AR. Dietary fat and incidence of type 2 diabetes in older Iowa women. Diabetes Care 2001;24:1528–35.
+11522694
+Salméron J, Hu FB, Manson JE, Stampfer MJ, Colditz GA, Rimm EB, Willett WC. Dietary fat intake and risk of type 2 diabetes in women. Am J Clin Nutr 2001;73:1019–26.
+11382654
+Bowers K, Tobias DK, Yeung E, Hu FB, Zhang C. A prospective study of prepregnancy dietary fat intake and risk of gestational diabetes. Am J Clin Nutr 2012;95:446–53.
+PMC3260071
+22218158
+Mutungi G, Ratliff J, Puglisi M, Torres-Gonzalez M, Vaishnav U, Leite JO, Quann E, Volek JS, Fernandez ML. Dietary cholesterol from eggs increases plasma HDL cholesterol in overweight men consuming a carbohydrate-restricted diet. J Nutr 2008;138:272–6.
+18203890
+Ratliff J, Mutungi G, Puglisi MJ, Volek JS, Fernandez ML. Carbohydrate restriction (with or without additional dietary cholesterol provided by eggs) reduces insulin resistance and plasma leptin without modifying appetite hormones in adult men. Nutr Res 2009;29:262–8.
+19410978
