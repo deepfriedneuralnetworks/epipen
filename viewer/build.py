@@ -272,6 +272,215 @@ def _collect_sources(
     return sources
 
 
+def _entity_roots(root: Path) -> tuple[Path, ...]:
+    """The only KB directories whose claim/topic bytes may be bundled."""
+    candidates: list[Path] = []
+    for fixture in (root / "fixtures").glob("*"):
+        candidates.extend((fixture / "claims", fixture / "topics"))
+    candidates.extend(
+        (root / "work" / "kb" / "claims", root / "work" / "kb" / "topics")
+    )
+    for head in (root / "demo" / "slices").glob("*/head"):
+        candidates.extend((head / "claims", head / "topics"))
+    repo = root.resolve()
+    return tuple(
+        path.resolve()
+        for path in candidates
+        if path.is_dir() and path.resolve().is_relative_to(repo)
+    )
+
+
+def _entity_relative_path(ref: str) -> Path | None:
+    match = re.fullmatch(r"(claim|topic):([A-Za-z0-9][A-Za-z0-9._/-]*)", ref)
+    if not match:
+        return None
+    kind, entity_id = match.groups()
+    relative = Path("claims" if kind == "claim" else "topics") / f"{entity_id}.md"
+    if relative.is_absolute() or ".." in relative.parts:
+        return None
+    return relative
+
+
+def _case_entity_bases(root: Path, case: dict[str, Any]) -> list[Path]:
+    bases: list[Path] = []
+    slice_value = case.get("slice")
+    if isinstance(slice_value, str):
+        bases.append(_resolve(root, slice_value) / "head")
+    case_id = case.get("id")
+    if isinstance(case_id, str):
+        bases.append(root / "demo" / "slices" / case_id / "head")
+    fixture_value = case.get("fixture")
+    if isinstance(fixture_value, str):
+        bases.append(_resolve(root, fixture_value))
+    bases.append(root / "work" / "kb")
+    seen: set[str] = set()
+    return [path for path in bases if not (str(path) in seen or seen.add(str(path)))]
+
+
+def _find_entity_file(root: Path, case: dict[str, Any], relative: Path) -> Path | None:
+    allowed_roots = _entity_roots(root)
+    candidates = [base / relative for base in _case_entity_bases(root, case)]
+    return next(
+        (
+            path
+            for path in candidates
+            if path.is_file()
+            and any(
+                path.resolve().is_relative_to(allowed_root)
+                for allowed_root in allowed_roots
+            )
+        ),
+        None,
+    )
+
+
+def _same_diff_line(actual: str, expected: str) -> bool:
+    return actual.rstrip("\r\n") == expected.rstrip("\r\n")
+
+
+def _apply_unified_hunks(base_text: str, lines: list[str], *, label: str) -> str:
+    """Apply one file's unified hunks in memory and verify every old byte-line."""
+    base = base_text.splitlines(keepends=True)
+    output: list[str] = []
+    cursor = 0
+    index = 0
+    saw_hunk = False
+    hunk_pattern = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+    while index < len(lines):
+        match = hunk_pattern.match(lines[index])
+        if not match:
+            index += 1
+            continue
+        saw_hunk = True
+        old_start = int(match.group(1))
+        old_count = int(match.group(2) or "1")
+        start = 0 if old_start == 0 else old_start - 1
+        if start < cursor or start > len(base):
+            raise BuildError(f"cannot materialize {label}: invalid hunk boundary")
+        output.extend(base[cursor:start])
+        cursor = start
+        consumed = 0
+        index += 1
+        last_prefix = ""
+        while index < len(lines) and not lines[index].startswith(("@@ ", "diff --git ")):
+            line = lines[index]
+            prefix = line[:1]
+            if prefix == "\\":
+                if last_prefix in {" ", "+"} and output:
+                    output[-1] = output[-1].rstrip("\r\n")
+                index += 1
+                continue
+            if prefix not in {" ", "+", "-"}:
+                index += 1
+                continue
+            content = line[1:]
+            if prefix in {" ", "-"}:
+                if cursor >= len(base) or not _same_diff_line(base[cursor], content):
+                    raise BuildError(
+                        f"cannot materialize {label}: diff does not match allow-listed base"
+                    )
+                if prefix == " ":
+                    output.append(base[cursor])
+                cursor += 1
+                consumed += 1
+            else:
+                output.append(content)
+            last_prefix = prefix
+            index += 1
+        if consumed != old_count:
+            raise BuildError(f"cannot materialize {label}: hunk length mismatch")
+    if not saw_hunk:
+        raise BuildError(f"cannot materialize {label}: diff has no hunks")
+    output.extend(base[cursor:])
+    return "".join(output)
+
+
+def _materialized_entity_heads(
+    root: Path, case: dict[str, Any], diff: str
+) -> dict[str, str]:
+    """Materialize claim/topic head files from the committed semantic diff."""
+    lines = diff.splitlines(keepends=True)
+    starts = [i for i, line in enumerate(lines) if line.startswith("diff --git ")]
+    starts.append(len(lines))
+    heads: dict[str, str] = {}
+    for offset, end in zip(starts, starts[1:]):
+        block = lines[offset:end]
+        if not block:
+            continue
+        before_header = next((line for line in block if line.startswith("--- ")), "")
+        after_header = next((line for line in block if line.startswith("+++ ")), "")
+        before_name = before_header[4:].strip()
+        after_name = after_header[4:].strip()
+        if after_name == "/dev/null" or not after_name.startswith("b/"):
+            continue
+        after_relative = Path(after_name.removeprefix("b/"))
+        if after_relative.parts[:1] not in {("claims",), ("topics",)}:
+            continue
+        if after_relative.is_absolute() or ".." in after_relative.parts:
+            raise BuildError(f"unsafe KB entity path in diff: {after_name}")
+        if before_name == "/dev/null":
+            base_text = ""
+        elif before_name.startswith("a/"):
+            before_relative = Path(before_name.removeprefix("a/"))
+            base_path = _find_entity_file(root, case, before_relative)
+            if not base_path:
+                raise BuildError(
+                    f"cannot materialize {after_relative}: allow-listed base is missing"
+                )
+            base_text = base_path.read_text()
+        else:
+            raise BuildError(f"unsafe KB entity base path in diff: {before_name}")
+        heads[after_relative.as_posix()] = _apply_unified_hunks(
+            base_text, block, label=after_relative.as_posix()
+        )
+    return heads
+
+
+def _collect_entities(
+    root: Path,
+    case: dict[str, Any],
+    packet_entries: Iterable[tuple[Packet, Path]],
+    diff: str,
+    diff_path: str,
+) -> dict[str, dict[str, str]]:
+    wanted: set[str] = set()
+    for packet, _ in packet_entries:
+        for delta in packet.deltas:
+            wanted.add(f"claim:{delta.claim_id}")
+            if delta.topic:
+                wanted.add(f"topic:{delta.topic}")
+        references = (
+            list(packet.scan.roots)
+            + [item.target for item in packet.impact]
+            + [item.target for item in packet.checks.model]
+        )
+        wanted.update(
+            ref for ref in references if ref.startswith(("claim:", "topic:"))
+        )
+
+    proposed = _materialized_entity_heads(root, case, diff) if diff else {}
+    entities: dict[str, dict[str, str]] = {}
+    for ref in sorted(wanted):
+        relative = _entity_relative_path(ref)
+        if not relative:
+            continue
+        key = relative.as_posix()
+        if key in proposed:
+            entities[ref] = {
+                "path": f"{diff_path} → {key}",
+                "text": proposed[key],
+                "version": "proposed",
+            }
+            continue
+        found = _find_entity_file(root, case, relative)
+        entities[ref] = {
+            "path": _relative(found, root) if found else "",
+            "text": found.read_text() if found else "",
+            "version": "current",
+        }
+    return entities
+
+
 def _case_diff(root: Path, case: dict[str, Any]) -> tuple[str, str]:
     value = case.get("diff") or case.get("raw_diff")
     if not value and isinstance(case.get("slice"), str):
@@ -353,6 +562,9 @@ def _build_case(
         "upstream_diff_path": upstream_diff_path,
         "baseline": baseline,
         "sources": _collect_sources(root, raw_case, packet_entries),
+        "entities": _collect_entities(
+            root, raw_case, packet_entries, diff, diff_path
+        ),
         "tiers": tier_data,
     }
 
@@ -385,6 +597,7 @@ def _add_extra_packets(
                 "upstream_diff_path": "",
                 "baseline": None,
                 "sources": {},
+                "entities": {},
                 "tiers": {},
                 "_entries": [],
             },
@@ -401,6 +614,7 @@ def _add_extra_packets(
     for case in live.values():
         entries = case.pop("_entries")
         case["sources"] = _collect_sources(root, {}, entries)
+        case["entities"] = _collect_entities(root, {}, entries, "", "")
         data["cases"].append(case)
 
 

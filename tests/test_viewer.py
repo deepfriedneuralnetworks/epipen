@@ -98,6 +98,24 @@ def packet_for(tier="thorough", pr_id="viewer-fixture") -> Packet:
     })
 
 
+def packet_with_hard_failure_and_insufficient() -> Packet:
+    raw = packet_for().model_dump(mode="json")
+    raw["checks"]["hard"].append({
+        "check": "coverage-contract",
+        "family": "coverage_resilience",
+        "status": "fail",
+        "detail": "Established status needs two independent supporting sources.",
+        "locations": ["claim:old"],
+    })
+    raw["checks"]["model"][0].update({
+        "status": "insufficient",
+        "allegation": "The reviewer did not have enough evidence to judge scope.",
+        "evidence_quote": "",
+        "smallest_fix": "",
+    })
+    return Packet.model_validate(raw)
+
+
 def write_demo(tmp_path: Path, packet: Packet | None = None) -> tuple[Path, Path]:
     packet = packet or packet_for()
     demo = tmp_path / "demo"
@@ -112,7 +130,29 @@ def write_demo(tmp_path: Path, packet: Packet | None = None) -> tuple[Path, Path
         "input_sha256": "0" * 64, "usage": None, "attempts": 2,
         "provenance_note": "Recorded live on the exact matched input.",
     }))
-    (demo / "diffs" / "case.diff").write_text("-All systems work.\n+Some systems work.\n")
+    fixture = tmp_path / "fixtures" / "test-wiki"
+    (fixture / "claims").mkdir(parents=True)
+    (fixture / "topics" / "foundations").mkdir(parents=True)
+    (fixture / "claims" / "old.md").write_text(
+        "---\nid: old\nstatement: All systems work.\n---\n\nBase discussion.\n"
+    )
+    (fixture / "topics" / "foundations" / "test.md").write_text(
+        "---\ntitle: Test foundations\n---\n\nThe bounded topic body.\n"
+    )
+    (demo / "diffs" / "case.diff").write_text(
+        "diff --git a/claims/old.md b/claims/old.md\n"
+        "index 1111111..2222222 100644\n"
+        "--- a/claims/old.md\n"
+        "+++ b/claims/old.md\n"
+        "@@ -1,6 +1,6 @@\n"
+        " ---\n"
+        " id: old\n"
+        "-statement: All systems work.\n"
+        "+statement: Some systems work.\n"
+        " ---\n"
+        " \n"
+        " Base discussion.\n"
+    )
     (demo / "sources" / "source-a.md").write_text(
         "---\nid: source:a\n---\n\n## Result\n\nSome systems work.\n" + MALICIOUS
     )
@@ -130,6 +170,7 @@ def write_demo(tmp_path: Path, packet: Packet | None = None) -> tuple[Path, Path
         "cases": [{
             "id": "case", "label": "Synthetic case", "kind": "seeded_defect",
             "description": "A minimal viewer fixture.", "diff": "diffs/case.diff",
+            "fixture": "fixtures/test-wiki",
             "baseline": "baselines/case.json",
             "sources": {"source:a": "sources/source-a.md"},
             "packets": {packet.effort.tier: {
@@ -179,7 +220,12 @@ def test_build_is_deterministic_and_emits_only_index(tmp_path):
     assert baseline["attempts"] == 2
     assert baseline["provenance_note"].startswith("Recorded live")
     assert baseline["input_sha256"] == "0" * 64
-    assert "input ${shortHash" in first.decode()
+    assert "shortHash(demoCase.baseline.input_sha256)" in first.decode()
+    entities = data["cases"][0]["entities"]
+    assert entities["claim:old"]["version"] == "proposed"
+    assert "statement: Some systems work." in entities["claim:old"]["text"]
+    assert entities["topic:foundations/test"]["version"] == "current"
+    assert "The bounded topic body." in entities["topic:foundations/test"]["text"]
 
 
 def test_source_text_cannot_escape_json_and_core_controls_are_baked(tmp_path):
@@ -191,15 +237,52 @@ def test_source_text_cannot_escape_json_and_core_controls_are_baked(tmp_path):
     assert "innerHTML" not in html
     for label in (
         "case-rail", "effort-switch", "Epistemic diff", "File diff",
-        "Deterministic gates", "Model judgments", "Open issue",
-        "Download DecisionRecord", "DecisionRecord and IssueRecord",
+        "Start here", "What changed", "Evidence", "Concerns", "Details",
+        "Request changes", "Download request changes decision record",
+        "Read full bundled source", "found no concerns.",
     ):
         assert label in html
+    assert "if (tiers.length > 1)" in html
+    assert "Provenance matters" not in html
+    assert "Bounded locality" not in html
     data = viewer_data(html)
     assert MALICIOUS in data["cases"][0]["sources"]["source:a"]["text"]
     assert 'makeDecision("open_issue"' in html
     assert '"Disposition"' in html
     assert "row.caught == null" in html
+
+
+def test_primary_concerns_include_hard_failures_but_not_insufficient_rows(tmp_path):
+    manifest, _ = write_demo(tmp_path, packet_with_hard_failure_and_insufficient())
+    html = build(manifest).read_text()
+    findings_source = html.split("function renderFindings", 1)[1].split(
+        "function renderFileDiff", 1
+    )[0]
+    assert 'hardRows.filter(item => item.status === "fail")' in findings_source
+    assert 'modelRows.filter(item => item.status === "concern")' in findings_source
+    assert 'modelRows.filter(item => item.status === "insufficient")' in findings_source
+    assert 'item.status !== "pass"' not in findings_source
+    assert "Deterministic gate failed" in findings_source
+    assert "returned insufficient evidence to judge." in findings_source
+    assert "Established status needs two independent supporting sources." in html
+
+
+def test_header_uses_trigger_note_and_rail_uses_narrative_purpose(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    html = build(manifest).read_text()
+    header_source = html.split("function renderHeader", 1)[1].split(
+        "function sectionHeading", 1
+    )[0]
+    rail_source = html.split("function casePurpose", 1)[1].split(
+        "function renderLanding", 1
+    )[0]
+    assert 'text: packet.trigger.note || demoCase.summary ||' in header_source
+    assert 'text: demoCase.summary || packet.trigger.note ||' not in header_source
+    assert "Check the scope." in html
+    assert "Clean control — the protocol must not block good changes." in rail_source
+    assert "const purpose = casePurpose(item);" in rail_source
+    assert 'className: "case-why", text: purpose' in rail_source
+    assert "white-space: nowrap" in html
 
 
 @pytest.mark.parametrize("locator_kind", ["absolute", "traversal", "repo_file"])
@@ -226,6 +309,28 @@ def test_source_symlink_cannot_escape_allowlisted_root(tmp_path):
     set_untrusted_packet_locator(manifest, packet_path, "sources/escape.md")
     data = viewer_data(build(manifest).read_text())
     assert "DO NOT FOLLOW THIS LINK" not in data["cases"][0]["sources"]["source:a"]["text"]
+
+
+def test_kb_entity_symlink_cannot_escape_allowlisted_root(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    secret = tmp_path / "secret-topic.md"
+    secret.write_text("DO NOT BUNDLE THIS ENTITY")
+    topic = tmp_path / "fixtures" / "test-wiki" / "topics" / "foundations" / "test.md"
+    topic.unlink()
+    topic.symlink_to(secret)
+    entity = viewer_data(build(manifest).read_text())["cases"][0]["entities"][
+        "topic:foundations/test"
+    ]
+    assert entity["text"] == ""
+    assert "DO NOT BUNDLE THIS ENTITY" not in entity["text"]
+
+
+def test_proposed_entity_diff_must_match_allowlisted_base(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    claim = tmp_path / "fixtures" / "test-wiki" / "claims" / "old.md"
+    claim.write_text(claim.read_text().replace("All systems", "Different systems"))
+    with pytest.raises(BuildError, match="diff does not match allow-listed base"):
+        build(manifest)
 
 
 def test_aggregate_quotes_are_stably_deduplicated(tmp_path):

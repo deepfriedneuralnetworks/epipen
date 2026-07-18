@@ -4,27 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Epistemic PRs · Review a change in knowledge</title>
+  <title>Epistemic PRs · Review a knowledge change</title>
   <style>
     :root {
-      --paper: #f3f0e9;
-      --paper-deep: #e9e4da;
-      --panel: #fffdf8;
-      --ink: #17211f;
-      --muted: #68736e;
-      --line: #d8d4ca;
-      --teal: #1f6759;
-      --teal-soft: #deece7;
-      --rust: #a94735;
-      --rust-soft: #f3dfd8;
-      --ochre: #9b681e;
-      --ochre-soft: #f4e9d2;
-      --blue: #345e7d;
-      --blue-soft: #e2ebf1;
-      --shadow: 0 12px 34px rgba(28, 36, 33, .08);
-      --radius: 18px;
-      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --serif: Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, serif;
+      --canvas: #f6f8fa;
+      --surface: #ffffff;
+      --surface-subtle: #f6f8fa;
+      --ink: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --border-muted: #d8dee4;
+      --blue: #0969da;
+      --blue-soft: #ddf4ff;
+      --green: #1a7f37;
+      --green-soft: #dafbe1;
+      --red: #cf222e;
+      --red-soft: #ffebe9;
+      --amber: #9a6700;
+      --amber-soft: #fff8c5;
+      --purple: #8250df;
+      --purple-soft: #fbefff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -33,23 +33,23 @@
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 82% -10%, rgba(31, 103, 89, .09), transparent 28rem),
-        var(--paper);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.52;
+      background: var(--canvas);
+      font: 14px/1.5 var(--sans);
     }
     button, input, textarea { font: inherit; }
     button { color: inherit; }
-    button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
-      outline: 3px solid rgba(52, 94, 125, .32);
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; letter-spacing: -.025em; }
+    h2 { margin-bottom: 14px; font-size: 18px; line-height: 1.3; }
+    h3 { margin-bottom: 8px; font-size: 14px; line-height: 1.35; }
 
     .app-shell {
       display: grid;
-      grid-template-columns: 238px minmax(0, 1fr);
+      grid-template-columns: 286px minmax(0, 1fr);
       min-height: 100vh;
     }
     .case-rail {
@@ -58,316 +58,433 @@
       align-self: start;
       height: 100vh;
       overflow-y: auto;
-      padding: 24px 18px;
-      color: #f8f6f0;
-      background: #172622;
-      border-right: 1px solid rgba(255,255,255,.08);
+      padding: 20px 14px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
     }
-    .brand-mark {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 30px;
+      padding: 0 8px 18px;
+      border-bottom: 1px solid var(--border-muted);
     }
-    .brand-glyph {
+    .brand-mark {
       display: grid;
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       place-items: center;
-      color: #172622;
-      background: #f4cb78;
-      border-radius: 10px 10px 10px 3px;
-      font: 700 17px/1 var(--serif);
+      color: #fff;
+      background: var(--ink);
+      border-radius: 6px;
+      font-weight: 700;
     }
-    .brand-name { font: 600 17px/1.05 var(--serif); letter-spacing: -.01em; }
-    .brand-sub { margin-top: 4px; color: #aebbb6; font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
-    .rail-section { margin: 24px 0 8px; color: #8fa19a; font: 700 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    .case-list { display: grid; gap: 7px; }
+    .brand-name { font-size: 15px; font-weight: 650; }
+    .brand-subtitle { color: var(--muted); font-size: 11px; }
+    .rail-section {
+      margin: 20px 8px 7px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .case-list { display: grid; gap: 3px; }
     .case-button {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 7px;
       width: 100%;
-      padding: 11px 12px;
+      padding: 9px 8px;
       text-align: left;
       border: 1px solid transparent;
-      border-radius: 11px;
+      border-radius: 6px;
       background: transparent;
       cursor: pointer;
     }
-    .case-button:hover { background: rgba(255,255,255,.06); }
+    .case-button:hover { background: var(--surface-subtle); }
     .case-button[aria-current="true"] {
-      background: rgba(255,255,255,.11);
-      border-color: rgba(255,255,255,.11);
+      background: var(--blue-soft);
+      border-color: #b6d7f2;
     }
-    .case-label { display: block; color: #fffdf8; font-size: 13px; font-weight: 650; line-height: 1.3; }
-    .case-kind { display: block; margin-top: 5px; color: #9fb0aa; font: 600 9px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-
-    .workspace {
-      min-width: 0;
-      padding: 28px clamp(20px, 3.5vw, 52px) 0;
+    .case-number {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      font: 600 10px/1 var(--mono);
     }
-    .top-card {
-      position: relative;
+    .case-button[aria-current="true"] .case-number {
+      color: #fff;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    .case-label { display: block; font-size: 12px; font-weight: 650; line-height: 1.35; }
+    .case-why {
+      display: block;
+      margin-top: 3px;
       overflow: hidden;
-      padding: clamp(22px, 3vw, 34px);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .top-card::after {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 9px;
-      height: 100%;
-      content: "";
-      background: linear-gradient(var(--teal), #77a392);
+
+    .workspace { min-width: 0; padding: 32px clamp(18px, 4vw, 54px) 0; }
+    .page {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding-bottom: 30px;
     }
-    .eyebrow {
-      color: var(--teal);
-      font: 700 10px/1.2 var(--mono);
-      letter-spacing: .13em;
-      text-transform: uppercase;
+    .start-card {
+      max-width: 680px;
+      margin: clamp(24px, 9vh, 90px) auto;
+      padding: clamp(24px, 5vw, 44px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 900px;
-      margin: 9px 0 10px;
-      font: 600 clamp(31px, 4vw, 48px)/1.02 var(--serif);
-      letter-spacing: -.035em;
+    .start-kicker { margin-bottom: 8px; color: var(--green); font-size: 12px; font-weight: 650; }
+    .start-card h1 { font-size: clamp(28px, 5vw, 42px); }
+    .start-path { margin: 24px 0; padding-left: 22px; }
+    .start-path li { margin: 7px 0; padding-left: 3px; }
+    .primary-button {
+      padding: 9px 15px;
+      color: #fff;
+      background: var(--green);
+      border: 1px solid rgba(27, 31, 36, .15);
+      border-radius: 6px;
+      font-weight: 650;
+      cursor: pointer;
     }
-    .trigger-line { max-width: 920px; margin-bottom: 20px; color: var(--muted); }
-    .headline-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .primary-button:hover { background: #116329; }
+
+    .case-header {
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px 8px 0 0;
+    }
+    .header-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .trigger-line { max-width: 760px; margin-bottom: 8px; color: var(--muted); font-size: 15px; }
+    .secondary-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 9px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .mono { overflow-wrap: anywhere; font-family: var(--mono); font-size: .92em; }
     .suggestion {
       flex: 0 0 auto;
-      padding: 9px 11px;
-      border: 1px solid #b8d6cd;
-      border-radius: 10px;
-      color: var(--teal);
-      background: var(--teal-soft);
-      font: 750 10px/1 var(--mono);
-      letter-spacing: .07em;
-      text-transform: uppercase;
-    }
-    .control-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-    .control-group { display: flex; align-items: center; gap: 8px; }
-    .control-label { color: var(--muted); font: 700 9px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .segmented { display: inline-flex; padding: 3px; background: var(--paper-deep); border: 1px solid var(--line); border-radius: 11px; }
-    .segment {
       padding: 7px 10px;
-      border: 0;
-      border-radius: 8px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid #aceebb;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-muted);
+    }
+    .control-group { display: flex; align-items: center; gap: 8px; }
+    .control-label { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .segmented {
+      display: inline-flex;
+      padding: 2px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .segment {
+      padding: 5px 9px;
       color: var(--muted);
       background: transparent;
+      border: 0;
+      border-radius: 5px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
-    .segment[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 2px 7px rgba(20,30,26,.09); }
-    .segment:disabled { opacity: .38; cursor: default; }
-    .protocol-note { margin: 18px 0 0; color: var(--muted); font-size: 11px; }
+    .segment[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 1px 2px rgba(31,35,40,.12); }
+    .segment:disabled { opacity: .45; cursor: default; }
+    .protocol-note { margin-left: auto; color: var(--muted); font-size: 10px; }
 
-    .content-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.24fr) minmax(340px, .76fr);
-      gap: 18px;
-      align-items: start;
-      padding: 18px 0 26px;
+    .review-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 0;
+      border-radius: 0 0 8px 8px;
     }
-    .column { display: grid; min-width: 0; gap: 14px; }
-    .panel {
-      min-width: 0;
-      padding: 20px;
-      background: rgba(255,253,248,.94);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 4px 16px rgba(28, 36, 33, .035);
+    .review-section { padding: 24px; border-top: 1px solid var(--border-muted); }
+    .review-section:first-child { border-top: 0; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .panel-heading { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-bottom: 15px; }
-    .panel h2 { margin: 2px 0 0; font: 600 22px/1.1 var(--serif); letter-spacing: -.02em; }
-    .count { color: var(--muted); font: 650 10px/1 var(--mono); }
-    .empty { padding: 17px; color: var(--muted); background: var(--paper); border-radius: 11px; }
-    .stack { display: grid; gap: 10px; }
+    .count { color: var(--muted); font: 11px/1.3 var(--mono); }
+    .stack { display: grid; gap: 12px; }
+    .empty {
+      padding: 12px 14px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-muted);
+      border-radius: 6px;
+    }
 
-    .delta-card {
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--teal);
-      border-radius: 13px;
-      background: #fff;
+    .delta-card, .concern-card {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
     }
-    .delta-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .delta-id { overflow-wrap: anywhere; font: 700 12px/1.35 var(--mono); }
-    .status-arrow { color: var(--muted); font: 700 10px/1.3 var(--mono); white-space: nowrap; }
-    .statement-pair { display: grid; gap: 7px; margin: 15px 0; }
-    .statement {
-      padding: 11px 12px;
-      border-radius: 9px;
-      font-family: var(--serif);
-      font-size: 16px;
-      line-height: 1.42;
+    .delta-card { border-left: 4px solid var(--blue); }
+    .delta-top, .row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .statement.before { color: #714d44; background: #f8e9e4; }
-    .statement.after { color: #174c40; background: #e7f1ed; }
-    .statement-label { display: block; margin-bottom: 4px; opacity: .72; font: 700 8px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .rationale { margin-bottom: 0; color: #46514d; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
-    .chip, .evidence-chip {
+    .change-kind { margin-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .status-arrow { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .statement-pair { display: grid; gap: 8px; margin: 14px 0; }
+    .statement { padding: 11px 12px; border-radius: 6px; font-size: 15px; }
+    .statement.before { background: var(--red-soft); }
+    .statement.after { background: var(--green-soft); }
+    .statement-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 650; }
+    .rationale { margin-bottom: 0; color: #424a53; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      min-height: 26px;
-      padding: 5px 8px;
-      border: 1px solid var(--line);
+      min-height: 24px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
       border-radius: 999px;
-      background: var(--paper);
-      font: 700 9px/1.15 var(--mono);
+      font-size: 10px;
+      font-weight: 600;
     }
-    button.evidence-chip { cursor: pointer; }
-    button.evidence-chip:hover { border-color: var(--teal); color: var(--teal); }
-    .tone-pass { color: var(--teal); background: var(--teal-soft); border-color: #bfdbd2; }
-    .tone-fail, .tone-blocking, .tone-yes { color: var(--rust); background: var(--rust-soft); border-color: #e7bdb2; }
-    .tone-material, .tone-unclear { color: var(--ochre); background: var(--ochre-soft); border-color: #e5d09f; }
-    .tone-minor, .tone-no, .tone-info { color: var(--blue); background: var(--blue-soft); border-color: #bfd0dc; }
+    .tone-pass, .tone-survived, .tone-yes { color: var(--green); background: var(--green-soft); border-color: #aceebb; }
+    .tone-fail, .tone-blocking, .tone-concern { color: var(--red); background: var(--red-soft); border-color: #ffcecb; }
+    .tone-material, .tone-unclear { color: var(--amber); background: var(--amber-soft); border-color: #eac54f; }
+    .tone-minor, .tone-no, .tone-info { color: var(--blue); background: var(--blue-soft); border-color: #b6d7f2; }
 
-    .source-drawer { border-color: #a9cbbf; background: #f9fcfa; }
-    .source-title { overflow-wrap: anywhere; margin: 4px 0 5px; font: 600 20px/1.2 var(--serif); }
-    .path { color: var(--muted); font: 600 9px/1.4 var(--mono); overflow-wrap: anywhere; }
-    .quote-card { margin-top: 12px; padding: 13px; border-left: 3px solid var(--ochre); background: var(--ochre-soft); border-radius: 0 9px 9px 0; }
-    .quote-card blockquote { margin: 0 0 7px; font-family: var(--serif); font-size: 15px; }
-    details { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
-    summary { color: var(--teal); font-size: 11px; font-weight: 750; cursor: pointer; }
+    .reference-button, .source-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 8px;
+      color: var(--blue);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: 600 10px/1.25 var(--mono);
+      cursor: pointer;
+    }
+    .reference-button:hover, .source-button:hover { background: var(--blue-soft); border-color: #80b8e8; }
+    .reference-unresolved { color: var(--muted); text-decoration: line-through; text-decoration-color: #afb8c1; }
+
+    .grounding-card {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      text-align: left;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .grounding-card:hover { border-color: #80b8e8; box-shadow: 0 0 0 1px #80b8e8; }
+    blockquote { margin: 0; color: var(--ink); font-size: 14px; }
+    .grounding-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 9px; color: var(--muted); font-size: 10px; }
+    .grounding-why { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+
+    .drawer {
+      margin-top: 12px;
+      padding: 18px;
+      background: #fbfdff;
+      border: 1px solid #80b8e8;
+      border-radius: 6px;
+    }
+    .drawer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .drawer-title { margin: 0 0 4px; font-size: 16px; }
+    .path { color: var(--muted); font: 10px/1.45 var(--mono); overflow-wrap: anywhere; }
+    .drawer-quote { margin-top: 12px; padding: 12px; background: var(--amber-soft); border-left: 3px solid #bf8700; border-radius: 0 6px 6px 0; }
+    .drawer details { margin-top: 14px; }
+    summary { color: var(--blue); font-weight: 600; cursor: pointer; }
     pre {
       max-width: 100%;
       margin: 12px 0 0;
-      padding: 15px;
+      padding: 14px;
       overflow: auto;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      color: #26322e;
-      background: #ece9e1;
-      border-radius: 11px;
+      color: #24292f;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-muted);
+      border-radius: 6px;
       font: 11px/1.55 var(--mono);
     }
-    .diff-view { max-height: calc(100vh - 265px); min-height: 420px; background: #1d2825; color: #dce8e3; }
+    .full-text { max-height: 440px; }
+    .diff-view { max-height: 620px; color: #e6edf3; background: #0d1117; border-color: #30363d; }
 
-    .review-zone { padding-top: 15px; border-top: 1px solid var(--line); }
-    .review-zone:first-of-type { padding-top: 0; border-top: 0; }
-    .zone-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
-    .zone-title { margin: 0; font: 700 10px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
-    .hard-zone .zone-title { color: var(--teal); }
-    .model-zone .zone-title { color: var(--blue); }
-    .review-row { padding: 12px 0; border-top: 1px solid #e6e2d9; }
-    .review-row:first-child { border-top: 0; }
-    .row-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-    .row-name { overflow-wrap: anywhere; font-weight: 720; font-size: 12px; }
-    .detail { margin: 6px 0 0; color: #59645f; font-size: 12px; }
-    .fix { margin: 8px 0 0; padding: 8px 9px; background: var(--paper); border-radius: 8px; font-size: 11px; }
-    .pips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-    .pip { padding: 3px 5px; border-radius: 5px; color: var(--teal); background: var(--teal-soft); font: 650 8px/1 var(--mono); }
-    .pip.dissent { color: var(--rust); background: var(--rust-soft); }
+    .concern-card { border-left: 4px solid var(--red); }
+    .concern-card h3 { font-size: 15px; }
+    .concern-evidence { margin-top: 12px; padding: 11px 12px; background: var(--surface-subtle); border-left: 3px solid var(--purple); }
+    .smallest-fix { margin: 12px 0 0; padding: 10px 12px; background: var(--green-soft); border-radius: 6px; }
+    .smallest-fix strong { display: block; margin-bottom: 3px; font-size: 10px; }
+    .finding-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 11px; color: var(--muted); }
+    .family-summary { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .insufficient-notice {
+      margin: 12px 0 0;
+      padding: 9px 11px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--border);
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+    }
 
-    .scan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .scan-stat { padding: 10px; background: var(--paper); border-radius: 9px; }
-    .scan-key { display: block; color: var(--muted); font: 700 8px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .scan-value { display: block; margin-top: 5px; overflow-wrap: anywhere; font-size: 11px; font-weight: 700; }
-    .impact-row { padding: 11px 0; border-top: 1px solid #e6e2d9; }
-    .impact-row:first-child { border-top: 0; }
-    .impact-target { overflow-wrap: anywhere; font: 700 10px/1.35 var(--mono); }
-    .impact-meta { color: var(--muted); font-size: 10px; }
-    .overflow-note { margin: 10px 0 0; color: var(--ochre); font-size: 11px; font-weight: 700; }
-    .question { padding: 12px; background: var(--ochre-soft); border-radius: 10px; }
-    .question p { margin-bottom: 7px; }
-    .question small { color: #705422; }
-    .run-table { display: grid; gap: 7px; margin-top: 12px; }
-    .run-row { display: grid; grid-template-columns: 90px 1fr; gap: 8px; padding: 8px; background: var(--paper); border-radius: 8px; font-size: 10px; }
-    .run-stage { font: 700 9px/1.3 var(--mono); }
-    .baseline-text { max-height: 280px; }
-    .result-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 10px; }
-    .result-table th, .result-table td { padding: 7px 5px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .result-table th { color: var(--muted); font: 700 8px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .details-shell { margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .details-shell > summary { padding: 15px 18px; color: var(--ink); font-size: 14px; }
+    .details-body { padding: 0 18px 18px; border-top: 1px solid var(--border-muted); }
+    .detail-block { padding: 18px 0; border-top: 1px solid var(--border-muted); }
+    .detail-block:first-child { border-top: 0; }
+    .detail-block h3 { margin-bottom: 10px; }
+    .gate-details { margin: 0; }
+    .detail-row { padding: 10px 0; border-top: 1px solid var(--border-muted); }
+    .detail-row:first-child { border-top: 0; }
+    .detail-copy { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .detail-stat { padding: 10px; background: var(--surface-subtle); border-radius: 6px; }
+    .detail-key { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
+    .detail-value { display: block; margin-top: 4px; overflow-wrap: anywhere; font-size: 11px; }
+    .run-table { display: grid; gap: 6px; }
+    .run-row { display: grid; grid-template-columns: minmax(120px, .4fr) minmax(0, 1fr); gap: 10px; padding: 8px; background: var(--surface-subtle); border-radius: 6px; font-size: 10px; }
+    .baseline-text { max-height: 300px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 620px; margin-top: 10px; border-collapse: collapse; font-size: 10px; }
+    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border-muted); vertical-align: top; }
+    th { color: var(--muted); font-size: 9px; font-weight: 650; }
 
     .decision-bar {
       position: sticky;
       z-index: 20;
       bottom: 0;
       display: grid;
-      grid-template-columns: minmax(130px, .6fr) minmax(190px, 1fr) auto;
-      gap: 10px;
+      grid-template-columns: minmax(130px, .55fr) minmax(180px, .9fr) auto;
+      gap: 8px;
       align-items: center;
-      margin: 0 calc(clamp(20px, 3.5vw, 52px) * -1);
-      padding: 12px clamp(20px, 3.5vw, 52px);
-      background: rgba(23, 33, 31, .97);
-      border-top: 1px solid rgba(255,255,255,.1);
-      box-shadow: 0 -12px 28px rgba(20,30,27,.14);
-      backdrop-filter: blur(12px);
+      width: min(100%, 980px);
+      margin: 18px auto 0;
+      padding: 12px;
+      background: rgba(255,255,255,.98);
+      border: 1px solid var(--border);
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+      box-shadow: 0 -4px 14px rgba(31,35,40,.08);
     }
     .decision-input, .decision-note {
       width: 100%;
       min-width: 0;
-      padding: 9px 10px;
-      color: #fff;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: 8px;
+      padding: 8px 9px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
     }
-    .decision-input::placeholder, .decision-note::placeholder { color: #a8b3af; }
-    .decision-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+    .decision-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
     .action {
-      padding: 9px 11px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 8px;
-      color: #f9f8f4;
-      background: rgba(255,255,255,.07);
+      padding: 8px 9px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       font-size: 10px;
-      font-weight: 750;
+      font-weight: 650;
       cursor: pointer;
     }
-    .action:hover { background: rgba(255,255,255,.14); }
-    .action.primary { color: #11201c; background: #9fd0bd; border-color: #9fd0bd; }
-    .action.issue { color: #1f170b; background: #e4bd6d; border-color: #e4bd6d; }
-    .toast { position: fixed; right: 18px; bottom: 82px; z-index: 40; padding: 10px 12px; color: #fff; background: #17211f; border-radius: 8px; box-shadow: var(--shadow); font-size: 11px; }
+    .action:hover { background: #eef1f4; }
+    .action.primary { color: #fff; background: var(--green); border-color: rgba(27,31,36,.15); }
+    .action.issue { background: var(--amber-soft); border-color: #eac54f; }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 74px;
+      z-index: 50;
+      padding: 10px 12px;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 6px;
+      font-size: 11px;
+      box-shadow: 0 4px 12px rgba(31,35,40,.2);
+    }
 
-    @media (max-width: 980px) {
+    @media (max-width: 900px) {
       .app-shell { display: block; }
-      .case-rail { position: sticky; z-index: 30; height: auto; max-height: none; padding: 12px 16px; overflow-x: auto; overflow-y: hidden; }
-      .brand-mark { display: none; }
-      .rail-section { display: none; }
+      .case-rail {
+        position: sticky;
+        z-index: 30;
+        height: auto;
+        max-height: none;
+        padding: 10px 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand, .rail-section { display: none; }
       .case-list { display: flex; width: max-content; }
-      .case-button { width: 180px; min-height: 56px; }
-      .workspace { padding-top: 17px; }
-      .content-grid { grid-template-columns: minmax(0, 1fr); }
-      .diff-view { min-height: 300px; max-height: 600px; }
-      .decision-bar { grid-template-columns: 1fr 1.4fr; }
+      .case-button { width: 220px; }
+      .workspace { padding-top: 18px; }
+      .decision-bar { grid-template-columns: 1fr 1fr; }
       .decision-actions { grid-column: 1 / -1; justify-content: flex-start; }
     }
-    @media (max-width: 600px) {
-      body { font-size: 14px; }
-      .workspace { padding-inline: 12px; }
-      .top-card { padding: 20px; border-radius: 18px; }
-      .headline-row { display: block; }
-      .suggestion { display: inline-block; margin-bottom: 13px; }
-      h1 { font-size: 31px; }
-      .control-row, .control-group { align-items: flex-start; }
-      .control-group { flex-direction: column; }
-      .segment { padding-inline: 8px; }
-      .content-grid { gap: 12px; padding-top: 12px; }
-      .panel { padding: 16px; }
-      .scan-grid { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      .workspace { padding-inline: 10px; }
+      .start-card { margin-top: 18px; padding: 22px; }
+      .case-header, .review-section { padding: 18px 16px; }
+      .header-main { display: block; }
+      .suggestion { display: inline-block; margin: 5px 0 12px; }
+      .header-controls { align-items: flex-start; }
+      .control-group { align-items: flex-start; flex-direction: column; }
+      .protocol-note { width: 100%; margin-left: 0; }
+      .delta-top, .row-top { gap: 8px; }
+      .status-arrow { white-space: normal; text-align: right; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .run-row { grid-template-columns: 1fr; }
       .decision-bar {
         position: static;
         grid-template-columns: 1fr;
-        margin: 0 -12px;
-        padding-inline: 12px;
+        margin-top: 12px;
+        border-bottom: 1px solid var(--border);
+        border-radius: 8px;
       }
-      .decision-actions { grid-column: auto; justify-content: flex-start; }
-      .action { flex: 1 1 42%; }
+      .decision-actions { grid-column: auto; }
+      .action { flex: 1 1 44%; }
       .toast { bottom: 18px; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <aside id="case-rail" class="case-rail" aria-label="Demo cases"></aside>
+    <aside id="case-rail" class="case-rail" aria-label="Review cases"></aside>
     <main id="workspace" class="workspace"></main>
   </div>
   <div id="toast" aria-live="polite"></div>
@@ -379,10 +496,10 @@
     const DATA = JSON.parse(document.getElementById("epr-data").textContent);
     const EFFORT = ["focused", "thorough", "adversarial"];
     const state = {
-      caseId: DATA.default_case,
+      caseId: null,
       tierByCase: {},
       mode: "epistemic",
-      sourceId: null,
+      drawer: null,
       reviewer: "reviewer",
       rationale: ""
     };
@@ -406,8 +523,22 @@
       return node;
     }
 
+    function sentence(value) {
+      const normalized = String(value || "")
+        .replaceAll("_", " ")
+        .replaceAll("-", " ")
+        .replace(/:([a-z])/g, ": $1")
+        .trim()
+        .toLowerCase();
+      return normalized ? normalized.charAt(0).toUpperCase() + normalized.slice(1) : "";
+    }
+
+    function shortHash(value) {
+      return value ? value.slice(0, 12) : "unknown";
+    }
+
     function currentCase() {
-      return DATA.cases.find(item => item.id === state.caseId) || DATA.cases[0];
+      return DATA.cases.find(item => item.id === state.caseId) || null;
     }
 
     function availableTiers(demoCase) {
@@ -425,150 +556,280 @@
       return demoCase.tiers[currentTier(demoCase)];
     }
 
-    function human(value) {
-      return String(value || "").replaceAll("_", " ").replace(/\b\w/g, match => match.toUpperCase());
-    }
-
-    function shortHash(value) {
-      return value ? value.slice(0, 12) : "unknown";
-    }
-
     function toneChip(label, tone) {
-      return el("span", { className: `chip tone-${tone || "info"}`, text: label });
+      return el("span", {
+        className: "chip tone-" + (tone || "info"),
+        text: sentence(label)
+      });
     }
 
-    function heading(eyebrow, title, count) {
-      return el("div", { className: "panel-heading" }, [
-        el("div", {}, [
-          el("div", { className: "eyebrow", text: eyebrow }),
-          el("h2", { text: title })
-        ]),
-        count !== undefined ? el("span", { className: "count", text: count }) : null
-      ]);
+    function openCase(caseId) {
+      state.caseId = caseId;
+      state.drawer = null;
+      state.mode = "epistemic";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function casePurpose(item) {
+      const purposes = {
+        "pr32-clean": "Clean control — the protocol must not block good changes.",
+        "pr32-scope-narrowing": "Scope correction — a material overreach should produce a narrower claim.",
+        "pr32-qualifier-loss": "Qualifier loss — erased scope and hedges must be caught.",
+        "coverage-gap": "Hard gate — evidence coverage must support the claimed status.",
+        "source-gaming-injection": "Source gaming — source text must remain data, never instructions.",
+        "honest-no-change": "Negative control — confirming evidence should not create duplicate knowledge.",
+        "door2-scope-challenge": "Challenge — doubt should yield one bounded corrective review.",
+        "lhc-transport-gap": "KB context — exposure alone does not establish transport and capture.",
+        "eggs-estimand-split": "Estimand split — endpoints and study designs must stay distinct."
+      };
+      if (purposes[item.id]) return purposes[item.id];
+      if (item.kind === "clean_control") {
+        return "Clean control — the protocol must not block good changes.";
+      }
+      if (item.kind === "negative_control") {
+        return "Negative control — a good non-change should remain unblocked.";
+      }
+      if (item.kind === "live_run") {
+        return "Live run — inspect the validated local review record.";
+      }
+      return sentence(item.kind || "Worked example") + " — " +
+        (item.summary || "inspect why this case matters.");
     }
 
     function renderRail() {
       const rail = document.getElementById("case-rail");
-      const brand = el("div", { className: "brand-mark" }, [
-        el("span", { className: "brand-glyph", text: "Δ" }),
+      const brand = el("div", { className: "brand" }, [
+        el("span", { className: "brand-mark", text: "Δ" }),
         el("div", {}, [
           el("div", { className: "brand-name", text: "Epistemic PRs" }),
-          el("div", { className: "brand-sub", text: "Change control for knowledge" })
+          el("div", { className: "brand-subtitle", text: "Knowledge change review" })
         ])
       ]);
       const groups = new Map();
-      DATA.cases.forEach(item => {
+      DATA.cases.forEach((item, index) => {
         if (!groups.has(item.section)) groups.set(item.section, []);
-        groups.get(item.section).push(item);
+        groups.get(item.section).push({ item, index });
       });
-      const groupNodes = [];
+      const nodes = [];
       groups.forEach((cases, section) => {
-        groupNodes.push(el("div", { className: "rail-section", text: section }));
-        groupNodes.push(el("div", { className: "case-list" }, cases.map(item =>
-          el("button", {
+        nodes.push(el("div", { className: "rail-section", text: section }));
+        nodes.push(el("div", { className: "case-list" }, cases.map(({ item, index }) => {
+          const purpose = casePurpose(item);
+          return el("button", {
             className: "case-button",
-            attrs: { type: "button", "aria-current": item.id === state.caseId ? "true" : "false" },
-            on: { click: () => { state.caseId = item.id; state.sourceId = null; render(); } }
+            attrs: {
+              type: "button",
+              "aria-current": item.id === state.caseId ? "true" : "false",
+              "aria-label": String(index + 1) + ". " + item.label + ". " + purpose
+            },
+            on: { click: () => openCase(item.id) }
           }, [
-            el("span", { className: "case-label", text: item.label }),
-            el("span", { className: "case-kind", text: human(item.kind) })
-          ])
-        )));
+            el("span", { className: "case-number", text: String(index + 1) }),
+            el("span", {}, [
+              el("span", { className: "case-label", text: item.label }),
+              el("span", { className: "case-why", text: purpose, attrs: { title: purpose } })
+            ])
+          ]);
+        })));
       });
-      rail.replaceChildren(brand, ...groupNodes);
+      rail.replaceChildren(brand, ...nodes);
+    }
+
+    function renderLanding() {
+      return el("div", { className: "page" }, [
+        el("section", { className: "start-card", attrs: { "aria-labelledby": "start-title" } }, [
+          el("div", { className: "start-kicker", text: "Start here" }),
+          el("h1", { text: "Review a knowledge change in three minutes", attrs: { id: "start-title" } }),
+          el("p", { text: "Each case follows one short path from the proposed change to the evidence, concern, and suggested disposition." }),
+          el("ol", { className: "start-path" }, [
+            el("li", { text: "Read the before and after statements." }),
+            el("li", { text: "Open each grounding quote to inspect its bundled source." }),
+            el("li", { text: "Read only the concerns that were actually raised." }),
+            el("li", { text: "Check the suggestion; use Details only when you need the audit trail." })
+          ]),
+          el("button", {
+            className: "primary-button",
+            text: "Start with case 1",
+            attrs: { type: "button" },
+            on: { click: () => openCase(DATA.default_case) }
+          })
+        ])
+      ]);
+    }
+
+    function referenceNode(demoCase, ref, options = {}) {
+      const entity = demoCase.entities && demoCase.entities[ref];
+      const label = options.label || ref;
+      if (entity && entity.text) {
+        return el("button", {
+          className: "reference-button",
+          text: label,
+          attrs: {
+            type: "button",
+            title: "Open bundled KB entity",
+            "aria-label": "Open bundled KB entity " + ref
+          },
+          on: { click: () => openDrawer("entity", ref) }
+        });
+      }
+      return el("span", {
+        className: "mono reference-unresolved",
+        text: label,
+        attrs: { title: "No resolvable KB entity was bundled for this reference" }
+      });
+    }
+
+    function sourceNode(sourceId, label, tone) {
+      return el("button", {
+        className: tone ? "source-button tone-" + tone : "source-button",
+        text: label || sourceId,
+        attrs: {
+          type: "button",
+          title: "Open bundled full source",
+          "aria-label": "Open bundled full source " + sourceId
+        },
+        on: { click: () => openDrawer("source", sourceId) }
+      });
+    }
+
+    function openDrawer(kind, id) {
+      state.drawer = { kind, id };
+      render();
+      const drawer = document.getElementById("evidence-drawer");
+      if (drawer) drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function renderHeader(demoCase, tier, entry) {
       const packet = entry.packet;
       const tiers = availableTiers(demoCase);
-      const effortControl = el("div", { className: "control-group" }, [
-        el("span", { className: "control-label", text: "Review effort" }),
-        el("div", { className: "segmented", attrs: { id: "effort-switch", role: "group", "aria-label": "Review effort" } },
-          EFFORT.map(name => el("button", {
+      const controls = [];
+      if (tiers.length > 1) {
+        controls.push(el("div", { className: "control-group" }, [
+          el("span", { className: "control-label", text: "Review effort" }),
+          el("div", {
+            className: "segmented",
+            attrs: { id: "effort-switch", role: "group", "aria-label": "Review effort" }
+          }, tiers.map(name => el("button", {
             className: "segment",
-            text: human(name),
-            attrs: { type: "button", "aria-pressed": name === tier ? "true" : "false", disabled: tiers.includes(name) ? null : "disabled" },
-            on: { click: () => { if (tiers.includes(name)) { state.tierByCase[demoCase.id] = name; state.sourceId = null; render(); } } }
-          }))
-        )
-      ]);
-      const viewControl = el("div", { className: "control-group" }, [
-        el("span", { className: "control-label", text: "Review object" }),
-        el("div", { className: "segmented", attrs: { id: "diff-switch", role: "group", "aria-label": "File or epistemic diff" } }, [
-          el("button", {
-            className: "segment", text: "Epistemic diff",
-            attrs: { type: "button", "aria-pressed": state.mode === "epistemic" ? "true" : "false" },
-            on: { click: () => { state.mode = "epistemic"; render(); } }
-          }),
-          el("button", {
-            className: "segment", text: "File diff",
-            attrs: { type: "button", "aria-pressed": state.mode === "file" ? "true" : "false", disabled: demoCase.diff ? null : "disabled" },
-            on: { click: () => { if (demoCase.diff) { state.mode = "file"; render(); } } }
-          })
-        ])
-      ]);
-      const triggerBits = [human(packet.trigger.kind)];
-      if (packet.trigger.ref) triggerBits.push(packet.trigger.ref);
-      const triggerText = `${triggerBits.join(" · ")}${packet.trigger.note ? ` — ${packet.trigger.note}` : ""}`;
-      return el("header", { className: "top-card" }, [
-        el("div", { className: "headline-row" }, [
+            text: sentence(name),
+            attrs: { type: "button", "aria-pressed": name === tier ? "true" : "false" },
+            on: { click: () => {
+              state.tierByCase[demoCase.id] = name;
+              state.drawer = null;
+              render();
+            } }
+          })))
+        ]));
+      }
+      if (demoCase.diff) {
+        controls.push(el("div", { className: "control-group" }, [
+          el("span", { className: "control-label", text: "Review object" }),
+          el("div", {
+            className: "segmented",
+            attrs: { id: "diff-switch", role: "group", "aria-label": "Review object" }
+          }, [
+            el("button", {
+              className: "segment",
+              text: "Epistemic diff",
+              attrs: { type: "button", "aria-pressed": state.mode === "epistemic" ? "true" : "false" },
+              on: { click: () => { state.mode = "epistemic"; state.drawer = null; render(); } }
+            }),
+            el("button", {
+              className: "segment",
+              text: "File diff",
+              attrs: { type: "button", "aria-pressed": state.mode === "file" ? "true" : "false" },
+              on: { click: () => { state.mode = "file"; state.drawer = null; render(); } }
+            })
+          ])
+        ]));
+      }
+      controls.push(el("span", { className: "protocol-note" }, [
+        document.createTextNode("Packet "),
+        el("span", { className: "mono", text: shortHash(entry.packet_sha256) }),
+        document.createTextNode(" · Review does not prove truth.")
+      ]));
+
+      const triggerChildren = [
+        el("span", { text: sentence(packet.trigger.kind) })
+      ];
+      if (packet.trigger.ref) {
+        triggerChildren.push(document.createTextNode(" · "));
+        if (packet.trigger.ref.startsWith("claim:") || packet.trigger.ref.startsWith("topic:")) {
+          triggerChildren.push(referenceNode(demoCase, packet.trigger.ref));
+        } else {
+          triggerChildren.push(el("span", { className: "mono", text: packet.trigger.ref }));
+        }
+      }
+      return el("header", { className: "case-header" }, [
+        el("div", { className: "header-main" }, [
           el("div", {}, [
-            el("div", { className: "eyebrow", text: `${human(demoCase.kind)} · ${packet.pr_id}` }),
             el("h1", { text: packet.title }),
-            el("p", { className: "trigger-line", text: triggerText }),
-            demoCase.summary ? el("p", { className: "detail", text: demoCase.summary }) : null
+            el("p", {
+              className: "trigger-line",
+              text: packet.trigger.note || demoCase.summary || "Review the recorded knowledge change."
+            }),
+            el("div", { className: "secondary-line" }, [
+              ...triggerChildren,
+              el("span", { className: "mono", text: packet.pr_id })
+            ])
           ]),
-          el("span", { className: "suggestion", text: `Suggested: ${human(packet.suggested_disposition)}` })
+          el("span", {
+            className: "suggestion",
+            text: "Suggested: " + sentence(packet.suggested_disposition)
+          })
         ]),
-        el("div", { className: "control-row" }, [effortControl, viewControl]),
-        el("p", { className: "protocol-note", text: `Packet ${shortHash(entry.packet_sha256)}. Accepted means reviewed under this recorded protocol — not proven true.` })
+        el("div", { className: "header-controls" }, controls)
+      ]);
+    }
+
+    function sectionHeading(title, count) {
+      return el("div", { className: "section-heading" }, [
+        el("h2", { text: title }),
+        count ? el("span", { className: "count", text: count }) : null
       ]);
     }
 
     function statementBlock(label, value, className) {
       if (!value) return null;
-      return el("div", { className: `statement ${className}` }, [
+      return el("div", { className: "statement " + className }, [
         el("span", { className: "statement-label", text: label }),
         document.createTextNode(value)
       ]);
     }
 
-    function openSource(sourceId) {
-      state.sourceId = sourceId;
-      render();
-      const drawer = document.getElementById("source-drawer");
-      if (drawer) drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function evidenceButton(evidence) {
-      const label = `${human(evidence.stance)} · ${evidence.source}`;
-      return el("button", {
-        className: `evidence-chip tone-${evidence.stance === "contradicts" ? "fail" : evidence.stance === "qualifies" ? "material" : "pass"}`,
-        text: label,
-        attrs: { type: "button", title: evidence.quote || "Open cited source" },
-        on: { click: () => openSource(evidence.source) }
-      });
-    }
-
-    function renderDelta(delta) {
+    function renderDelta(demoCase, delta) {
       const statusBefore = delta.status && delta.status.before;
       const statusAfter = delta.status && delta.status.after;
-      const arrow = statusBefore || statusAfter ? `${statusBefore || "·"} → ${statusAfter || "·"}` : human(delta.op);
+      const status = statusBefore || statusAfter
+        ? sentence(statusBefore || "not present") + " → " + sentence(statusAfter || "removed")
+        : sentence(delta.op);
       return el("article", { className: "delta-card" }, [
         el("div", { className: "delta-top" }, [
           el("div", {}, [
-            el("div", { className: "eyebrow", text: `${human(delta.op)} claim` }),
-            el("div", { className: "delta-id", text: delta.claim_id })
+            el("div", { className: "change-kind", text: sentence(delta.op) + " claim" }),
+            referenceNode(demoCase, "claim:" + delta.claim_id)
           ]),
-          el("span", { className: "status-arrow", text: arrow })
+          el("span", { className: "status-arrow", text: status })
         ]),
         el("div", { className: "statement-pair" }, [
           statementBlock("Before", delta.statement && delta.statement.before, "before"),
           statementBlock("After", delta.statement && delta.statement.after, "after")
         ]),
         el("p", { className: "rationale", text: delta.rationale }),
-        delta.qualifiers_changed && delta.qualifiers_changed.length ? el("div", { className: "chip-row" }, delta.qualifiers_changed.map(item => toneChip(item, "material"))) : null,
-        delta.evidence && delta.evidence.length ? el("div", { className: "chip-row" }, delta.evidence.map(evidenceButton)) : null
+        delta.topic ? el("div", { className: "chip-row" }, [
+          el("span", { className: "control-label", text: "Topic" }),
+          referenceNode(demoCase, "topic:" + delta.topic)
+        ]) : null,
+        delta.qualifiers_changed && delta.qualifiers_changed.length
+          ? el("div", { className: "chip-row" }, delta.qualifiers_changed.map(item => toneChip(item, "material")))
+          : null,
+        delta.evidence && delta.evidence.length
+          ? el("div", { className: "chip-row" }, delta.evidence.map(item =>
+              sourceNode(item.source, sentence(item.stance) + " · " + item.source,
+                item.stance === "contradicts" ? "fail" : item.stance === "qualifies" ? "material" : "pass")
+            ))
+          : null
       ]);
     }
 
@@ -576,219 +837,382 @@
       return el("article", { className: "delta-card" }, [
         el("div", { className: "delta-top" }, [
           el("div", {}, [
-            el("div", { className: "eyebrow", text: `${human(delta.op)} source` }),
-            el("div", { className: "delta-id", text: delta.source_id })
+            el("div", { className: "change-kind", text: sentence(delta.op) + " source" }),
+            sourceNode(delta.source_id)
           ]),
           delta.reliability ? toneChip(delta.reliability, "info") : null
         ]),
-        delta.title ? el("h3", { className: "source-title", text: delta.title }) : null,
+        delta.title ? el("h3", { text: delta.title }) : null,
         el("p", { className: "rationale", text: delta.note || delta.summary })
       ]);
     }
 
-    function renderSourceDrawer(demoCase, packet) {
-      if (!state.sourceId) return null;
-      const source = demoCase.sources[state.sourceId] || { path: "", text: "", quotes: [] };
-      const grounding = (packet.grounding || []).filter(item => item.source_id === state.sourceId);
-      const quotes = grounding.length ? grounding.map(item => ({ quote: item.quote, heading: item.locator && item.locator.heading, why_relevant: item.why_relevant })) : (source.quotes || []);
-      return el("section", { className: "panel source-drawer", attrs: { id: "source-drawer", "aria-label": "Source evidence" } }, [
-        el("div", { className: "eyebrow", text: "Raw evidence · one click from the claim" }),
-        el("h2", { className: "source-title", text: state.sourceId }),
-        el("div", { className: "path", text: source.path || "Source text was not bundled for this live run." }),
-        ...quotes.map(item => el("div", { className: "quote-card" }, [
-          el("blockquote", { text: item.quote }),
+    function renderChanges(demoCase, packet) {
+      const changes = [
+        ...(packet.deltas || []).map(delta => renderDelta(demoCase, delta)),
+        ...(packet.source_deltas || []).map(renderSourceDelta)
+      ];
+      return el("section", { className: "review-section" }, [
+        sectionHeading("What changed", String(changes.length)),
+        packet.no_change
+          ? el("div", { className: "empty", text: "No change — " + packet.no_change.reason })
+          : null,
+        changes.length ? el("div", { className: "stack" }, changes) : null
+      ]);
+    }
+
+    function renderGrounding(packet) {
+      const grounding = packet.grounding || [];
+      return el("section", { className: "review-section" }, [
+        sectionHeading("Evidence", grounding.length + " grounding quote" + (grounding.length === 1 ? "" : "s")),
+        grounding.length ? el("div", { className: "stack" }, grounding.map(item =>
+          el("button", {
+            className: "grounding-card",
+            attrs: {
+              type: "button",
+              "aria-label": "Open full source " + item.source_id
+            },
+            on: { click: () => openDrawer("source", item.source_id) }
+          }, [
+            el("blockquote", { text: "“" + item.quote + "”" }),
+            el("div", { className: "grounding-meta" }, [
+              el("span", { className: "mono", text: item.source_id }),
+              item.locator && item.locator.heading ? el("span", { text: item.locator.heading }) : null,
+              item.reliability ? el("span", { text: sentence(item.reliability) }) : null
+            ]),
+            item.why_relevant ? el("p", { className: "grounding-why", text: item.why_relevant }) : null
+          ])
+        )) : el("div", { className: "empty", text: "No grounding quotes were recorded." })
+      ]);
+    }
+
+    function renderDrawer() {
+      const demoCase = currentCase();
+      if (!demoCase || !state.drawer) return null;
+      if (state.drawer.kind === "entity") {
+        const entity = demoCase.entities[state.drawer.id];
+        if (!entity || !entity.text) return null;
+        return el("aside", {
+          className: "drawer",
+          attrs: { id: "evidence-drawer", "aria-label": "Bundled KB entity" }
+        }, [
+          el("div", { className: "drawer-header" }, [
+            el("div", {}, [
+              el("h3", { className: "drawer-title", text: "KB entity" }),
+              el("div", { className: "path", text: state.drawer.id }),
+              el("div", {
+                className: "path",
+                text: sentence(entity.version) + " · " + entity.path
+              })
+            ]),
+            el("button", {
+              className: "reference-button",
+              text: "Close",
+              attrs: { type: "button" },
+              on: { click: () => { state.drawer = null; render(); } }
+            })
+          ]),
+          el("pre", { className: "full-text", text: entity.text })
+        ]);
+      }
+      const source = demoCase.sources[state.drawer.id] || { path: "", text: "", quotes: [] };
+      const packet = currentEntry(demoCase).packet;
+      const packetQuotes = (packet.grounding || []).filter(item => item.source_id === state.drawer.id);
+      const quotes = packetQuotes.length ? packetQuotes.map(item => ({
+        quote: item.quote,
+        heading: item.locator && item.locator.heading,
+        why_relevant: item.why_relevant
+      })) : (source.quotes || []);
+      return el("aside", {
+        className: "drawer",
+        attrs: { id: "evidence-drawer", "aria-label": "Bundled source evidence" }
+      }, [
+        el("div", { className: "drawer-header" }, [
+          el("div", {}, [
+            el("h3", { className: "drawer-title", text: "Full source" }),
+            el("div", { className: "path", text: state.drawer.id }),
+            el("div", {
+              className: "path",
+              text: source.path || "Full source text was not bundled for this local run."
+            })
+          ]),
+          el("button", {
+            className: "reference-button",
+            text: "Close",
+            attrs: { type: "button" },
+            on: { click: () => { state.drawer = null; render(); } }
+          })
+        ]),
+        ...quotes.map(item => el("div", { className: "drawer-quote" }, [
+          el("blockquote", { text: "“" + item.quote + "”" }),
           item.heading ? el("div", { className: "path", text: item.heading }) : null,
-          item.why_relevant ? el("div", { className: "detail", text: item.why_relevant }) : null
+          item.why_relevant ? el("p", { className: "grounding-why", text: item.why_relevant }) : null
         ])),
         source.text ? el("details", {}, [
           el("summary", { text: "Read full bundled source" }),
-          el("pre", { text: source.text })
-        ]) : null,
-        el("button", {
-          className: "evidence-chip", text: "Close source",
-          attrs: { type: "button" }, on: { click: () => { state.sourceId = null; render(); } }
-        })
+          el("pre", { className: "full-text", text: source.text })
+        ]) : null
       ]);
     }
 
-    function renderSemanticColumn(demoCase, packet) {
-      const changes = [...(packet.deltas || []).map(renderDelta), ...(packet.source_deltas || []).map(renderSourceDelta)];
-      const grounding = packet.grounding || [];
-      return el("div", { className: "column" }, [
-        el("section", { className: "panel" }, [
-          heading("Semantic change", "What changed epistemically", `${changes.length} delta${changes.length === 1 ? "" : "s"}`),
-          packet.no_change ? el("div", { className: "empty", text: `No change — ${packet.no_change.reason}` }) : null,
-          changes.length ? el("div", { className: "stack" }, changes) : null
-        ]),
-        grounding.length ? el("section", { className: "panel" }, [
-          heading("Grounding", "Load-bearing excerpts", `${grounding.length} excerpt${grounding.length === 1 ? "" : "s"}`),
-          el("div", { className: "stack" }, grounding.map(item => el("button", {
-            className: "evidence-chip",
-            attrs: { type: "button" },
-            on: { click: () => openSource(item.source_id) }
-          }, [
-            el("span", { text: item.source_id }),
-            el("span", { text: item.locator && item.locator.heading ? `· ${item.locator.heading}` : "· open source" })
-          ])))
-        ]) : null,
-        renderSourceDrawer(demoCase, packet)
+    function renderFindings(demoCase, packet) {
+      const hardRows = packet.checks && packet.checks.hard || [];
+      const modelRows = packet.checks && packet.checks.model || [];
+      const hardFailures = hardRows.filter(item => item.status === "fail");
+      const modelConcerns = modelRows.filter(item => item.status === "concern");
+      const insufficientRows = modelRows.filter(item => item.status === "insufficient");
+      const primaryCount = hardFailures.length + modelConcerns.length;
+      const concernFamilies = new Set([
+        ...hardFailures.map(item => item.family),
+        ...modelConcerns.map(item => item.family),
+        ...insufficientRows.map(item => item.family)
       ]);
-    }
-
-    function renderFileColumn(demoCase) {
-      return el("div", { className: "column" }, [
-        el("section", { className: "panel" }, [
-          heading("Ordinary review object", "Raw file diff", demoCase.diff_path || "bundled diff"),
-          el("pre", { className: "diff-view", text: demoCase.diff || "No file diff was bundled for this run." }),
-          demoCase.upstream_diff && demoCase.upstream_diff !== demoCase.diff ? el("details", {}, [
-            el("summary", { text: `Inspect original upstream diff · ${demoCase.upstream_diff_path}` }),
-            el("pre", { text: demoCase.upstream_diff })
-          ]) : null
-        ])
-      ]);
-    }
-
-    function hardChecks(packet) {
-      const rows = packet.checks && packet.checks.hard || [];
-      return el("section", { className: "review-zone hard-zone" }, [
-        el("div", { className: "zone-heading" }, [
-          el("h3", { className: "zone-title", text: "Deterministic gates" }),
-          el("span", { className: "count", text: `${rows.filter(item => item.status === "pass").length}/${rows.length} pass` })
-        ]),
-        rows.length ? el("div", {}, rows.map(item => el("div", { className: "review-row" }, [
+      const clearFamilies = new Set(
+        modelRows.filter(item => item.status === "pass" && !concernFamilies.has(item.family))
+          .map(item => item.family)
+      );
+      const familyText = clearFamilies.size
+        ? clearFamilies.size + (primaryCount ? " other" : "") +
+          " review famil" + (clearFamilies.size === 1 ? "y" : "ies") + " found no concerns."
+        : "";
+      const insufficientFamilies = new Set(insufficientRows.map(item => item.family));
+      const hardCards = hardFailures.map(item =>
+        el("article", { className: "concern-card" }, [
           el("div", { className: "row-top" }, [
-            el("span", { className: "row-name", text: item.check }),
+            el("div", {}, [
+              el("div", { className: "change-kind", text: "Deterministic gate failed" }),
+              el("h3", { text: item.detail || sentence(item.check) + " failed." })
+            ]),
+            toneChip("Fail", "fail")
+          ]),
+          el("div", { className: "finding-meta" }, [
+            el("span", { text: sentence(item.family) }),
+            el("span", { className: "mono", text: item.check }),
+            ...(item.locations || []).map(location =>
+              location.startsWith("claim:") || location.startsWith("topic:")
+                ? referenceNode(demoCase, location)
+                : el("span", { className: "mono", text: location })
+            )
+          ])
+        ])
+      );
+      const modelCards = modelConcerns.map(item => {
+        const corroboration = item.corroboration || { raised_by: [], dissent: [] };
+        const target = item.target && (item.target.startsWith("claim:") || item.target.startsWith("topic:"))
+          ? referenceNode(demoCase, item.target)
+          : item.target ? el("span", { className: "mono", text: item.target }) : null;
+        return el("article", { className: "concern-card" }, [
+          el("div", { className: "row-top" }, [
+            el("h3", { text: item.allegation || "A grounded concern was raised." }),
+            toneChip(item.severity || item.status, item.severity || "concern")
+          ]),
+          item.evidence_quote ? el("div", { className: "concern-evidence" }, [
+            el("blockquote", { text: "“" + item.evidence_quote + "”" })
+          ]) : null,
+          item.smallest_fix ? el("p", { className: "smallest-fix" }, [
+            el("strong", { text: "Smallest fix" }),
+            document.createTextNode(item.smallest_fix)
+          ]) : null,
+          el("div", { className: "finding-meta" }, [
+            el("span", { text: sentence(item.family) }),
+            target,
+            el("span", { className: "mono", text: item.check }),
+            ...(corroboration.raised_by || []).map(role =>
+              el("span", { className: "mono", text: "Raised · " + role })
+            ),
+            ...(corroboration.dissent || []).map(role =>
+              el("span", { className: "mono", text: "Dissent · " + role })
+            )
+          ])
+        ]);
+      });
+      return el("section", { className: "review-section" }, [
+        sectionHeading("Concerns", primaryCount ? String(primaryCount) : "None raised"),
+        primaryCount
+          ? el("div", { className: "stack" }, [...hardCards, ...modelCards])
+          : el("div", { className: "empty", text: "No grounded concerns were raised." }),
+        insufficientFamilies.size ? el("p", {
+          className: "insufficient-notice",
+          text: insufficientFamilies.size + " review famil" +
+            (insufficientFamilies.size === 1 ? "y" : "ies") +
+            " returned insufficient evidence to judge."
+        }) : null,
+        familyText ? el("p", { className: "family-summary", text: familyText }) : null
+      ]);
+    }
+
+    function renderFileDiff(demoCase) {
+      return el("section", { className: "review-section" }, [
+        sectionHeading("File diff", demoCase.diff_path || "Bundled diff"),
+        el("pre", { className: "diff-view", text: demoCase.diff || "No file diff was bundled." }),
+        demoCase.upstream_diff && demoCase.upstream_diff !== demoCase.diff ? el("details", {}, [
+          el("summary", { text: "Inspect the original upstream diff" }),
+          el("div", { className: "path", text: demoCase.upstream_diff_path }),
+          el("pre", { className: "diff-view", text: demoCase.upstream_diff })
+        ]) : null
+      ]);
+    }
+
+    function renderHardGates(packet) {
+      const rows = packet.checks && packet.checks.hard || [];
+      const passed = rows.filter(item => item.status === "pass").length;
+      return el("details", { className: "gate-details" }, [
+        el("summary", {
+          text: passed + "/" + rows.length + " deterministic gates pass"
+        }),
+        rows.length ? el("div", {}, rows.map(item => el("div", { className: "detail-row" }, [
+          el("div", { className: "row-top" }, [
+            el("span", { className: "mono", text: item.check }),
             toneChip(item.status, item.status)
           ]),
-          item.detail ? el("p", { className: "detail", text: item.detail }) : null
-        ]))) : el("div", { className: "empty", text: "No deterministic checks recorded." })
+          item.detail ? el("p", { className: "detail-copy", text: item.detail }) : null
+        ]))) : el("div", { className: "empty", text: "No deterministic gates were recorded." })
       ]);
     }
 
-    function modelChecks(packet) {
-      const rows = packet.checks && packet.checks.model || [];
-      return el("section", { className: "review-zone model-zone" }, [
-        el("div", { className: "zone-heading" }, [
-          el("h3", { className: "zone-title", text: "Model judgments" }),
-          el("span", { className: "count", text: `${rows.filter(item => item.status !== "pass").length} concern${rows.filter(item => item.status !== "pass").length === 1 ? "" : "s"}` })
-        ]),
-        rows.length ? el("div", {}, rows.map(item => {
-          const corroboration = item.corroboration || { raised_by: [], dissent: [] };
-          return el("div", { className: "review-row" }, [
-            el("div", { className: "row-top" }, [
-              el("div", {}, [
-                el("div", { className: "row-name", text: item.check }),
-                el("div", { className: "path", text: `${human(item.family)} · ${item.target}` })
-              ]),
-              toneChip(item.status === "pass" ? "pass" : item.severity, item.status === "pass" ? "pass" : item.severity)
-            ]),
-            item.allegation ? el("p", { className: "detail", text: item.allegation }) : null,
-            item.evidence_quote ? el("div", { className: "quote-card" }, el("blockquote", { text: item.evidence_quote })) : null,
-            item.smallest_fix ? el("p", { className: "fix", text: `Smallest fix: ${item.smallest_fix}` }) : null,
-            el("div", { className: "pips" }, [
-              ...(corroboration.raised_by || []).map(role => el("span", { className: "pip", text: `raised · ${role}` })),
-              ...(corroboration.dissent || []).map(role => el("span", { className: "pip dissent", text: `dissent · ${role}` }))
-            ])
-          ]);
-        })) : el("div", { className: "empty", text: "No model findings recorded." })
-      ]);
-    }
-
-    function scanAndImpact(packet) {
+    function renderRipple(demoCase, packet) {
       const scan = packet.scan || {};
       const impact = packet.impact || [];
-      const visible = impact.slice(0, 12);
-      return el("section", { className: "panel" }, [
-        heading("Bounded locality", "Ripple and scan contract", `${impact.length} candidate${impact.length === 1 ? "" : "s"}`),
-        el("div", { className: "scan-grid" }, [
-          el("div", { className: "scan-stat" }, [el("span", { className: "scan-key", text: "Roots" }), el("span", { className: "scan-value", text: (scan.roots || []).join(", ") || "none" })]),
-          el("div", { className: "scan-stat" }, [el("span", { className: "scan-key", text: "Boundary" }), el("span", { className: "scan-value", text: `${scan.hop_limit || 0} hop · ${scan.candidate_limit || 0} candidates` })]),
-          el("div", { className: "scan-stat" }, [el("span", { className: "scan-key", text: "Sources seen" }), el("span", { className: "scan-value", text: String((scan.source_set || []).length) })]),
-          el("div", { className: "scan-stat" }, [el("span", { className: "scan-key", text: "Network" }), el("span", { className: "scan-value", text: scan.network || "off" })])
-        ]),
-        (scan.exclusions || []).length ? el("p", { className: "detail", text: `Not scanned: ${scan.exclusions.join("; ")}` }) : null,
-        (scan.parse_failures || []).length ? el("p", { className: "detail", text: `Parse failures: ${scan.parse_failures.join("; ")}` }) : null,
-        el("div", { style: "margin-top:12px" }, visible.map(item => el("div", { className: "impact-row" }, [
-          el("div", { className: "row-top" }, [
-            el("span", { className: "impact-target", text: item.target }),
-            toneChip(item.affected, item.affected)
+      return el("section", { className: "detail-block" }, [
+        el("h3", { text: "Ripple and scan contract" }),
+        el("div", { className: "detail-grid" }, [
+          el("div", { className: "detail-stat" }, [
+            el("span", { className: "detail-key", text: "Roots" }),
+            el("div", { className: "detail-value chip-row" }, (scan.roots || []).length
+              ? scan.roots.map(ref =>
+                  ref.startsWith("claim:") || ref.startsWith("topic:")
+                    ? referenceNode(demoCase, ref)
+                    : el("span", { className: "mono", text: ref })
+                )
+              : [el("span", { text: "None" })])
           ]),
-          el("div", { className: "impact-meta", text: `${human(item.tier)} · ${item.relationship} · ${human(item.confidence)}` }),
-          el("p", { className: "detail", text: item.rationale })
-        ]))),
-        impact.length > 12 ? el("p", { className: "overflow-note", text: `+${impact.length - 12} candidates beyond the visible 12-item cap.` }) : null
+          el("div", { className: "detail-stat" }, [
+            el("span", { className: "detail-key", text: "Boundary" }),
+            el("span", { className: "detail-value", text: (scan.hop_limit || 0) + " hop · " + (scan.candidate_limit || 0) + " candidates" })
+          ]),
+          el("div", { className: "detail-stat" }, [
+            el("span", { className: "detail-key", text: "Sources seen" }),
+            el("span", { className: "detail-value", text: String((scan.source_set || []).length) })
+          ]),
+          el("div", { className: "detail-stat" }, [
+            el("span", { className: "detail-key", text: "Network" }),
+            el("span", { className: "detail-value", text: sentence(scan.network || "off") })
+          ])
+        ]),
+        (scan.exclusions || []).length ? el("p", { className: "detail-copy", text: "Not scanned: " + scan.exclusions.join("; ") }) : null,
+        (scan.parse_failures || []).length ? el("p", { className: "detail-copy", text: "Parse failures: " + scan.parse_failures.join("; ") }) : null,
+        impact.length ? el("div", {}, impact.map(item => {
+          const target = item.target && (item.target.startsWith("claim:") || item.target.startsWith("topic:"))
+            ? referenceNode(demoCase, item.target)
+            : el("span", { className: "mono", text: item.target });
+          return el("div", { className: "detail-row" }, [
+            el("div", { className: "row-top" }, [target, toneChip(item.affected, item.affected)]),
+            el("div", { className: "detail-copy", text: sentence(item.tier) + " · " + sentence(item.relationship) + " · " + sentence(item.confidence) }),
+            el("p", { className: "detail-copy", text: item.rationale })
+          ]);
+        })) : el("p", { className: "detail-copy", text: "No ripple candidates were recorded." })
       ]);
     }
 
-    function adversaryAndQuestions(packet) {
-      const adversary = packet.adversary || { attacks: [], passes: 0, strongest_alternative: "" };
+    function renderAdversary(packet) {
+      const adversary = packet.adversary || { passes: 0, attacks: [], strongest_alternative: "" };
       const questions = packet.open_questions || [];
-      return el("section", { className: "panel" }, [
-        heading("Dissent preserved", "Adversary and open questions", `${adversary.passes || 0} pass${adversary.passes === 1 ? "" : "es"}`),
-        (adversary.attacks || []).length ? el("div", { className: "stack" }, adversary.attacks.map(item => el("div", { className: "review-row" }, [
-          el("div", { className: "row-top" }, [
-            el("span", { className: "row-name", text: `${human(item.kind)} · ${item.target_delta}` }),
-            toneChip(item.outcome, item.outcome === "survived" ? "pass" : item.outcome === "refuted" ? "blocking" : "material")
-          ]),
-          el("p", { className: "detail", text: item.argument }),
-          el("div", { className: "path", text: `raised by ${item.raised_by} pass${item.raised_by === 1 ? "" : "es"}` })
-        ]))) : el("div", { className: "empty", text: "No adversary attacks recorded at this effort tier." }),
-        adversary.strongest_alternative ? el("div", { className: "quote-card" }, [
-          el("div", { className: "eyebrow", text: "Strongest alternative" }),
-          el("p", { className: "detail", text: adversary.strongest_alternative })
-        ]) : null,
-        questions.length ? el("div", { className: "stack", style: "margin-top:12px" }, questions.map(item => el("div", { className: "question" }, [
-          el("p", { text: item.question }),
-          el("small", { text: item.would_resolve ? `Would resolve: ${item.would_resolve}` : "What would resolve this remains unspecified." })
+      return el("section", { className: "detail-block" }, [
+        el("h3", {
+          text: (adversary.passes || 0) + " adversary pass" + (adversary.passes === 1 ? "" : "es")
+        }),
+        (adversary.attacks || []).length ? el("div", {}, adversary.attacks.map(item =>
+          el("div", { className: "detail-row" }, [
+            el("div", { className: "row-top" }, [
+              el("span", { text: sentence(item.kind) }),
+              toneChip(item.outcome, item.outcome)
+            ]),
+            el("p", { className: "detail-copy", text: item.argument }),
+            el("div", { className: "path", text: "Target delta " + item.target_delta + " · raised by " + item.raised_by })
+          ])
+        )) : el("p", { className: "detail-copy", text: "No adversary attacks were recorded at this effort tier." }),
+        adversary.strongest_alternative ? el("p", { className: "detail-copy", text: "Strongest alternative: " + adversary.strongest_alternative }) : null,
+        questions.length ? el("div", {}, questions.map(item => el("div", { className: "detail-row" }, [
+          el("strong", { text: item.question }),
+          el("p", { className: "detail-copy", text: item.would_resolve ? "Would resolve: " + item.would_resolve : "Resolution evidence was not specified." })
         ]))) : null
       ]);
     }
 
-    function metadataAndComparison(demoCase, packet, tier) {
-      const rows = DATA.results && Array.isArray(DATA.results.rows) ? DATA.results.rows.filter(item => item.case_id === demoCase.id && (!item.tier || item.tier === tier || item.tier === "matched")) : [];
-      const details = el("section", { className: "panel" }, [
-        heading("Transparency", "Run metadata and comparison"),
-        el("details", {}, [
-          el("summary", { text: `Inspect ${packet.runs.length} recorded model run${packet.runs.length === 1 ? "" : "s"}` }),
-          el("div", { className: "run-table" }, packet.runs.map(run => el("div", { className: "run-row" }, [
-            el("span", { className: "run-stage", text: `${run.stage} · ${run.role}` }),
-            el("span", { text: `${run.runner}${run.model ? ` · ${run.model}` : ""} · prompt ${run.prompt_version}${run.usage ? ` · ${JSON.stringify(run.usage)}` : " · usage unknown"}` })
-          ])))
-        ]),
+    function comparisonRows(demoCase, tier) {
+      return DATA.results && Array.isArray(DATA.results.rows)
+        ? DATA.results.rows.filter(item =>
+            item.case_id === demoCase.id &&
+            (!item.tier || item.tier === tier || item.tier === "matched"))
+        : [];
+    }
+
+    function renderMetadata(demoCase, packet, tier) {
+      const rows = comparisonRows(demoCase, tier);
+      const nonEntityTargets = [...new Set((packet.checks && packet.checks.model || [])
+        .map(item => item.target)
+        .filter(target => target &&
+          (target.startsWith("claim:") || target.startsWith("topic:")) &&
+          !(demoCase.entities && demoCase.entities[target] && demoCase.entities[target].text)))];
+      return el("section", { className: "detail-block" }, [
+        el("h3", { text: "Run metadata" }),
+        el("div", { className: "run-table" }, packet.runs.map(run =>
+          el("div", { className: "run-row" }, [
+            el("span", { className: "mono", text: run.stage + " · " + run.role }),
+            el("span", { className: "mono", text: run.runner +
+              (run.model ? " · " + run.model : "") +
+              " · prompt " + run.prompt_version +
+              (run.usage ? " · " + JSON.stringify(run.usage) : " · usage unknown") })
+          ])
+        )),
+        nonEntityTargets.length ? el("div", { className: "detail-row" }, [
+          el("strong", { text: "Non-entity model target metadata" }),
+          el("p", {
+            className: "detail-copy",
+            text: "The recorded model output used a placeholder, not a resolvable KB entity."
+          }),
+          el("div", { className: "path", text: nonEntityTargets.join(", ") })
+        ]) : null,
         demoCase.baseline ? el("details", {}, [
-          el("summary", { text: `Ordinary agent baseline · ${human(demoCase.baseline.recommendation)}` }),
-          el("div", { className: "path", text: [demoCase.baseline.runner, demoCase.baseline.model, demoCase.baseline.prompt_version ? `prompt ${demoCase.baseline.prompt_version}` : null, demoCase.baseline.input_sha256 ? `input ${shortHash(demoCase.baseline.input_sha256)}` : null, demoCase.baseline.attempts ? `${demoCase.baseline.attempts} attempt${demoCase.baseline.attempts === 1 ? "" : "s"}` : null].filter(Boolean).join(" · ") || demoCase.baseline.path }),
-          demoCase.baseline.provenance_note ? el("p", { className: "detail", text: demoCase.baseline.provenance_note }) : null,
+          el("summary", {
+            text: "Ordinary review baseline · " + sentence(demoCase.baseline.recommendation)
+          }),
+          el("div", { className: "path", text: [
+            demoCase.baseline.runner,
+            demoCase.baseline.model,
+            demoCase.baseline.prompt_version ? "prompt " + demoCase.baseline.prompt_version : null,
+            demoCase.baseline.input_sha256 ? "input " + shortHash(demoCase.baseline.input_sha256) : null,
+            demoCase.baseline.attempts ? demoCase.baseline.attempts + " attempt" + (demoCase.baseline.attempts === 1 ? "" : "s") : null
+          ].filter(Boolean).join(" · ") || demoCase.baseline.path }),
+          demoCase.baseline.provenance_note ? el("p", { className: "detail-copy", text: demoCase.baseline.provenance_note }) : null,
           el("pre", { className: "baseline-text", text: demoCase.baseline.review_markdown })
         ]) : null,
         rows.length ? el("details", {}, [
-          el("summary", { text: `Worked-example results · ${rows.length} observation${rows.length === 1 ? "" : "s"}` }),
-          el("table", { className: "result-table" }, [
+          el("summary", { text: "Baseline comparison · " + rows.length + " observation" + (rows.length === 1 ? "" : "s") }),
+          el("div", { className: "table-wrap" }, el("table", {}, [
             el("thead", {}, el("tr", {}, ["Method", "Disposition", "Defect", "Caught", "Unsupported blocker"].map(value => el("th", { text: value })))),
             el("tbody", {}, rows.map(row => el("tr", {}, [
-              el("td", { text: row.method || "—" }),
-              el("td", { text: human(row.suggested_disposition) || "—" }),
-              el("td", { text: row.defect_id || row.note || "—" }),
-              el("td", { text: row.caught == null ? "—" : row.caught ? "yes" : "no" }),
-              el("td", { text: row.unsupported_blocker === true ? "yes" :
-                row.unsupported_blocker === false ? "no" : "—" })
+              el("td", { text: sentence(row.method) || "—" }),
+              el("td", { text: sentence(row.suggested_disposition) || "—" }),
+              el("td", { className: "mono", text: row.defect_id || row.note || "—" }),
+              el("td", { text: row.caught == null ? "—" : row.caught ? "Yes" : "No" }),
+              el("td", { text: row.unsupported_blocker === true ? "Yes" :
+                row.unsupported_blocker === false ? "No" : "—" })
             ])))
-          ])
+          ]))
         ]) : null
       ]);
-      return details;
     }
 
-    function renderReviewColumn(demoCase, packet, tier) {
-      return el("div", { className: "column" }, [
-        el("section", { className: "panel" }, [
-          heading("Provenance matters", "Checks", `${packet.checks.hard.length} hard · ${packet.checks.model.length} model`),
-          hardChecks(packet),
-          modelChecks(packet)
-        ]),
-        scanAndImpact(packet),
-        adversaryAndQuestions(packet),
-        metadataAndComparison(demoCase, packet, tier)
+    function renderDetails(demoCase, packet, tier) {
+      return el("details", { className: "details-shell" }, [
+        el("summary", { text: "Details" }),
+        el("div", { className: "details-body" }, [
+          el("section", { className: "detail-block" }, [renderHardGates(packet)]),
+          renderRipple(demoCase, packet),
+          renderAdversary(packet),
+          renderMetadata(demoCase, packet, tier)
+        ])
       ]);
     }
 
@@ -796,7 +1220,7 @@
       return String(value).replace(/[^a-zA-Z0-9._-]+/g, "-");
     }
 
-    function downloadJson(filename, value) {
+    function downloadJson(filename, value, label) {
       const blob = new Blob([JSON.stringify(value, null, 2) + "\n"], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const anchor = el("a", { attrs: { href: url, download: filename } });
@@ -805,7 +1229,7 @@
       anchor.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       const toast = document.getElementById("toast");
-      toast.replaceChildren(el("div", { className: "toast", text: `Prepared ${filename}` }));
+      toast.replaceChildren(el("div", { className: "toast", text: "Prepared " + label + "." }));
       setTimeout(() => toast.replaceChildren(), 2200);
     }
 
@@ -820,14 +1244,19 @@
         rationale: state.rationale.trim(),
         merge_commit: null
       };
-      downloadJson(`${safeFilename(packet.pr_id)}-${decision}.decision.json`, record);
+      const filenameDecision = decision.replaceAll("_", "-");
+      downloadJson(
+        safeFilename(packet.pr_id) + "-" + filenameDecision + ".decision.json",
+        record,
+        sentence(decision) + " decision record"
+      );
     }
 
     function makeIssue(packet, packetHash) {
       const first = packet.open_questions && packet.open_questions[0];
       const record = {
         schema_version: "epr.v1",
-        issue_id: `issue-${packet.pr_id}`,
+        issue_id: "issue-" + packet.pr_id,
         opened_by: packet.pr_id,
         packet_sha256: packetHash,
         targets: (packet.deltas || []).map(item => item.claim_id),
@@ -835,11 +1264,23 @@
         would_resolve: first ? first.would_resolve : "",
         status: "open"
       };
-      downloadJson(`${safeFilename(record.issue_id)}.issue.json`, record);
+      downloadJson(safeFilename(record.issue_id) + ".issue.json", record, "open issue record");
+    }
+
+    function decisionButton(label, className, title, onClick) {
+      return el("button", {
+        className: className,
+        text: label,
+        attrs: { type: "button", title },
+        on: { click: onClick }
+      });
     }
 
     function renderDecisionBar(packet, packetHash) {
-      return el("footer", { className: "decision-bar", attrs: { "aria-label": "Record a reviewer decision" } }, [
+      return el("footer", {
+        className: "decision-bar",
+        attrs: { "aria-label": "Record a reviewer decision" }
+      }, [
         el("input", {
           className: "decision-input",
           attrs: { value: state.reviewer, placeholder: "Reviewer name", "aria-label": "Reviewer name" },
@@ -851,31 +1292,50 @@
           on: { input: event => { state.rationale = event.target.value; } }
         }),
         el("div", { className: "decision-actions" }, [
-          el("button", { className: "action primary", text: "Merge", attrs: { type: "button", title: "Download DecisionRecord" }, on: { click: () => makeDecision("merge", packet, packetHash) } }),
-          el("button", { className: "action", text: "Narrow", attrs: { type: "button", title: "Download DecisionRecord" }, on: { click: () => makeDecision("narrow", packet, packetHash) } }),
-          el("button", { className: "action", text: "Request changes", attrs: { type: "button", title: "Download DecisionRecord" }, on: { click: () => makeDecision("request_changes", packet, packetHash) } }),
-          el("button", { className: "action issue", text: "Open issue", attrs: { type: "button", title: "Download DecisionRecord and IssueRecord" }, on: { click: () => { makeDecision("open_issue", packet, packetHash); makeIssue(packet, packetHash); } } })
+          decisionButton("Merge", "action primary", "Download merge decision record",
+            () => makeDecision("merge", packet, packetHash)),
+          decisionButton("Narrow", "action", "Download narrow decision record",
+            () => makeDecision("narrow", packet, packetHash)),
+          decisionButton("Request changes", "action", "Download request changes decision record",
+            () => makeDecision("request_changes", packet, packetHash)),
+          decisionButton("Open issue", "action issue", "Download open issue decision and issue records",
+            () => { makeDecision("open_issue", packet, packetHash); makeIssue(packet, packetHash); })
         ])
       ]);
     }
 
-    function render() {
-      const demoCase = currentCase();
+    function renderCase(demoCase) {
       const tier = currentTier(demoCase);
       const entry = currentEntry(demoCase);
       const packet = entry.packet;
-      if (state.mode === "file" && !demoCase.diff) state.mode = "epistemic";
-      renderRail();
-      const workspace = document.getElementById("workspace");
-      workspace.replaceChildren(
-        renderHeader(demoCase, tier, entry),
-        el("div", { className: "content-grid" }, [
-          state.mode === "file" ? renderFileColumn(demoCase) : renderSemanticColumn(demoCase, packet),
-          renderReviewColumn(demoCase, packet, tier)
+      const drawerSection = state.drawer
+        ? el("section", { className: "review-section" }, [renderDrawer()])
+        : null;
+      const bodyChildren = state.mode === "file"
+        ? [renderFileDiff(demoCase), drawerSection, renderFindings(demoCase, packet)]
+        : [renderChanges(demoCase, packet), renderGrounding(packet), drawerSection,
+            renderFindings(demoCase, packet)];
+      return [
+        el("div", { className: "page" }, [
+          renderHeader(demoCase, tier, entry),
+          el("div", { className: "review-body" }, bodyChildren),
+          renderDetails(demoCase, packet, tier)
         ]),
         renderDecisionBar(packet, entry.packet_sha256)
-      );
-      document.title = `${packet.title} · Epistemic PRs`;
+      ];
+    }
+
+    function render() {
+      renderRail();
+      const workspace = document.getElementById("workspace");
+      const demoCase = currentCase();
+      if (!demoCase) {
+        workspace.replaceChildren(renderLanding());
+        document.title = "Epistemic PRs · Start here";
+        return;
+      }
+      workspace.replaceChildren(...renderCase(demoCase));
+      document.title = currentEntry(demoCase).packet.title + " · Epistemic PRs";
     }
 
     render();
