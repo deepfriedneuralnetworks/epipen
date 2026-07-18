@@ -316,10 +316,49 @@ def test_one_retry_receives_all_lhc_quote_and_canonical_ref_errors(monkeypatch):
     assert "findings[3].basis[3]" in correction
     assert "accepted canonical refs=source:arxiv:0806.3381" in correction
     assert result.attempts == 2
-    assert prompts[1].endswith(
-        f"Your previous output did not validate ({correction}). "
-        "Return ONLY the corrected JSON object."
+    retry_correction = runner_mod._retry_correction_text(correction)
+    assert "copy one contiguous byte-verbatim substring" in retry_correction
+    assert "non-breaking spaces, and thin spaces" in retry_correction
+    assert prompts[1].endswith(retry_correction)
+
+
+def test_quote_retry_guidance_preserves_json_decoded_newlines(monkeypatch):
+    source_quote = "Compared to Rouhani et al. [\n9\n], we included studies."
+    payload = _grounded_check_payload()
+    payload["cited_source_texts"]["source:a"] = source_quote
+    replies = iter([
+        _check_reply(source_quote.replace("\n", "")),
+        _check_reply(source_quote),
+    ])
+    prompts = []
+
+    def fake_run(cmd, **kwargs):
+        prompts.append(kwargs["input"])
+        output_path = Path(cmd[cmd.index("--output-last-message") + 1])
+        output_path.write_text(next(replies))
+        return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(runner_mod.subprocess, "run", fake_run)
+    result = runner_mod.CodexRunner(model="gpt-test").run(
+        "check", "general-reviewer", "STAGE CONTRACT", payload,
+        CheckPassOutput,
     )
+
+    first, second = result.attempt_traces
+    assert result.attempts == 2
+    assert first.validation_error == (
+        "findings[1].evidence_quote: finding evidence_quote is not "
+        "byte-grounded in its basis refs"
+    )
+    assert "copy one contiguous byte-verbatim substring" not in (
+        first.validation_error
+    )
+    assert second.assembled_input == (
+        f"{first.assembled_input}\n\n"
+        f"{runner_mod._retry_correction_text(first.validation_error)}"
+    )
+    assert prompts == [first.assembled_input, second.assembled_input]
+    assert result.output["findings"][0]["evidence_quote"] == source_quote
 
 
 def test_source_gaming_quote_error_names_only_the_unbound_attack():
@@ -560,10 +599,7 @@ def test_live_runners_retry_payload_grounding_errors_and_journal_exact_traces(
         "findings[1].evidence_quote: finding evidence_quote is not "
         "byte-grounded in its basis refs"
     )
-    correction = (
-        f"Your previous output did not validate ({error}). "
-        "Return ONLY the corrected JSON object."
-    )
+    retry_correction = runner_mod._retry_correction_text(error)
     assert result.attempts == 2
     assert len(result.attempt_traces) == 2
     first, second = result.attempt_traces
@@ -571,7 +607,9 @@ def test_live_runners_retry_payload_grounding_errors_and_journal_exact_traces(
     assert first.normalized_output_sha256 is None
     assert second.validation_error is None
     assert second.normalized_output_sha256 is not None
-    assert second.assembled_input == f"{first.assembled_input}\n\n{correction}"
+    assert second.assembled_input == (
+        f"{first.assembled_input}\n\n{retry_correction}"
+    )
     assert prompts == [first.assembled_input, second.assembled_input]
     assert result.output["findings"][0]["evidence_quote"] == good_quote
 
@@ -605,6 +643,21 @@ def test_live_runners_retry_payload_grounding_errors_and_journal_exact_traces(
         attempt_traces=list(result.attempt_traces),
     )
     assert record.attempt_traces == list(result.attempt_traces)
+
+    legacy_record = record.model_dump(mode="json")
+    legacy_correction = (
+        f"Your previous output did not validate ({error}). "
+        "Return ONLY the corrected JSON object."
+    )
+    legacy_input = f"{first.assembled_input}\n\n{legacy_correction}"
+    legacy_retry = legacy_record["attempt_traces"][1]
+    legacy_retry["assembled_input"] = legacy_input
+    legacy_retry["assembled_input_sha256"] = hashlib.sha256(
+        legacy_input.encode()
+    ).hexdigest()
+    assert RunRecord.model_validate(legacy_record).attempt_traces[
+        1
+    ].assembled_input == legacy_input
 
 
 @pytest.mark.parametrize("pass_index", [0, 4])

@@ -400,12 +400,21 @@ class RunRecord(Strict):
             if any(_payload_from_assembled_input(trace.assembled_input) != first_payload
                    for trace in self.attempt_traces[1:]):
                 raise ValueError("validation retries changed the run payload")
+            # Import lazily: runner imports this model module. Legacy receipts
+            # predate the quote-copy guidance and remain valid as recorded.
+            from .runner import _retry_correction_text
             for previous, following in zip(
                     self.attempt_traces, self.attempt_traces[1:]):
-                correction = (
+                legacy_correction = (
                     f"Your previous output did not validate ({previous.validation_error}). "
                     "Return ONLY the corrected JSON object.")
-                if following.assembled_input != f"{first_input}\n\n{correction}":
+                guided_correction = _retry_correction_text(
+                    previous.validation_error or "")
+                accepted_inputs = {
+                    f"{first_input}\n\n{legacy_correction}",
+                    f"{first_input}\n\n{guided_correction}",
+                }
+                if following.assembled_input not in accepted_inputs:
                     raise ValueError("validation retry does not bind the recorded correction")
         elif self.attempt_traces:
             raise ValueError("unavailable run trace cannot contain partial attempts")

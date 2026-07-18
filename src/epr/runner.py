@@ -51,6 +51,26 @@ class Runner(Protocol):
 
 # --- shared plumbing ----------------------------------------------------------
 
+
+def _retry_correction_text(validation_error: str) -> str:
+    guidance = ""
+    if (".evidence_quote:" in validation_error and
+            "not byte-grounded in its basis refs" in validation_error):
+        guidance = (
+            " For each indexed evidence_quote, copy one contiguous "
+            "byte-verbatim substring from one of that item's valid basis refs. "
+            "Preserve case and every whitespace character after JSON decoding "
+            "(including newlines, non-breaking spaces, and thin spaces); never "
+            "paraphrase or normalize the quote. If no such substring supports "
+            "the item, omit that finding/attack only when the output contract "
+            "remains satisfied."
+        )
+    return (
+        f"Your previous output did not validate ({validation_error})."
+        f"{guidance} Return ONLY the corrected JSON object."
+    )
+
+
 def build_prompt(stage_prompt: str, payload: dict, schema: type[BaseModel],
                  correction: str | None = None) -> str:
     def json_default(value):
@@ -69,9 +89,7 @@ def build_prompt(stage_prompt: str, payload: dict, schema: type[BaseModel],
         "Emit only the JSON object: no prose, no markdown fences, no explanation.",
     ]
     if correction:
-        parts.append(
-            f"Your previous output did not validate ({correction}). "
-            "Return ONLY the corrected JSON object.")
+        parts.append(_retry_correction_text(correction))
     return "\n\n".join(parts)
 
 
