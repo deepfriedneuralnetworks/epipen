@@ -385,12 +385,21 @@ def _recomputed_exact_source_hints(
     raw_output: str, payload: dict[str, object], validation_error: str,
 ) -> tuple[dict[str, object], ...] | None:
     """Rebuild new retry data without adding mutable fields to old traces."""
+    retry_material = _recomputed_basis_retry_material(
+        raw_output, payload, validation_error)
+    return retry_material[0] if retry_material is not None else None
+
+
+def _recomputed_basis_retry_material(
+    raw_output: str, payload: dict[str, object], validation_error: str,
+) -> tuple[tuple[dict[str, object], ...], dict[str, object]] | None:
+    """Rebuild deterministic correction data from one recorded invalid object."""
     try:
         output = _extract_run_json(raw_output)
         _validate_output_basis(output, payload)
     except OutputBasisError as exc:
         if str(exc) == validation_error:
-            return exc.exact_source_hints
+            return exc.exact_source_hints, output
     except (ValueError, json.JSONDecodeError):
         pass
     return None
@@ -522,7 +531,10 @@ class RunRecord(Strict):
             # Import lazily: runner imports this model module. Legacy receipts
             # predate the quote-copy guidance and remain valid as recorded.
             from .runner import (
-                _hinted_retry_correction_text, _retry_correction_text,
+                _bounded_previous_invalid_output_json,
+                _hinted_retry_correction_text,
+                _preserving_retry_correction_text,
+                _retry_correction_text,
             )
             for previous, following in zip(
                     self.attempt_traces, self.attempt_traces[1:]):
@@ -547,6 +559,25 @@ class RunRecord(Strict):
                         )
                         accepted_inputs.add(
                             f"{first_input}\n\n{hinted_correction}")
+                    retry_material = _recomputed_basis_retry_material(
+                        previous.raw_output, first_payload,
+                        previous.validation_error,
+                    )
+                    if retry_material is not None:
+                        exact_source_hints, parsed_output = retry_material
+                        previous_output_json = (
+                            _bounded_previous_invalid_output_json(parsed_output))
+                        if previous_output_json is not None:
+                            preserving_correction = (
+                                _preserving_retry_correction_text(
+                                    previous.validation_error,
+                                    exact_source_hints,
+                                    previous_invalid_output_json=(
+                                        previous_output_json),
+                                )
+                            )
+                            accepted_inputs.add(
+                                f"{first_input}\n\n{preserving_correction}")
                 if following.assembled_input not in accepted_inputs:
                     raise ValueError("validation retry does not bind the recorded correction")
         elif self.attempt_traces:
