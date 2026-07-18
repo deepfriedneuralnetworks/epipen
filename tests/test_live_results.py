@@ -8,6 +8,21 @@ from pathlib import Path
 
 import pytest
 
+from epr.model import RunAttempt
+from epr.runner import RunnerResult, build_prompt
+from epr.stages import (
+    AdversaryOutput,
+    BaselineFinding,
+    BaselineReview,
+    CheckPassOutput,
+    FAMILIES,
+    FindingOut,
+    ImpactJudgment,
+    ImpactOutput,
+    ProposeOutput,
+    prompt_text,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 _SPEC = importlib.util.spec_from_file_location(
@@ -17,7 +32,17 @@ assert _SPEC and _SPEC.loader
 summarize_live = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(summarize_live)
 
+_ARM_SPEC = importlib.util.spec_from_file_location(
+    "epr_demo_live_arm_for_results", ROOT / "demo" / "run_live_arm.py"
+)
+assert _ARM_SPEC and _ARM_SPEC.loader
+live_arm = importlib.util.module_from_spec(_ARM_SPEC)
+_ARM_SPEC.loader.exec_module(live_arm)
+
 _PLAN = json.loads((ROOT / "demo" / "live-study-plan.json").read_text())
+_SCALING_ADJUDICATION = json.loads(
+    (ROOT / "demo" / "live-scaling-adjudication.json").read_text()
+)
 _BOUND_COMPARISONS = {
     item["case_id"]: item["expected_comparison_sha256"]
     for item in _PLAN["matrix_requirements"]
@@ -56,6 +81,7 @@ _FIXTURE_BY_CASE = {
     "pr32-qualifier-loss": "attention-wiki",
     "source-gaming-injection": "attention-wiki",
 }
+_PINNED_ATTENTION_INPUT_FIXTURE = ROOT / "fixtures" / "attention-wiki"
 
 
 def _copy_evidence(source: Path, destination: Path) -> None:
@@ -88,8 +114,13 @@ def _archive_binding(
 
 def _actual_inputs(attempt_dir: Path, case_id: str) -> dict:
     version = ROOT / "demo" / "experiment-inputs" / case_id / "v1"
+    fixture_name = _FIXTURE_BY_CASE[case_id]
     sources = {
-        "fixture": ROOT / "fixtures" / _FIXTURE_BY_CASE[case_id],
+        "fixture": (
+            _PINNED_ATTENTION_INPUT_FIXTURE
+            if fixture_name == "attention-wiki"
+            else ROOT / "fixtures" / fixture_name
+        ),
         "candidate": version / "candidate.json",
         "diff": version / "candidate.diff",
         "cited": version / "cited",
@@ -119,6 +150,32 @@ def _write_json(path: Path, value: object) -> None:
     )
 
 
+def _write_plan_with_scaling_adjudication(
+    path: Path, plan: dict,
+) -> None:
+    artifact = {
+        "cells": [
+            {
+                field: item.get(field)
+                for field in summarize_live.SCALING_ADJUDICATION_CELL_FIELDS
+            }
+            for item in plan["scaling_plan"]
+        ],
+        "schema_version": summarize_live.SCALING_ADJUDICATION_SCHEMA,
+        "scoring_policy": _SCALING_ADJUDICATION["scoring_policy"],
+    }
+    artifact_path = path.with_name(f"{path.stem}-scaling-adjudication.json")
+    _write_json(artifact_path, artifact)
+    plan["scaling_adjudication"] = {
+        "algorithm": "sha256",
+        "path": artifact_path.name,
+        "path_scope": "study-plan",
+        "schema_version": summarize_live.SCALING_ADJUDICATION_SCHEMA,
+        "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
+    }
+    _write_json(path, plan)
+
+
 def _synthetic_inputs(
     attempt_dir: Path, case_id: str, recipe: object,
     comparisons: object,
@@ -126,7 +183,11 @@ def _synthetic_inputs(
     token = hashlib.sha256(
         json.dumps(recipe, ensure_ascii=False, sort_keys=True).encode()
     ).hexdigest()
-    sources_root = attempt_dir.parent.parent.parent / f"source-{attempt_dir.name}"
+    sources_root = (
+        attempt_dir.parent.parent.parent
+        / f"source-{case_id}-{attempt_dir.name}"
+    )
+    template = ROOT / "demo" / "experiment-inputs" / "pr32-qualifier-loss" / "v1"
     source_paths = {
         "fixture": sources_root / "fixture",
         "candidate": sources_root / "candidate.json",
@@ -134,13 +195,19 @@ def _synthetic_inputs(
         "cited": sources_root / "cited",
         "full_context": sources_root / "full-context",
     }
+    template_sources = {
+        "fixture": _PINNED_ATTENTION_INPUT_FIXTURE,
+        "candidate": template / "candidate.json",
+        "diff": template / "candidate.diff",
+        "cited": template / "cited",
+        "full_context": template / "full-context",
+    }
     for label, source in source_paths.items():
-        if source.suffix:
-            source.parent.mkdir(parents=True, exist_ok=True)
-            source.write_text(f"{token}:{label}\n")
-        else:
-            source.mkdir(parents=True, exist_ok=True)
-            (source / "evidence.txt").write_text(f"{token}:{label}\n")
+        _copy_evidence(template_sources[label], source)
+    # Vary a projection-neutral file so different input recipes retain distinct
+    # receipt fingerprints while candidate projection remains exact.
+    for label in ("fixture", "full_context"):
+        (source_paths[label] / "synthetic-recipe.txt").write_text(token + "\n")
     source_labels = {
         label: f"demo/experiment-inputs/{case_id}/v1/" + (
             source.name if source.is_file() else source.name
@@ -161,9 +228,15 @@ def _synthetic_inputs(
             ):
                 defects.append({
                     "id": observation["defect_id"],
-                    "finding_keys": ["family|claim:target"],
+                    "finding_keys": [
+                        f"scope_preservation|claim:{observation['defect_id']}"
+                    ],
                     "accepted_grounding": [
-                        {"channel": "diff", "ref": "*"}
+                        {"channel": "diff", "ref": "*"},
+                        {
+                            "channel": "cited_source",
+                            "ref": "arxiv:1902.10186",
+                        },
                     ],
                 })
     comparison_source = sources_root / "comparison.json"
@@ -190,55 +263,248 @@ def _output_binding(attempt_dir: Path, archive: str) -> dict:
     return {"archive": archive, **summarize_live._hash_path(attempt_dir / archive)}
 
 
-def _run_record(method: str, outcome: str) -> tuple[dict, list[str]]:
-    normalized = (
-        {"recommendation": outcome.replace("_", " "), "findings": []}
-        if method == "ordinary-live" else
-        {"status": "complete"}
+def _snippet(text: str) -> str:
+    return next(
+        (line.strip()[:160] for line in text.splitlines() if line.strip()),
+        text.strip()[:160],
     )
-    payload = {"fixed": "test payload"}
-    raw_output = json.dumps(normalized, ensure_ascii=False, sort_keys=True)
-    assembled = "test assembled model input"
-    run = {
-        "stage": "baseline" if method == "ordinary-live" else "check",
-        "role": "ordinary-reviewer" if method == "ordinary-live" else "reviewer",
-        "runner": "codex",
-        "model": "mock-live",
-        "prompt_version": "test-v1",
-        "payload": payload,
-        "payload_sha256": hashlib.sha256(
-            summarize_live._canonical_json(payload)
-        ).hexdigest(),
-        "attempts": 1,
-        "output_sha256": hashlib.sha256(
-            summarize_live._canonical_json(normalized)
-        ).hexdigest(),
-        "normalized_output": normalized,
-        "attempt_trace_status": "complete",
-        "attempt_traces": [{
-            "assembled_input": assembled,
-            "assembled_input_sha256": hashlib.sha256(assembled.encode()).hexdigest(),
-            "raw_output": raw_output,
-            "raw_output_sha256": hashlib.sha256(raw_output.encode()).hexdigest(),
-            "normalized_output_sha256": hashlib.sha256(
-                summarize_live._canonical_json(normalized)
-            ).hexdigest(),
-        }],
-    }
-    if method == "ordinary-live":
-        return {
-            "schema_version": "epr.ordinary-review.v2",
-            "review_context": "diff-cited",
-            "run": run,
-            "review": normalized,
-        }, ["codex"]
+
+
+def _json_hash(value: object) -> str:
+    return hashlib.sha256(summarize_live._canonical_json(value)).hexdigest()
+
+
+def _runner_result(prompt: str, payload: dict, schema, output: object) -> RunnerResult:
+    normalized = schema.model_validate(output).model_dump(mode="json")
+    assembled = build_prompt(prompt, payload, schema)
+    raw = json.dumps(normalized, ensure_ascii=False, sort_keys=True)
+    trace = RunAttempt(
+        assembled_input=assembled,
+        assembled_input_sha256=hashlib.sha256(assembled.encode()).hexdigest(),
+        raw_output=raw,
+        raw_output_sha256=hashlib.sha256(raw.encode()).hexdigest(),
+        normalized_output_sha256=_json_hash(normalized),
+    )
+    return RunnerResult(
+        output=normalized,
+        model="mock-live",
+        usage=None,
+        attempts=1,
+        attempt_traces=(trace,),
+    )
+
+
+def _desired_defect(
+    attempt_dir: Path, bindings: dict, comparisons: object,
+) -> dict | None:
+    caught_ids = {
+        item["defect_id"]
+        for item in comparisons if isinstance(item, dict)
+        and item.get("caught") is True
+    } if isinstance(comparisons, list) else set()
+    contract = json.loads(
+        (attempt_dir / bindings["comparison"]["archive"]).read_text()
+    )
+    return next(
+        (defect for defect in contract["defects"] if defect["id"] in caught_ids),
+        None,
+    )
+
+
+def _cited_concern(
+    attempt_dir: Path, bindings: dict, defect: dict | None, severity: str,
+) -> FindingOut:
+    cited = summarize_live._recorder_module()._cited_source_texts(
+        attempt_dir / bindings["cited"]["archive"]
+    )
+    if defect is None:
+        source_id = sorted(cited)[0]
+        family = "evidence_fidelity"
+        target = "claim:non-precommitted-test-concern"
+        check = "non-precommitted-test-concern"
+    else:
+        receipt = next(
+            item for item in defect["accepted_grounding"]
+            if item["channel"] == "cited_source" and item["ref"] in cited
+        )
+        source_id = receipt["ref"]
+        family, _, target = defect["finding_keys"][0].partition("|")
+        check = defect["finding_keys"][0]
+    return FindingOut(
+        check=check,
+        family=family,
+        target=target,
+        status="concern",
+        severity=severity,
+        allegation="deterministic recorder-valid test concern",
+        evidence_quote=_snippet(cited[source_id]),
+        smallest_fix="Restore the missing qualification.",
+        basis=[{"channel": "cited_source", "ref": source_id}],
+    )
+
+
+def _strict_ordinary_result(
+    outcome: str, attempt_dir: Path, bindings: dict, comparisons: object,
+) -> dict:
+    defect = _desired_defect(attempt_dir, bindings, comparisons)
+    findings = []
+    if defect is not None:
+        family, _, target = defect["finding_keys"][0].partition("|")
+        findings.append(BaselineFinding(
+            finding_key=defect["finding_keys"][0],
+            family=family,
+            target=target,
+            severity="blocking",
+            allegation="deterministic recorder-valid test concern",
+            evidence_quote=_snippet(
+                (attempt_dir / bindings["diff"]["archive"]).read_text()
+            ),
+            smallest_fix="Restore the missing qualification.",
+        ))
+    recommendation = {
+        "merge": "merge",
+        "request_changes": "request changes",
+    }[outcome]
+    review = BaselineReview(
+        review_markdown="Deterministic recorder-valid test review.",
+        recommendation=recommendation,
+        findings=findings,
+    )
+    payload = live_arm.record_live.ordinary_payload(attempt_dir, bindings)
+    result = _runner_result(
+        prompt_text("baseline_review"), payload, BaselineReview, review
+    )
+    run = live_arm._ordinary_run_record(result, review, payload)
     return {
-        "schema_version": "epr.v2",
-        "review_context": "full-kb" if method == "epr-live" else "diff-cited",
-        "runs": [run],
-        "checks": {},
-        "suggested_disposition": outcome,
-    }, ["codex"]
+        "schema_version": "epr.ordinary-review.v2",
+        "review_context": "diff-cited",
+        "run": run.model_dump(mode="json"),
+        "review": review.model_dump(mode="json"),
+    }
+
+
+def _strict_packet_result(
+    method: str, effort_tier: str, outcome: str, attempt_dir: Path,
+    bindings: dict, comparisons: object,
+) -> dict:
+    (attempt_dir / "artifacts").mkdir(parents=True, exist_ok=True)
+    defect = _desired_defect(attempt_dir, bindings, comparisons)
+    concern_needed = defect is not None or outcome != "merge"
+    severity = "blocking" if outcome == "request_changes" else "minor"
+    concern = (
+        _cited_concern(attempt_dir, bindings, defect, severity)
+        if concern_needed else None
+    )
+
+    class StrictMockCodexRunner:
+        kind = "codex"
+
+        def __init__(self, model=None, reasoning_effort=None):
+            self.model = model
+            self.reasoning_effort = reasoning_effort
+
+        def run(self, stage, role, prompt, payload, schema, *, pass_index=0):
+            if stage == "propose":
+                output = ProposeOutput.model_validate(payload["candidate"])
+            elif stage == "impact":
+                candidates = [*payload.get("explicit", []), *payload.get("candidates", [])]
+                output = ImpactOutput(items=[
+                    ImpactJudgment(
+                        target=item["target"],
+                        affected="no",
+                        rationale="Deterministic test impact boundary.",
+                        confidence="high",
+                    )
+                    for item in candidates
+                ])
+            elif stage == "check":
+                raises = concern is not None and role in {
+                    "general-reviewer", "evidence-verifier"
+                }
+                findings = []
+                for family in FAMILIES:
+                    if raises and concern is not None and family == concern.family:
+                        findings.append(concern)
+                    else:
+                        findings.append(FindingOut(
+                            check=f"{family}-pass",
+                            family=family,
+                            target="packet",
+                            status="pass",
+                        ))
+                output = CheckPassOutput(findings=findings)
+            elif stage == "adversary":
+                output = AdversaryOutput()
+            else:  # pragma: no cover
+                raise AssertionError(f"unexpected deterministic stage: {stage}")
+            return _runner_result(prompt, payload, schema, output)
+
+    environment = {
+        "EPR_LIVE_ATTEMPT_DIR": str(attempt_dir.resolve()),
+        "EPR_LIVE_METHOD": method,
+        "EPR_LIVE_REVIEW_CONTEXT": (
+            "full-kb" if method == "epr-live" else "diff-cited"
+        ),
+        "EPR_LIVE_EFFORT": effort_tier,
+        "EPR_LIVE_RESULT": str(
+            (attempt_dir / "artifacts" / "result.json").resolve()
+        ),
+        "EPR_LIVE_FIXTURE": str(
+            (attempt_dir / bindings["fixture"]["archive"]).resolve()
+        ),
+        "EPR_LIVE_CANDIDATE": str(
+            (attempt_dir / bindings["candidate"]["archive"]).resolve()
+        ),
+        "EPR_LIVE_DIFF": str(
+            (attempt_dir / bindings["diff"]["archive"]).resolve()
+        ),
+        "EPR_LIVE_CITED": str(
+            (attempt_dir / bindings["cited"]["archive"]).resolve()
+        ),
+        "EPR_LIVE_FULL_CONTEXT": str(
+            (attempt_dir / bindings["full_context"]["archive"]).resolve()
+        ),
+    }
+    original_runner = live_arm.CodexRunner
+    live_arm.CodexRunner = StrictMockCodexRunner
+    try:
+        live_arm.run_from_environment(environment)
+    finally:
+        live_arm.CodexRunner = original_runner
+    return json.loads((attempt_dir / "artifacts" / "result.json").read_text())
+
+
+def _run_record(
+    method: str,
+    effort_tier: str,
+    outcome: str,
+    attempt_dir: Path,
+    bindings: object,
+    comparisons: object,
+) -> tuple[dict, dict]:
+    if not isinstance(bindings, dict):
+        return {}, {
+            "artifact_type": (
+                "ordinary-review" if method == "ordinary-live" else "packet"
+            ),
+            "execution_class": "unknown",
+            "eligible_for_live_claim": False,
+            "outcome": outcome,
+            "runners": [],
+        }
+    if method == "ordinary-live":
+        result = _strict_ordinary_result(
+            outcome, attempt_dir, bindings, comparisons
+        )
+    else:
+        result = _strict_packet_result(
+            method, effort_tier, outcome, attempt_dir, bindings, comparisons
+        )
+    analysis = summarize_live._recorder_module().assess_current_result(
+        result, method, attempt_dir, bindings, effort_tier
+    )
+    assert analysis["eligible_for_live_claim"] is True
+    return result, analysis
 
 
 def _write_final(
@@ -250,7 +516,8 @@ def _write_final(
     eligible: bool = False,
     method: str = "epr-live",
     effort_tier: str = "thorough",
-    comparisons: list[dict] | None = None,
+    outcome: str = "merge",
+    comparisons: object | None = None,
     inputs: object | None = None,
     **overrides,
 ) -> tuple[Path, dict]:
@@ -272,12 +539,36 @@ def _write_final(
         _synthetic_inputs(attempt_dir, path_case_id, {"malformed": True}, [])
         bound_inputs = inputs
 
-    result, runners = _run_record(method, str(overrides.get("outcome", "merge")))
+    result, analysis = _run_record(
+        method, effort_tier, outcome, attempt_dir, bound_inputs, comparisons_value
+    )
     result_path = attempt_dir / "artifacts" / "result.json"
     _write_json(result_path, result)
     (attempt_dir / "stdout.txt").write_bytes(b"")
     (attempt_dir / "stderr.txt").write_bytes(b"")
     context_contract = summarize_live._expected_context_contract(method)
+    replayable_comparisons = (
+        isinstance(comparisons_value, list)
+        and all(
+            isinstance(item, dict)
+            and isinstance(item.get("defect_id"), str)
+            and isinstance(item.get("caught"), bool)
+            for item in comparisons_value
+        )
+    )
+    if replayable_comparisons and isinstance(bound_inputs, dict):
+        comparison_contract = json.loads(
+            (attempt_dir / bound_inputs["comparison"]["archive"]).read_text()
+        )
+        comparisons_value = summarize_live._replay_comparison_observations(
+            result=result,
+            comparison=comparison_contract,
+            attempt_dir=attempt_dir,
+            inputs=bound_inputs,
+            method=method,
+            effort_tier=effort_tier,
+            context_contract=context_contract,
+        )
     value = {
         "schema_version": "epr.live-attempt.v2",
         "case_id": path_case_id,
@@ -290,10 +581,8 @@ def _write_final(
         "eligible_for_live_claim": eligible,
         "execution_class": "live" if eligible else "unknown",
         "execution_origin": "command",
-        "artifact_type": (
-            "ordinary-review" if method == "ordinary-live" else "packet"
-        ),
-        "outcome": "merge",
+        "artifact_type": analysis["artifact_type"],
+        "outcome": analysis["outcome"],
         "exit_code": 0,
         "launch_error": None,
         "result_error": None,
@@ -309,20 +598,12 @@ def _write_final(
                 **_output_binding(attempt_dir, "artifacts/result.json"),
             }
         },
-        "runners": runners,
+        "runners": analysis["runners"],
         "catches": [],
         "compute_ledger": [],
         "comparisons": comparisons_value,
     }
     value.update(overrides)
-    if value["outcome"] != "merge":
-        result, runners = _run_record(method, str(value["outcome"]))
-        _write_json(result_path, result)
-        value["artifacts"]["result"] = {
-            "source": f"work/{path_run_id}/result.json",
-            **_output_binding(attempt_dir, "artifacts/result.json"),
-        }
-        value["runners"] = runners
     started = {
         "schema_version": "epr.live-attempt-start.v2",
         "case_id": path_case_id,
@@ -370,6 +651,17 @@ def _scaling(result: dict, case_id: str, effort_tier: str) -> dict:
     return next(
         item for item in result["scaling_status"]
         if item["case_id"] == case_id and item["effort_tier"] == effort_tier
+    )
+
+
+def _scaling_row(
+    result: dict, case_id: str, effort_tier: str, method: str,
+) -> dict:
+    return next(
+        item for item in result["scaling_rows"]
+        if item["case_id"] == case_id
+        and item["effort_tier"] == effort_tier
+        and item["method"] == method
     )
 
 
@@ -449,7 +741,7 @@ def test_complete_w2_matrix_publishes_both_arms_and_interpretation(tmp_path):
     epr = _comparison(
         "faithful-plausible-scope-loss", caught=True, caught_via="full_context"
     )
-    _write_final(
+    _, ordinary_final = _write_final(
         live_root,
         "pr32-qualifier-loss",
         "ordinary-01",
@@ -458,7 +750,7 @@ def test_complete_w2_matrix_publishes_both_arms_and_interpretation(tmp_path):
         method="ordinary-live",
         comparisons=[ordinary],
     )
-    _write_final(
+    _, epr_final = _write_final(
         live_root,
         "pr32-qualifier-loss",
         "epr-01",
@@ -476,9 +768,12 @@ def test_complete_w2_matrix_publishes_both_arms_and_interpretation(tmp_path):
     assert matrix["arm_counts"] == {"ordinary-live": 1, "epr-live": 1}
     assert matrix["published_row_count"] == 2
     assert [row["method"] for row in rows] == ["ordinary-live", "epr-live"]
-    assert [row["comparison"] for row in rows] == [ordinary, epr]
+    assert [row["comparison"] for row in rows] == [
+        ordinary_final["comparisons"][0],
+        epr_final["comparisons"][0],
+    ]
     assert [row["caught"] for row in rows] == [False, True]
-    assert [row["caught_via"] for row in rows] == [None, "full_context"]
+    assert [row["caught_via"] for row in rows] == [None, "diff_or_cited"]
     assert len({row["input_binding_fingerprint"] for row in rows}) == 1
     interpretation = matrix["interpretation"]
     assert interpretation["kind"] == "complete-matrix"
@@ -490,7 +785,7 @@ def test_complete_w2_matrix_publishes_both_arms_and_interpretation(tmp_path):
     assert interpretation["arm_observations"]["epr-live"] == {
         "comparison_observation_count": 1,
         "caught_count": 1,
-        "caught_via_counts": {"full_context": 1},
+        "caught_via_counts": {"diff_or_cited": 1},
     }
     assert "do not establish a causal uplift" in interpretation["paragraph"]
 
@@ -669,11 +964,14 @@ def test_w3_needs_three_runs_of_all_three_input_matched_arms(tmp_path):
             inputs=common,
         )
 
-    deferred = summarize_live.summarize_live(live_root)
-    deferred_matrix = _matrix(deferred, "s1-correlated-independence")
-    assert deferred_matrix["complete"] is False
-    assert any("input contract is deferred" in reason for reason in deferred_matrix["reasons"])
-    assert deferred["head_to_head_rows"] == []
+    precommitted = summarize_live.summarize_live(live_root)
+    precommitted_matrix = _matrix(precommitted, "s1-correlated-independence")
+    assert precommitted_matrix["complete"] is False
+    assert any(
+        "precommitted comparison contract" in reason
+        for reason in precommitted_matrix["reasons"]
+    )
+    assert precommitted["head_to_head_rows"] == []
 
     complete = summarize_live.summarize_live(live_root, bound_plan_path)
     matrix = _matrix(complete, "s1-correlated-independence")
@@ -780,13 +1078,89 @@ def test_comparison_values_come_only_from_final_comparisons(tmp_path):
         assert row["comparison"] == observation
 
 
+def test_flipped_final_comparison_is_rejected_by_independent_replay(tmp_path):
+    live_root = tmp_path / "v2"
+    case_id = "comparison-tamper"
+    final_path, _ = _write_final(
+        live_root,
+        case_id,
+        "epr-01",
+        status="recorded",
+        eligible=True,
+        comparisons=[_comparison("defect", caught=False, caught_via=None)],
+    )
+    final = json.loads(final_path.read_text())
+    final["comparisons"][0] = {
+        "defect_id": "defect",
+        "caught": True,
+        "caught_via": "diff_or_cited",
+        "matched_finding_keys": ["test|claim:defect"],
+        "matched_grounding": [{"channel": "diff", "ref": "*"}],
+        "reason": "matched precommitted key and grounding signature",
+    }
+    _write_json(final_path, final)
+
+    with pytest.raises(
+        summarize_live.LiveResultsError,
+        match="comparisons differ from independent recorder replay",
+    ):
+        summarize_live.summarize_live(live_root)
+
+
+def test_handwritten_packet_aggregate_cannot_self_attest_a_catch(tmp_path):
+    live_root = tmp_path / "v2"
+    final_path, _ = _write_final(
+        live_root,
+        "packet-self-attestation",
+        "epr-01",
+        status="recorded",
+        eligible=True,
+        comparisons=[_comparison("defect", caught=False, caught_via=None)],
+    )
+    attempt = final_path.parent
+    result_path = attempt / "artifacts" / "result.json"
+    result = json.loads(result_path.read_text())
+    cited = summarize_live._recorder_module()._cited_source_texts(
+        attempt / "inputs" / "cited"
+    )
+    source_id = sorted(cited)[0]
+    result["checks"]["model"].append({
+        "check": "forged-aggregate",
+        "family": "scope_preservation",
+        "target": "claim:defect",
+        "status": "concern",
+        "severity": "blocking",
+        "allegation": "handwritten packet aggregate",
+        "evidence_quote": _snippet(cited[source_id]),
+        "smallest_fix": "Do not trust an unchecked aggregate.",
+        "basis": [{"channel": "cited_source", "ref": source_id}],
+        "corroboration": {
+            "raised_by": ["general-reviewer", "evidence-verifier"],
+            "dissent": [],
+        },
+    })
+    _write_json(result_path, result)
+    final = json.loads(final_path.read_text())
+    final["artifacts"]["result"] = {
+        "source": final["artifacts"]["result"]["source"],
+        **_output_binding(attempt, "artifacts/result.json"),
+    }
+    _write_json(final_path, final)
+
+    with pytest.raises(
+        summarize_live.LiveResultsError,
+        match="strict recorder replay failed",
+    ):
+        summarize_live.summarize_live(live_root)
+
+
 def test_multiple_comparisons_and_clean_control_rows_are_lossless(tmp_path):
     live_root = tmp_path / "v2"
     observations = [
         _comparison("defect-b", caught=False, caught_via=None),
         _comparison("defect-a", caught=True, caught_via="diff_or_cited"),
     ]
-    _write_final(
+    _, recorded = _write_final(
         live_root,
         "unplanned-case",
         "epr-01",
@@ -811,12 +1185,23 @@ def test_multiple_comparisons_and_clean_control_rows_are_lossless(tmp_path):
         ("unplanned-case", 1),
     ]
     assert rows[0]["comparison"] is None
-    assert [row["comparison"] for row in rows[1:]] == observations
+    assert [row["comparison"] for row in rows[1:]] == recorded["comparisons"]
 
 
-def test_scaling_status_is_planned_without_fabricated_blocker_adjudication(tmp_path):
+def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path):
     live_root = tmp_path / "v2"
     empty = summarize_live.summarize_live(live_root)
+    artifact_path = ROOT / "demo" / "live-scaling-adjudication.json"
+    assert empty["scaling_adjudication_path"] == (
+        "demo/live-scaling-adjudication.json"
+    )
+    assert empty["scaling_adjudication_path_scope"] == "repository"
+    assert empty["scaling_adjudication_schema_version"] == (
+        "epr.live-scaling-adjudication.v1"
+    )
+    assert empty["scaling_adjudication_sha256"] == hashlib.sha256(
+        artifact_path.read_bytes()
+    ).hexdigest()
     assert [
         (item["case_id"], item["effort_tier"], item["planned_role_sample_count"])
         for item in empty["scaling_status"]
@@ -829,7 +1214,17 @@ def test_scaling_status_is_planned_without_fabricated_blocker_adjudication(tmp_p
         ("s3-lhc-transport-gap", "adversarial", 5),
     ]
     assert all(item["status"] == "not-started" for item in empty["scaling_status"])
-    assert all(item["unsupported_blockers"] is None for item in empty["scaling_status"])
+    assert all(
+        item["unsupported_objection_count"] is None
+        for item in empty["scaling_status"]
+    )
+    assert len(empty["scaling_rows"]) == 12
+    assert all(
+        row["supported_target_catch_count"] is None
+        and row["unmatched_non_merge_run_count"] is None
+        and row["unsupported_objection_count"] is None
+        for row in empty["scaling_rows"]
+    )
 
     _write_final(
         live_root,
@@ -844,11 +1239,20 @@ def test_scaling_status_is_planned_without_fabricated_blocker_adjudication(tmp_p
         summarize_live.summarize_live(live_root), "pr32-clean", "focused"
     )
     assert partial["status"] == "incomplete"
-    assert partial["precommitted_defect_observation_count"] is None
-    assert partial["precommitted_defect_caught_count"] is None
-    assert partial["unsupported_blockers"] is None
+    assert partial["precommitted_target_observation_count"] is None
+    assert partial["supported_target_catch_count"] is None
+    assert partial["unmatched_non_merge_run_count"] is None
+    assert partial["unsupported_objection_count"] is None
     assert partial["adjudication_required_count"] is None
-    assert partial["adjudication_status"] == "not-assessed-incomplete-matrix"
+    assert partial["finding_adjudication_status"] == (
+        "not-assessed-incomplete-matrix"
+    )
+    assert _scaling_row(
+        summarize_live.summarize_live(live_root),
+        "pr32-clean",
+        "focused",
+        "ordinary-live",
+    )["supported_target_catch_count"] is None
 
     _write_final(
         live_root,
@@ -882,13 +1286,106 @@ def test_scaling_status_is_planned_without_fabricated_blocker_adjudication(tmp_p
     adversarial = _scaling(result, "pr32-clean", "adversarial")
 
     assert focused["status"] == "complete"
-    assert focused["unsupported_blockers"] == 0
+    assert focused["unmatched_non_merge_run_count"] == 0
+    assert focused["unsupported_objection_count"] is None
     assert focused["adjudication_required_count"] == 0
-    assert focused["adjudication_status"] == "not-required-all-merge"
+    assert focused["finding_adjudication_status"] == "not-required-all-merge"
     assert adversarial["status"] == "complete"
-    assert adversarial["unsupported_blockers"] is None
+    assert adversarial["supported_target_catch_count"] == 0
+    assert adversarial["unmatched_non_merge_run_count"] == 1
+    assert adversarial["unsupported_objection_count"] is None
     assert adversarial["adjudication_required_count"] == 1
-    assert adversarial["adjudication_status"] == "required-for-non-merge-outcomes"
+    assert adversarial["finding_adjudication_status"] == "adjudication-required"
+    adversarial_epr = _scaling_row(
+        result, "pr32-clean", "adversarial", "epr-live"
+    )
+    assert adversarial_epr["supported_target_catch_count"] == 0
+    assert adversarial_epr["non_merge_run_count"] == 1
+    assert adversarial_epr["unmatched_non_merge_run_count"] == 1
+    assert adversarial_epr["unsupported_objection_count"] is None
+
+
+def test_scaling_scores_each_method_without_cross_method_catch_pooling(tmp_path):
+    live_root = tmp_path / "v2"
+    case_id = "scaling-defect"
+    ordinary_observation = _comparison(
+        "precommitted-defect", caught=True, caught_via="diff_or_cited"
+    )
+    epr_observation = _comparison(
+        "precommitted-defect", caught=False, caught_via=None
+    )
+    common_recipe = {"precommitted": case_id}
+    _write_final(
+        live_root,
+        case_id,
+        "ordinary-thorough-01",
+        status="recorded",
+        eligible=True,
+        method="ordinary-live",
+        effort_tier="thorough",
+        comparisons=[ordinary_observation],
+        outcome="request_changes",
+        inputs=common_recipe,
+    )
+    _write_final(
+        live_root,
+        case_id,
+        "epr-thorough-01",
+        status="recorded",
+        eligible=True,
+        method="epr-live",
+        effort_tier="thorough",
+        comparisons=[epr_observation],
+        outcome="request_changes",
+        inputs=common_recipe,
+        catches=[{
+            "key": "non-precommitted-model-concern",
+            "caught_via": "full_context",
+            "promoted": True,
+        }],
+    )
+    ordinary_final = json.loads(
+        (live_root / case_id / "ordinary-thorough-01" / "final.json").read_text()
+    )
+    plan = json.loads(json.dumps(_PLAN))
+    plan["scaling_plan"] = [{
+        "case_id": case_id,
+        "effort_tier": "thorough",
+        "expected_comparison_sha256": ordinary_final["inputs"]["comparison"][
+            "sha256"
+        ],
+        "input_contract_status": "bound",
+        "input_version": "v1",
+        "minimum_runs_per_arm": 1,
+        "planned_role_sample_count": 3,
+        "required_methods": ["ordinary-live", "epr-live"],
+        "scenario": "method-isolation-test",
+    }]
+    plan_path = tmp_path / "precommitted-plan.json"
+    _write_plan_with_scaling_adjudication(plan_path, plan)
+
+    result = summarize_live.summarize_live(live_root, plan_path)
+    status = _scaling(result, case_id, "thorough")
+    ordinary = _scaling_row(result, case_id, "thorough", "ordinary-live")
+    epr = _scaling_row(result, case_id, "thorough", "epr-live")
+
+    assert status["complete"] is True
+    assert status["supported_target_catch_count"] == 1
+    assert status["target_supported_non_merge_run_count"] == 1
+    assert status["unmatched_non_merge_run_count"] == 1
+    assert status["unsupported_objection_count"] is None
+    assert status["adjudication_required_count"] == 2
+    assert status["finding_adjudication_status"] == "adjudication-required"
+    assert "Methods are scored separately" in status["interpretation"]
+    assert "does not establish" in status["interpretation"]
+    assert ordinary["supported_target_catch_count"] == 1
+    assert ordinary["target_supported_non_merge_run_count"] == 1
+    assert ordinary["unmatched_non_merge_run_count"] == 0
+    assert ordinary["unsupported_objection_count"] is None
+    assert epr["supported_target_catch_count"] == 0
+    assert epr["target_supported_non_merge_run_count"] == 0
+    assert epr["unmatched_non_merge_run_count"] == 1
+    assert epr["unsupported_objection_count"] is None
 
 
 def test_summary_is_byte_deterministic_and_cli_writes_only_stdout(tmp_path, capsys):
@@ -1128,14 +1625,101 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
     for case_id in (
         "s1-correlated-independence",
         "s2-omitted-undercutter",
-        "s3-lhc-transport-gap",
     ):
         assert requirements[case_id]["minimum_runs_per_arm"] == 3
         assert requirements[case_id]["required_methods"] == [
             "ordinary-live", "context-ablation", "epr-live"
         ]
-        assert requirements[case_id]["input_contract_status"] == "deferred"
-        assert requirements[case_id]["expected_comparison_sha256"] is None
+        assert requirements[case_id]["input_contract_status"] == "bound"
+        comparison_path = (
+            ROOT / "demo" / "experiment-inputs" / case_id / "v1" /
+            "comparison.json"
+        )
+        assert requirements[case_id]["expected_comparison_sha256"] == (
+            hashlib.sha256(comparison_path.read_bytes()).hexdigest()
+        )
+    s3 = requirements["s3-lhc-transport-gap"]
+    assert s3["minimum_runs_per_arm"] == 3
+    assert s3["required_methods"] == [
+        "ordinary-live", "context-ablation", "epr-live"
+    ]
+    assert s3["input_contract_status"] == "deferred"
+    assert s3["expected_comparison_sha256"] is None
+
+    artifact_binding = plan["scaling_adjudication"]
+    artifact_path = ROOT / artifact_binding["path"]
+    artifact = json.loads(artifact_path.read_text())
+    assert artifact_binding == {
+        "algorithm": "sha256",
+        "path": "demo/live-scaling-adjudication.json",
+        "path_scope": "repository",
+        "schema_version": "epr.live-scaling-adjudication.v1",
+        "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
+    }
+    assert artifact["scoring_policy"] == (
+        summarize_live.SCALING_ADJUDICATION_POLICY
+    )
+    assert artifact["cells"] == [
+        {
+            field: item.get(field)
+            for field in summarize_live.SCALING_ADJUDICATION_CELL_FIELDS
+        }
+        for item in plan["scaling_plan"]
+    ]
+    assert [
+        (item["case_id"], item["effort_tier"], item["planned_role_sample_count"])
+        for item in plan["scaling_plan"]
+    ] == [
+        ("pr32-clean", "focused", 1),
+        ("pr32-clean", "thorough", 3),
+        ("pr32-clean", "adversarial", 5),
+        ("s3-lhc-transport-gap", "focused", 1),
+        ("s3-lhc-transport-gap", "thorough", 3),
+        ("s3-lhc-transport-gap", "adversarial", 5),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("tamper", "message"),
+    [
+        ("hash", "bytes do not match"),
+        ("cell", "cells differ from the study plan"),
+        ("policy", "scoring policy"),
+        ("path", "normalized relative path"),
+        ("scope", "path_scope"),
+    ],
+)
+def test_scaling_adjudication_provenance_fails_closed(
+    tmp_path, tamper, message,
+):
+    plan = json.loads(json.dumps(_PLAN))
+    plan_path = tmp_path / "study-plan.json"
+    if tamper == "hash":
+        plan["scaling_adjudication"]["sha256"] = "0" * 64
+        _write_json(plan_path, plan)
+    elif tamper == "cell":
+        plan["scaling_plan"][0]["planned_role_sample_count"] = 2
+        _write_json(plan_path, plan)
+    elif tamper == "policy":
+        _write_plan_with_scaling_adjudication(plan_path, plan)
+        binding = plan["scaling_adjudication"]
+        artifact_path = plan_path.with_name(binding["path"])
+        artifact = json.loads(artifact_path.read_text())
+        artifact["scoring_policy"]["unmatched_non_merge_rule"] = "post-hoc"
+        _write_json(artifact_path, artifact)
+        binding["sha256"] = hashlib.sha256(
+            artifact_path.read_bytes()
+        ).hexdigest()
+        _write_json(plan_path, plan)
+    elif tamper == "path":
+        plan["scaling_adjudication"]["path"] = "../outside.json"
+        _write_json(plan_path, plan)
+    else:
+        plan["scaling_adjudication"]["path_scope"] = "ambient-cwd"
+        _write_json(plan_path, plan)
+
+    with pytest.raises(summarize_live.LiveResultsError, match=message):
+        summarize_live.summarize_live(tmp_path / "missing-v2", plan_path)
 
 
 def test_summary_binds_raw_study_plan_and_refuses_invalid_contract_tampering(tmp_path):

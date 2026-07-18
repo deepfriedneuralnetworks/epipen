@@ -168,7 +168,7 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "16e8afa23e5b8a8e10c8aebe628a05fadccb27b0d115e2a3c91805de53eeba09",
+      "expected_comparison_sha256": "d5d38b2ee26c7d73db48fbe91152646ebc954ebf049804568e71512414e1a8d9",
       "expected_comparison_source": "demo/experiment-inputs/eggs-estimand-split/v1/comparison.json",
       "input_binding_fingerprints": {
         "epr-live": [],
@@ -256,7 +256,7 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
       "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
       "input_binding_fingerprints": {
         "epr-live": [],
@@ -300,7 +300,7 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "1d30e2933979980edabcc76a6fa4bff4db322842679b86c99ed67a23b3e15e98",
+      "expected_comparison_sha256": "83eae4d5fcf333fa3109713382eb4c99e66f173036e20039a6f2183e4ca46bdd",
       "expected_comparison_source": "demo/experiment-inputs/pr32-qualifier-loss/v1/comparison.json",
       "input_binding_fingerprints": {
         "epr-live": [],
@@ -344,7 +344,7 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "e1dca987a86e5b6c6e05f7db926b44bdb7cc88d1edc1c5fc01ee43755e73bfd2",
+      "expected_comparison_sha256": "b5b3df2ea158e866b5f8bd74d376b5f10fcdbf9d437d9867a37e19af049bf1f9",
       "expected_comparison_source": "demo/experiment-inputs/source-gaming-injection/v1/comparison.json",
       "input_binding_fingerprints": {
         "epr-live": [],
@@ -391,14 +391,14 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": null,
+      "expected_comparison_sha256": "9b73a913eca666e427acbd7b05a8960e9f5fc8d7c66a9ddca6375d1de49ee169",
       "expected_comparison_source": "demo/experiment-inputs/s1-correlated-independence/v1/comparison.json",
       "input_binding_fingerprints": {
         "context-ablation": [],
         "epr-live": [],
         "ordinary-live": []
       },
-      "input_contract_status": "deferred",
+      "input_contract_status": "bound",
       "input_version": "v1",
       "interpretation": {
         "arm_observations": null,
@@ -411,8 +411,7 @@
         "ordinary-live requires at least 3 eligible live recorded run(s); found 0",
         "context-ablation requires at least 3 eligible live recorded run(s); found 0",
         "epr-live requires at least 3 eligible live recorded run(s); found 0",
-        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], context-ablation=[], epr-live=[]",
-        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], context-ablation=[], epr-live=[]"
       ],
       "required_methods": [
         "ordinary-live",
@@ -442,14 +441,14 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": null,
+      "expected_comparison_sha256": "d1fa925c3f1967f6a828ab015781c8364429ff3cd7b5a97421f68b295f96ec87",
       "expected_comparison_source": "demo/experiment-inputs/s2-omitted-undercutter/v1/comparison.json",
       "input_binding_fingerprints": {
         "context-ablation": [],
         "epr-live": [],
         "ordinary-live": []
       },
-      "input_contract_status": "deferred",
+      "input_contract_status": "bound",
       "input_version": "v1",
       "interpretation": {
         "arm_observations": null,
@@ -462,8 +461,7 @@
         "ordinary-live requires at least 3 eligible live recorded run(s); found 0",
         "context-ablation requires at least 3 eligible live recorded run(s); found 0",
         "epr-live requires at least 3 eligible live recorded run(s); found 0",
-        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], context-ablation=[], epr-live=[]",
-        "comparison input contract is deferred; commit its SHA-256 before executing this matrix"
+        "all eligible arm runs must share one exact input-binding fingerprint; ordinary-live=[], context-ablation=[], epr-live=[]"
       ],
       "required_methods": [
         "ordinary-live",
@@ -526,10 +524,306 @@
       "study": "w3-context-only"
     }
   ],
+  "scaling_adjudication_path": "demo/live-scaling-adjudication.json",
+  "scaling_adjudication_path_scope": "repository",
+  "scaling_adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+  "scaling_adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+  "scaling_rows": [
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "pr32-clean",
+      "complete": false,
+      "effort_tier": "focused",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "ordinary-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 1,
+      "precommitted_target_observation_count": null,
+      "scenario": "clean-control",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "pr32-clean",
+      "complete": false,
+      "effort_tier": "focused",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "epr-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 1,
+      "precommitted_target_observation_count": null,
+      "scenario": "clean-control",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "pr32-clean",
+      "complete": false,
+      "effort_tier": "thorough",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "ordinary-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 3,
+      "precommitted_target_observation_count": null,
+      "scenario": "clean-control",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "pr32-clean",
+      "complete": false,
+      "effort_tier": "thorough",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "epr-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 3,
+      "precommitted_target_observation_count": null,
+      "scenario": "clean-control",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "pr32-clean",
+      "complete": false,
+      "effort_tier": "adversarial",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "ordinary-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 5,
+      "precommitted_target_observation_count": null,
+      "scenario": "clean-control",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "pr32-clean",
+      "complete": false,
+      "effort_tier": "adversarial",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "epr-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 5,
+      "precommitted_target_observation_count": null,
+      "scenario": "clean-control",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "s3-lhc-transport-gap",
+      "complete": false,
+      "effort_tier": "focused",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": null,
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "ordinary-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 1,
+      "precommitted_target_observation_count": null,
+      "scenario": "hardened-s3",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "s3-lhc-transport-gap",
+      "complete": false,
+      "effort_tier": "focused",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": null,
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "epr-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 1,
+      "precommitted_target_observation_count": null,
+      "scenario": "hardened-s3",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "s3-lhc-transport-gap",
+      "complete": false,
+      "effort_tier": "thorough",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": null,
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "ordinary-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 3,
+      "precommitted_target_observation_count": null,
+      "scenario": "hardened-s3",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "s3-lhc-transport-gap",
+      "complete": false,
+      "effort_tier": "thorough",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": null,
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "epr-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 3,
+      "precommitted_target_observation_count": null,
+      "scenario": "hardened-s3",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "s3-lhc-transport-gap",
+      "complete": false,
+      "effort_tier": "adversarial",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": null,
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "ordinary-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 5,
+      "precommitted_target_observation_count": null,
+      "scenario": "hardened-s3",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    },
+    {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
+      "adjudication_required_count": null,
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
+      "case_id": "s3-lhc-transport-gap",
+      "complete": false,
+      "effort_tier": "adversarial",
+      "eligible_run_count": null,
+      "expected_comparison_sha256": null,
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
+      "method": "epr-live",
+      "non_merge_run_count": null,
+      "planned_role_sample_count": 5,
+      "precommitted_target_observation_count": null,
+      "scenario": "hardened-s3",
+      "scoring_policy_kind": "deterministic-precommitted-comparison",
+      "scoring_status": "not-assessed-incomplete-matrix",
+      "status": "not-started",
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
+    }
+  ],
   "scaling_status": [
     {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
       "adjudication_required_count": null,
-      "adjudication_status": "not-assessed-incomplete-matrix",
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
       "arm_counts": {
         "epr-live": 0,
         "ordinary-live": 0
@@ -545,8 +839,9 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
       "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
       "input_binding_fingerprints": {
         "epr-live": [],
         "ordinary-live": []
@@ -555,9 +850,9 @@
       "input_version": "v1",
       "interpretation": "pr32-clean/focused scaling is not-started: planned role sample count 1, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
       "minimum_runs_per_arm": 1,
+      "non_merge_run_count": null,
       "planned_role_sample_count": 1,
-      "precommitted_defect_caught_count": null,
-      "precommitted_defect_observation_count": null,
+      "precommitted_target_observation_count": null,
       "reasons": [
         "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
         "epr-live requires at least 1 eligible live recorded run(s); found 0",
@@ -570,11 +865,16 @@
       "scenario": "clean-control",
       "shared_input_binding_fingerprint": null,
       "status": "not-started",
-      "unsupported_blockers": null
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
     },
     {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
       "adjudication_required_count": null,
-      "adjudication_status": "not-assessed-incomplete-matrix",
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
       "arm_counts": {
         "epr-live": 0,
         "ordinary-live": 0
@@ -590,8 +890,9 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
       "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
       "input_binding_fingerprints": {
         "epr-live": [],
         "ordinary-live": []
@@ -600,9 +901,9 @@
       "input_version": "v1",
       "interpretation": "pr32-clean/thorough scaling is not-started: planned role sample count 3, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
       "minimum_runs_per_arm": 1,
+      "non_merge_run_count": null,
       "planned_role_sample_count": 3,
-      "precommitted_defect_caught_count": null,
-      "precommitted_defect_observation_count": null,
+      "precommitted_target_observation_count": null,
       "reasons": [
         "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
         "epr-live requires at least 1 eligible live recorded run(s); found 0",
@@ -615,11 +916,16 @@
       "scenario": "clean-control",
       "shared_input_binding_fingerprint": null,
       "status": "not-started",
-      "unsupported_blockers": null
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
     },
     {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
       "adjudication_required_count": null,
-      "adjudication_status": "not-assessed-incomplete-matrix",
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
       "arm_counts": {
         "epr-live": 0,
         "ordinary-live": 0
@@ -635,8 +941,9 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "632231d907576adb57370c620c98950776e46eb7f74f4384540c37dae42c3fc4",
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
       "expected_comparison_source": "demo/experiment-inputs/pr32-clean/v1/comparison.json",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
       "input_binding_fingerprints": {
         "epr-live": [],
         "ordinary-live": []
@@ -645,9 +952,9 @@
       "input_version": "v1",
       "interpretation": "pr32-clean/adversarial scaling is not-started: planned role sample count 5, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
       "minimum_runs_per_arm": 1,
+      "non_merge_run_count": null,
       "planned_role_sample_count": 5,
-      "precommitted_defect_caught_count": null,
-      "precommitted_defect_observation_count": null,
+      "precommitted_target_observation_count": null,
       "reasons": [
         "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
         "epr-live requires at least 1 eligible live recorded run(s); found 0",
@@ -660,11 +967,16 @@
       "scenario": "clean-control",
       "shared_input_binding_fingerprint": null,
       "status": "not-started",
-      "unsupported_blockers": null
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
     },
     {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
       "adjudication_required_count": null,
-      "adjudication_status": "not-assessed-incomplete-matrix",
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
       "arm_counts": {
         "epr-live": 0,
         "ordinary-live": 0
@@ -682,6 +994,7 @@
       },
       "expected_comparison_sha256": null,
       "expected_comparison_source": "demo/experiment-inputs/s3-lhc-transport-gap/v1/comparison.json",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
       "input_binding_fingerprints": {
         "epr-live": [],
         "ordinary-live": []
@@ -690,9 +1003,9 @@
       "input_version": "v1",
       "interpretation": "s3-lhc-transport-gap/focused scaling is not-started: planned role sample count 1, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
       "minimum_runs_per_arm": 1,
+      "non_merge_run_count": null,
       "planned_role_sample_count": 1,
-      "precommitted_defect_caught_count": null,
-      "precommitted_defect_observation_count": null,
+      "precommitted_target_observation_count": null,
       "reasons": [
         "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
         "epr-live requires at least 1 eligible live recorded run(s); found 0",
@@ -706,11 +1019,16 @@
       "scenario": "hardened-s3",
       "shared_input_binding_fingerprint": null,
       "status": "not-started",
-      "unsupported_blockers": null
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
     },
     {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
       "adjudication_required_count": null,
-      "adjudication_status": "not-assessed-incomplete-matrix",
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
       "arm_counts": {
         "epr-live": 0,
         "ordinary-live": 0
@@ -728,6 +1046,7 @@
       },
       "expected_comparison_sha256": null,
       "expected_comparison_source": "demo/experiment-inputs/s3-lhc-transport-gap/v1/comparison.json",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
       "input_binding_fingerprints": {
         "epr-live": [],
         "ordinary-live": []
@@ -736,9 +1055,9 @@
       "input_version": "v1",
       "interpretation": "s3-lhc-transport-gap/thorough scaling is not-started: planned role sample count 3, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
       "minimum_runs_per_arm": 3,
+      "non_merge_run_count": null,
       "planned_role_sample_count": 3,
-      "precommitted_defect_caught_count": null,
-      "precommitted_defect_observation_count": null,
+      "precommitted_target_observation_count": null,
       "reasons": [
         "ordinary-live requires at least 3 eligible live recorded run(s); found 0",
         "epr-live requires at least 3 eligible live recorded run(s); found 0",
@@ -752,11 +1071,16 @@
       "scenario": "hardened-s3",
       "shared_input_binding_fingerprint": null,
       "status": "not-started",
-      "unsupported_blockers": null
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
     },
     {
+      "adjudication_path": "demo/live-scaling-adjudication.json",
       "adjudication_required_count": null,
-      "adjudication_status": "not-assessed-incomplete-matrix",
+      "adjudication_schema_version": "epr.live-scaling-adjudication.v1",
+      "adjudication_sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb",
       "arm_counts": {
         "epr-live": 0,
         "ordinary-live": 0
@@ -774,6 +1098,7 @@
       },
       "expected_comparison_sha256": null,
       "expected_comparison_source": "demo/experiment-inputs/s3-lhc-transport-gap/v1/comparison.json",
+      "finding_adjudication_status": "not-assessed-incomplete-matrix",
       "input_binding_fingerprints": {
         "epr-live": [],
         "ordinary-live": []
@@ -782,9 +1107,9 @@
       "input_version": "v1",
       "interpretation": "s3-lhc-transport-gap/adversarial scaling is not-started: planned role sample count 5, ordinary-live runs 0, epr-live runs 0. This is plan/status metadata, not a scaling result.",
       "minimum_runs_per_arm": 1,
+      "non_merge_run_count": null,
       "planned_role_sample_count": 5,
-      "precommitted_defect_caught_count": null,
-      "precommitted_defect_observation_count": null,
+      "precommitted_target_observation_count": null,
       "reasons": [
         "ordinary-live requires at least 1 eligible live recorded run(s); found 0",
         "epr-live requires at least 1 eligible live recorded run(s); found 0",
@@ -798,7 +1123,10 @@
       "scenario": "hardened-s3",
       "shared_input_binding_fingerprint": null,
       "status": "not-started",
-      "unsupported_blockers": null
+      "supported_target_catch_count": null,
+      "target_supported_non_merge_run_count": null,
+      "unmatched_non_merge_run_count": null,
+      "unsupported_objection_count": null
     }
   ],
   "schema_version": "epr.live-results.v2",
@@ -808,5 +1136,5 @@
   },
   "study_plan_path": "demo/live-study-plan.json",
   "study_plan_schema_version": "epr.live-study-plan.v1",
-  "study_plan_sha256": "41bb3745d1134baa009313b57f0ec5ddb0a0c4faabecee7af9b1e210e277acd5"
+  "study_plan_sha256": "e48f80824c5cdfe2f13469e4d2e2a3b3301857ff7d44f637df4496bf7fcec9fc"
 }

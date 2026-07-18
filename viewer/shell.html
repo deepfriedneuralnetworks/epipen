@@ -394,6 +394,18 @@
     table { width: 100%; min-width: 620px; margin-top: 10px; border-collapse: collapse; font-size: 10px; }
     th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border-muted); vertical-align: top; }
     th { color: var(--muted); font-size: 9px; font-weight: 650; }
+    .scaling-panel { padding: 18px; }
+    .scaling-panel h2 { margin-bottom: 5px; }
+    .scaling-track {
+      width: 88px;
+      height: 5px;
+      margin-top: 5px;
+      overflow: hidden;
+      background: var(--border-muted);
+      border-radius: 999px;
+    }
+    .scaling-fill { display: block; height: 100%; background: var(--blue); }
+    .scaling-fill-unmatched { background: var(--amber); }
 
     .decision-bar {
       position: sticky;
@@ -671,6 +683,7 @@
             on: { click: () => openCase(DATA.default_case) }
           })
         ]),
+        renderScalingResults(),
         renderAllLiveAttempts()
       ]);
     }
@@ -1182,6 +1195,70 @@
           ].filter(Boolean).join(" · ")
         }),
         el("pre", { className: "baseline-text", text: attempt.receipt_text })
+      ]);
+    }
+
+    function scalingMetric(value, denominator, unmatched) {
+      if (value == null) return el("span", { text: "—" });
+      const maximum = Math.max(1, Number(denominator) || 0, Number(value) || 0);
+      const width = Math.max(0, Math.min(100, 100 * Number(value) / maximum));
+      return el("div", {}, [
+        el("strong", { text: String(value) }),
+        el("div", { className: "scaling-track", attrs: { "aria-hidden": "true" } }, [
+          el("span", {
+            className: "scaling-fill" + (unmatched ? " scaling-fill-unmatched" : ""),
+            attrs: { style: "width: " + width + "%" }
+          })
+        ])
+      ]);
+    }
+
+    function renderScalingResults() {
+      const rows = DATA.results && Array.isArray(DATA.results.completed_scaling_rows)
+        ? DATA.results.completed_scaling_rows : [];
+      if (!rows.length) return null;
+      return el("section", {
+        className: "details-shell scaling-panel",
+        attrs: { "aria-labelledby": "scaling-title" }
+      }, [
+        el("h2", { text: "Method-specific scaling results", attrs: { id: "scaling-title" } }),
+        el("p", {
+          className: "detail-copy",
+          text: "Target catches are matched precommitted observations. An unmatched non-Merge run is not an unsupported objection; finding-level adjudication remains separate."
+        }),
+        el("div", { className: "table-wrap" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [
+            "Scenario", "Tier / planned N", "Method", "Supported target catches",
+            "Unmatched non-Merge runs", "Unsupported objections"
+          ].map(value => el("th", { text: value })))),
+          el("tbody", {}, rows.map(row => el("tr", {}, [
+            el("td", {}, [
+              el("div", { text: sentence(row.scenario || row.case_id) }),
+              el("div", { className: "path", text: row.case_id })
+            ]),
+            el("td", {}, [
+              el("div", { text: sentence(row.effort_tier) + " / N=" + row.planned_role_sample_count }),
+              el("div", { className: "path", text: sentence(row.status) })
+            ]),
+            el("td", { text: sentence(row.method) }),
+            el("td", {}, [scalingMetric(
+              row.supported_target_catch_count,
+              row.precommitted_target_observation_count,
+              false
+            )]),
+            el("td", {}, [scalingMetric(
+              row.unmatched_non_merge_run_count,
+              row.non_merge_run_count,
+              true
+            )]),
+            el("td", {
+              text: row.unsupported_objection_count == null
+                ? (row.finding_adjudication_status === "adjudication-required"
+                    ? "Adjudication required" : "—")
+                : String(row.unsupported_objection_count)
+            })
+          ])))
+        ]))
       ]);
     }
 

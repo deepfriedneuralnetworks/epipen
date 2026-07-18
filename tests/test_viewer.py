@@ -23,6 +23,7 @@ build = BUILDER["build"]
 bound_path_hash = BUILDER["_bound_path_hash"]
 LIVE_SUMMARY = runpy.run_path(str(ROOT / "demo" / "summarize_live.py"))
 DEMO_BUILDER = runpy.run_path(str(ROOT / "demo" / "build.py"))
+STRICT_LIVE_HELPERS = runpy.run_path(str(ROOT / "tests" / "test_live_results.py"))
 
 
 MALICIOUS = "Evidence stays text. </script><img src=x onerror=alert(1)>"
@@ -376,224 +377,29 @@ def add_complete_live_matrix(manifest: Path) -> tuple[Path, Path]:
     demo = manifest.parent
     live_root = demo / "live" / "v2"
     comparison_sha = None
-    comparison_source = "demo/experiment-inputs/case/v1/comparison.json"
-    comparison = {
-        "defect_id": "scope",
-        "caught": True,
-        "caught_via": "full_context",
-        "matched_finding_keys": ["scope_preservation|claim:old"],
-        "matched_grounding": [{"channel": "full_context", "ref": "claim:old"}],
-        "reason": "matched precommitted key and grounding signature",
-    }
-    final_paths = []
+    final_paths: list[Path] = []
+    observation = STRICT_LIVE_HELPERS["_comparison"](
+        "scope", caught=True, caught_via="diff_or_cited"
+    )
+    common_inputs = {"viewer": "strict-live-matrix"}
     for method in ("ordinary-live", "epr-live"):
         run_id = method + "-01"
-        attempt = live_root / "case" / run_id
-        archive_values = {
-            "candidate": ("inputs/candidate/candidate.json", '{"claim":"candidate"}\n'),
-            "diff": ("inputs/diff/candidate.diff", "-old\n+new\n"),
-        }
-        for _, (archive, content) in archive_values.items():
-            path = attempt / archive
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content)
-        directory_values = {
-            "fixture": ("inputs/fixture", "claims/context.md", "context\n"),
-            "cited": ("inputs/cited", "source.txt", "cited evidence\n"),
-            "full_context": (
-                "inputs/full_context", "claims/memory.md", "full context\n"
-            ),
-        }
-        for _, (archive, member, content) in directory_values.items():
-            path = attempt / archive / member
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content)
-        inputs = {}
-        for label, (archive, _) in archive_values.items():
-            path = attempt / archive
-            inputs[label] = {
-                "label": label,
-                "archive": archive,
-                "source": (
-                    comparison_source if label == "comparison"
-                    else f"demo/experiment-inputs/case/v1/{path.name}"
-                ),
-                **bound_path_hash(path),
-            }
-        for label, (archive, _, _) in directory_values.items():
-            inputs[label] = {
-                "label": label,
-                "archive": archive,
-                "source": f"demo/experiment-inputs/case/v1/{label}",
-                **bound_path_hash(attempt / archive),
-            }
-        comparison_value = {
-            "schema_version": "epr.live-comparison.v2",
-            "case_id": "case",
-            "bindings": {
-                label: inputs[label]["sha256"]
-                for label in ("fixture", "candidate", "diff", "cited", "full_context")
-            },
-            "defects": [{
-                "id": "scope",
-                "finding_keys": ["scope_preservation|claim:old"],
-                "accepted_grounding": [
-                    {"channel": "full_context", "ref": "claim:old"}
-                ],
-            }],
-        }
-        comparison_text = json.dumps(
-            comparison_value, indent=2, sort_keys=True
-        ) + "\n"
-        comparison_path = attempt / "inputs" / "comparison" / "comparison.json"
-        comparison_path.parent.mkdir(parents=True, exist_ok=True)
-        comparison_path.write_text(comparison_text)
-        inputs["comparison"] = {
-            "label": "comparison",
-            "archive": "inputs/comparison/comparison.json",
-            "source": comparison_source,
-            **bound_path_hash(comparison_path),
-        }
+        path, final = STRICT_LIVE_HELPERS["_write_final"](
+            live_root,
+            "case",
+            run_id,
+            status="recorded",
+            eligible=True,
+            method=method,
+            effort_tier="thorough",
+            comparisons=[observation],
+            outcome="request_changes",
+            inputs=common_inputs,
+        )
         if comparison_sha is None:
-            comparison_sha = inputs["comparison"]["sha256"]
+            comparison_sha = final["inputs"]["comparison"]["sha256"]
         else:
-            assert comparison_sha == inputs["comparison"]["sha256"]
-
-        normalized = (
-            {
-                "review_markdown": "One bound ordinary observation.",
-                "recommendation": "request changes",
-                "findings": [],
-            }
-            if method == "ordinary-live"
-            else {"findings": []}
-        )
-        payload = {"fixed_input": "viewer-test"}
-        raw_output = json.dumps(normalized, sort_keys=True)
-        assembled = "bound assembled model input"
-        normalized_sha = hashlib.sha256(json.dumps(
-            normalized, ensure_ascii=False, sort_keys=True,
-            separators=(",", ":"),
-        ).encode()).hexdigest()
-        run = {
-            "stage": "baseline" if method == "ordinary-live" else "check",
-            "role": "ordinary-reviewer" if method == "ordinary-live" else "general-reviewer",
-            "runner": "codex",
-            "model": "viewer-test-live-model",
-            "payload": payload,
-            "payload_sha256": hashlib.sha256(json.dumps(
-                payload, ensure_ascii=False, sort_keys=True,
-                separators=(",", ":"),
-            ).encode()).hexdigest(),
-            "normalized_output": normalized,
-            "output_sha256": normalized_sha,
-            "attempt_trace_status": "complete",
-            "attempts": 1,
-            "attempt_traces": [{
-                "assembled_input": assembled,
-                "assembled_input_sha256": hashlib.sha256(assembled.encode()).hexdigest(),
-                "raw_output": raw_output,
-                "raw_output_sha256": hashlib.sha256(raw_output.encode()).hexdigest(),
-                "normalized_output_sha256": normalized_sha,
-            }],
-        }
-        result_value = (
-            {
-                "schema_version": "epr.ordinary-review.v2",
-                "review_context": "diff-cited",
-                "run": run,
-                "review": normalized,
-            }
-            if method == "ordinary-live"
-            else {
-                "schema_version": "epr.v2",
-                "review_context": "full-kb",
-                "runs": [run],
-                "checks": {"hard": [], "model": []},
-                "suggested_disposition": "request changes",
-            }
-        )
-        result_path = attempt / "artifacts" / "result.json"
-        result_path.parent.mkdir(parents=True, exist_ok=True)
-        result_path.write_text(json.dumps(result_value, indent=2, sort_keys=True) + "\n")
-        stdout_path = attempt / "stdout.txt"
-        stderr_path = attempt / "stderr.txt"
-        stdout_path.write_text("recorded stdout\n")
-        stderr_path.write_text("")
-        context_contract = {
-            "declared_exposure": {
-                "fixture": False,
-                "candidate": method != "ordinary-live",
-                "diff": True,
-                "cited": True,
-                "full_context": method == "epr-live",
-                "comparison": False,
-            },
-            "enforced_by_recorder": True,
-            "note": (
-                "The recorder validates the exact traced worker payload against "
-                "this method before granting live eligibility."
-            ),
-        }
-        started = {
-            "schema_version": "epr.live-attempt-start.v2",
-            "case_id": "case",
-            "run_id": run_id,
-            "method": method,
-            "effort_tier": "thorough",
-            "context_contract": context_contract,
-            "recorded_at": "2026-07-18T00:00:00+00:00",
-            "cwd": "/recorded/viewer-test",
-            "command": ["viewer-test-live-command"],
-            "inputs": inputs,
-        }
-        (attempt / "started.json").write_text(
-            json.dumps(started, indent=2, sort_keys=True) + "\n"
-        )
-        final = {
-            "schema_version": "epr.live-attempt.v2",
-            "case_id": "case",
-            "run_id": run_id,
-            "method": method,
-            "effort_tier": "thorough",
-            "status": "recorded",
-            "phase": "complete",
-            "finished_at": "2026-07-18T00:01:00+00:00",
-            "eligible_for_live_claim": True,
-            "execution_class": "live",
-            "execution_origin": "command",
-            "artifact_type": (
-                "ordinary-review" if method == "ordinary-live" else "packet"
-            ),
-            "runners": ["codex"],
-            "outcome": "request_changes",
-            "exit_code": 0,
-            "launch_error": None,
-            "result_error": None,
-            "error": None,
-            "inputs": inputs,
-            "outputs": {
-                "stdout": {"archive": "stdout.txt", **bound_path_hash(stdout_path)},
-                "stderr": {"archive": "stderr.txt", **bound_path_hash(stderr_path)},
-            },
-            "artifacts": {
-                "result": {
-                    "archive": "artifacts/result.json",
-                    "source": "work/recorded-result.json",
-                    **bound_path_hash(result_path),
-                },
-            },
-            "context_contract": context_contract,
-            "catches": [],
-            "comparisons": [
-                {**comparison, "caught_via": (
-                    "diff_or_cited" if method == "ordinary-live" else "full_context"
-                )}
-            ],
-            "compute_ledger": [],
-        }
-        path = attempt / "final.json"
-        path.write_text(json.dumps(final, indent=2, sort_keys=True) + "\n")
+            assert comparison_sha == final["inputs"]["comparison"]["sha256"]
         final_paths.append(path)
 
     plan = {
@@ -643,6 +449,31 @@ def refresh_live_ledger(manifest: Path) -> dict:
             row["provenance_ledger_sha256"] = ledger_sha
     results_path.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
     return ledger
+
+
+def bind_scaling_adjudication(plan_path: Path, plan: dict) -> None:
+    artifact = {
+        "cells": [
+            {
+                field: item.get(field)
+                for field in LIVE_SUMMARY[
+                    "SCALING_ADJUDICATION_CELL_FIELDS"
+                ]
+            }
+            for item in plan["scaling_plan"]
+        ],
+        "schema_version": LIVE_SUMMARY["SCALING_ADJUDICATION_SCHEMA"],
+        "scoring_policy": LIVE_SUMMARY["SCALING_ADJUDICATION_POLICY"],
+    }
+    artifact_path = plan_path.with_name("live-scaling-adjudication.json")
+    artifact_path.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n")
+    plan["scaling_adjudication"] = {
+        "algorithm": "sha256",
+        "path": artifact_path.name,
+        "path_scope": "study-plan",
+        "schema_version": LIVE_SUMMARY["SCALING_ADJUDICATION_SCHEMA"],
+        "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
+    }
 
 
 def set_untrusted_packet_locator(manifest: Path, packet_path: Path, locator: str) -> None:
@@ -999,9 +830,7 @@ def test_complete_live_matrix_is_receipt_bound_and_reachable(tmp_path):
     assert len(live_rows) == 2
     assert {row["case_id"] for row in live_rows} == {"case"}
     assert {row["caught"] for row in live_rows} == {True}
-    assert {row["caught_via"] for row in live_rows} == {
-        "diff_or_cited", "full_context",
-    }
+    assert {row["caught_via"] for row in live_rows} == {"diff_or_cited"}
     assert {row["evidence_label"] for row in live_rows} == {
         "Recorded live ordinary review", "Recorded live Epistemic PR",
     }
@@ -1108,8 +937,22 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
             "required_methods": ["ordinary-live", "epr-live"],
             "scenario": "viewer-scaling-test",
         }]
+        bind_scaling_adjudication(plan_path, plan)
     plan_path.write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")
     ledger = refresh_live_ledger(manifest)
+    if mode == "scaling-only":
+        assert [
+            (
+                row["method"],
+                row["supported_target_catch_count"],
+                row["unmatched_non_merge_run_count"],
+                row["unsupported_objection_count"],
+            )
+            for row in ledger["scaling_rows"]
+        ] == [
+            ("ordinary-live", 1, 0, None),
+            ("epr-live", 1, 0, None),
+        ]
     assert ledger["head_to_head_rows"] == []
     results_path = tmp_path / "demo" / "results.json"
     results = json.loads(results_path.read_text())
@@ -1119,7 +962,8 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
     ]
     results_path.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
 
-    data = viewer_data(build(manifest).read_text())
+    rendered = build(manifest).read_text()
+    data = viewer_data(rendered)
     attempts = data["results"]["live_attempts"]
 
     assert len(attempts) == 2
@@ -1132,6 +976,34 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
         assert {item["matrix_status"] for item in attempts} == {"incomplete"}
     else:
         assert {item["scaling_status"] for item in attempts} == {"complete"}
+        scaling_rows = data["results"]["scaling_rows"]
+        assert [row["method"] for row in scaling_rows] == [
+            "ordinary-live", "epr-live"
+        ]
+        assert [row["supported_target_catch_count"] for row in scaling_rows] == [
+            1, 1
+        ]
+        assert [row["unmatched_non_merge_run_count"] for row in scaling_rows] == [
+            0, 0
+        ]
+        assert data["results"]["completed_scaling_rows"] == scaling_rows
+        assert "Method-specific scaling results" in rendered
+        assert "Supported target catches" in rendered
+        assert "Unmatched non-Merge runs" in rendered
+        assert "Unsupported objections" in rendered
+
+
+def test_committed_incomplete_scaling_rows_do_not_render_as_results(tmp_path):
+    output = tmp_path / "committed-viewer.html"
+    rendered = build(
+        ROOT / "demo" / "manifest.json", output_path=output
+    ).read_text()
+    data = viewer_data(rendered)
+
+    assert len(data["results"]["scaling_rows"]) == 12
+    assert all(row["complete"] is False for row in data["results"]["scaling_rows"])
+    assert data["results"]["completed_scaling_rows"] == []
+    assert "DATA.results.completed_scaling_rows" in rendered
 
 
 def test_failed_final_for_an_unlisted_case_is_reachable_without_a_claim(tmp_path):

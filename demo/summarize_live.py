@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import copy
 import hashlib
+import importlib.util
 import json
 import sys
 from collections import Counter
@@ -26,10 +27,39 @@ DEFAULT_STUDY_PLAN = ROOT / "demo" / "live-study-plan.json"
 SUMMARY_SCHEMA = "epr.live-results.v2"
 FINAL_SCHEMA = "epr.live-attempt.v2"
 STUDY_PLAN_SCHEMA = "epr.live-study-plan.v1"
+SCALING_ADJUDICATION_SCHEMA = "epr.live-scaling-adjudication.v1"
 FINAL_GLOB = "*/*/final.json"
 HEAD_TO_HEAD_METHODS = ("ordinary-live", "epr-live")
 KNOWN_MATRIX_METHODS = (*HEAD_TO_HEAD_METHODS, "context-ablation")
 LIVE_RUNNERS = frozenset({"codex", "openrouter", "claude-code"})
+SCALING_ADJUDICATION_POLICY = {
+    "kind": "deterministic-precommitted-comparison",
+    "merge_outcome": "merge",
+    "non_merge_outcomes": ["narrow", "open_issue", "request_changes"],
+    "run_unit": "eligible-live-run",
+    "supported_target_catch_unit": "matched-precommitted-defect-observation",
+    "target_supported_non_merge_rule": (
+        "non-merge run with at least one comparison caught true"
+    ),
+    "unmatched_non_merge_rule": (
+        "non-merge run with zero comparisons caught true"
+    ),
+    "unsupported_objection_policy": (
+        "not inferable from run disposition or target matching; publish null "
+        "until finding-level adjudication is supplied"
+    ),
+}
+SCALING_ADJUDICATION_CELL_FIELDS = (
+    "case_id",
+    "effort_tier",
+    "expected_comparison_sha256",
+    "input_contract_status",
+    "input_version",
+    "minimum_runs_per_arm",
+    "planned_role_sample_count",
+    "required_methods",
+    "scenario",
+)
 HOUSEKEEPING_NAMES = frozenset({
     ".DS_Store", ".epistemic", ".git", ".pytest_cache", "__pycache__",
 })
@@ -37,10 +67,27 @@ HOUSEKEEPING_SUFFIXES = frozenset({".pyc", ".pyo"})
 REQUIRED_INPUTS = (
     "fixture", "candidate", "diff", "cited", "full_context", "comparison",
 )
+_RECORDER_MODULE: Any | None = None
 
 
 class LiveResultsError(RuntimeError):
     """A final or study plan cannot be summarized without weakening provenance."""
+
+
+def _recorder_module() -> Any:
+    """Load the recorder once so publication can replay its scoring rules."""
+    global _RECORDER_MODULE
+    if _RECORDER_MODULE is None:
+        path = ROOT / "demo" / "record_live.py"
+        spec = importlib.util.spec_from_file_location(
+            "epr_live_recorder_for_summary", path
+        )
+        if spec is None or spec.loader is None:
+            raise LiveResultsError(f"cannot load live recorder: {path}")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _RECORDER_MODULE = module
+    return _RECORDER_MODULE
 
 
 def _sha256(value: bytes) -> str:
@@ -362,6 +409,61 @@ def _validate_comparison_contract(
         )
 
 
+def _replay_comparison_observations(
+    *,
+    result: Mapping[str, Any],
+    comparison: Mapping[str, Any],
+    attempt_dir: Path,
+    inputs: Mapping[str, Mapping[str, Any]],
+    method: str,
+    effort_tier: str,
+    context_contract: Mapping[str, Any],
+    expected_classification: Mapping[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Strictly replay recorder validation and comparison scoring."""
+    recorder = _recorder_module()
+    try:
+        analysis = recorder.assess_current_result(
+            dict(result), method, attempt_dir, inputs, effort_tier
+        )
+        if expected_classification is not None:
+            replayed_classification = {
+                key: analysis.get(key)
+                for key in (
+                    "artifact_type", "execution_class",
+                    "eligible_for_live_claim", "runners", "outcome",
+                )
+            }
+            if replayed_classification != dict(expected_classification):
+                raise LiveResultsError(
+                    "eligible final classification differs from strict "
+                    "recorder replay"
+                )
+        grounded = recorder._apply_context_contract(
+            recorder._ground_catches(
+                analysis.get("catches", []), attempt_dir, inputs
+            ),
+            context_contract,
+        )
+        if any(
+            catch.get("caught_via") == "unbound"
+            or catch.get("exposure_consistent") is False
+            for catch in grounded
+        ):
+            raise LiveResultsError(
+                "eligible final comparison replay produced an unbound or "
+                "unexposed catch"
+            )
+        analysis = {**analysis, "catches": grounded}
+        return recorder._comparison_observations(comparison, analysis)
+    except LiveResultsError:
+        raise
+    except Exception as exc:
+        raise LiveResultsError(
+            f"eligible final strict recorder replay failed: {exc}"
+        ) from exc
+
+
 def _validate_eligible_final(final: Mapping[str, Any], attempt_dir: Path) -> None:
     """Reject live-claim signals that cannot replay the recorder's receipts."""
     if not (
@@ -517,6 +619,26 @@ def _validate_eligible_final(final: Mapping[str, Any], attempt_dir: Path) -> Non
         inputs=inputs,
         observations=observations,
     )
+    replayed = _replay_comparison_observations(
+        result=result,
+        comparison=comparison,
+        attempt_dir=attempt_dir,
+        inputs=inputs,
+        method=method,
+        effort_tier=effort_tier,
+        context_contract=expected_context,
+        expected_classification={
+            "artifact_type": artifact_type,
+            "execution_class": final.get("execution_class"),
+            "eligible_for_live_claim": final.get("eligible_for_live_claim"),
+            "runners": final.get("runners"),
+            "outcome": final.get("outcome"),
+        },
+    )
+    if observations != replayed:
+        raise LiveResultsError(
+            "eligible final comparisons differ from independent recorder replay"
+        )
 
 
 def _identity(
@@ -665,16 +787,20 @@ def _require_plan_count(value: Any, label: str) -> int:
     return value
 
 
+def _is_sha256(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(character in "0123456789abcdef" for character in value)
+    )
+
+
 def _validate_input_contract(item: Mapping[str, Any], label: str) -> None:
     _require_plan_string(item.get("input_version"), f"{label}.input_version")
     status = item.get("input_contract_status")
     expected = item.get("expected_comparison_sha256")
     if status == "bound":
-        if (
-            not isinstance(expected, str)
-            or len(expected) != 64
-            or any(character not in "0123456789abcdef" for character in expected)
-        ):
+        if not _is_sha256(expected):
             raise LiveResultsError(
                 f"study plan {label}.expected_comparison_sha256 must be a "
                 "lowercase SHA-256 when input_contract_status is bound"
@@ -691,7 +817,116 @@ def _validate_input_contract(item: Mapping[str, Any], label: str) -> None:
         )
 
 
-def _load_study_plan(path: str | Path) -> tuple[dict[str, Any], str]:
+def _artifact_path(
+    value: Any, label: str, plan_path: Path, path_scope: Any,
+) -> Path:
+    if not isinstance(value, str) or not value:
+        raise LiveResultsError(f"study plan {label} must be a non-empty path")
+    relative = PurePosixPath(value)
+    if (
+        relative.is_absolute()
+        or str(relative) != value
+        or not relative.parts
+        or any(part in {"", ".", ".."} for part in relative.parts)
+    ):
+        raise LiveResultsError(
+            f"study plan {label} must be a normalized relative path"
+        )
+    if path_scope == "repository":
+        base = ROOT
+    elif path_scope == "study-plan":
+        base = plan_path.parent
+    else:
+        raise LiveResultsError(
+            "study plan scaling_adjudication.path_scope must be repository "
+            "or study-plan"
+        )
+    path = base.joinpath(*relative.parts)
+    cursor = base
+    for part in relative.parts:
+        cursor = cursor / part
+        if cursor.is_symlink():
+            raise LiveResultsError(
+                f"refusing symlinked study plan {label}: {value}"
+            )
+    return path
+
+
+def _scaling_cell_contract(item: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        field: copy.deepcopy(item.get(field))
+        for field in SCALING_ADJUDICATION_CELL_FIELDS
+    }
+
+
+def _load_scaling_adjudication(
+    plan: Mapping[str, Any], plan_path: Path,
+) -> dict[str, Any] | None:
+    scaling = plan.get("scaling_plan")
+    if not isinstance(scaling, list):
+        raise LiveResultsError("study plan scaling_plan must be a list")
+    binding = plan.get("scaling_adjudication")
+    if not scaling and binding is None:
+        return None
+    if not isinstance(binding, dict) or set(binding) != {
+        "algorithm", "path", "path_scope", "schema_version", "sha256",
+    }:
+        raise LiveResultsError(
+            "study plan scaling_adjudication must be an exact provenance binding"
+        )
+    if binding.get("algorithm") != "sha256" or not _is_sha256(
+        binding.get("sha256")
+    ):
+        raise LiveResultsError(
+            "study plan scaling_adjudication must declare a lowercase SHA-256"
+        )
+    if binding.get("schema_version") != SCALING_ADJUDICATION_SCHEMA:
+        raise LiveResultsError(
+            "study plan scaling_adjudication must declare schema_version "
+            f"{SCALING_ADJUDICATION_SCHEMA!r}"
+        )
+    artifact_path = _artifact_path(
+        binding.get("path"), "scaling_adjudication.path", plan_path,
+        binding.get("path_scope"),
+    )
+    artifact, raw = _read_json_object(
+        artifact_path, "live scaling adjudication"
+    )
+    actual_sha256 = _sha256(raw)
+    if actual_sha256 != binding["sha256"]:
+        raise LiveResultsError(
+            "live scaling adjudication bytes do not match the study plan SHA-256"
+        )
+    if set(artifact) != {"cells", "schema_version", "scoring_policy"}:
+        raise LiveResultsError(
+            "live scaling adjudication fields are not current"
+        )
+    if artifact.get("schema_version") != binding["schema_version"]:
+        raise LiveResultsError(
+            "live scaling adjudication schema differs from its study plan binding"
+        )
+    if artifact.get("scoring_policy") != SCALING_ADJUDICATION_POLICY:
+        raise LiveResultsError(
+            "live scaling adjudication scoring policy is not the deterministic "
+            "precommitted policy"
+        )
+    expected_cells = [_scaling_cell_contract(item) for item in scaling]
+    if artifact.get("cells") != expected_cells:
+        raise LiveResultsError(
+            "live scaling adjudication cells differ from the study plan"
+        )
+    return {
+        "path": binding["path"],
+        "path_scope": binding["path_scope"],
+        "schema_version": binding["schema_version"],
+        "sha256": actual_sha256,
+        "scoring_policy": copy.deepcopy(artifact["scoring_policy"]),
+    }
+
+
+def _load_study_plan(
+    path: str | Path,
+) -> tuple[dict[str, Any], str, dict[str, Any] | None]:
     plan_path = Path(path)
     plan, raw = _read_json_object(plan_path, "live study plan")
     if plan.get("schema_version") != STUDY_PLAN_SCHEMA:
@@ -755,6 +990,7 @@ def _load_study_plan(path: str | Path) -> tuple[dict[str, Any], str]:
         tier = _require_plan_string(
             item.get("effort_tier"), f"scaling[{index}].effort_tier"
         )
+        _require_plan_string(item.get("scenario"), f"scaling[{index}].scenario")
         _require_plan_count(
             item.get("planned_role_sample_count"),
             f"scaling[{index}].planned_role_sample_count",
@@ -776,7 +1012,8 @@ def _load_study_plan(path: str | Path) -> tuple[dict[str, Any], str]:
                 f"duplicate study plan scaling entry for {case_id}/{tier}"
             )
         seen_scaling.add(key)
-    return plan, _sha256(raw)
+    adjudication = _load_scaling_adjudication(plan, plan_path)
+    return plan, _sha256(raw), adjudication
 
 
 def _matrix_attempts(
@@ -1100,10 +1337,100 @@ def _matrix_results(
     return matrices, published
 
 
+def _scaling_method_row(
+    *,
+    item: Mapping[str, Any],
+    gate: Mapping[str, Any],
+    method: str,
+    status: str,
+    adjudication: Mapping[str, Any],
+) -> dict[str, Any]:
+    complete = gate["complete"] is True
+    if complete:
+        attempts = gate["arm_attempts"][method]
+        supported_target_catches: int | None = 0
+        non_merge_runs: int | None = 0
+        target_supported_non_merge_runs: int | None = 0
+        unmatched_non_merge_runs: int | None = 0
+        for attempt in attempts:
+            outcome = attempt["outcome"]
+            allowed_outcomes = {
+                adjudication["scoring_policy"]["merge_outcome"],
+                *adjudication["scoring_policy"]["non_merge_outcomes"],
+            }
+            if outcome not in allowed_outcomes:
+                raise LiveResultsError(
+                    f"complete scaling cell {item['case_id']}/"
+                    f"{item['effort_tier']}/{method} has an outcome outside the "
+                    "precommitted scoring policy"
+                )
+            run_catches = sum(
+                comparison.get("caught") is True
+                for comparison in attempt["comparisons"]
+            )
+            supported_target_catches += run_catches
+            if outcome != adjudication["scoring_policy"]["merge_outcome"]:
+                non_merge_runs += 1
+                if run_catches:
+                    target_supported_non_merge_runs += 1
+                else:
+                    unmatched_non_merge_runs += 1
+        eligible_runs: int | None = len(attempts)
+        defect_observations: int | None = sum(
+            len(attempt["comparisons"]) for attempt in attempts
+        )
+        scoring_status = "target-matches-scored-by-precommitted-comparison"
+    else:
+        eligible_runs = None
+        defect_observations = None
+        supported_target_catches = None
+        non_merge_runs = None
+        target_supported_non_merge_runs = None
+        unmatched_non_merge_runs = None
+        scoring_status = "not-assessed-incomplete-matrix"
+    return {
+        "case_id": item["case_id"],
+        "scenario": item.get("scenario"),
+        "effort_tier": item["effort_tier"],
+        "planned_role_sample_count": item["planned_role_sample_count"],
+        "method": method,
+        "status": status,
+        "complete": complete,
+        "eligible_run_count": eligible_runs,
+        "precommitted_target_observation_count": defect_observations,
+        "supported_target_catch_count": supported_target_catches,
+        "non_merge_run_count": non_merge_runs,
+        "target_supported_non_merge_run_count": target_supported_non_merge_runs,
+        "unmatched_non_merge_run_count": unmatched_non_merge_runs,
+        "unsupported_objection_count": None,
+        "adjudication_required_count": (
+            non_merge_runs if complete else None
+        ),
+        "finding_adjudication_status": (
+            "not-assessed-incomplete-matrix" if not complete else
+            "not-required-all-merge" if non_merge_runs == 0 else
+            "adjudication-required"
+        ),
+        "scoring_status": scoring_status,
+        "scoring_policy_kind": adjudication["scoring_policy"]["kind"],
+        "adjudication_path": adjudication["path"],
+        "adjudication_schema_version": adjudication["schema_version"],
+        "adjudication_sha256": adjudication["sha256"],
+        "expected_comparison_sha256": item["expected_comparison_sha256"],
+    }
+
+
 def _scaling_status(
-    attempts: Sequence[Mapping[str, Any]], scaling_plan: Sequence[Mapping[str, Any]]
-) -> list[dict[str, Any]]:
+    attempts: Sequence[Mapping[str, Any]],
+    scaling_plan: Sequence[Mapping[str, Any]],
+    adjudication: Mapping[str, Any] | None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    if scaling_plan and adjudication is None:
+        raise LiveResultsError(
+            "scaling publication requires a precommitted adjudication artifact"
+        )
     statuses: list[dict[str, Any]] = []
+    method_rows: list[dict[str, Any]] = []
     for item in scaling_plan:
         case_id = str(item["case_id"])
         effort_tier = str(item["effort_tier"])
@@ -1127,35 +1454,72 @@ def _scaling_status(
             "not-started" if observed == 0 else
             "incomplete"
         )
-        paragraph = (
-            f"{case_id}/{effort_tier} scaling is {status}: planned role sample "
-            f"count {item['planned_role_sample_count']}, ordinary-live runs "
-            f"{gate['arm_counts']['ordinary-live']}, epr-live runs "
-            f"{gate['arm_counts']['epr-live']}. This is plan/status metadata, not "
-            "a scaling result."
-        )
-        selected_attempts = [
-            attempt
-            for method in item["required_methods"]
-            for attempt in gate["arm_attempts"][method]
-        ]
-        if gate["complete"]:
-            non_merge_count: int | None = sum(
-                attempt["outcome"] != "merge" for attempt in selected_attempts
+        if adjudication is None:  # Defensive if the loop contract changes.
+            raise LiveResultsError(
+                "scaling publication has no adjudication artifact"
             )
-            comparisons = [
-                comparison
-                for attempt in selected_attempts
-                for comparison in attempt["comparisons"]
+        cell_method_rows = [
+            _scaling_method_row(
+                item=item,
+                gate=gate,
+                method=method,
+                status=status,
+                adjudication=adjudication,
+            )
+            for method in item["required_methods"]
+        ]
+        method_rows.extend(cell_method_rows)
+        if gate["complete"]:
+            method_phrases = [
+                f"{row['method']} {row['supported_target_catch_count']} matched "
+                "target catch(es) and "
+                f"{row['unmatched_non_merge_run_count']} unmatched non-Merge "
+                "run(s)"
+                for row in cell_method_rows
             ]
-            precommitted_observations: int | None = len(comparisons)
+            paragraph = (
+                f"{case_id}/{effort_tier} scaling is complete at planned N="
+                f"{item['planned_role_sample_count']}: "
+                + "; ".join(method_phrases)
+                + ". Supported target catches are matched precommitted defect "
+                "observations. An unmatched non-Merge run has zero target "
+                "matches; that does not establish that its objections were "
+                "unsupported. Finding-level adjudication remains required for "
+                "every non-Merge run. Methods are scored separately."
+            )
+            non_merge_count: int | None = sum(
+                int(row["non_merge_run_count"] or 0)
+                for row in cell_method_rows
+            )
+            precommitted_observations: int | None = sum(
+                int(row["precommitted_target_observation_count"] or 0)
+                for row in cell_method_rows
+            )
             precommitted_caught: int | None = sum(
-                comparison.get("caught") is True for comparison in comparisons
+                int(row["supported_target_catch_count"] or 0)
+                for row in cell_method_rows
+            )
+            target_supported_non_merge_count: int | None = sum(
+                int(row["target_supported_non_merge_run_count"] or 0)
+                for row in cell_method_rows
+            )
+            unmatched_non_merge_count: int | None = sum(
+                int(row["unmatched_non_merge_run_count"] or 0)
+                for row in cell_method_rows
             )
         else:
+            paragraph = (
+                f"{case_id}/{effort_tier} scaling is {status}: planned role sample "
+                f"count {item['planned_role_sample_count']}, ordinary-live runs "
+                f"{gate['arm_counts']['ordinary-live']}, epr-live runs "
+                f"{gate['arm_counts']['epr-live']}. This is plan/status metadata, "
+                "not a scaling result."
+            )
             non_merge_count = None
             precommitted_observations = None
             precommitted_caught = None
+            target_supported_non_merge_count = None
+            unmatched_non_merge_count = None
         statuses.append({
             "case_id": case_id,
             "scenario": item.get("scenario"),
@@ -1181,20 +1545,28 @@ def _scaling_status(
             "complete": gate["complete"],
             "status": status,
             "reasons": gate["reasons"],
-            "precommitted_defect_observation_count": precommitted_observations,
-            "precommitted_defect_caught_count": precommitted_caught,
-            "unsupported_blockers": (
-                0 if gate["complete"] and non_merge_count == 0 else None
+            "precommitted_target_observation_count": precommitted_observations,
+            "supported_target_catch_count": precommitted_caught,
+            "non_merge_run_count": non_merge_count,
+            "target_supported_non_merge_run_count": (
+                target_supported_non_merge_count
             ),
-            "adjudication_required_count": non_merge_count,
-            "adjudication_status": (
+            "unmatched_non_merge_run_count": unmatched_non_merge_count,
+            "unsupported_objection_count": None,
+            "adjudication_required_count": (
+                non_merge_count if gate["complete"] else None
+            ),
+            "finding_adjudication_status": (
                 "not-assessed-incomplete-matrix" if not gate["complete"] else
                 "not-required-all-merge" if non_merge_count == 0 else
-                "required-for-non-merge-outcomes"
+                "adjudication-required"
             ),
+            "adjudication_path": adjudication["path"],
+            "adjudication_schema_version": adjudication["schema_version"],
+            "adjudication_sha256": adjudication["sha256"],
             "interpretation": paragraph,
         })
-    return statuses
+    return statuses, method_rows
 
 
 def summarize_live(
@@ -1205,7 +1577,7 @@ def summarize_live(
     root = Path(live_root)
     if root.exists() and not root.is_dir():
         raise LiveResultsError(f"live root is not a directory: {root}")
-    plan, plan_sha256 = _load_study_plan(study_plan)
+    plan, plan_sha256, adjudication = _load_study_plan(study_plan)
 
     attempts: list[dict[str, Any]] = []
     eligible_rows: list[dict[str, Any]] = []
@@ -1226,7 +1598,9 @@ def summarize_live(
     matrices, head_to_head_rows = _matrix_results(
         attempts, eligible_rows, plan["matrix_requirements"]
     )
-    scaling_status = _scaling_status(attempts, plan["scaling_plan"])
+    scaling_status, scaling_rows = _scaling_status(
+        attempts, plan["scaling_plan"], adjudication
+    )
     status_counts = Counter(str(item["status"]) for item in attempts)
     return {
         "schema_version": SUMMARY_SCHEMA,
@@ -1238,6 +1612,18 @@ def summarize_live(
             else str(Path(study_plan))
         ),
         "source_glob": FINAL_GLOB,
+        "scaling_adjudication_path": (
+            adjudication["path"] if adjudication is not None else None
+        ),
+        "scaling_adjudication_path_scope": (
+            adjudication["path_scope"] if adjudication is not None else None
+        ),
+        "scaling_adjudication_schema_version": (
+            adjudication["schema_version"] if adjudication is not None else None
+        ),
+        "scaling_adjudication_sha256": (
+            adjudication["sha256"] if adjudication is not None else None
+        ),
         "attempt_count": len(attempts),
         "status_counts": dict(sorted(status_counts.items())),
         "attempts": attempts,
@@ -1248,6 +1634,7 @@ def summarize_live(
             matrix["interpretation"]["paragraph"] for matrix in matrices
         ],
         "scaling_status": scaling_status,
+        "scaling_rows": scaling_rows,
     }
 
 

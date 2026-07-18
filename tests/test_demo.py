@@ -157,6 +157,7 @@ def test_every_bound_w2_matrix_has_an_exact_viewer_tier_lane():
     bound = [
         requirement for requirement in plan["matrix_requirements"]
         if requirement["input_contract_status"] == "bound"
+        and requirement["study"] == "w2-existing-case"
     ]
     assert {item["case_id"] for item in bound} == {
         "pr32-clean", "pr32-qualifier-loss", "lhc-transport-gap",

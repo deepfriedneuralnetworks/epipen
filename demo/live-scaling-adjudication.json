@@ -1,0 +1,103 @@
+{
+  "cells": [
+    {
+      "case_id": "pr32-clean",
+      "effort_tier": "focused",
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 1,
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "clean-control"
+    },
+    {
+      "case_id": "pr32-clean",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 3,
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "clean-control"
+    },
+    {
+      "case_id": "pr32-clean",
+      "effort_tier": "adversarial",
+      "expected_comparison_sha256": "e967f3506c83d81a7198db2fe417c31fbac015dea65068b0d61e9d26c15783c6",
+      "input_contract_status": "bound",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 5,
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "clean-control"
+    },
+    {
+      "case_id": "s3-lhc-transport-gap",
+      "effort_tier": "focused",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 1,
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "hardened-s3"
+    },
+    {
+      "case_id": "s3-lhc-transport-gap",
+      "effort_tier": "thorough",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 3,
+      "planned_role_sample_count": 3,
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "hardened-s3"
+    },
+    {
+      "case_id": "s3-lhc-transport-gap",
+      "effort_tier": "adversarial",
+      "expected_comparison_sha256": null,
+      "input_contract_status": "deferred",
+      "input_version": "v1",
+      "minimum_runs_per_arm": 1,
+      "planned_role_sample_count": 5,
+      "required_methods": [
+        "ordinary-live",
+        "epr-live"
+      ],
+      "scenario": "hardened-s3"
+    }
+  ],
+  "schema_version": "epr.live-scaling-adjudication.v1",
+  "scoring_policy": {
+    "kind": "deterministic-precommitted-comparison",
+    "merge_outcome": "merge",
+    "non_merge_outcomes": [
+      "narrow",
+      "open_issue",
+      "request_changes"
+    ],
+    "run_unit": "eligible-live-run",
+    "supported_target_catch_unit": "matched-precommitted-defect-observation",
+    "target_supported_non_merge_rule": "non-merge run with at least one comparison caught true",
+    "unmatched_non_merge_rule": "non-merge run with zero comparisons caught true",
+    "unsupported_objection_policy": "not inferable from run disposition or target matching; publish null until finding-level adjudication is supplied"
+  }
+}

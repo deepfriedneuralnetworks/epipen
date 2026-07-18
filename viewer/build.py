@@ -9,6 +9,7 @@ epistemic schema.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import importlib.util
 import json
@@ -899,6 +900,7 @@ def _load_live_results_ledger(
         or not isinstance(ledger.get("head_to_head_rows"), list)
         or not isinstance(ledger.get("matrix_status"), list)
         or not isinstance(ledger.get("scaling_status"), list)
+        or not isinstance(ledger.get("scaling_rows"), list)
     ):
         raise BuildError("live-results ledger has the wrong schema")
 
@@ -1335,8 +1337,12 @@ def _load_results(
     seen_live_rows: set[str] = set()
     expected_live_rows: set[str] = set()
     live_attempts: list[dict[str, Any]] = []
+    scaling_rows: list[dict[str, Any]] = []
     if live_ledger is not None:
         _, _, ledger, live_root = live_ledger
+        if not all(isinstance(row, dict) for row in ledger["scaling_rows"]):
+            raise BuildError("live-results ledger has a non-object scaling row")
+        scaling_rows = copy.deepcopy(ledger["scaling_rows"])
         expected_hashes = [
             _canonical_sha(row)
             for row in ledger["head_to_head_rows"]
@@ -1431,7 +1437,16 @@ def _load_results(
             case["live_attempts"].sort(key=lambda item: (
                 item["effort_tier"], item["method"], item["run_id"]
             ))
-    return {**raw, "rows": rows, "live_attempts": live_attempts}
+    return {
+        **raw,
+        "rows": rows,
+        "live_attempts": live_attempts,
+        "scaling_rows": scaling_rows,
+        "completed_scaling_rows": [
+            copy.deepcopy(row)
+            for row in scaling_rows if row.get("complete") is True
+        ],
+    }
 
 
 def build(
