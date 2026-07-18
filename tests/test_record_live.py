@@ -95,9 +95,14 @@ def basic_inputs(
     diff = tmp_path / "candidate.diff"
     diff.write_text("-old statement\n+new statement\n")
     cited = tmp_path / "cited"
-    cited.mkdir()
-    (cited / "source.txt").write_text("A cited source quote.\n")
-    dump(cited / "index.json", {"source:one": ["source.txt"]})
+    raw = cited / "sources" / "raw" / "source-one.txt"
+    raw.parent.mkdir(parents=True)
+    raw.write_text("A cited source quote.\n")
+    metadata = cited / "sources" / "source-one.md"
+    metadata.write_text("lineage: hidden-kb-memory\n")
+    dump(cited / "index.json", {"source:one": [
+        "sources/source-one.md", "sources/raw/source-one.txt",
+    ]})
     full_context = tmp_path / "full-context"
     full_context.mkdir()
     (full_context / "undercutter.txt").write_text("The uncited KB undercutter.\n")
@@ -178,14 +183,9 @@ def ordinary_defect() -> dict[str, Any]:
 
 
 def strict_ordinary_artifact(paths: Mapping[str, Path]) -> dict[str, Any]:
-    cited_files = {
-        member.relative_to(paths["cited"]).as_posix(): member.read_text()
-        for member in sorted(paths["cited"].rglob("*"))
-        if member.is_file()
-    }
     payload = {
         "diff": paths["diff"].read_text(),
-        "cited_files": cited_files,
+        "cited_source_texts": record_live._cited_source_texts(paths["cited"]),
     }
     review = BaselineReview(
         review_markdown="The cited source supports one concrete concern.",
@@ -481,6 +481,89 @@ def test_strict_ordinary_is_eligible_and_comparison_is_hidden_until_exit(tmp_pat
     assert len(final["compute_ledger"]) == 1
     assert (attempt / final["inputs"]["comparison"]["archive"]).is_file()
     assert json.loads((attempt / "artifacts" / "result.json").read_text()) == artifact
+
+
+def test_cited_metadata_is_archived_but_not_worker_input_or_grounding(tmp_path):
+    paths = basic_inputs(tmp_path)
+
+    assert record_live._cited_source_texts(paths["cited"]) == {
+        "source:one": "A cited source quote.\n",
+    }
+    assert record_live._cited_receipt_contains(
+        paths["cited"], "source:one", "A cited source quote."
+    )
+    assert not record_live._cited_receipt_contains(
+        paths["cited"], "source:one", "hidden-kb-memory"
+    )
+
+
+def test_cited_metadata_fallback_exposes_only_the_source_body(tmp_path):
+    cited = tmp_path / "cited"
+    source = cited / "sources" / "source-body.md"
+    source.parent.mkdir(parents=True)
+    source.write_text(
+        "---\n"
+        "id: source:body\n"
+        "lineage:\n"
+        "  group: hidden-kb-memory\n"
+        "---\n\n"
+        "## Summary\n\n"
+        "Visible cited source body.\n"
+    )
+    dump(cited / "index.json", {
+        "source:body": ["sources/source-body.md"],
+    })
+
+    assert record_live._cited_source_texts(cited) == {
+        "source:body": "\n## Summary\n\nVisible cited source body.\n",
+    }
+
+
+def test_cited_raw_text_preserves_exact_crlf_bytes(tmp_path):
+    cited = tmp_path / "cited"
+    raw = cited / "sources" / "raw" / "source-crlf.txt"
+    raw.parent.mkdir(parents=True)
+    raw.write_bytes(b"First line.\r\nSecond line.\r\n")
+    dump(cited / "index.json", {
+        "source:crlf": ["sources/raw/source-crlf.txt"],
+    })
+
+    assert record_live._cited_source_texts(cited) == {
+        "source:crlf": "First line.\r\nSecond line.\r\n",
+    }
+
+
+def test_cited_markdown_fallback_matches_kb_crlf_normalization(tmp_path):
+    cited = tmp_path / "cited"
+    source = cited / "sources" / "source-crlf.md"
+    source.parent.mkdir(parents=True)
+    source.write_bytes(
+        b"---\r\nid: source:crlf\r\n---\r\n\r\nVisible body.\r\n"
+    )
+    dump(cited / "index.json", {
+        "source:crlf": ["sources/source-crlf.md"],
+    })
+
+    assert record_live._cited_source_texts(cited) == {
+        "source:crlf": "\nVisible body.\n",
+    }
+
+
+@pytest.mark.parametrize("frontmatter", [
+    "No frontmatter.\n",
+    "---\nid: source:wrong\n---\n\nVisible body.\n",
+])
+def test_cited_markdown_fallback_rejects_unbound_metadata(tmp_path, frontmatter):
+    cited = tmp_path / "cited"
+    source = cited / "sources" / "source-body.md"
+    source.parent.mkdir(parents=True)
+    source.write_text(frontmatter)
+    dump(cited / "index.json", {
+        "source:body": ["sources/source-body.md"],
+    })
+
+    with pytest.raises(record_live.RecorderError, match="metadata id does not match"):
+        record_live._cited_source_texts(cited)
 
 
 def test_recorder_ignores_housekeeping_added_after_comparison(tmp_path):

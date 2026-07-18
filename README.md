@@ -38,7 +38,9 @@ six-claim LHC fixture shows why cosmic-ray exposure still needs the production
 The example is honestly labeled a **claim-and-evidence semantic projection**
 of attention-wiki PR #32. The untouched 376-line upstream diff is included only
 as reference context. The ordinary Codex baseline instead receives the
-semantic-projection diff and the same cited-source bundle as the protocol; the
+semantic-projection diff and the same canonical cited-source texts as the
+protocol. Source-record metadata and provenance stay hash-bound in the archive
+for audit, but are not worker input or valid cited-source grounding. The
 protocol does not automate topic prose or import the upstream PR's dangling
 related-claim link.
 
@@ -81,8 +83,8 @@ a grounded not-substantiated result; it never replays historical deltas as if
 they were new changes.
 
 Live Codex runs send their recorded model payloads to the configured Codex
-service: diff and cited material for ordinary review, plus KB context for an
-EPR arm. The offline FakeRunner demo does not call a provider.
+service: the diff and canonical cited-source texts for ordinary review, plus KB
+context for an EPR arm. The offline FakeRunner demo does not call a provider.
 
 ## What to notice
 

@@ -462,9 +462,14 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
     )
 
 
-def _cited_source_texts(head_kb: kbmod.KB, proposal: stages.ProposeOutput,
-                        raw_dir: Path | None,
-                        claim_ids: list[str] | None = None) -> dict[str, str]:
+def cited_source_ids(head_kb: kbmod.KB, proposal: stages.ProposeOutput,
+                     claim_ids: list[str] | None = None) -> list[str]:
+    """Return the exact cited set review hydrates from the post-apply KB.
+
+    A modified claim carries forward evidence that need not appear as an
+    explicit evidence delta.  Input preparation and live review must share this
+    projection or the recorder can archive fewer sources than workers receive.
+    """
     ids = {e.source for d in proposal.deltas for e in d.evidence}
     ids |= {g.source_id for g in proposal.grounding}
     ids |= {d.source_id for d in proposal.source_deltas}
@@ -478,7 +483,16 @@ def _cited_source_texts(head_kb: kbmod.KB, proposal: stages.ProposeOutput,
                 for edge in claim.front.get("evidence", [])
                 if edge.get("source")
             }
-    return {sid: _source_text(head_kb, sid, raw_dir) for sid in sorted(ids)}
+    return sorted(ids)
+
+
+def _cited_source_texts(head_kb: kbmod.KB, proposal: stages.ProposeOutput,
+                        raw_dir: Path | None,
+                        claim_ids: list[str] | None = None) -> dict[str, str]:
+    return {
+        source_id: _source_text(head_kb, source_id, raw_dir)
+        for source_id in cited_source_ids(head_kb, proposal, claim_ids)
+    }
 
 
 def _source_text(head_kb: kbmod.KB, source_id: str,

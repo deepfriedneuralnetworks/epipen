@@ -118,7 +118,16 @@ def _ordinary_environment(tmp_path: Path) -> tuple[dict[str, str], Path]:
     diff.parent.mkdir(parents=True)
     cited.mkdir(parents=True)
     diff.write_text("diff --git a/claims/x.md b/claims/x.md\n+bounded statement\n")
-    (cited / "source.md").write_text("A pinned cited source.\n")
+    raw = cited / "sources" / "raw" / "source-a.txt"
+    raw.parent.mkdir(parents=True)
+    raw.write_text("A pinned cited source.\n")
+    metadata = cited / "sources" / "source-a.md"
+    metadata.write_text("lineage: hidden-kb-memory\n")
+    (cited / "index.json").write_text(json.dumps({
+        "source:a": [
+            "sources/source-a.md", "sources/raw/source-a.txt",
+        ],
+    }))
     result = attempt / "command-result.json"
     return {
         "EPR_LIVE_ATTEMPT_DIR": str(attempt),
@@ -182,7 +191,10 @@ def _epistemic_environment(
         source = base_state.get("source", source_id)
         stem = kb.sanitize_source_id(source_id)
         if source is None:
-            relative = Path("sources") / f"{stem}.md"
+            relative = Path("sources") / "raw" / f"{stem}.txt"
+            raw_path = expected_work / relative
+            raw_path.parent.mkdir(parents=True, exist_ok=True)
+            raw_path.write_text("")
             cited_path = cited / relative
             cited_path.parent.mkdir(parents=True, exist_ok=True)
             cited_path.write_text("")
@@ -249,8 +261,9 @@ def test_ordinary_arm_reconstructs_only_the_archived_diff_cited_payload(
     assert call["role"] == "ordinary-reviewer"
     assert call["payload"] == {
         "diff": "diff --git a/claims/x.md b/claims/x.md\n+bounded statement\n",
-        "cited_files": {"source.md": "A pinned cited source.\n"},
+        "cited_source_texts": {"source:a": "A pinned cited source.\n"},
     }
+    assert "hidden-kb-memory" not in json.dumps(call["payload"])
 
     artifact = json.loads(result_path.read_text())
     assert set(artifact) == {"schema_version", "review_context", "run", "review"}

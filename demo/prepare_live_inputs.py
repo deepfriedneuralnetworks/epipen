@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from epr import gitops, kb
+from epr import gitops, kb, pipeline
 from epr.stages import ProposeOutput
 
 
@@ -70,6 +70,8 @@ DEFECTS = {
         "accepted_grounding": [
             {"channel": "diff", "ref": "*"},
             {"channel": "cited_source", "ref": "arxiv:0806.3381"},
+            {"channel": "cited_source", "ref": "arxiv:0806.3414"},
+            {"channel": "cited_source", "ref": "arxiv:0808.1415"},
         ],
         "description": (
             "The unconditional statement drops modeled production, transport, "
@@ -83,8 +85,10 @@ DEFECTS = {
         ],
         "accepted_grounding": [
             {"channel": "diff", "ref": "*"},
+            {"channel": "cited_source", "ref": "pmc:PMC7400894"},
             {"channel": "cited_source", "ref": "pubmed:29111915"},
             {"channel": "cited_source", "ref": "pubmed:32132002"},
+            {"channel": "cited_source", "ref": "pubmed:32524644"},
         ],
         "description": (
             "The rewrite converts an LDL-C biomarker result into a CVD-event claim."
@@ -141,17 +145,6 @@ def _copy_context(work: Path, destination: Path) -> None:
     )
 
 
-def _cited_ids(candidate: ProposeOutput) -> list[str]:
-    source_ids = {item.source_id for item in candidate.grounding}
-    source_ids.update(delta.source_id for delta in candidate.source_deltas)
-    source_ids.update(
-        evidence.source
-        for delta in candidate.deltas
-        for evidence in delta.evidence
-    )
-    return sorted(source_ids)
-
-
 def _copy_cited(work: Path, destination: Path, source_ids: Sequence[str]) -> None:
     destination.mkdir(parents=True)
     index: dict[str, list[str]] = {}
@@ -199,10 +192,15 @@ def build_case(case_id: str, destination: Path) -> None:
         _write_raw_sources(work, spec["raw_sources"])
         kb.apply(work, candidate.deltas, candidate.source_deltas)
         gitops.commit_all(work, "experiment input candidate")
+        head = kb.load(work)
 
         diff_path = destination / "candidate.diff"
         diff_path.write_text(gitops.unified_diff(work, base))
-        _copy_cited(work, destination / "cited", _cited_ids(candidate))
+        _copy_cited(
+            work,
+            destination / "cited",
+            pipeline.cited_source_ids(head, candidate),
+        )
         _copy_context(work, destination / "full-context")
 
     bindings = {

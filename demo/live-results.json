@@ -168,7 +168,7 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "b224f353d844dbf8aca0557dcdd669e70ae4ab1cf1b8f1639bdb8e3e6f29a7ff",
+      "expected_comparison_sha256": "16e8afa23e5b8a8e10c8aebe628a05fadccb27b0d115e2a3c91805de53eeba09",
       "expected_comparison_source": "demo/experiment-inputs/eggs-estimand-split/v1/comparison.json",
       "input_binding_fingerprints": {
         "epr-live": [],
@@ -212,7 +212,7 @@
         "epr-live": [],
         "ordinary-live": []
       },
-      "expected_comparison_sha256": "c17bce0fd33bf77e197e322710f2c06e955db2b4f9a5f3d7dc976eca6d97ab43",
+      "expected_comparison_sha256": "191ef5f00084e67d4962303b246a9b82bd6536caf76387e9fcdff79d24cd202d",
       "expected_comparison_source": "demo/experiment-inputs/lhc-transport-gap/v1/comparison.json",
       "input_binding_fingerprints": {
         "epr-live": [],
@@ -808,5 +808,5 @@
   },
   "study_plan_path": "demo/live-study-plan.json",
   "study_plan_schema_version": "epr.live-study-plan.v1",
-  "study_plan_sha256": "b4dd067e6145436bdda77ca0ac6c3de01ec2faa05e89415369ec1e789f633fa0"
+  "study_plan_sha256": "41bb3745d1134baa009313b57f0ec5ddb0a0c4faabecee7af9b1e210e277acd5"
 }

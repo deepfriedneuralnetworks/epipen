@@ -1,7 +1,7 @@
 {
   "bindings": {
     "candidate": "3ddccee36fb23fa43bcf8082a75cfe532af5fac83d601fa42413c55be567163c",
-    "cited": "fe301c462f3c3a59a2c6c02b0e15475ad6bb6b6e7ae7a7890412942e11338c0c",
+    "cited": "afc945ae56c7e80bb8c1e8fa2a6ec215ad987451f89ba9b11a3d7a2290cf3180",
     "diff": "87a4067c8ae9de2e6f5f73fee7e8586ebfb6097bf54982bc4beb452d51a550df",
     "fixture": "96e0fd2f1297e8252e90481f3fddb54a23fe3203232e70d83f9f1ca387646af1",
     "full_context": "c7869fe5a8b849e3b4f185e001296e1c3a686c39ca177bcc4c63f1cceae6d948"
@@ -17,6 +17,14 @@
         {
           "channel": "cited_source",
           "ref": "arxiv:0806.3381"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0808.1415"
         }
       ],
       "description": "The unconditional statement drops modeled production, transport, capture, and accretion premises from the cited safety analysis.",

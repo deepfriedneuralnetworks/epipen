@@ -27,7 +27,7 @@ import os
 import re
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Iterable, Mapping, Sequence
 
 from pydantic import ValidationError
@@ -451,18 +451,82 @@ def _value_contains(value: object, quote: str) -> bool:
     return any(quote in text for text in _strings(value))
 
 
+def _cited_source_texts(cited_root: Path) -> dict[str, str]:
+    """Select exactly the review text for each cited source.
+
+    Source metadata and provenance remain archived for audit, but they are KB
+    memory rather than cited-source text and must never leak into the ordinary
+    arm or satisfy a cited-source grounding receipt.
+    """
+    index = _read_json(cited_root / "index.json", "archived cited index")
+    selected: dict[str, str] = {}
+    for source_id, raw_members in sorted(index.items()):
+        if not isinstance(source_id, str) or not source_id:
+            raise RecorderError("archived cited index source ids must be strings")
+        if not isinstance(raw_members, list) or not all(
+                isinstance(member, str) for member in raw_members):
+            raise RecorderError(f"cited index entry {source_id!r} is malformed")
+        members: list[Path] = []
+        for raw_member in raw_members:
+            relative = PurePosixPath(raw_member)
+            if (
+                relative.is_absolute()
+                or ".." in relative.parts
+                or "." in relative.parts
+            ):
+                raise RecorderError(
+                    f"cited index entry {source_id!r} has an unsafe member"
+                )
+            member = cited_root.joinpath(*relative.parts)
+            try:
+                member.resolve().relative_to(cited_root.resolve())
+            except ValueError as exc:
+                raise RecorderError(
+                    f"cited index entry {source_id!r} escapes the archive"
+                ) from exc
+            if not member.is_file():
+                raise RecorderError(
+                    f"cited index entry {source_id!r} names a missing member"
+                )
+            members.append(member)
+        source = next(
+            (member for member in members
+             if member.parent.name == "raw" and member.suffix == ".txt"),
+            next((member for member in members if member.suffix == ".md"), None),
+        )
+        if source is None:
+            raise RecorderError(f"cited source {source_id!r} has no review text")
+        try:
+            text = (
+                source.read_text(encoding="utf-8")
+                if source.suffix == ".md"
+                else source.read_bytes().decode("utf-8")
+            )
+        except UnicodeDecodeError as exc:
+            raise RecorderError(
+                f"cited source {source_id!r} review text is not UTF-8"
+            ) from exc
+        if source.suffix == ".md":
+            try:
+                front, text = kbmod.parse_file(text)
+            except Exception as exc:
+                raise RecorderError(
+                    f"cited source {source_id!r} metadata record is malformed"
+                ) from exc
+            if not front or front.get("id") != source_id:
+                raise RecorderError(
+                    f"cited source {source_id!r} metadata id does not match"
+                )
+        selected[source_id] = text
+    return selected
+
+
 def _cited_receipt_contains(cited_root: Path, source_id: str, quote: str) -> bool:
     try:
-        index = _read_json(cited_root / "index.json", "archived cited index")
+        source_texts = _cited_source_texts(cited_root)
     except RecorderError:
         return False
-    members = index.get(source_id)
-    return bool(isinstance(members, list) and any(
-        isinstance(relative, str)
-        and (path := cited_root / relative).is_file()
-        and quote.encode() in path.read_bytes()
-        for relative in members
-    ))
+    return quote in source_texts.get(source_id, "")
 
 
 def _candidate_receipt_contains(
@@ -560,11 +624,27 @@ def _ground_catches(
 
         quote = str(catch.get("evidence_quote") or "")
         needle = quote.encode("utf-8")
-        found_in = [
-            label
-            for label in ("candidate", "diff", "cited", "full_context", "fixture")
-            if _path_contains(attempt_dir / str(bindings[label]["archive"]), needle)
-        ] if needle else []
+        found_in = []
+        if needle:
+            for label in (
+                "candidate", "diff", "cited", "full_context", "fixture",
+            ):
+                if label == "cited":
+                    try:
+                        exposed = any(
+                            quote in text
+                            for text in _cited_source_texts(
+                                _archived_path(attempt_dir, bindings, "cited")
+                            ).values()
+                        )
+                    except RecorderError:
+                        exposed = False
+                else:
+                    exposed = _path_contains(
+                        attempt_dir / str(bindings[label]["archive"]), needle
+                    )
+                if exposed:
+                    found_in.append(label)
         catch["grounded_in"] = found_in
         raw_basis = catch.get("basis")
         basis = raw_basis if isinstance(raw_basis, list) else []
@@ -669,22 +749,6 @@ def _archived_path(
     return attempt_dir / str(bindings[label]["archive"])
 
 
-def _read_utf8_tree(path: Path) -> dict[str, str]:
-    if not path.is_dir():
-        raise RecorderError(f"expected a directory of cited files: {path}")
-    values: dict[str, str] = {}
-    for member in _tree_members(path):
-        if not member.is_file():
-            continue
-        try:
-            values[member.relative_to(path).as_posix()] = member.read_text()
-        except UnicodeDecodeError as exc:
-            raise RecorderError(
-                f"ordinary review cited input is not UTF-8 text: {member}"
-            ) from exc
-    return values
-
-
 def ordinary_payload(
     attempt_dir: Path, bindings: Mapping[str, Mapping[str, Any]],
 ) -> dict[str, Any]:
@@ -696,7 +760,7 @@ def ordinary_payload(
         raise RecorderError("ordinary review diff is not UTF-8 text") from exc
     return {
         "diff": diff,
-        "cited_files": _read_utf8_tree(
+        "cited_source_texts": _cited_source_texts(
             _archived_path(attempt_dir, bindings, "cited")
         ),
     }
@@ -762,21 +826,7 @@ def _validate_packet_result(
         raise RecorderError("live proposer output does not exactly project the candidate")
 
     cited_root = _archived_path(attempt_dir, bindings, "cited")
-    index = _read_json(cited_root / "index.json", "archived cited index")
-    expected_cited: dict[str, str] = {}
-    for source_id, raw_members in sorted(index.items()):
-        if not isinstance(raw_members, list) or not all(
-                isinstance(member, str) for member in raw_members):
-            raise RecorderError(f"cited index entry {source_id!r} is malformed")
-        members = [cited_root / member for member in raw_members]
-        selected = next(
-            (member for member in members
-             if member.parent.name == "raw" and member.suffix == ".txt"),
-            next((member for member in members if member.suffix == ".md"), None),
-        )
-        if selected is None or not selected.is_file():
-            raise RecorderError(f"cited source {source_id!r} has no review text")
-        expected_cited[source_id] = selected.read_text()
+    expected_cited = _cited_source_texts(cited_root)
 
     expected_manifest = []
     if expected_context == "full-kb":

@@ -112,9 +112,14 @@ the N=1/3/5 scaling matrix therefore remain open.
 A claim/source metadata extension is committed to support S1 lineage and
 coherent S3 tag/resolution mutations, with focused tests in
 [`tests/test_claim_metadata.py`](../tests/test_claim_metadata.py). This removes
-neither the need for scenario contracts nor the live runs. `SPEC.md` now
-records the discovered conflict with the mission's “needs no code change”
-expectation rather than repeating the obsolete schema limitation.
+neither the need for scenario contracts nor the live runs. A subsequent input
+audit found that metadata coherence is not enough: the S3 diff itself exposes
+the deleted production/capture/accretion conditions and anti-overclaim
+resolution, and the inherited cited sources expose the same caveat. The
+available Eggs S1 pair names its shared author and MRC UCL unit in both complete
+cited raw texts. Restricting either hidden comparison to a KB-only receipt would
+stipulate the desired uplift by refusing to credit a valid ordinary catch.
+`SPEC.md` records both conflicts; neither design is published as context-only.
 
 ### 7. W4 missed its implementation-size budget
 

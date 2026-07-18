@@ -190,9 +190,11 @@ not a byte replay. We adopted its opposed evidence and contested synthesis,
 added only claim/source deltas, and treated the topic-page rewrite as ripple.
 The exact upstream diff is retained only as side-by-side reference context.
 The ordinary Codex baseline receives the semantic-projection diff and the same
-cited-source bundle as the protocol. This preserves the rule that topic prose
-is human-authored and avoids importing the upstream dangling related-claim
-link.
+canonical cited-source texts as the protocol. The recorder archives source
+records and provenance too, but exposes and grounds only the selected raw text
+(or source body when raw text is unavailable); KB metadata is not smuggled into
+the ordinary arm. This preserves the rule that topic prose is human-authored
+and avoids importing the upstream dangling related-claim link.
 
 The exhibit also includes:
 
@@ -275,15 +277,21 @@ Rejected or deferred for the MVP:
 - **W3 S1/S2/S3 and scaling outcomes:** deferred input-contract rows reserve the
   required ordinary/context-ablation/EPR schedule without representing scenario
   results. The claim schema now supports exact before/after tag and resolution
-  mutations, so a coherent S3 candidate is representable; this was a necessary
-  code change despite the mission's expectation that S3 needed none. The three
+  mutations, so a metadata-coherent S3 candidate is representable; this was a
+  necessary code change despite the mission's expectation that S3 needed none.
+  An adversarial input audit found a deeper conflict: the prescribed S3 unified
+  diff necessarily exposes the deleted production/capture/accretion conditions
+  and anti-overclaim resolution, while post-apply citation parity also exposes
+  the inherited qualifying sources. The available Eggs S1 pair likewise names
+  its shared author and MRC UCL unit in both complete cited raw texts. Restricting
+  either comparison contract to a KB-only receipt would suppress valid ordinary
+  catches, so neither is bound as a context-only scenario. S2 has a viable
+  omitted-undercutter design, but no partial scenario is published. The three
   scenario inputs, precommitted comparison hashes, matched N≥3 repetitions, and
-  N=1/3/5 clean/S3 scaling runs do not yet exist. S1 must cite an already
-  ingested lineage-recorded source so the group/data overlap is visible only in
-  KB context; S2 must bind an uncited raw undercutter. External-transfer
-  authorization is necessary but not sufficient: these scenario contracts must
-  be built and committed before execution. No scenario packet, results row,
-  viewer outcome, scaling curve, or uplift prose substitutes for them.
+  N=1/3/5 clean/S3 scaling runs do not yet exist. External-transfer authorization
+  is necessary but not sufficient: honest replacement contracts must be built
+  and committed before execution. No scenario packet, results row, viewer
+  outcome, scaling curve, or uplift prose substitutes for them.
 - **W4 source-line budget:** the worker-context behavior is implemented and
   tested, but the implementation commit added 747 net lines under `src/epr`,
   above the mission's approximate 200-line budget. The reproducible arithmetic
