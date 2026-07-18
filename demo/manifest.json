@@ -146,7 +146,7 @@
     },
     {
       "baseline": null,
-      "description": "A real source-grounded KB catches one dropped inferential bridge.",
+      "description": "Designed FakeRunner example: a source-grounded KB flags one dropped inferential bridge.",
       "diff": "diffs/lhc-transport-gap.diff",
       "fixture": "fixtures/lhc-wiki",
       "id": "lhc-transport-gap",
@@ -167,7 +167,7 @@
     },
     {
       "baseline": null,
-      "description": "A real nutrition KB rejects a biomarker-to-events shortcut.",
+      "description": "Designed FakeRunner example: a nutrition KB flags a biomarker-to-events shortcut.",
       "diff": "diffs/eggs-estimand-split.diff",
       "fixture": "fixtures/eggs-wiki",
       "id": "eggs-estimand-split",

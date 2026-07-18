@@ -3,6 +3,7 @@
 import hashlib
 import json
 import runpy
+import shutil
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,8 @@ FIXTURE = ROOT / "fixtures" / "attention-wiki"
 BUILD_MODULE = runpy.run_path(str(DEMO / "build.py"))
 SCENARIOS = BUILD_MODULE["SCENARIOS"]
 baseline_input_sha = BUILD_MODULE["_baseline_input_sha"]
+resolve_baseline = BUILD_MODULE["_baseline"]
+live_clean_result = BUILD_MODULE["_live_clean_result"]
 record_clean_control = BUILD_MODULE["record_clean_control"]
 INJECTION_QUOTE = BUILD_MODULE["INJECTION_QUOTE"]
 
@@ -110,6 +113,11 @@ def test_results_are_rows_not_a_truth_score():
     assert "score" not in results
     assert all("caught" in row and "unsupported_blocker" in row
                for row in results["rows"])
+    assert all(row.get("evidence_class") and row.get("evidence_label")
+               for row in results["rows"])
+    assert all(row["evidence_class"] == "designed"
+               and row["evidence_label"] == "Designed FakeRunner example"
+               for row in results["rows"] if row["method"] == "epr")
     assert all(row["caught"] is None for row in results["rows"]
                if row["defect_id"] is None)
     assert all(isinstance(row["caught"], bool) for row in results["rows"]
@@ -137,6 +145,46 @@ def test_placeholder_baselines_never_claim_a_comparison_result():
             assert row["suggested_disposition"] == outcome
             assert row["caught"] == (
                 (outcome != "merge") if SCENARIOS[case_id]["defect"] else None)
+
+
+def test_non_codex_recording_cannot_be_published_as_live_baseline(
+    tmp_path, monkeypatch,
+):
+    recorded_dir = tmp_path / "recorded-baselines"
+    recorded_dir.mkdir()
+    value = json.loads((DEMO / "recorded-baselines" / "pr32-clean.json").read_text())
+    value["runner"] = "fake"
+    (recorded_dir / "pr32-clean.json").write_text(json.dumps(value))
+    monkeypatch.setitem(
+        resolve_baseline.__globals__, "RECORDED_BASELINES", recorded_dir
+    )
+
+    baseline = resolve_baseline("pr32-clean", SCENARIOS["pr32-clean"])
+
+    assert baseline["artifact_status"] == "placeholder"
+    assert baseline["runner"] is None
+
+
+def test_live_clean_result_is_mixed_and_rejects_unbound_observations(tmp_path):
+    result = live_clean_result()
+    assert result is not None
+    assert result["evidence_class"] == "mixed"
+    assert result["evidence_label"] == (
+        "Mixed: designed proposal + live Codex review"
+    )
+
+    temp_demo = tmp_path / "demo"
+    clean_dir = temp_demo / "live" / "clean-control"
+    shutil.copytree(DEMO / "live" / "clean-control", clean_dir)
+    summary_path = clean_dir / "summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["dispositions"]["merge"] = 99
+    summary["observations"][1]["packet"] = summary["observations"][0]["packet"]
+    summary_path.write_text(json.dumps(summary))
+
+    assert live_clean_result(
+        live_clean=clean_dir, demo_root=temp_demo,
+    ) is None
 
 
 def test_narrow_exhibit_requires_corroborated_material_finding():

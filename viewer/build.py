@@ -9,6 +9,7 @@ epistemic schema.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -20,7 +21,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from epr.model import Packet  # noqa: E402
+from epr.model import LegacyPacketV1, Packet  # noqa: E402
 from epr.stages import BaselineReview  # noqa: E402
 
 
@@ -543,10 +544,13 @@ def _build_case(
             raise BuildError(
                 f"case {case_id}: manifest tier {tier} contains {packet.effort.tier} packet"
             )
+        evidence_class, evidence_label = _packet_evidence_class(packet)
         tier_data[tier] = {
             "packet": _viewer_packet(packet),
             "packet_sha256": canonical_hash,
             "path": _relative(packet_path, root),
+            "evidence_class": evidence_class,
+            "evidence_label": evidence_label,
         }
         packet_entries.append((packet, packet_path))
     unknown_tiers = sorted(set(packets) - set(EFFORT_ORDER))
@@ -565,11 +569,31 @@ def _build_case(
     upstream_diff, upstream_diff_path = _optional_diff(
         root, raw_case.get("upstream_diff"), case_id
     )
+    evidence_pairs = {
+        (entry["evidence_class"], entry["evidence_label"])
+        for entry in tier_data.values()
+    }
+    if len(evidence_pairs) == 1:
+        evidence_class, evidence_label = next(iter(evidence_pairs))
+    else:
+        evidence_class, evidence_label = "mixed", "Mixed packet provenance"
+    requested_kind = str(raw_case.get("kind") or "worked_example")
+    requested_section = str(raw_case.get("section") or "Demo cases")
+    normalized_kind = re.sub(r"[-_\s]+", " ", requested_kind.strip().casefold())
+    normalized_section = re.sub(
+        r"[-_\s]+", " ", requested_section.strip().casefold()
+    )
+    if "live" in normalized_kind.split() or "live" in normalized_section.split():
+        raise BuildError(
+            f"case {case_id}: manifest metadata cannot label an unbound packet live"
+        )
     return {
         "id": case_id,
         "label": str(raw_case.get("label") or packet_entries[0][0].title),
-        "kind": str(raw_case.get("kind") or "worked_example"),
-        "section": str(raw_case.get("section") or "Demo cases"),
+        "kind": requested_kind,
+        "section": requested_section,
+        "evidence_class": evidence_class,
+        "evidence_label": evidence_label,
         "summary": str(raw_case.get("summary") or raw_case.get("description") or ""),
         "diff": diff,
         "diff_path": diff_path,
@@ -588,23 +612,42 @@ def _slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-") or "run"
 
 
+def _packet_evidence_class(packet: Packet) -> tuple[str, str]:
+    runners = {run.runner for run in packet.runs}
+    if runners == {"fake"}:
+        return "designed", "Designed FakeRunner example"
+    return "local", "Validated local packet"
+
+
 def _add_extra_packets(
     data: dict[str, Any], root: Path, extra_packets: Iterable[str | Path]
 ) -> None:
-    live: dict[str, dict[str, Any]] = {}
+    extras: dict[str, dict[str, Any]] = {}
     for raw_path in extra_packets:
         packet_path = _resolve(root, raw_path, beside=Path.cwd())
         packet, canonical_hash = _load_packet(
             packet_path, expected_hash=None, require_hash=False
         )
-        case_id = f"live-{_slug(packet.pr_id)}"
-        case = live.setdefault(
+        evidence_class, evidence_label = _packet_evidence_class(packet)
+        prefix = {"designed": "designed", "local": "local"}[evidence_class]
+        section = {
+            "designed": "Designed packets",
+            "local": "Local packets",
+        }[evidence_class]
+        kind = {
+            "designed": "designed_run",
+            "local": "local_run",
+        }[evidence_class]
+        case_id = f"{prefix}-{_slug(packet.pr_id)}"
+        case = extras.setdefault(
             case_id,
             {
                 "id": case_id,
                 "label": packet.title,
-                "kind": "live_run",
-                "section": "Live runs",
+                "kind": kind,
+                "section": section,
+                "evidence_class": evidence_class,
+                "evidence_label": evidence_label,
                 "summary": "Validated local packet; source and file diff may be unavailable.",
                 "diff": "",
                 "diff_path": "",
@@ -619,26 +662,209 @@ def _add_extra_packets(
         )
         tier = packet.effort.tier
         if tier in case["tiers"]:
-            raise BuildError(f"duplicate live packet for {packet.pr_id} at tier {tier}")
+            raise BuildError(f"duplicate extra packet for {packet.pr_id} at tier {tier}")
         case["tiers"][tier] = {
             "packet": _viewer_packet(packet),
             "packet_sha256": canonical_hash,
             "path": _relative(packet_path, root),
+            "evidence_class": evidence_class,
+            "evidence_label": evidence_label,
         }
         case["_entries"].append((packet, packet_path))
-    for case in live.values():
+    for case in extras.values():
         entries = case.pop("_entries")
         case["sources"] = _collect_sources(root, {}, entries)
         case["entities"] = _collect_entities(root, {}, entries, "", "")
         data["cases"].append(case)
 
 
-def _load_results(root: Path, manifest: dict[str, Any]) -> Any:
+def _clean_control_result_row(
+    root: Path, artifact_path: Path, expected_sha: str,
+) -> dict[str, Any]:
+    artifact_path = artifact_path.resolve()
+    allowed = (root / "demo" / "live" / "clean-control").resolve()
+    if not artifact_path.is_relative_to(allowed) or not artifact_path.is_file():
+        raise BuildError("clean-control result has invalid provenance path")
+    actual_sha = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
+    summary = _read_json(artifact_path)
+    count = summary.get("count") if isinstance(summary, dict) else None
+    observations = summary.get("observations") if isinstance(summary, dict) else None
+    if (
+        actual_sha != expected_sha
+        or not isinstance(summary, dict)
+        or summary.get("schema_version") != "epr.clean-control.v1"
+        or summary.get("proposal_runner") != "fake"
+        or summary.get("review_runner") != "codex"
+        or summary.get("effort") != "thorough"
+        or not isinstance(summary.get("input_sha256"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", summary["input_sha256"])
+        or type(count) is not int
+        or count < 1
+        or not isinstance(observations, list)
+        or len(observations) != count
+    ):
+        raise BuildError("clean-control result has invalid provenance receipt")
+    dispositions = {
+        name: 0 for name in ("merge", "narrow", "request_changes", "open_issue")
+    }
+    seen_paths: set[Path] = set()
+    seen_hashes: set[str] = set()
+    seen_runs: set[int] = set()
+    any_blocked = False
+    for observation in observations:
+        if not isinstance(observation, dict):
+            raise BuildError("clean-control observation must be an object")
+        packet_ref = observation.get("packet")
+        packet_sha256 = observation.get("packet_sha256")
+        run_number = observation.get("run")
+        if (
+            not isinstance(packet_ref, str)
+            or not isinstance(packet_sha256, str)
+            or type(run_number) is not int
+        ):
+            raise BuildError("clean-control observation lacks a packet binding")
+        packet_path = _resolve(root, packet_ref).resolve()
+        if (
+            not packet_path.is_relative_to(allowed)
+            or not packet_path.is_file()
+            or packet_path in seen_paths
+            or packet_sha256 in seen_hashes
+            or run_number in seen_runs
+        ):
+            raise BuildError("clean-control observation is duplicated or unbound")
+        seen_paths.add(packet_path)
+        seen_hashes.add(packet_sha256)
+        seen_runs.add(run_number)
+        try:
+            packet = LegacyPacketV1.model_validate_json(packet_path.read_text())
+        except ValueError as exc:
+            raise BuildError("clean-control observation has an invalid packet") from exc
+        hard = [row.check for row in packet.checks.hard if row.status == "fail"]
+        findings = [
+            row.check for row in packet.checks.model
+            if row.status == "concern"
+            and row.severity in {"blocking", "material"}
+            and len(row.corroboration.raised_by) >= 2
+        ]
+        attacks = [
+            f"{row.kind}:{row.outcome}" for row in packet.adversary.attacks
+            if row.outcome in {"refuted", "weakened"} and row.raised_by >= 2
+        ]
+        blocked = packet.suggested_disposition != "merge"
+        if (
+            packet.sha256() != packet_sha256
+            or packet.effort.tier != "thorough"
+            or not packet.runs
+            or packet.runs[0].runner != "fake"
+            or {run.runner for run in packet.runs[1:]} != {"codex"}
+            or observation.get("suggested_disposition")
+            != packet.suggested_disposition
+            or observation.get("hard_failures") != hard
+            or observation.get("promoted_findings") != findings
+            or observation.get("promoted_attacks") != attacks
+            or observation.get("clean_control_blocked") is not blocked
+            or observation.get("unsupported_blocker")
+            is not (None if blocked else False)
+        ):
+            raise BuildError("clean-control observation disagrees with its packet")
+        dispositions[packet.suggested_disposition] += 1
+        any_blocked = any_blocked or blocked
+    unsupported = None if any_blocked else 0
+    if (
+        seen_runs != set(range(1, count + 1))
+        or summary.get("dispositions") != dispositions
+        or summary.get("unsupported_blockers") != unsupported
+    ):
+        raise BuildError("clean-control aggregates disagree with observations")
+    unsupported_text = (
+        "pending adjudication" if unsupported is None
+        else f"{unsupported} unsupported blocker(s)"
+    )
+    return {
+        "case_id": "pr32-clean",
+        "tier": "thorough",
+        "method": f"codex review passes (n={count})",
+        "defect_id": None,
+        "caught": None,
+        "suggested_disposition": f"merge {dispositions['merge']}/{count}",
+        "unsupported_blocker": None if unsupported is None else unsupported > 0,
+        "evidence": "committed full packets + clean-control summary",
+        "evidence_class": "mixed",
+        "evidence_label": "Mixed: designed proposal + live Codex review",
+        "note": (
+            f"Observed {unsupported_text} in {count} independent clean-control "
+            "review passes; not an efficacy estimate."
+        ),
+        "provenance_kind": "clean_control",
+        "provenance_artifact": _relative(artifact_path, root),
+        "provenance_sha256": actual_sha,
+    }
+
+
+def _load_results(
+    root: Path, manifest: dict[str, Any], cases: list[dict[str, Any]],
+) -> dict[str, Any]:
     value = manifest.get("results")
     if value:
-        return _read_json(_resolve(root, value))
-    conventional = root / "demo" / "results.json"
-    return _read_json(conventional) if conventional.exists() else {"rows": []}
+        raw = _read_json(_resolve(root, value))
+    else:
+        conventional = root / "demo" / "results.json"
+        raw = _read_json(conventional) if conventional.exists() else {"rows": []}
+    if not isinstance(raw, dict) or not isinstance(raw.get("rows"), list):
+        raise BuildError("results artifact must contain a rows list")
+    case_by_id = {case["id"]: case for case in cases}
+    rows: list[dict[str, Any]] = []
+    seen_receipts: set[tuple[str, str]] = set()
+    for index, value in enumerate(raw["rows"]):
+        if not isinstance(value, dict):
+            raise BuildError(f"results row {index} must be an object")
+        if value.get("provenance_kind") == "clean_control":
+            artifact_value = value.get("provenance_artifact")
+            expected_sha = value.get("provenance_sha256")
+            if not isinstance(artifact_value, str) or not isinstance(expected_sha, str):
+                raise BuildError(f"results row {index} lacks provenance binding")
+            artifact_path = _resolve(root, artifact_value).resolve()
+            receipt_key = (artifact_path.as_posix(), expected_sha)
+            if receipt_key in seen_receipts:
+                raise BuildError(f"results row {index} duplicates a provenance receipt")
+            seen_receipts.add(receipt_key)
+            derived = _clean_control_result_row(
+                root, artifact_path, expected_sha
+            )
+            if derived["case_id"] not in case_by_id:
+                raise BuildError(f"results row {index} has no matching demo case")
+            rows.append(derived)
+            continue
+        case = case_by_id.get(value.get("case_id"))
+        if case is None:
+            raise BuildError(f"results row {index} names an unknown case")
+        method = value.get("method")
+        if method == "epr":
+            tier = case["tiers"].get(value.get("tier"))
+            if tier is None:
+                raise BuildError(f"results row {index} names an unknown packet tier")
+            evidence_class = tier["evidence_class"]
+            evidence_label = tier["evidence_label"]
+        elif method == "baseline":
+            baseline = case.get("baseline")
+            if baseline is None:
+                evidence_class = "placeholder"
+                evidence_label = "Placeholder · no comparison"
+            elif baseline.get("runner") == "codex":
+                evidence_class = "historical_record"
+                evidence_label = "Historical Codex-labeled baseline"
+            else:
+                evidence_class = "local"
+                evidence_label = "Validated local baseline"
+        else:
+            evidence_class = "local"
+            evidence_label = "Unclassified local result"
+        rows.append({
+            **value,
+            "evidence_class": evidence_class,
+            "evidence_label": evidence_label,
+        })
+    return {**raw, "rows": rows}
 
 
 def build(
@@ -668,7 +894,7 @@ def build(
         "schema_version": VIEWER_SCHEMA,
         "default_case": default_case,
         "cases": cases,
-        "results": _load_results(root, manifest),
+        "results": _load_results(root, manifest, cases),
     }
     _add_extra_packets(data, root, extra_packets)
 
@@ -700,7 +926,7 @@ def main(argv: list[str] | None = None) -> int:
         action="append",
         default=[],
         metavar="PATH",
-        help="validated local Packet to add under Live runs (repeatable)",
+        help="validated Packet to add as designed or unbound local data (repeatable)",
     )
     args = parser.parse_args(argv)
     path = build(

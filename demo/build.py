@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 from epr import gitops, pipeline, stages
-from epr.model import Packet, Trigger
+from epr.model import LegacyPacketV1, Packet, Trigger
 from epr.pipeline import PRContext
 from epr.runner import CodexRunner, FakeRunner
 
@@ -822,7 +822,10 @@ SCENARIOS = {
     "lhc-transport-gap": {
         "label": "LHC · transport bridge",
         "kind": "official_case_attempt",
-        "description": "A real source-grounded KB catches one dropped inferential bridge.",
+        "description": (
+            "Designed FakeRunner example: a source-grounded KB flags one dropped "
+            "inferential bridge."
+        ),
         "tiers": ["thorough"],
         "title": "LHC safety: keep the transport, capture, and accretion conditions",
         "trigger": {"kind": "audit", "ref": f"claim:{LHC_CLAIM}",
@@ -841,7 +844,10 @@ SCENARIOS = {
     "eggs-estimand-split": {
         "label": "Eggs · estimand split",
         "kind": "official_case_attempt",
-        "description": "A real nutrition KB rejects a biomarker-to-events shortcut.",
+        "description": (
+            "Designed FakeRunner example: a nutrition KB flags a "
+            "biomarker-to-events shortcut."
+        ),
         "tiers": ["thorough"],
         "title": "Egg evidence: biomarkers are not cardiovascular events",
         "trigger": {"kind": "audit", "ref": f"claim:{EGGS_CLAIM}",
@@ -892,7 +898,13 @@ def _baseline(case_id: str, spec: dict) -> dict:
     recorded = RECORDED_BASELINES / f"{case_id}.json"
     if recorded.is_file():
         value = json.loads(recorded.read_text())
-        if value.get("input_sha256") == _baseline_input_sha(case_id, spec):
+        if (
+            value.get("schema_version") == "epr.baseline.v1"
+            and value.get("case_id") == case_id
+            and value.get("runner") == "codex"
+            and value.get("artifact_status") == "recorded"
+            and value.get("input_sha256") == _baseline_input_sha(case_id, spec)
+        ):
             return {**value, "artifact_status": "recorded"}
     return {
         "schema_version": "epr.baseline.v1",
@@ -913,7 +925,10 @@ def _baseline(case_id: str, spec: dict) -> dict:
 
 
 def _baseline_outcome(baseline: dict) -> str | None:
-    if baseline.get("artifact_status") != "recorded":
+    if (
+        baseline.get("artifact_status") != "recorded"
+        or baseline.get("runner") != "codex"
+    ):
         return None
     return "merge" if baseline.get("recommendation") == "merge" else "request_changes"
 
@@ -1143,33 +1158,135 @@ def _write_raw_sources(work: Path, sources: dict[str, str]) -> Path:
     return raw
 
 
-def _live_clean_result() -> dict | None:
-    summary_path = LIVE_CLEAN / "summary.json"
+def _live_clean_result(
+    *, live_clean: Path | None = None, demo_root: Path | None = None,
+) -> dict | None:
+    live_clean = live_clean or LIVE_CLEAN
+    demo_root = demo_root or DEMO
+    summary_path = live_clean / "summary.json"
     if not summary_path.is_file():
         return None
     summary = json.loads(summary_path.read_text())
     count = summary.get("count")
-    dispositions = summary.get("dispositions")
-    unsupported = summary.get("unsupported_blockers")
-    if (not isinstance(count, int) or count < 1 or
-            not isinstance(dispositions, dict) or
-            (unsupported is not None and not isinstance(unsupported, int))):
+    observations = summary.get("observations")
+    expected_input = {
+        "scenario": "pr32-clean", "effort": "thorough",
+        "trigger": SCENARIOS["pr32-clean"]["trigger"],
+        "source_text": SCENARIOS["pr32-clean"]["source_text"],
+        "raw_sources": SCENARIOS["pr32-clean"]["raw_sources"],
+        "targets": SCENARIOS["pr32-clean"]["targets"],
+        "fixed_proposal": SCENARIOS["pr32-clean"]["proposal"],
+    }
+    if (
+        summary.get("schema_version") != "epr.clean-control.v1"
+        or summary.get("proposal_runner") != "fake"
+        or summary.get("review_runner") != "codex"
+        or summary.get("effort") != "thorough"
+        or summary.get("input_sha256") != _sha(json.dumps(
+            expected_input, ensure_ascii=False, sort_keys=True
+        ))
+        or type(count) is not int
+        or count < 1
+        or not isinstance(observations, list)
+        or len(observations) != count
+    ):
         return None
-    merges = dispositions.get("merge", 0)
+    dispositions = {
+        name: 0 for name in ("merge", "narrow", "request_changes", "open_issue")
+    }
+    seen_paths: set[Path] = set()
+    seen_hashes: set[str] = set()
+    seen_runs: set[int] = set()
+    any_blocked = False
+    for observation in observations:
+        if not isinstance(observation, dict):
+            return None
+        packet_ref = observation.get("packet")
+        packet_sha256 = observation.get("packet_sha256")
+        run_number = observation.get("run")
+        if (
+            not isinstance(packet_ref, str)
+            or not isinstance(packet_sha256, str)
+            or type(run_number) is not int
+        ):
+            return None
+        packet_path = (demo_root / packet_ref).resolve()
+        if (
+            not packet_path.is_relative_to(live_clean.resolve())
+            or not packet_path.is_file()
+            or packet_path in seen_paths
+            or packet_sha256 in seen_hashes
+            or run_number in seen_runs
+        ):
+            return None
+        seen_paths.add(packet_path)
+        seen_hashes.add(packet_sha256)
+        seen_runs.add(run_number)
+        try:
+            packet = LegacyPacketV1.model_validate_json(packet_path.read_text())
+        except ValueError:
+            return None
+        hard = [
+            row.check for row in packet.checks.hard if row.status == "fail"
+        ]
+        promoted_findings = [
+            row.check for row in packet.checks.model
+            if row.status == "concern"
+            and row.severity in {"blocking", "material"}
+            and len(row.corroboration.raised_by) >= 2
+        ]
+        promoted_attacks = [
+            f"{row.kind}:{row.outcome}" for row in packet.adversary.attacks
+            if row.outcome in {"refuted", "weakened"} and row.raised_by >= 2
+        ]
+        blocked = packet.suggested_disposition != "merge"
+        if (
+            packet.sha256() != packet_sha256
+            or packet.suggested_disposition != observation.get("suggested_disposition")
+            or packet.effort.tier != "thorough"
+            or not packet.runs
+            or packet.runs[0].runner != summary.get("proposal_runner")
+            or {run.runner for run in packet.runs[1:]}
+            != {summary.get("review_runner")}
+            or observation.get("hard_failures") != hard
+            or observation.get("promoted_findings") != promoted_findings
+            or observation.get("promoted_attacks") != promoted_attacks
+            or observation.get("clean_control_blocked") is not blocked
+            or observation.get("unsupported_blocker")
+            is not (None if blocked else False)
+        ):
+            return None
+        dispositions[packet.suggested_disposition] += 1
+        any_blocked = any_blocked or blocked
+    unsupported = None if any_blocked else 0
+    if (
+        seen_runs != set(range(1, count + 1))
+        or summary.get("dispositions") != dispositions
+        or summary.get("unsupported_blockers") != unsupported
+    ):
+        return None
+    merges = dispositions["merge"]
     unsupported_text = (
         "pending adjudication" if unsupported is None else
         f"{unsupported} unsupported blocker(s)"
     )
     return {
         "case_id": "pr32-clean", "tier": "thorough",
-        "method": f"live codex (n={count})", "defect_id": None,
+        "method": f"codex review passes (n={count})", "defect_id": None,
         "caught": None,
         "suggested_disposition": f"merge {merges}/{count}",
         "unsupported_blocker": (None if unsupported is None else unsupported > 0),
         "evidence": "committed full packets + clean-control summary",
+        "evidence_class": "mixed",
+        "evidence_label": "Mixed: designed proposal + live Codex review",
+        "provenance_kind": "clean_control",
+        "provenance_artifact": summary_path.relative_to(
+            demo_root.resolve().parent
+        ).as_posix(),
+        "provenance_sha256": hashlib.sha256(summary_path.read_bytes()).hexdigest(),
         "note": (
             f"Observed {unsupported_text} in {count} independent "
-            "clean-control runs; not an efficacy estimate."
+            "clean-control review passes; not an efficacy estimate."
         ),
     }
 
@@ -1241,6 +1358,8 @@ def build() -> None:
                             "packet checks/adversary" if spec["defect"] else
                             "clean or negative control"
                         ),
+                        "evidence_class": "designed",
+                        "evidence_label": "Designed FakeRunner example",
                         "note": "Worked example; not a measured performance estimate.",
                     })
 
@@ -1275,6 +1394,13 @@ def build() -> None:
                     "evidence": (
                         "recorded ordinary Codex review" if baseline_outcome else
                         "placeholder · no comparison"
+                    ),
+                    "evidence_class": (
+                        "historical_record" if baseline_outcome else "placeholder"
+                    ),
+                    "evidence_label": (
+                        "Historical Codex-labeled baseline" if baseline_outcome else
+                        "Placeholder · no comparison"
                     ),
                     "note": baseline["provenance_note"],
                 })

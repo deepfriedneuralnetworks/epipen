@@ -194,6 +194,19 @@
       font-weight: 650;
       white-space: nowrap;
     }
+    .evidence-label {
+      display: inline-flex;
+      margin-bottom: 7px;
+      padding: 3px 7px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      font-size: 10px;
+      font-weight: 650;
+    }
+    .evidence-designed { color: var(--blue); background: var(--blue-soft); border-color: #b6d7f2; }
+    .evidence-mixed { color: var(--amber); background: var(--amber-soft); border-color: #eac54f; }
     .header-controls {
       display: flex;
       flex-wrap: wrap;
@@ -593,6 +606,12 @@
       if (item.kind === "live_run") {
         return "Live run — inspect the validated local review record.";
       }
+      if (item.kind === "designed_run") {
+        return "Designed packet — inspect deterministic protocol behavior.";
+      }
+      if (item.kind === "local_run") {
+        return "Local packet — inspect a validated record without a live claim.";
+      }
       return sentence(item.kind || "Worked example") + " — " +
         (item.summary || "inspect why this case matters.");
     }
@@ -641,7 +660,7 @@
         el("section", { className: "start-card", attrs: { "aria-labelledby": "start-title" } }, [
           el("div", { className: "start-kicker", text: "Start here" }),
           el("h1", { text: "Review a knowledge change in three minutes", attrs: { id: "start-title" } }),
-          el("p", { text: "Each case follows one short path from the proposed change to the evidence, concern, and suggested disposition." }),
+          el("p", { text: "Each case follows one short path from the proposed change to the evidence, concern, and suggested disposition. Every packet is labeled by provenance; unbound local packets are never presented as live evidence." }),
           el("ol", { className: "start-path" }, [
             el("li", { text: "Read the before and after statements." }),
             el("li", { text: "Open each grounding quote to inspect its bundled source." }),
@@ -764,6 +783,12 @@
       return el("header", { className: "case-header" }, [
         el("div", { className: "header-main" }, [
           el("div", {}, [
+            el("div", {
+              className: "evidence-label evidence-" +
+                (entry.evidence_class || demoCase.evidence_class || "local"),
+              text: entry.evidence_label || demoCase.evidence_label ||
+                "Validated local packet"
+            }),
             el("h1", { text: packet.title }),
             el("p", {
               className: "trigger-line",
@@ -1192,7 +1217,14 @@
           el("div", { className: "table-wrap" }, el("table", {}, [
             el("thead", {}, el("tr", {}, ["Method", "Disposition", "Defect", "Caught", "Unsupported blocker"].map(value => el("th", { text: value })))),
             el("tbody", {}, rows.map(row => el("tr", {}, [
-              el("td", { text: sentence(row.method) || "—" }),
+              el("td", {}, [
+                el("div", { text: sentence(row.method) || "—" }),
+                el("div", {
+                  className: "path",
+                  text: row.evidence_label || row.evidence || "Unclassified evidence"
+                }),
+                row.note ? el("div", { className: "path", text: row.note }) : null
+              ]),
               el("td", { text: sentence(row.suggested_disposition) || "—" }),
               el("td", { className: "mono", text: row.defect_id || row.note || "—" }),
               el("td", { text: row.caught == null ? "—" : row.caught ? "Yes" : "No" }),

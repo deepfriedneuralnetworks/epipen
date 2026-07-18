@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import runpy
+import shutil
 from pathlib import Path
 
 import pytest
@@ -475,14 +476,176 @@ def test_hash_mismatch_is_rejected(tmp_path):
         build(manifest)
 
 
-def test_extra_packet_appears_as_validated_live_run(tmp_path):
+def test_extra_fake_packet_is_never_labeled_live(tmp_path):
     manifest, _ = write_demo(tmp_path)
-    live = packet_for("focused", "live-question")
-    live_path = tmp_path / "live.json"
-    live_path.write_text(json.dumps(live.artifact_dict(), indent=2))
-    html = build(manifest, extra_packets=[live_path]).read_text()
+    designed = packet_for("focused", "designed-question")
+    designed_path = tmp_path / "designed.json"
+    designed_path.write_text(json.dumps(designed.artifact_dict(), indent=2))
+    html = build(manifest, extra_packets=[designed_path]).read_text()
     data = viewer_data(html)
-    live_case = next(item for item in data["cases"] if item["id"] == "live-live-question")
-    assert live_case["section"] == "Live runs"
-    assert live_case["tiers"]["focused"]["packet_sha256"] == live.sha256()
-    assert live_case["diff"] == ""
+    case = next(
+        item for item in data["cases"]
+        if item["id"] == "designed-designed-question"
+    )
+    assert case["section"] == "Designed packets"
+    assert case["kind"] == "designed_run"
+    assert case["evidence_label"] == "Designed FakeRunner example"
+    assert case["tiers"]["focused"]["packet_sha256"] == designed.sha256()
+    assert case["diff"] == ""
+    assert all(item["section"] != "Live runs" for item in data["cases"])
+
+
+@pytest.mark.parametrize("runner", ["codex", "manual", "unknown-adapter"])
+def test_unbound_non_fake_packet_is_never_labeled_live(tmp_path, runner):
+    manifest, _ = write_demo(tmp_path)
+    value = packet_for("focused", "live-question").artifact_dict()
+    for run in value["runs"]:
+        run["runner"] = runner
+        run["model"] = "unbound-model"
+    local = Packet.model_validate(value)
+    local_path = tmp_path / "local.json"
+    local_path.write_text(json.dumps(local.artifact_dict(), indent=2))
+
+    data = viewer_data(build(manifest, extra_packets=[local_path]).read_text())
+    case = next(item for item in data["cases"] if item["id"] == "local-live-question")
+
+    assert case["section"] == "Local packets"
+    assert case["kind"] == "local_run"
+    assert case["evidence_label"] == "Validated local packet"
+    assert case["tiers"]["focused"]["packet_sha256"] == local.sha256()
+    assert all(item["section"] != "Live runs" for item in data["cases"])
+
+
+def test_mixed_manifest_tiers_keep_tier_specific_evidence_labels(tmp_path):
+    thorough = packet_for("thorough")
+    manifest, _ = write_demo(tmp_path, thorough)
+    focused = packet_for("focused", "focused-fixture")
+    focused_path = tmp_path / "demo" / "packets" / "focused.json"
+    focused_path.write_text(json.dumps(focused.artifact_dict()))
+    value = thorough.artifact_dict()
+    for run in value["runs"]:
+        run["runner"] = "codex"
+    local_thorough = Packet.model_validate(value)
+    thorough_path = tmp_path / "demo" / "packets" / "thorough.json"
+    thorough_path.write_text(json.dumps(local_thorough.artifact_dict()))
+    raw = json.loads(manifest.read_text())
+    raw["cases"][0]["packets"] = {
+        "focused": {"path": "packets/focused.json", "sha256": focused.sha256()},
+        "thorough": {
+            "path": "packets/thorough.json",
+            "sha256": local_thorough.sha256(),
+        },
+    }
+    manifest.write_text(json.dumps(raw))
+
+    case = viewer_data(build(manifest).read_text())["cases"][0]
+
+    assert case["evidence_label"] == "Mixed packet provenance"
+    assert case["tiers"]["focused"]["evidence_label"] == (
+        "Designed FakeRunner example"
+    )
+    assert case["tiers"]["thorough"]["evidence_label"] == (
+        "Validated local packet"
+    )
+
+
+def test_manifest_fake_packets_have_primary_designed_labels(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    html = build(manifest).read_text()
+    data = viewer_data(html)
+
+    assert data["cases"][0]["evidence_class"] == "designed"
+    assert data["cases"][0]["evidence_label"] == "Designed FakeRunner example"
+    assert "Every packet is labeled by provenance" in html
+    assert "row.evidence_label || row.evidence" in html
+    assert "evidence-label evidence-" in html
+
+
+def test_results_cannot_self_assert_live_provenance(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    results_path = tmp_path / "demo" / "results.json"
+    raw = json.loads(results_path.read_text())
+    raw["rows"][0]["evidence_class"] = "historical_live"
+    raw["rows"][0]["evidence_label"] = "Forged live result"
+    results_path.write_text(json.dumps(raw))
+
+    row = viewer_data(build(manifest).read_text())["results"]["rows"][0]
+
+    assert row["evidence_class"] == "designed"
+    assert row["evidence_label"] == "Designed FakeRunner example"
+
+
+def test_clean_control_row_is_fully_derived_from_bound_receipt(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    raw_manifest = json.loads(manifest.read_text())
+    raw_manifest["default_case"] = "pr32-clean"
+    raw_manifest["cases"][0]["id"] = "pr32-clean"
+    manifest.write_text(json.dumps(raw_manifest))
+    clean_dir = tmp_path / "demo" / "live" / "clean-control"
+    shutil.copytree(ROOT / "demo" / "live" / "clean-control", clean_dir)
+    committed = json.loads((ROOT / "demo" / "results.json").read_text())
+    row = next(
+        item for item in committed["rows"]
+        if item.get("provenance_kind") == "clean_control"
+    )
+    row.update({
+        "case_id": "forged-case",
+        "method": "forged live aggregate",
+        "suggested_disposition": "request_changes 99/5",
+        "unsupported_blocker": True,
+        "note": "Forged note",
+    })
+    (tmp_path / "demo" / "results.json").write_text(json.dumps({
+        "schema_version": "epr.results.v1",
+        "rows": [row],
+    }))
+
+    derived = viewer_data(build(manifest).read_text())["results"]["rows"][0]
+
+    assert derived["case_id"] == "pr32-clean"
+    assert derived["method"] == "codex review passes (n=5)"
+    assert derived["suggested_disposition"] == "merge 5/5"
+    assert derived["unsupported_blocker"] is False
+    assert "Forged" not in derived["note"]
+
+
+def test_clean_control_receipt_alias_cannot_duplicate_aggregate(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    raw_manifest = json.loads(manifest.read_text())
+    raw_manifest["default_case"] = "pr32-clean"
+    raw_manifest["cases"][0]["id"] = "pr32-clean"
+    manifest.write_text(json.dumps(raw_manifest))
+    clean_dir = tmp_path / "demo" / "live" / "clean-control"
+    shutil.copytree(ROOT / "demo" / "live" / "clean-control", clean_dir)
+    committed = json.loads((ROOT / "demo" / "results.json").read_text())
+    row = next(
+        item for item in committed["rows"]
+        if item.get("provenance_kind") == "clean_control"
+    )
+    alias = {**row, "provenance_artifact": "demo/live/clean-control/./summary.json"}
+    (tmp_path / "demo" / "results.json").write_text(json.dumps({
+        "schema_version": "epr.results.v1",
+        "rows": [row, alias],
+    }))
+
+    with pytest.raises(BuildError, match="duplicates a provenance receipt"):
+        build(manifest)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("kind", "live_run"),
+        ("kind", "live-run"),
+        ("section", "Live runs"),
+        ("section", " Live runs "),
+    ],
+)
+def test_manifest_cannot_label_unbound_packet_live(tmp_path, field, value):
+    manifest, _ = write_demo(tmp_path)
+    raw = json.loads(manifest.read_text())
+    raw["cases"][0][field] = value
+    manifest.write_text(json.dumps(raw))
+
+    with pytest.raises(BuildError, match="cannot label an unbound packet live"):
+        build(manifest)
