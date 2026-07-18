@@ -10,8 +10,8 @@ head-to-head, uplift-capable W3 matrix, or scaling curve.
 
 The current implementation verification is recorded in
 [`verification_receipt.md`](verification_receipt.md): `make verify` built 12
-packets across nine examples and reported 274 passing tests. A no-hardlink
-clone of commit `2440ee1d49392ade67b0a4bada243608f07b9f5b` completed `uv sync` and
+packets across nine examples and reported 276 passing tests. A no-hardlink
+clone of commit `1594938f51a1580fbd593a90694a8a67f278cabc` completed `uv sync` and
 `make demo`, then remained clean.
 
 ## Workstream status

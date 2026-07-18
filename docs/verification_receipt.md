@@ -58,7 +58,7 @@ exact quotes, and construction disclosures.
 
 Relative to the pre-mission verified MVP commit
 `c5bfe6ae7415f36e5d368a78701c361a3111f16a`, the `demo/live/` name-status
-diff through `2440ee1d49392ade67b0a4bada243608f07b9f5b` contains 173 additions and
+diff through `1594938f51a1580fbd593a90694a8a67f278cabc` contains 173 additions and
 zero modifications, renames, or deletions. The machine-readable check is
 `docs/verification/live-append-only.json`.
 
@@ -111,15 +111,15 @@ claimed by this receipt.
 ## Current implementation verification
 
 The complete target was run on the exact tree committed as
-`2440ee1d49392ade67b0a4bada243608f07b9f5b` after post-apply citation
-projection, exact worker-visible source-text parity, inherited-source archive
-repair, fail-closed Markdown fallback, and broad accepted W2 grounding were
-integrated:
+`1594938f51a1580fbd593a90694a8a67f278cabc` after post-apply citation
+projection, exact worker-visible source and candidate-list receipt parity,
+inherited-source archive repair, fail-closed Markdown fallback, broad accepted
+W2 grounding, and the deterministic W3 input-conflict audit were integrated:
 
 ```text
 $ make verify
 built 12 packets across 9 worked examples
-274 passed in 23.29s
+276 passed in 23.98s
 /Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/dist/index.html
 ```
 
@@ -130,9 +130,9 @@ cache; no test or regeneration failure occurred in this final run.
 ## Current implementation fresh-checkout proof
 
 A local no-hardlink clone of commit
-`2440ee1d49392ade67b0a4bada243608f07b9f5b` was created at
-`/tmp/epipr-fresh-2440ee1`; no uncommitted workspace file was copied into it.
-The requested sequence completed:
+`1594938f51a1580fbd593a90694a8a67f278cabc` was created at
+`/tmp/epipr-fresh-1594938.vHkk2v/repo`; no uncommitted workspace file was copied
+into it. The requested sequence completed:
 
 ```text
 $ uv sync
@@ -141,13 +141,13 @@ Installed 7 packages
 
 $ make demo
 built 12 packets across 9 worked examples
-/private/tmp/epipr-fresh-2440ee1/dist/index.html
+/private/tmp/epipr-fresh-1594938.vHkk2v/repo/dist/index.html
 
 $ git status --porcelain=v1
 <no output>
 
 $ git rev-parse HEAD
-2440ee1d49392ade67b0a4bada243608f07b9f5b
+1594938f51a1580fbd593a90694a8a67f278cabc
 ```
 
 Both commands exited 0, and the regenerated packet/viewer tree left the clone
