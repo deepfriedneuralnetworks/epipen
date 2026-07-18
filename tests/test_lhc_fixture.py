@@ -79,6 +79,7 @@ def test_lhc_fixture_discloses_authorship_and_full_text_identity_boundary():
             "pending canonical-ID full-text ingestion support")
         assert artifact["download_ref"].startswith("https://")
         assert provenance["source_id"] == artifact["source_id"]
+        assert provenance["ref"] == artifact["download_ref"]
         assert provenance["sha256"] == artifact["raw_sha256"]
         assert provenance["retrieval_sha256"] == artifact["download_sha256"]
         assert artifact["raw_sha256"] == hashlib.sha256(raw.encode()).hexdigest()
