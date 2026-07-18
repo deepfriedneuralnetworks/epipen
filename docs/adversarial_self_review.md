@@ -2,7 +2,7 @@
 
 This is the skeptical-judge pass required by Verification item 7. It reviews
 the integrated implementation at commit
-`53f0dab3d69a26e9a1fe3ce099680e54fa6b9aed`. Its current `make verify` and
+`2440ee1d49392ade67b0a4bada243608f07b9f5b`. Its current `make verify` and
 fresh-clone regeneration are recorded in
 [`verification_receipt.md`](verification_receipt.md).
 
