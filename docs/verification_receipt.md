@@ -21,8 +21,10 @@ entry below rather than retroactively changing this output.
 
 ## Fresh-checkout proof
 
-A local no-hardlink clone was created under `/tmp`; no uncommitted workspace
-file was copied into it. The requested sequence completed:
+A local no-hardlink clone of commit
+`666da91c247316f8e7cf940bc542d1f1230dea85` was created at
+`/tmp/epr-final-clone.2rBUyp/repo`; no uncommitted workspace file was copied
+into it. The requested sequence completed:
 
 ```text
 $ uv sync
@@ -31,10 +33,17 @@ Installed 7 packages
 
 $ make demo
 built 11 packets across 9 worked examples
-viewer/build.py -> dist/index.html
+/private/tmp/epr-final-clone.2rBUyp/repo/dist/index.html
+
+$ git status --short
+<no output>
+
+$ git rev-parse HEAD
+666da91c247316f8e7cf940bc542d1f1230dea85
 ```
 
-The generated packet/viewer tree matched the checkout; the command exited 0.
+Both commands exited 0, and the generated packet/viewer tree left the clone
+clean.
 
 ## Raw-source hashes
 
@@ -84,7 +93,7 @@ hardening, the complete target was run again:
 $ make verify
 built 11 packets across 9 worked examples
 215 passed in 19.26s
-viewer/build.py -> dist/index.html
+/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/dist/index.html
 ```
 
 The command exited 0. It regenerated the committed packets, ran the full test
