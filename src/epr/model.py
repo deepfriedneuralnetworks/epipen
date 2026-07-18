@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import unicodedata
 from typing import Annotated, Literal, Optional
 
 from pydantic import (
@@ -161,8 +162,34 @@ def candidate_list_refs(payload: dict[str, object]) -> set[str]:
     return refs
 
 
+_MAX_EXACT_SOURCE_HINTS = 4
+_MAX_EXACT_SOURCE_HINT_CHARS = 512
+_MAX_EXACT_SOURCE_HINT_PATHS = 4
+_MAX_EXACT_SOURCE_HINT_JSON_CHARS = 4096
+
+
+def _normalized_match_key(value: str) -> tuple[str, list[int]]:
+    """Build a conservative comparison key and map it to original offsets."""
+    key: list[str] = []
+    offsets: list[int] = []
+    for offset, char in enumerate(value):
+        for normalized in unicodedata.normalize("NFKC", char).casefold():
+            if normalized.isspace():
+                continue
+            key.append(normalized)
+            offsets.append(offset)
+    return "".join(key), offsets
+
+
 class OutputBasisError(ValueError):
     """Compact, complete receipt/quote failures suitable for one correction."""
+
+    def __init__(
+        self, message: str,
+        exact_source_hints: tuple[dict[str, object], ...] = (),
+    ) -> None:
+        super().__init__(message)
+        self.exact_source_hints = exact_source_hints
 
 
 def _validate_output_basis(output: dict[str, object], payload: dict[str, object]) -> None:
@@ -233,7 +260,63 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
         suffix = f",...(+{len(choices) - len(visible)})" if len(choices) > 4 else ""
         return ",".join(visible) + suffix if visible else "<none>"
 
+    def exact_source_hint(
+        quote: str, validated: list[FindingBasis], path: str,
+    ) -> dict[str, object] | None:
+        if len(quote) > _MAX_EXACT_SOURCE_HINT_CHARS:
+            return None
+        quote_key, _ = _normalized_match_key(quote)
+        if not quote_key:
+            return None
+
+        found_match = False
+        matched_basis: FindingBasis | None = None
+        matched_excerpt: str | None = None
+        seen_bases: set[tuple[str, str]] = set()
+        for basis in validated:
+            basis_key = (basis.channel, basis.ref)
+            if basis_key in seen_bases:
+                continue
+            seen_bases.add(basis_key)
+            for value in values_for(basis):
+                for source_text in strings(value):
+                    source_key, offsets = _normalized_match_key(source_text)
+                    start = source_key.find(quote_key)
+                    while start >= 0:
+                        end = start + len(quote_key)
+                        starts_on_boundary = (
+                            start == 0 or offsets[start - 1] != offsets[start])
+                        ends_on_boundary = (
+                            end == len(offsets) or
+                            offsets[end - 1] != offsets[end])
+                        source_start = offsets[start]
+                        source_end = offsets[end - 1] + 1
+                        excerpt = source_text[source_start:source_end]
+                        whole_match = (
+                            starts_on_boundary and ends_on_boundary and
+                            _normalized_match_key(excerpt)[0] == quote_key)
+                        if whole_match:
+                            if found_match:
+                                return None
+                            found_match = True
+                            matched_basis = basis
+                            if len(excerpt) <= _MAX_EXACT_SOURCE_HINT_CHARS:
+                                matched_excerpt = excerpt
+                        start = source_key.find(quote_key, start + 1)
+
+        if not found_match or matched_basis is None or matched_excerpt is None:
+            return None
+        return {
+            "paths": [path],
+            "basis": {
+                "channel": matched_basis.channel,
+                "ref": matched_basis.ref,
+            },
+            "quote": matched_excerpt,
+        }
+
     errors: list[str] = []
+    hints_by_value: dict[tuple[str, str, str], dict[str, object]] = {}
     for lane in ("findings", "attacks"):
         items = output.get(lane, [])
         if not isinstance(items, list):
@@ -269,12 +352,48 @@ def _validate_output_basis(output: dict[str, object], payload: dict[str, object]
                     for basis in validated
                     for value in values_for(basis)
                     for text in strings(value)):
+                path = f"{lane}[{item_index}].evidence_quote"
                 errors.append(
-                    f"{lane}[{item_index}].evidence_quote: finding evidence_quote "
+                    f"{path}: finding evidence_quote "
                     "is not byte-grounded in its basis refs"
                 )
+                hint = exact_source_hint(quote, validated, path)
+                if hint is not None:
+                    basis = hint["basis"]
+                    assert isinstance(basis, dict)
+                    key = (str(basis["channel"]), str(basis["ref"]),
+                           str(hint["quote"]))
+                    existing = hints_by_value.get(key)
+                    if existing is not None:
+                        paths = existing["paths"]
+                        assert isinstance(paths, list)
+                        if len(paths) < _MAX_EXACT_SOURCE_HINT_PATHS:
+                            paths.append(path)
+                    elif len(hints_by_value) < _MAX_EXACT_SOURCE_HINTS:
+                        hints_by_value[key] = hint
     if errors:
-        raise OutputBasisError(" | ".join(errors))
+        exact_source_hints = tuple(hints_by_value.values())
+        while exact_source_hints and len(json.dumps(
+                exact_source_hints, ensure_ascii=True, sort_keys=True,
+                separators=(",", ":"))) > _MAX_EXACT_SOURCE_HINT_JSON_CHARS:
+            exact_source_hints = exact_source_hints[:-1]
+        raise OutputBasisError(
+            " | ".join(errors), exact_source_hints)
+
+
+def _recomputed_exact_source_hints(
+    raw_output: str, payload: dict[str, object], validation_error: str,
+) -> tuple[dict[str, object], ...] | None:
+    """Rebuild new retry data without adding mutable fields to old traces."""
+    try:
+        output = _extract_run_json(raw_output)
+        _validate_output_basis(output, payload)
+    except OutputBasisError as exc:
+        if str(exc) == validation_error:
+            return exc.exact_source_hints
+    except (ValueError, json.JSONDecodeError):
+        pass
+    return None
 
 
 # --- trigger / provenance ---------------------------------------------------
@@ -402,7 +521,9 @@ class RunRecord(Strict):
                 raise ValueError("validation retries changed the run payload")
             # Import lazily: runner imports this model module. Legacy receipts
             # predate the quote-copy guidance and remain valid as recorded.
-            from .runner import _retry_correction_text
+            from .runner import (
+                _hinted_retry_correction_text, _retry_correction_text,
+            )
             for previous, following in zip(
                     self.attempt_traces, self.attempt_traces[1:]):
                 legacy_correction = (
@@ -414,6 +535,18 @@ class RunRecord(Strict):
                     f"{first_input}\n\n{legacy_correction}",
                     f"{first_input}\n\n{guided_correction}",
                 }
+                if (previous.validation_error is not None and
+                        isinstance(first_payload, dict)):
+                    exact_source_hints = _recomputed_exact_source_hints(
+                        previous.raw_output, first_payload,
+                        previous.validation_error,
+                    )
+                    if exact_source_hints is not None:
+                        hinted_correction = _hinted_retry_correction_text(
+                            previous.validation_error, exact_source_hints,
+                        )
+                        accepted_inputs.add(
+                            f"{first_input}\n\n{hinted_correction}")
                 if following.assembled_input not in accepted_inputs:
                     raise ValueError("validation retry does not bind the recorded correction")
         elif self.attempt_traces:
