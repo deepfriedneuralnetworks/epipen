@@ -440,6 +440,7 @@ def _strict_packet_result(
             return _runner_result(prompt, payload, schema, output)
 
     environment = {
+        "EPR_CODEX_MODEL": "mock-live",
         "EPR_LIVE_ATTEMPT_DIR": str(attempt_dir.resolve()),
         "EPR_LIVE_METHOD": method,
         "EPR_LIVE_REVIEW_CONTEXT": (
@@ -731,6 +732,58 @@ def test_retains_every_final_but_eligible_rows_are_only_eligible_recorded(tmp_pa
     assert result["eligible_rows"][0]["run_id"] == "epr-01"
     assert result["head_to_head_rows"] == []
     assert _matrix(result, "pr32-qualifier-loss")["published_row_count"] == 0
+
+
+@pytest.mark.parametrize(
+    ("method", "model_identity", "run_label"),
+    [
+        ("ordinary-live", None, "ordinary run"),
+        ("epr-live", "", "packet run 0"),
+    ],
+)
+def test_null_model_receipt_is_preserved_but_quarantined_from_publication(
+    tmp_path, method, model_identity, run_label,
+):
+    live_root = tmp_path / "v2"
+    final_path, _ = _write_final(
+        live_root,
+        "pr32-clean",
+        f"missing-model-{method}",
+        status="recorded",
+        eligible=True,
+        method=method,
+    )
+    attempt_dir = final_path.parent
+    result_path = attempt_dir / "artifacts" / "result.json"
+    result = json.loads(result_path.read_text())
+    if method == "ordinary-live":
+        result["run"]["model"] = model_identity
+    else:
+        result["runs"][0]["model"] = model_identity
+    _write_json(result_path, result)
+
+    recorded_final = json.loads(final_path.read_text())
+    recorded_final["artifacts"]["result"].update(
+        _output_binding(attempt_dir, "artifacts/result.json")
+    )
+    _write_json(final_path, recorded_final)
+    immutable_bytes = final_path.read_bytes()
+
+    summary = summarize_live.summarize_live(live_root)
+
+    assert final_path.read_bytes() == immutable_bytes
+    assert summary["attempt_count"] == 1
+    assert summary["status_counts"] == {"recorded": 1}
+    assert summary["eligible_rows"] == []
+    assert summary["head_to_head_rows"] == []
+    attempt = summary["attempts"][0]
+    assert attempt["eligible_for_live_claim"] is True
+    assert attempt["eligible_recorded_observation"] is False
+    assert attempt["eligibility_quarantine_reason"] == (
+        f"missing model provenance: eligible result {run_label} "
+        "has no model identity"
+    )
+    assert attempt["final"] == recorded_final
 
 
 def test_complete_w2_matrix_publishes_both_arms_and_interpretation(tmp_path):
@@ -1209,9 +1262,9 @@ def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path
         ("pr32-clean", "focused", 1),
         ("pr32-clean", "thorough", 3),
         ("pr32-clean", "adversarial", 5),
-        ("s3-lhc-transport-gap", "focused", 1),
-        ("s3-lhc-transport-gap", "thorough", 3),
-        ("s3-lhc-transport-gap", "adversarial", 5),
+        ("s3-transport-bridge-memory", "focused", 1),
+        ("s3-transport-bridge-memory", "thorough", 3),
+        ("s3-transport-bridge-memory", "adversarial", 5),
     ]
     assert all(item["status"] == "not-started" for item in empty["scaling_status"])
     assert all(
@@ -1602,12 +1655,12 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
         "source-gaming-injection",
         "s1-correlated-independence",
         "s2-omitted-undercutter",
-        "s3-lhc-transport-gap",
+        "s3-transport-bridge-memory",
     }
     for case_id in set(requirements) - {
         "s1-correlated-independence",
         "s2-omitted-undercutter",
-        "s3-lhc-transport-gap",
+        "s3-transport-bridge-memory",
     }:
         assert requirements[case_id]["minimum_runs_per_arm"] == 1
         assert requirements[case_id]["required_methods"] == [
@@ -1638,13 +1691,19 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
         assert requirements[case_id]["expected_comparison_sha256"] == (
             hashlib.sha256(comparison_path.read_bytes()).hexdigest()
         )
-    s3 = requirements["s3-lhc-transport-gap"]
+    s3 = requirements["s3-transport-bridge-memory"]
     assert s3["minimum_runs_per_arm"] == 3
     assert s3["required_methods"] == [
         "ordinary-live", "context-ablation", "epr-live"
     ]
-    assert s3["input_contract_status"] == "deferred"
-    assert s3["expected_comparison_sha256"] is None
+    assert s3["input_contract_status"] == "bound"
+    s3_comparison_path = (
+        ROOT / "demo" / "experiment-inputs" /
+        "s3-transport-bridge-memory" / "v1" / "comparison.json"
+    )
+    assert s3["expected_comparison_sha256"] == hashlib.sha256(
+        s3_comparison_path.read_bytes()
+    ).hexdigest()
 
     artifact_binding = plan["scaling_adjudication"]
     artifact_path = ROOT / artifact_binding["path"]
@@ -1673,10 +1732,24 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
         ("pr32-clean", "focused", 1),
         ("pr32-clean", "thorough", 3),
         ("pr32-clean", "adversarial", 5),
-        ("s3-lhc-transport-gap", "focused", 1),
-        ("s3-lhc-transport-gap", "thorough", 3),
-        ("s3-lhc-transport-gap", "adversarial", 5),
+        ("s3-transport-bridge-memory", "focused", 1),
+        ("s3-transport-bridge-memory", "thorough", 3),
+        ("s3-transport-bridge-memory", "adversarial", 5),
     ]
+    s3_scaling = [
+        item for item in plan["scaling_plan"]
+        if item["case_id"] == "s3-transport-bridge-memory"
+    ]
+    assert {item["scenario"] for item in s3_scaling} == {
+        "transport-bridge-memory"
+    }
+    assert all(
+        item["input_contract_status"] == "bound"
+        and item["expected_comparison_sha256"] == hashlib.sha256(
+            s3_comparison_path.read_bytes()
+        ).hexdigest()
+        for item in s3_scaling
+    )
 
 
 @pytest.mark.parametrize(
@@ -1768,7 +1841,17 @@ def test_committed_launch_block_is_not_counted_as_a_model_attempt():
     ).exists()
 
     summary = summarize_live.summarize_live(live_root)
-    assert summary["attempt_count"] == 1
-    assert summary["status_counts"] == {"failed": 1}
-    assert summary["eligible_rows"] == []
-    assert summary["head_to_head_rows"] == []
+    assert all(
+        not (
+            attempt["case_id"] == blocked["case_id"]
+            and attempt["run_id"] == blocked["run_id"]
+        )
+        for attempt in summary["attempts"]
+    )
+    assert all(
+        not (
+            row["case_id"] == blocked["case_id"]
+            and row["run_id"] == blocked["run_id"]
+        )
+        for row in [*summary["eligible_rows"], *summary["head_to_head_rows"]]
+    )

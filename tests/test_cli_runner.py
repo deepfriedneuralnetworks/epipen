@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from epr import cli, gitops, runner as runner_mod
 from epr.model import RunRecord
+from epr.stages import ProposeOutput
 
 
 class TinyOutput(BaseModel):
@@ -193,6 +194,7 @@ def test_codex_schema_requires_nullable_and_defaulted_fields_recursively():
     assert "default" not in nested["properties"]["labels"]
     assert {branch.get("type") for branch in
             nested["properties"]["optional_value"]["anyOf"]} == {"string", "null"}
+    assert runner_mod._codex_native_schema_error(schema) is None
 
 
 def test_codex_schema_preserves_a_field_named_default():
@@ -201,6 +203,90 @@ def test_codex_schema_preserves_a_field_named_default():
     assert schema["properties"]["default"]["type"] == "integer"
     assert "default" not in schema["properties"]["default"]
     assert schema["required"] == ["default"]
+
+
+def test_codex_native_schema_check_finds_unconstrained_nodes_recursively():
+    schema = {
+        "type": "object",
+        "properties": {
+            "items": {
+                "type": "array",
+                "items": {
+                    "anyOf": [{"type": "string"}, {}],
+                },
+            },
+        },
+        "required": ["items"],
+        "additionalProperties": False,
+    }
+
+    assert runner_mod._codex_native_schema_error(schema) == (
+        "$.properties.items.items.anyOf[1] is an unconstrained schema"
+    )
+
+
+def test_codex_native_schema_check_rejects_arbitrary_key_maps():
+    schema = {
+        "type": "object",
+        "properties": {
+            "metadata": {
+                "type": "object",
+                "additionalProperties": {"type": "string"},
+            },
+        },
+        "required": ["metadata"],
+        "additionalProperties": False,
+    }
+
+    assert runner_mod._codex_native_schema_error(schema) == (
+        "$.properties.metadata object must set additionalProperties to false"
+    )
+
+
+def test_exact_propose_output_schema_is_not_native_structured_output_compatible():
+    schema = runner_mod._codex_output_schema(
+        ProposeOutput.model_json_schema()
+    )
+
+    assert schema["type"] == "object"
+    assert schema["$defs"]["JsonValue"] == {}
+    error = runner_mod._codex_native_schema_error(schema)
+    assert error is not None
+    assert "JsonValue" in error or "additionalProperties" in error
+
+
+def test_codex_runner_uses_prompt_validation_for_exact_propose_output(
+    monkeypatch,
+):
+    calls = []
+    reply = {
+        "deltas": [],
+        "source_deltas": [],
+        "grounding": [],
+        "open_questions": [],
+        "no_change": {
+            "is_no_change": True,
+            "reason": "No candidate change is required.",
+        },
+    }
+
+    def fake_run(cmd, **kwargs):
+        calls.append({"cmd": list(cmd), "kwargs": kwargs})
+        assert "--output-schema" not in cmd
+        output_path = Path(cmd[cmd.index("--output-last-message") + 1])
+        output_path.write_text(json.dumps(reply))
+        return subprocess.CompletedProcess(cmd, 0, stdout="progress", stderr="")
+
+    monkeypatch.setattr(runner_mod.subprocess, "run", fake_run)
+    result = runner_mod.CodexRunner(model="gpt-test").run(
+        "propose", "proposer", "STAGE CONTRACT", {"candidate": {}},
+        ProposeOutput,
+    )
+
+    assert result.output == reply
+    assert result.model == "gpt-test"
+    assert len(calls) == 1
+    assert '"JsonValue": {}' in calls[0]["kwargs"]["input"]
 
 
 @pytest.mark.parametrize("tier", ["focused", "thorough", "adversarial"])

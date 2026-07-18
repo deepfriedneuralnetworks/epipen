@@ -677,6 +677,31 @@ def test_incomplete_or_raw_tampered_attempt_traces_are_rejected(
     assert expected_error in final["result_error"]
 
 
+@pytest.mark.parametrize("model_identity", [None, "", "   "])
+def test_current_result_without_model_identity_is_ineligible(
+    tmp_path, model_identity,
+):
+    paths = basic_inputs(tmp_path, defects=[ordinary_defect()])
+    artifact = strict_ordinary_artifact(paths)
+    artifact["run"]["model"] = model_identity
+
+    attempt, final = record(
+        tmp_path,
+        paths,
+        run_id="missing-model-01",
+        artifact=artifact,
+    )
+
+    assert final["status"] == "invalid"
+    assert final["eligible_for_live_claim"] is False
+    assert final["result_error"] == "ordinary review run has no model identity"
+    assert final["compute_ledger"][0]["model"] == model_identity
+    archived = json.loads(
+        (attempt / final["artifacts"]["result"]["archive"]).read_text()
+    )
+    assert archived["run"]["model"] == model_identity
+
+
 def test_basis_receipt_exactness_drives_full_context_attribution(tmp_path, epr_case):
     attempt, final = record(
         tmp_path,

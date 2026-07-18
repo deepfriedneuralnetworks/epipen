@@ -20,7 +20,7 @@ The subsequent receipt commit changes documentation only.
 |---|---|---|---|
 | W1 · viewer | **Partial** | The committed viewer is a linear PR-style register; rail clipping, intended-time wording, trigger/hard-location entity bundling, static breakpoints, receipt recomputation, exact row coverage, and all-attempt reachability are verified. | Two browser attempts were blocked before page load; real desktop/390 px rendering, zero-console inspection, and the ≤60-second reader gate are not claimed. |
 | W2 · live existing exhibits | **Not completed** | Five comparison inputs and the Thorough schedule are precommitted. The publisher independently replays strict recorder validation and comparison scoring, retains incomplete finals, and publishes only complete balanced matrices. | None of the five required cases has a successful matched ordinary/EPR matrix. There are zero eligible rows. |
-| W3 · uplift scenarios and scaling | **Not completed** | S1 and S2 have dedicated byte-stable, hash-bound inputs plus visibility tests for an Atom-derived lineage signal and a request-only SPC undercutter. The study plan binds N≥3 ordinary/context-ablation/EPR arms. | Every W3 arm has zero runs. S3 alone remains design-deferred because the prescribed qualifier loss is visible in its diff and cited sources. The ledger retains 12 incomplete/unscored scaling planning rows, but no completed/scored result row or curve. |
+| W3 · uplift scenarios and scaling | **Not completed** | S1, S2, and S3 have dedicated byte-stable, hash-bound inputs plus visibility tests for an Atom-derived lineage signal, a request-only SPC undercutter, and a transport-bridge near-duplicate exposed only by KB memory. The study plan binds N≥3 ordinary/context-ablation/EPR arms. | The bound inputs are not outcomes. The ledger retains 12 incomplete/unscored scaling planning rows, but no completed/scored result row or curve. |
 | W4 · worker context and effort | **Partial** | Corpus manifests, capped one-rerun source requests, all-denied audits, 1/3/5 sampling, majority reduction, and the unchanged two-role promotion threshold are implemented and verified. | The approximately 200-net-line budget was missed: the implementation commit is 747 net lines in `src/epr`. |
 | W5 · Eggs | **Partial** | The fixture has 10 pinned sources, seven estimand-separated claims, three topics, provenance sidecars, one preserved live attempt, zero fabricated decisions, and an explicit batch fallback. | It is not PR-per-source. The one attempt used different URL-derived bytes/id from the final canonical NCBI XML source, and the fallback was triggered by missing human authority rather than a demonstrated unreliable ten-source loop. |
 | W6 · LHC depth/origins | **Completed with disclosed boundaries** | Batch authorship is explicit; Casadio–Harms is present; Giddings–Mangano and Plaga have pinned full text; Plaga's resolution uses his concession; the attention stub origin is disclosed; CERN failures/artifact identity remain visible. | CERN-2003-001 remains unavailable, and the recovered SPC PDF remains a separately identified file artifact. The mission permitted retained skip notes, so these are boundaries rather than hidden substitutions. |
@@ -32,8 +32,8 @@ The subsequent receipt commit changes documentation only.
 | W2 existing exhibits | One matched live ordinary/EPR matrix for each of five Thorough cases | One EPR clean-control attempt failed before model response; it is ineligible. No ordinary W2 run and no other W2 EPR run is eligible. Zero matrices and zero result rows. |
 | W3 S1 correlated independence | At least three live runs per ordinary/context-ablation/EPR arm | Input and comparison hash are bound. Shared-author lineage is derived from pinned official arXiv Atom metadata, absent from the ordinary payload, and present in the EPR manifest. Zero runs; no catch is claimed. |
 | W3 S2 omitted undercutter | At least three live runs per ordinary/context-ablation/EPR arm | Input and comparison hash are bound. The SPC qualification is absent from ordinary and initial EPR context and becomes visible only through a raw-source grant. Zero runs; no catch is claimed. |
-| W3 S3 hardened LHC transport gap | At least three live runs per required arm | Metadata prerequisite is implemented, but the unified diff and inherited cited sources expose the qualifier loss to ordinary review; scenario/input contract deferred; zero runs. |
-| Context-causality check | Matched-schedule context-ablation observations for W3 | S1/S2 schedules are bound, S3 design is deferred, and every ablation arm has zero runs. |
+| W3 S3 transport-bridge memory | At least three live runs per required arm | Input and comparison hash are bound. The existing equivalent claim is absent from ordinary input and exposed to full-KB review through one-hop neighborhood and duplicate-candidate lanes. No catch is claimed from the input contract alone. |
+| Context-causality check | Matched-schedule context-ablation observations for W3 | S1/S2/S3 schedules are bound; no ablation outcome is inferred from the schedule. |
 | Scaling | Clean control and S3 at role samples N=1/3/5 | Twelve method-specific plan rows are retained, all incomplete and unscored with nullable counts. There is no completed/scored row or curve. Focused/N=1 enables one role, so the two-role threshold structurally prevents a model-only promoted catch. |
 
 The scaling contract in
@@ -61,13 +61,15 @@ current matched v2 study.
    Codex service. No alternate provider or hidden route was used.
 2. **Browser policy:** two browser receipts record blocks before page load;
    desktop/mobile layout, console, and reader time remain unobserved.
-3. **W3 contracts:** S1 and S2 are immutable, hash-bound, and byte-stable, but
+3. **W3 contracts:** S1, S2, and S3 are immutable, hash-bound, and byte-stable, but
    an input contract is not an observation. Their ordinary/context-ablation/EPR
-   arms still need N≥3 authorized live runs. S3 alone lacks a comparison hash.
-4. **Discovered design history and S3 conflict:** the exact prescribed S3 patch
+   arms still need N≥3 authorized live runs.
+4. **Discovered design history and S3 replacement:** the exact originally
+   prescribed qualifier-loss S3 patch
    reveals the missing conditions in its deleted statement/resolution and
-   inherited cited sources, so it needs an approved honest replacement rather
-   than narrow scoring that suppresses a valid ordinary catch. Earlier Eggs S1
+   inherited cited sources, so it remains rejected rather than narrowly scored
+   to suppress a valid ordinary catch. The approved transport-bridge-memory
+   replacement is now bound. Earlier Eggs S1
    and S2 candidates failed for diff-visible lineage and shared-neighbor
    visibility respectively; those failures remain design history, not the
    status of the current Path-X S1 and SPC-grant S2 inputs.

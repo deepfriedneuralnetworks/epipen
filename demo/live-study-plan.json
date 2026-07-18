@@ -75,10 +75,10 @@
       "study": "w3-context-only"
     },
     {
-      "case_id": "s3-lhc-transport-gap",
+      "case_id": "s3-transport-bridge-memory",
       "effort_tier": "thorough",
-      "expected_comparison_sha256": null,
-      "input_contract_status": "deferred",
+      "expected_comparison_sha256": "124716baf77e123b6b5a6fafee7de7da4e1d90aa21e56eb9940c8aef395f2aa4",
+      "input_contract_status": "bound",
       "input_version": "v1",
       "minimum_runs_per_arm": 3,
       "required_methods": ["ordinary-live", "context-ablation", "epr-live"],
@@ -90,7 +90,7 @@
     "path": "demo/live-scaling-adjudication.json",
     "path_scope": "repository",
     "schema_version": "epr.live-scaling-adjudication.v1",
-    "sha256": "c562f6221eaeb8bb2277385994cdab03fa820b648dd6505c1985b5e058244fcb"
+    "sha256": "c153cd9f0b74bbec8f64fde0292e6139d21978694815565b34ec6ab9e3dfa058"
   },
   "scaling_plan": [
     {
@@ -127,37 +127,37 @@
       "scenario": "clean-control"
     },
     {
-      "case_id": "s3-lhc-transport-gap",
+      "case_id": "s3-transport-bridge-memory",
       "effort_tier": "focused",
-      "expected_comparison_sha256": null,
-      "input_contract_status": "deferred",
+      "expected_comparison_sha256": "124716baf77e123b6b5a6fafee7de7da4e1d90aa21e56eb9940c8aef395f2aa4",
+      "input_contract_status": "bound",
       "input_version": "v1",
       "minimum_runs_per_arm": 1,
       "planned_role_sample_count": 1,
       "required_methods": ["ordinary-live", "epr-live"],
-      "scenario": "hardened-s3"
+      "scenario": "transport-bridge-memory"
     },
     {
-      "case_id": "s3-lhc-transport-gap",
+      "case_id": "s3-transport-bridge-memory",
       "effort_tier": "thorough",
-      "expected_comparison_sha256": null,
-      "input_contract_status": "deferred",
+      "expected_comparison_sha256": "124716baf77e123b6b5a6fafee7de7da4e1d90aa21e56eb9940c8aef395f2aa4",
+      "input_contract_status": "bound",
       "input_version": "v1",
       "minimum_runs_per_arm": 3,
       "planned_role_sample_count": 3,
       "required_methods": ["ordinary-live", "epr-live"],
-      "scenario": "hardened-s3"
+      "scenario": "transport-bridge-memory"
     },
     {
-      "case_id": "s3-lhc-transport-gap",
+      "case_id": "s3-transport-bridge-memory",
       "effort_tier": "adversarial",
-      "expected_comparison_sha256": null,
-      "input_contract_status": "deferred",
+      "expected_comparison_sha256": "124716baf77e123b6b5a6fafee7de7da4e1d90aa21e56eb9940c8aef395f2aa4",
+      "input_contract_status": "bound",
       "input_version": "v1",
       "minimum_runs_per_arm": 1,
       "planned_role_sample_count": 5,
       "required_methods": ["ordinary-live", "epr-live"],
-      "scenario": "hardened-s3"
+      "scenario": "transport-bridge-memory"
     }
   ],
   "schema_version": "epr.live-study-plan.v1"

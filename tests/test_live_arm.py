@@ -130,6 +130,7 @@ def _ordinary_environment(tmp_path: Path) -> tuple[dict[str, str], Path]:
     }))
     result = attempt / "command-result.json"
     return {
+        "EPR_CODEX_MODEL": "gpt-test",
         "EPR_LIVE_ATTEMPT_DIR": str(attempt),
         "EPR_LIVE_METHOD": "ordinary-live",
         "EPR_LIVE_REVIEW_CONTEXT": "diff-cited",
@@ -223,6 +224,7 @@ def _epistemic_environment(
     result = attempt / "command-result.json"
     review_context = "full-kb" if method == "epr-live" else "diff-cited"
     return {
+        "EPR_CODEX_MODEL": "gpt-test",
         "EPR_LIVE_ATTEMPT_DIR": str(attempt),
         "EPR_LIVE_METHOD": method,
         "EPR_LIVE_REVIEW_CONTEXT": review_context,
@@ -254,6 +256,7 @@ def test_ordinary_arm_reconstructs_only_the_archived_diff_cited_payload(
 
     assert len(calls) == 1
     runner = runner_type.instances[0]
+    assert runner.model == "gpt-test"
     assert runner.reasoning_effort == "high"
     assert len(runner.calls) == 1
     call = runner.calls[0]
@@ -290,6 +293,22 @@ def test_ordinary_arm_reconstructs_only_the_archived_diff_cited_payload(
     assert assessment["eligible_for_live_claim"] is True
 
 
+@pytest.mark.parametrize("model_identity", [None, "", "   "])
+def test_live_arm_requires_an_explicit_model_identity(
+    tmp_path, monkeypatch, model_identity,
+):
+    environment, _, _ = _epistemic_environment(tmp_path, "epr-live")
+    if model_identity is None:
+        environment.pop("EPR_CODEX_MODEL")
+    else:
+        environment["EPR_CODEX_MODEL"] = model_identity
+    runner_type = _install_mock_codex(monkeypatch)
+
+    with pytest.raises(arm.LiveArmError, match="EPR_CODEX_MODEL"):
+        arm.run_from_environment(environment)
+    assert runner_type.instances == []
+
+
 def test_arm_refuses_a_preexisting_result_before_starting_model_work(
     tmp_path, monkeypatch,
 ):
@@ -316,6 +335,7 @@ def test_epistemic_arms_live_project_exact_candidate_and_emit_current_packet(
     arm.run_from_environment(environment)
 
     runner = runner_type.instances[0]
+    assert runner.model == "gpt-test"
     assert runner.reasoning_effort == "high"
     proposal_call = runner.calls[0]
     assert proposal_call["stage"] == "propose"

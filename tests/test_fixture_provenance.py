@@ -11,7 +11,7 @@ FIXTURES = ROOT / "fixtures"
 
 def test_all_fixture_raw_sources_have_matching_sha256_provenance():
     raw_paths = sorted(FIXTURES.rglob("*.txt"))
-    assert len(raw_paths) == 25
+    assert len(raw_paths) == 26
     for raw_path in raw_paths:
         provenance_path = raw_path.with_suffix(".provenance.json")
         assert provenance_path.is_file(), raw_path

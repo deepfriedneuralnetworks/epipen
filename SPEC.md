@@ -294,26 +294,29 @@ Rejected or deferred for the MVP:
   `demo/live/v2/pr32-clean/20260718-epr-thorough-02.blocked.json`.
 - **W3 S1/S2/S3 and scaling outcomes:** dedicated semantic micro-fixtures and
   byte-stable, hash-bound comparison inputs now exist for S1 correlated
-  independence and S2 omitted undercutter. The required
-  ordinary/context-ablation/EPR schedule remains N≥3 per arm. S1 derives its
+  independence, S2 omitted undercutter, and S3 transport-bridge memory. The
+  required ordinary/context-ablation/EPR schedule remains N≥3 per arm. S1 derives its
   shared-author lineage from a pinned, provenance-bound official arXiv Atom
   response; the ordinary diff and cited raw abstracts omit that author metadata,
   while the EPR corpus manifest exposes it. S2 keeps the independent SPC
   qualification out of the ordinary input and initial bounded context; the
   source is requestable in the manifest and the exact undercutter becomes
-  visible only in a granted raw-source rerun. The generator, committed inputs,
-  plan binding, and visibility/byte-stability tests are
+  visible only in a granted raw-source rerun. S3 proposes an honestly supported
+  transport-bridge claim under a new id; ordinary review sees the candidate and
+  cited LSAG raw text but not the existing equivalent claim, while full-KB review
+  receives that claim through both a one-hop neighborhood and the deterministic
+  duplicate-candidate lane. The generator, committed inputs, plan binding, and
+  visibility/byte-stability tests are
   `demo/prepare_w3_inputs.py`, `demo/experiment-inputs/`,
   `demo/live-study-plan.json`, and `tests/test_w3_inputs.py`.
 
-  S3 alone remains design-deferred. Although the schema can represent its tag
-  and resolution mutations, the prescribed qualifier-loss diff necessarily
-  exposes the deleted production/capture/accretion conditions and anti-overclaim
-  resolution, and the cited sources expose the same caveat. Binding it as a
-  context-only case would suppress a valid ordinary catch. The earlier Eggs S1
-  shared-author/unit pair and Eggs S2 shared-neighbor proposal remain documented
-  as rejected design history; they are not the current S1/S2 contracts. S3 needs
-  an explicitly approved honest replacement before it can be hash-bound.
+  The original prescribed qualifier-loss S3 remains rejected design history:
+  its diff and cited sources expose the qualification to ordinary review, so it
+  cannot honestly measure a context-only effect. The approved
+  `s3-transport-bridge-memory` replacement avoids that confound and is bound in
+  the study plan. The earlier Eggs S1 shared-author/unit pair and Eggs S2
+  shared-neighbor proposal likewise remain rejected design history; they are not
+  the current S1/S2 contracts.
 
   No W3 live arm has run. The scaling plan retains twelve method-specific
   incomplete planning rows across clean control and S3 at N=1/3/5, with score
@@ -369,6 +372,6 @@ The most important unmeasured question remains the design brief's success
 test: across blinded changes, do thoughtful reviewers catch more epistemic
 defects and miss fewer downstream effects than with a careful ordinary model
 review? This repository implements the hash-bound input, recorder, and
-result-derivation machinery needed for that experiment. S1 and S2 inputs are
-bound but unrun; S3 design and every required successful live matrix remain
-deferred, so the repository does not claim the result in advance.
+result-derivation machinery needed for that experiment. S1, S2, and S3 inputs
+are bound, but every required successful live matrix remains outstanding, so
+the repository does not claim the result in advance.

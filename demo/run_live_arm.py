@@ -59,6 +59,17 @@ def _required(environment: Mapping[str, str], name: str) -> str:
     return value
 
 
+def _codex_runner(environment: Mapping[str, str]) -> CodexRunner:
+    """Create a live runner whose model identity can be published honestly."""
+    model = _required(environment, "EPR_CODEX_MODEL")
+    if model != model.strip():
+        raise LiveArmError("EPR_CODEX_MODEL cannot contain surrounding whitespace")
+    return CodexRunner(
+        model=model,
+        reasoning_effort=CODEX_REASONING_EFFORT,
+    )
+
+
 def _attempt_dir(environment: Mapping[str, str]) -> Path:
     raw = Path(_required(environment, "EPR_LIVE_ATTEMPT_DIR"))
     if not raw.is_absolute():
@@ -185,7 +196,7 @@ def _run_ordinary(
     payload = record_live.ordinary_payload(
         attempt_dir, _ordinary_payload_bindings(attempt_dir, diff, cited)
     )
-    runner = CodexRunner(reasoning_effort="high")
+    runner = _codex_runner(environment)
     if runner.kind != "codex":
         raise LiveArmError("ordinary live arm requires the tool-less Codex runner")
     result = runner.run(
@@ -302,7 +313,7 @@ def _run_epistemic(
         effort_tier = _required(environment, "EPR_LIVE_EFFORT")
         if effort_tier not in EFFORT:
             raise LiveArmError(f"unsupported EPR_LIVE_EFFORT: {effort_tier!r}")
-        runner = CodexRunner(reasoning_effort=CODEX_REASONING_EFFORT)
+        runner = _codex_runner(environment)
         if runner.kind != "codex":
             raise LiveArmError("EPR live arm requires the tool-less Codex runner")
         context = PRContext(

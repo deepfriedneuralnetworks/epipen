@@ -133,16 +133,19 @@ failed before a model response because the sandbox made Codex's state database
 read-only; it is ineligible for a live claim. The generated
 [live-study ledger](demo/live-results.json) therefore contains one failed
 attempt, zero eligible observations, and zero head-to-head rows. Its
-[precommitted plan](demo/live-study-plan.json) binds the five W2 inputs and two
-dedicated W3 inputs: S1 correlated independence and S2 omitted undercutter.
+[precommitted plan](demo/live-study-plan.json) binds the five W2 inputs and three
+dedicated W3 inputs: S1 correlated independence, S2 omitted undercutter, and S3
+transport-bridge memory.
 [`demo/prepare_w3_inputs.py`](demo/prepare_w3_inputs.py) regenerates those
 fixtures and hash-bound comparison contracts byte for byte, while
 [`tests/test_w3_inputs.py`](tests/test_w3_inputs.py) verifies that S1's shared
 author lineage comes from pinned official arXiv Atom metadata and is absent
 from ordinary input, and that S2's SPC qualification is visible only after a
-raw-source grant. The prescribed S3 qualifier-loss contract alone remains
-design-deferred because its diff and cited sources expose the qualification to
-ordinary review.
+raw-source grant. It also verifies S3's context-only entity-fragmentation
+boundary: ordinary review lacks the existing equivalent claim, while full-KB
+review receives it through a one-hop neighborhood and duplicate-candidate lane.
+The original qualifier-loss S3 remains rejected design history because its diff
+and cited sources expose the qualification to ordinary review.
 
 The [scaling publisher](demo/summarize_live.py) independently replays recorder
 validation and comparison scoring under a

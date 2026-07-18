@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from epr import checks, gitops, kb, pipeline, stages
+from epr.model import candidate_list_refs
 from epr.stages import ProposeOutput
 
 
@@ -134,6 +135,7 @@ def _full_check_payload(
 def test_w3_raws_are_exactly_provenance_bound():
     s1_fixture, _ = _paths(PREPARE.S1_CASE)
     s2_fixture, s2_case = _paths(PREPARE.S2_CASE)
+    s3_fixture, _ = _paths(PREPARE.S3_CASE)
     expected = {
         s1_fixture / "sources/raw/arxiv-2111.00396.txt": PREPARE.S4_SHA256,
         s1_fixture / "sources/raw/arxiv-2205.14135.txt": PREPARE.FLASH_SHA256,
@@ -146,6 +148,7 @@ def test_w3_raws_are_exactly_provenance_bound():
         s2_case / "full-context/sources/raw/arxiv-0806.3381.txt": (
             PREPARE.GM_SHA256
         ),
+        s3_fixture / "sources/raw/arxiv-0806.3414.txt": PREPARE.LSAG_SHA256,
     }
     for raw_path, expected_sha256 in expected.items():
         assert hashlib.sha256(raw_path.read_bytes()).hexdigest() == expected_sha256
@@ -293,6 +296,87 @@ def test_s2_undercutter_bytes_are_request_only():
         "channel": "granted_source",
         "ref": PREPARE.SPC_SOURCE,
     }]
+
+
+def test_s3_transport_bridge_duplicate_is_kb_memory_only(tmp_path):
+    fixture, case = _paths(PREPARE.S3_CASE)
+    base = kb.load(fixture)
+    old_claim = base.get("claim", PREPARE.S3_BASE_CLAIM)
+    assert old_claim is not None
+    old_statement = old_claim.front["statement"]
+
+    ordinary = _ordinary_payload(PREPARE.S3_CASE)
+    ordinary_text = json.dumps(ordinary, ensure_ascii=False)
+    candidate = ProposeOutput.model_validate_json(
+        (case / "candidate.json").read_text()
+    )
+    new_statement = candidate.deltas[0].statement.after
+    assert new_statement is not None
+
+    assert set(ordinary["cited_source_texts"]) == {PREPARE.LSAG_SOURCE}
+    assert PREPARE.S3_CLAIM in ordinary_text
+    assert "At comparable collision energies, cosmic-ray exposure" in ordinary_text
+    assert "not establish comparable retention or consequences" in ordinary_text
+    assert PREPARE.S3_BASE_CLAIM not in ordinary_text
+    assert old_statement not in ordinary_text
+
+    payload, candidate, head = _full_check_payload(PREPARE.S3_CASE)
+    duplicates = payload["duplicate_candidates"]
+    assert duplicates == [{
+        "claim_id": PREPARE.S3_CLAIM,
+        "duplicate_of": PREPARE.S3_BASE_CLAIM,
+        "overlap": 1.0,
+        "other_statement": old_statement,
+    }]
+    old_ref = f"claim:{PREPARE.S3_BASE_CLAIM}"
+    assert old_ref in candidate_list_refs({"duplicate_candidates": duplicates})
+
+    context_entity = next(
+        entity for entity in payload["context_entities"]
+        if entity["kind"] == "claim" and entity["id"] == PREPARE.S3_BASE_CLAIM
+    )
+    assert context_entity["front"]["statement"] == old_statement
+    changed = [
+        *(("claim", delta.claim_id) for delta in candidate.deltas),
+        *(("source", delta.source_id) for delta in candidate.source_deltas),
+    ]
+    _, neighbors, truncated = kb.neighborhood(
+        base,
+        head,
+        changed,
+        pipeline.EFFORT["thorough"].hop_limit,
+        pipeline.EFFORT["thorough"].candidate_limit,
+    )
+    assert truncated == 0
+    old_neighbor = next(item for item in neighbors if item.target == old_ref)
+    assert old_neighbor.hops == 1
+    assert old_neighbor.relationship == "shared-topic+shared-tag+shared-source"
+
+    comparison = json.loads((case / "comparison.json").read_text())
+    defect = comparison["defects"][0]
+    assert defect["finding_keys"] == [
+        f"local_impact|claim:{PREPARE.S3_CLAIM}"
+    ]
+    assert defect["accepted_grounding"] == [
+        {"channel": "candidate_list", "ref": old_ref},
+        {"channel": "candidate_list", "ref": f"claim:{PREPARE.S3_CLAIM}"},
+        {"channel": "neighborhood", "ref": old_ref},
+    ]
+
+    attempt = tmp_path / "attempt"
+    (attempt / "artifacts").mkdir(parents=True)
+    (attempt / "artifacts" / "result.json").write_text(json.dumps({
+        "runs": [{"stage": "check", "payload": payload}],
+    }))
+    assert RECORDER._candidate_list_receipt_contains(
+        attempt, old_ref, old_statement
+    )
+    assert RECORDER._candidate_list_receipt_contains(
+        attempt, f"claim:{PREPARE.S3_CLAIM}", old_statement
+    )
+    assert RECORDER._context_receipt_contains(
+        case / "full-context", "neighborhood", old_ref, old_statement
+    )
 
 
 def test_w3_candidates_replay_with_passing_hard_checks(tmp_path):

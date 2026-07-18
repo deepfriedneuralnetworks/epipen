@@ -109,14 +109,15 @@ scaling planning rows with nullable counts. The verified machinery proves that
 incomplete evidence stays unpublished; it does not supply the missing
 experiments or a scaling curve.
 
-### 6. W3 S1/S2 inputs exist; S3 and all live observations remain open
+### 6. W3 S1/S2/S3 inputs exist; live outcome matrices remain open
 
-**Status: Partially resolved; live evidence and S3 design are open.** Dedicated
+**Status: Input design resolved; complete live evidence remains open.** Dedicated
 semantic micro-fixtures, comparison hashes, and byte-stable experiment inputs
-now exist for S1 correlated independence and S2 omitted undercutter:
+now exist for S1 correlated independence, S2 omitted undercutter, and S3
+transport-bridge memory:
 
 - [`demo/prepare_w3_inputs.py`](../demo/prepare_w3_inputs.py) builds and verifies
-  both fixtures and input trees;
+  all three fixtures and input trees;
 - [`demo/live-study-plan.json`](../demo/live-study-plan.json) binds their
   comparison SHA-256 values and the matched N≥3
   ordinary/context-ablation/EPR schedule; and
@@ -128,15 +129,21 @@ and exposes it in the EPR corpus manifest; the ordinary diff and cited raw
 abstracts do not contain that author metadata. S2 keeps the exact SPC
 qualification out of the ordinary payload and initial bounded context. Its
 pinned raw source is requestable through the manifest and the qualification is
-visible only after a granted-source rerun. These are input properties, not live
-catches: every S1/S2 arm still has zero observations.
+visible only after a granted-source rerun. S3 adds a supported stylistic
+restatement under a new claim id. The ordinary payload omits the existing claim
+id and statement; full-KB review receives that equivalent claim through both a
+one-hop neighborhood and a deterministic duplicate candidate. These are input
+properties, not live catches.
 
-S3 alone remains design-deferred. The metadata extension in
+The original qualifier-loss S3 remains rejected design history. The metadata
+extension in
 [`tests/test_claim_metadata.py`](../tests/test_claim_metadata.py) makes a
 coherent tag/resolution mutation representable, but the prescribed S3 diff
 itself exposes the deleted production/capture/accretion conditions and
 anti-overclaim resolution, and the cited sources expose the same caveat. A
 context-only contract would refuse to credit a valid ordinary catch. The
+approved `s3-transport-bridge-memory` replacement is instead hash-bound in the
+study plan without that confound. The
 earlier Eggs shared-author/unit S1 idea and shared-neighbor S2 idea remain
 useful rejected design history in [`SPEC.md`](../SPEC.md); they are not the
 current bound S1/S2 inputs.

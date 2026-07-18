@@ -807,6 +807,8 @@ def ordinary_payload(
 def _validate_complete_run(run: RunRecord, *, label: str) -> None:
     if run.runner not in LIVE_RUNNERS:
         raise RecorderError(f"{label} runner {run.runner!r} is not live")
+    if not isinstance(run.model, str) or not run.model.strip():
+        raise RecorderError(f"{label} has no model identity")
     if run.payload is None or run.payload_sha256 is None:
         raise RecorderError(f"{label} does not record its exact payload")
     if run.normalized_output is None or run.output_sha256 is None:

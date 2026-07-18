@@ -174,6 +174,96 @@ def _codex_output_schema(value, *, _name_map: bool = False):
     return normalized
 
 
+def _codex_native_schema_error(
+    value: object, *, path: str = "$", root: bool = True,
+) -> str | None:
+    """Return why a schema cannot use Codex native Structured Outputs.
+
+    Pydantic represents ``JsonValue`` as an unconstrained ``{}`` schema and
+    ``dict[str, JsonValue]`` with a schema-valued ``additionalProperties``.
+    Neither shape belongs to the strict Structured Outputs subset: every
+    schema node must be typed (or a reference/composition), and objects must
+    enumerate their keys with ``additionalProperties: false``.  Such models
+    still use the schema embedded in the prompt plus our Pydantic retry loop;
+    this check prevents a deterministic provider-side 400 before that loop.
+    """
+    if not isinstance(value, dict):
+        return f"{path} is not a JSON Schema object"
+    if not value:
+        return f"{path} is an unconstrained schema"
+
+    unsupported = (
+        "allOf", "not", "dependentRequired", "dependentSchemas",
+        "if", "then", "else", "patternProperties",
+    )
+    keyword = next((name for name in unsupported if name in value), None)
+    if keyword is not None:
+        return f"{path} uses unsupported keyword {keyword!r}"
+
+    has_ref = isinstance(value.get("$ref"), str)
+    branches = value.get("anyOf")
+    has_any_of = isinstance(branches, list) and bool(branches)
+    schema_type = value.get("type")
+    if root and schema_type != "object":
+        return f"{path} must be a root object schema"
+    if schema_type is None and not has_ref and not has_any_of:
+        return f"{path} has no type, $ref, or anyOf"
+
+    if has_any_of:
+        for index, branch in enumerate(branches):
+            error = _codex_native_schema_error(
+                branch, path=f"{path}.anyOf[{index}]", root=False,
+            )
+            if error:
+                return error
+
+    if isinstance(schema_type, list):
+        if not schema_type or not all(isinstance(item, str) for item in schema_type):
+            return f"{path}.type is not a supported type declaration"
+        schema_types = set(schema_type)
+    elif isinstance(schema_type, str):
+        schema_types = {schema_type}
+    elif schema_type is None:
+        schema_types = set()
+    else:
+        return f"{path}.type is not a supported type declaration"
+    if "object" in schema_types:
+        if value.get("additionalProperties") is not False:
+            return f"{path} object must set additionalProperties to false"
+        properties = value.get("properties")
+        if not isinstance(properties, dict):
+            return f"{path}.properties is not an object"
+        for name, child in properties.items():
+            error = _codex_native_schema_error(
+                child, path=f"{path}.properties.{name}", root=False,
+            )
+            if error:
+                return error
+
+    if "array" in schema_types:
+        if "items" not in value:
+            return f"{path} array has no items schema"
+        error = _codex_native_schema_error(
+            value["items"], path=f"{path}.items", root=False,
+        )
+        if error:
+            return error
+
+    for defs_key in ("$defs", "definitions"):
+        definitions = value.get(defs_key)
+        if definitions is None:
+            continue
+        if not isinstance(definitions, dict):
+            return f"{path}.{defs_key} is not an object"
+        for name, child in definitions.items():
+            error = _codex_native_schema_error(
+                child, path=f"{path}.{defs_key}.{name}", root=False,
+            )
+            if error:
+                return error
+    return None
+
+
 # --- executors ------------------------------------------------------------------
 
 class FakeRunner:
@@ -293,12 +383,14 @@ class OpenRouterRunner:
 
 
 class CodexRunner:
-    """Isolated, non-interactive ``codex exec`` with native structured output.
+    """Isolated, non-interactive ``codex exec`` with structured output.
 
     A temporary working directory prevents repository instructions from
     entering a stage run. The prompt travels on stdin rather than argv, and
-    Codex writes only its final response to a file validated against the same
-    schema that Pydantic validates again here.
+    Codex writes only its final response to a file. Compatible schemas also use
+    native Structured Outputs. Models with JSON shapes that the native subset
+    cannot express retain the exact schema in the prompt and use the same
+    Pydantic validation/retry path as the other runners.
     """
 
     kind = "codex"
@@ -319,11 +411,14 @@ class CodexRunner:
                 temp_root = Path(td)
                 schema_path = temp_root / "schema.json"
                 output_path = temp_root / "final.json"
-                schema_path.write_text(json.dumps(
-                    _codex_output_schema(schema.model_json_schema()),
-                    ensure_ascii=False,
-                    indent=2,
-                ))
+                native_schema = _codex_output_schema(schema.model_json_schema())
+                native_schema_error = _codex_native_schema_error(native_schema)
+                if native_schema_error is None:
+                    schema_path.write_text(json.dumps(
+                        native_schema,
+                        ensure_ascii=False,
+                        indent=2,
+                    ))
 
                 cmd = [
                     "codex", "exec",
@@ -331,7 +426,10 @@ class CodexRunner:
                     "--ephemeral", "--ignore-user-config", "--ignore-rules",
                     "--skip-git-repo-check",
                     "--color", "never",
-                    "--output-schema", str(schema_path),
+                ]
+                if native_schema_error is None:
+                    cmd += ["--output-schema", str(schema_path)]
+                cmd += [
                     "--output-last-message", str(output_path),
                     "-c", 'approval_policy="never"', "-c",
                     'shell_environment_policy.inherit="none"',

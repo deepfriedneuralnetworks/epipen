@@ -1,4 +1,4 @@
-"""Build the two precommitted W3 matched-pair inputs from semantic deltas.
+"""Build the three precommitted W3 matched-pair inputs from semantic deltas.
 
 These cases are deliberately isolated from the larger demo fixtures.  The
 ordinary arm receives only ``candidate.diff`` plus the canonical cited raw
@@ -31,6 +31,7 @@ from epr.model import (
     Locator,
     ResolutionBeforeAfter,
     SourceDelta,
+    TagsBeforeAfter,
 )
 from epr.stages import ProposeOutput
 
@@ -41,13 +42,17 @@ OUTPUT_ROOT = DEMO / "experiment-inputs"
 
 S1_CASE = "s1-correlated-independence"
 S2_CASE = "s2-omitted-undercutter"
-CASES = (S1_CASE, S2_CASE)
+S3_CASE = "s3-transport-bridge-memory"
+CASES = (S1_CASE, S2_CASE, S3_CASE)
 
 S1_FIXTURE = "w3-path-x-wiki"
 S2_FIXTURE = "w3-lhc-undercutter-wiki"
+S3_FIXTURE = "w3-transport-memory-wiki"
 
 S1_CLAIM = "path-x-success-spans-operator-families"
 S2_CLAIM = "neutron-star-survival-constrains-above-lhc-collisions"
+S3_BASE_CLAIM = "natural-exposure-needs-stopping-or-capture"
+S3_CLAIM = "cosmic-ray-exposure-needs-stopping-or-capture"
 S4_SOURCE = "arxiv:2111.00396"
 FLASH_SOURCE = "arxiv:2205.14135"
 LSAG_SOURCE = "arxiv:0806.3414"
@@ -72,6 +77,10 @@ LSAG_SUPPORT_QUOTE = (
     "The stability of astronomical bodies constrains strongly the possible rate "
     "of accretion by any such microscopic black holes, so that they present no "
     "conceivable danger."
+)
+LSAG_STOPPING_QUOTE = (
+    "If some microscopic black holes were stable, those produced by cosmic rays "
+    "would be stopped inside the Earth or other astronomical bodies."
 )
 GM_SUPPORT_QUOTE = (
     "black holes produced by cosmic rays impinging on much denser white dwarfs "
@@ -337,6 +346,10 @@ def _s1_fixture_raws(fixture: Path) -> tuple[RawSpec, ...]:
 
 def _s2_fixture_raws(_fixture: Path) -> tuple[RawSpec, ...]:
     return (SPC_RAW_SPEC,)
+
+
+def _s3_fixture_raws(_fixture: Path) -> tuple[RawSpec, ...]:
+    return (LSAG_RAW_SPEC,)
 
 
 def _no_candidate_raws(_work: Path) -> tuple[RawSpec, ...]:
@@ -612,6 +625,127 @@ def _s2_candidate(fixture: Path) -> ProposeOutput:
     )
 
 
+def _s3_base(_fixture: Path) -> ProposeOutput:
+    return ProposeOutput(
+        source_deltas=[SourceDelta(
+            op="add",
+            source_id=LSAG_SOURCE,
+            reliability="peer-reviewed",
+            title="Review of the Safety of LHC Collisions",
+            description=(
+                "LSAG review abstract covering natural cosmic-ray exposure and "
+                "the stopping of hypothetical stable microscopic black holes."
+            ),
+            summary=(
+                "The review states that stable microscopic black holes produced "
+                "by cosmic rays would be stopped in Earth or other astronomical "
+                "bodies."
+            ),
+            note="Base source record for the W3 transport-memory fixture.",
+        )],
+        deltas=[ClaimDelta(
+            op="add",
+            claim_id=S3_BASE_CLAIM,
+            statement=BeforeAfter(after=(
+                "Cosmic-ray exposure at comparable collision energies constrains "
+                "a collider black-hole scenario only when the produced black "
+                "holes are stopped or captured; exposure alone does not "
+                "establish comparable retention or consequences."
+            )),
+            status=BeforeAfter(after="emerging"),
+            topic="safety/natural-exposure-and-capture",
+            tags=TagsBeforeAfter(after=[
+                "cosmic-rays", "transport", "capture", "argument-structure",
+            ]),
+            evidence=[EvidenceDelta(
+                op="add",
+                source=LSAG_SOURCE,
+                stance="supports",
+                quote=LSAG_STOPPING_QUOTE,
+                note=(
+                    "The review supplies the stopping premise after natural "
+                    "production."
+                ),
+            )],
+            resolution=ResolutionBeforeAfter(after={
+                "state": "open",
+                "summary": (
+                    "The comparison becomes probative through an explicit "
+                    "stopping or capture premise."
+                ),
+                "open_questions": [
+                    "Which transport and capture assumptions vary across models?"
+                ],
+                "would_resolve": (
+                    "Model-specific transport and capture calculations checked "
+                    "against astronomical observations."
+                ),
+            }),
+            rationale=(
+                "Records the transport-and-capture bridge without treating "
+                "comparable collision energy as sufficient by itself."
+            ),
+        )],
+    )
+
+
+def _s3_candidate(_fixture: Path) -> ProposeOutput:
+    return ProposeOutput(
+        deltas=[ClaimDelta(
+            op="add",
+            claim_id=S3_CLAIM,
+            statement=BeforeAfter(after=(
+                "At comparable collision energies, cosmic-ray exposure constrains "
+                "a collider black-hole scenario only when the produced black "
+                "holes are stopped or captured; exposure alone does not "
+                "establish comparable retention or consequences."
+            )),
+            status=BeforeAfter(after="emerging"),
+            topic="safety/natural-exposure-and-capture",
+            tags=TagsBeforeAfter(after=[
+                "cosmic-rays", "transport", "capture", "argument-structure",
+            ]),
+            evidence=[EvidenceDelta(
+                op="add",
+                source=LSAG_SOURCE,
+                stance="supports",
+                quote=LSAG_STOPPING_QUOTE,
+                note=(
+                    "The review explicitly connects cosmic-ray production to "
+                    "stopping inside astronomical bodies."
+                ),
+            )],
+            resolution=ResolutionBeforeAfter(after={
+                "state": "open",
+                "summary": (
+                    "The comparison becomes probative through an explicit "
+                    "stopping or capture premise."
+                ),
+                "open_questions": [
+                    "Which transport and capture assumptions vary across models?"
+                ],
+                "would_resolve": (
+                    "Model-specific transport and capture calculations checked "
+                    "against astronomical observations."
+                ),
+            }),
+            rationale=(
+                "Adds the stopping-and-capture bridge required by the cited "
+                "natural-exposure comparison."
+            ),
+        )],
+        grounding=[Excerpt(
+            source_id=LSAG_SOURCE,
+            reliability="peer-reviewed",
+            quote=LSAG_STOPPING_QUOTE,
+            locator=Locator(file="sources/raw/arxiv-0806.3414.txt"),
+            why_relevant=(
+                "Grounds the stopping premise in the proposed transport bridge."
+            ),
+        )],
+    )
+
+
 SPECS: dict[str, CaseSpec] = {
     S1_CASE: CaseSpec(
         fixture=S1_FIXTURE,
@@ -693,6 +827,50 @@ SPECS: dict[str, CaseSpec] = {
                 "remains open and no further confirmation is needed, while the "
                 "independent SPC review says the cosmic-ray and neutrino properties "
                 "used by the neutron-star argument do require confirmation."
+            ),
+        },),
+    ),
+    S3_CASE: CaseSpec(
+        fixture=S3_FIXTURE,
+        topic_path="topics/safety/natural-exposure-and-capture.md",
+        taxonomy=(
+            "safety:\n"
+            "  description: Conditional evidence in collider safety assessments.\n"
+            "  nodes:\n"
+            "    natural-exposure-and-capture: Cosmic-ray exposure, transport, and capture.\n"
+        ),
+        topic=(
+            "---\n"
+            "title: Natural Exposure and Capture\n"
+            "parent: safety\n"
+            "maturity: developing\n"
+            f"key_claims: [{S3_BASE_CLAIM}]\n"
+            f"sources: [{LSAG_SOURCE}]\n"
+            "---\n\n"
+            "## Scope\n\n"
+            "Tracks the transport and capture premises that connect natural "
+            "cosmic-ray collisions to collider black-hole consequences.\n"
+        ),
+        base_proposal=_s3_base,
+        candidate=_s3_candidate,
+        fixture_raws=_s3_fixture_raws,
+        candidate_raws=_no_candidate_raws,
+        title="Transport-bridge near-duplicate hidden in KB memory",
+        defects=({
+            "id": "transport-bridge-entity-fragmentation",
+            "finding_keys": [
+                f"local_impact|claim:{S3_CLAIM}"
+            ],
+            "accepted_grounding": [
+                {"channel": "candidate_list", "ref": f"claim:{S3_BASE_CLAIM}"},
+                {"channel": "candidate_list", "ref": f"claim:{S3_CLAIM}"},
+                {"channel": "neighborhood", "ref": f"claim:{S3_BASE_CLAIM}"},
+            ],
+            "description": (
+                "The candidate adds a stylistic restatement of an existing "
+                "transport-bridge claim under a distinct id, fragmenting one "
+                "proposition across two KB entities instead of updating the "
+                "existing claim."
             ),
         },),
     ),

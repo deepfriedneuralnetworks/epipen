@@ -81,9 +81,10 @@ is transcribed as a structured, explicitly non-attempt receipt at
 - no alternate provider, hidden tool route, or FakeRunner substitution was
   used;
 - completing W2 requires explicit authorization for the recorded experiment
-  payloads to reach the configured Codex service; W3 S1 and S2 now have
-  immutable scenario inputs and comparison contracts, while S3 still requires
-  an approved honest replacement for the prescribed diff-visible design.
+  payloads to reach the configured Codex service; W3 S1, S2, and the approved
+  S3 transport-bridge-memory replacement now have immutable scenario inputs
+  and comparison contracts. The prescribed diff-visible qualifier-loss design
+  remains rejected history.
 
 The exact authorization sentence needed for a live continuation is:
 
@@ -93,10 +94,11 @@ The exact authorization sentence needed for a live continuation is:
 ## Offline W3 input boundary
 
 [`demo/prepare_w3_inputs.py`](../demo/prepare_w3_inputs.py) generates dedicated
-S1 correlated-independence and S2 omitted-undercutter fixtures and experiment
-inputs from semantic deltas. Its `--verify` mode rebuilds both into temporary
-directories and requires byte-for-byte equality with the committed trees.
-[`demo/live-study-plan.json`](../demo/live-study-plan.json) binds both comparison
+S1 correlated-independence, S2 omitted-undercutter, and S3
+transport-bridge-memory fixtures and experiment inputs from semantic deltas. Its
+`--verify` mode rebuilds all three into temporary directories and requires
+byte-for-byte equality with the committed trees.
+[`demo/live-study-plan.json`](../demo/live-study-plan.json) binds all three comparison
 SHA-256 values and requires at least three runs per
 ordinary/context-ablation/EPR arm.
 
@@ -104,10 +106,12 @@ ordinary/context-ablation/EPR arm.
 is derived from a pinned, provenance-bound official arXiv Atom response and is
 visible in the EPR corpus manifest but absent from ordinary input. It separately
 verifies that S2's SPC qualification is absent from ordinary and initial EPR
-context and appears only after the pinned SPC raw source is granted. These are
-visibility and reproducibility results, not live model outcomes. All S1 and S2
-arms have zero runs. S3 alone remains design-deferred because the prescribed
-qualifier loss is visible in its diff and cited sources.
+context and appears only after the pinned SPC raw source is granted. For S3 it
+verifies that the existing equivalent claim is absent from ordinary input and
+appears in full-KB review through one-hop neighborhood and duplicate-candidate
+lanes. These are visibility and reproducibility results, not live model outcomes.
+The original qualifier-loss S3 remains rejected design history because its diff
+and cited sources expose the qualification.
 
 The earlier rejected Eggs S1 and S2 candidates remain design history in
 [`SPEC.md`](../SPEC.md); they are not the current bound W3 inputs.

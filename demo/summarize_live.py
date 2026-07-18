@@ -74,6 +74,10 @@ class LiveResultsError(RuntimeError):
     """A final or study plan cannot be summarized without weakening provenance."""
 
 
+class MissingModelProvenanceError(LiveResultsError):
+    """A recorded live result cannot identify the model that produced it."""
+
+
 def _recorder_module() -> Any:
     """Load the recorder once so publication can replay its scoring rules."""
     global _RECORDER_MODULE
@@ -251,8 +255,11 @@ def _validate_run_trace(run: Any, label: str) -> str:
     runner = run.get("runner")
     if runner not in LIVE_RUNNERS:
         raise LiveResultsError(f"eligible result {label} has no live runner")
-    if not isinstance(run.get("model"), str) or not run["model"]:
-        raise LiveResultsError(f"eligible result {label} has no model identity")
+    model = run.get("model")
+    if not isinstance(model, str) or not model.strip():
+        raise MissingModelProvenanceError(
+            f"eligible result {label} has no model identity"
+        )
     payload = run.get("payload")
     normalized = run.get("normalized_output")
     if not isinstance(payload, dict) or run.get("payload_sha256") != _sha256(
@@ -690,11 +697,13 @@ def _input_binding_fingerprint(
 def _attempt(
     final: Mapping[str, Any], *, case_id: str, run_id: str,
     final_path: str, final_sha256: str,
+    eligibility_quarantine_reason: str | None = None,
 ) -> dict[str, Any]:
-    eligible = (
+    claimed_eligible = (
         final.get("status") == "recorded"
         and final.get("eligible_for_live_claim") is True
     )
+    eligible = claimed_eligible and eligibility_quarantine_reason is None
     return {
         "case_id": case_id,
         "run_id": run_id,
@@ -704,6 +713,7 @@ def _attempt(
         "phase": final.get("phase"),
         "eligible_for_live_claim": final.get("eligible_for_live_claim") is True,
         "eligible_recorded_observation": eligible,
+        "eligibility_quarantine_reason": eligibility_quarantine_reason,
         "execution_class": final.get("execution_class"),
         "execution_origin": final.get("execution_origin"),
         "artifact_type": final.get("artifact_type"),
@@ -1584,13 +1594,20 @@ def summarize_live(
     for path in sorted(root.glob(FINAL_GLOB), key=lambda item: item.as_posix()):
         final, raw = _read_final(path)
         case_id, run_id, relative = _identity(root, path, final)
-        _validate_eligible_final(final, path.parent)
+        quarantine_reason = None
+        try:
+            _validate_eligible_final(final, path.parent)
+        except MissingModelProvenanceError as exc:
+            # Historical receipts are immutable. Preserve the authoritative
+            # final as an attempt, but never publish it as eligible evidence.
+            quarantine_reason = f"missing model provenance: {exc}"
         attempt = _attempt(
             final,
             case_id=case_id,
             run_id=run_id,
             final_path=relative,
             final_sha256=_sha256(raw),
+            eligibility_quarantine_reason=quarantine_reason,
         )
         attempts.append(attempt)
         eligible_rows.extend(_eligible_rows(final, attempt=attempt))
