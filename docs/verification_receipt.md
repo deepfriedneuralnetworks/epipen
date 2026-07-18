@@ -49,10 +49,11 @@ clean.
 
 `tests/test_fixture_provenance.py` enumerates every
 fixture `.txt` payload recursively, requires an adjacent provenance sidecar,
-and recomputes SHA-256 from the exact file bytes. The final focused run found
-22 payloads, including the preserved Eggs construction trigger. The LHC- and
-Eggs-specific tests additionally bind ledger rows, source ids, retrieval refs,
-exact quotes, and construction disclosures.
+and recomputes SHA-256 from the exact file bytes. The current fixture tree has
+25 such payloads, including the preserved Eggs construction trigger and the
+three raw payloads added by the two W3 micro-fixtures. The LHC-, Eggs-, and
+W3-specific tests additionally bind ledger rows, source ids, retrieval refs,
+exact quotes, visibility boundaries, and construction disclosures.
 
 ## Live-execution boundary
 
@@ -80,14 +81,53 @@ is transcribed as a structured, explicitly non-attempt receipt at
 - no alternate provider, hidden tool route, or FakeRunner substitution was
   used;
 - completing W2 requires explicit authorization for the recorded experiment
-  payloads to reach the configured Codex service; W3 additionally requires an
-  honest replacement for each conflicted S1, S2, and S3 design, followed by
-  immutable scenario inputs and comparison contracts.
+  payloads to reach the configured Codex service; W3 S1 and S2 now have
+  immutable scenario inputs and comparison contracts, while S3 still requires
+  an approved honest replacement for the prescribed diff-visible design.
 
 The exact authorization sentence needed for a live continuation is:
 
 > I authorize sending committed experiment payloads—diffs, cited sources, and
 > recorded KB context for EPR arms—to the configured Codex model service.
+
+## Offline W3 input boundary
+
+[`demo/prepare_w3_inputs.py`](../demo/prepare_w3_inputs.py) generates dedicated
+S1 correlated-independence and S2 omitted-undercutter fixtures and experiment
+inputs from semantic deltas. Its `--verify` mode rebuilds both into temporary
+directories and requires byte-for-byte equality with the committed trees.
+[`demo/live-study-plan.json`](../demo/live-study-plan.json) binds both comparison
+SHA-256 values and requires at least three runs per
+ordinary/context-ablation/EPR arm.
+
+[`tests/test_w3_inputs.py`](../tests/test_w3_inputs.py) verifies that S1 lineage
+is derived from a pinned, provenance-bound official arXiv Atom response and is
+visible in the EPR corpus manifest but absent from ordinary input. It separately
+verifies that S2's SPC qualification is absent from ordinary and initial EPR
+context and appears only after the pinned SPC raw source is granted. These are
+visibility and reproducibility results, not live model outcomes. All S1 and S2
+arms have zero runs. S3 alone remains design-deferred because the prescribed
+qualifier loss is visible in its diff and cited sources.
+
+The earlier rejected Eggs S1 and S2 candidates remain design history in
+[`SPEC.md`](../SPEC.md); they are not the current bound W3 inputs.
+
+## Scaling-publication boundary
+
+[`demo/summarize_live.py`](../demo/summarize_live.py) independently replays the
+strict recorder validation and comparison scoring before accepting an eligible
+final. The hash-bound policy in
+[`demo/live-scaling-adjudication.json`](../demo/live-scaling-adjudication.json)
+scores each method separately. Only a matched precommitted defect observation
+counts as a supported target catch. A non-Merge run with no target match is an
+unmatched non-Merge run, not evidence that its objections were unsupported;
+`unsupported_objection_count` remains `null` pending finding-level
+adjudication.
+
+[`demo/live-results.json`](../demo/live-results.json) retains twelve
+method-specific scaling planning rows. Every row is incomplete and unscored,
+with nullable score fields, and the viewer renders only completed rows. There
+is no completed/scored scaling result or curve.
 
 ## Implementation-size boundary
 
@@ -101,14 +141,17 @@ under `src/epr`, or 747 net. The machine-recomputed receipt is
 
 The viewer build and hardening tests pass, including JSON-island escaping,
 `textContent` construction, hash checks, source/entity allow-lists, and static
-responsive assertions. The in-app browser refused local `file:` navigation,
-and policy forbade localhost, data-URL, alternate-browser, raw-command, and
-indirect-navigation workarounds. The structured non-result is retained at
-`docs/verification/w1-browser-blocked.json`. A real 390 px rendering,
-zero-console browser pass, and timed first-reader study are therefore not
-claimed by this receipt.
+responsive assertions. Two in-app browser attempts refused local `file:`
+navigation before page load. The first policy boundary forbade localhost,
+data-URL, alternate-browser, raw-command, and indirect-navigation workarounds;
+the current browser-control retry again explicitly forbade circumvention. The
+structured non-results are retained at
+`docs/verification/w1-browser-blocked.json` and
+`docs/verification/w1-browser-blocked-20260718-02.json`. A real desktop or
+390 px rendering, zero-console browser pass, and timed first-reader study are
+therefore not claimed by this receipt.
 
-## Current implementation verification
+## Previous integrated implementation verification
 
 The complete target was run on the exact tree committed as
 `1594938f51a1580fbd593a90694a8a67f278cabc` after post-apply citation
@@ -125,9 +168,9 @@ built 12 packets across 9 worked examples
 
 The command exited 0. It regenerated the committed packets, ran the full test
 suite, and rebaked the viewer. It used approved access to the external `uv`
-cache; no test or regeneration failure occurred in this final run.
+cache; no test or regeneration failure occurred in that historical run.
 
-## Current implementation fresh-checkout proof
+## Previous integrated implementation fresh-checkout proof
 
 A local no-hardlink clone of commit
 `1594938f51a1580fbd593a90694a8a67f278cabc` was created at
@@ -151,6 +194,27 @@ $ git rev-parse HEAD
 ```
 
 Both commands exited 0, and the regenerated packet/viewer tree left the clone
-clean. This receipt follow-up changes only verification/report prose and the
-append-only check; executable code, generated demo artifacts, and `demo/live/`
-remain identical to the proved commit above.
+clean. This proof predates the current W3 input and scaling-publication changes;
+it is retained as history and does not verify the current working tree.
+
+## Current integrated implementation verification
+
+After the grounded W3 inputs, strict scaling publisher, current input
+regeneration, and honesty audit were integrated, the exact repository target
+completed:
+
+```text
+$ make verify
+uv run python demo/build.py
+built 12 packets across 9 worked examples
+uv run --extra dev pytest -q
+293 passed in 70.00s (0:01:10)
+uv run python viewer/build.py
+/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/dist/index.html
+```
+
+The command exited 0. It regenerated the committed packets, ran the complete
+suite, and rebaked the viewer. It required approved read access to the existing
+external `uv` cache after the sandbox denied that cache path; it made no model
+or provider call. The current committed-head fresh-checkout proof is recorded
+separately below once the prose integration commit exists.

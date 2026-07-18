@@ -133,9 +133,24 @@ failed before a model response because the sandbox made Codex's state database
 read-only; it is ineligible for a live claim. The generated
 [live-study ledger](demo/live-results.json) therefore contains one failed
 attempt, zero eligible observations, and zero head-to-head rows. Its
-[precommitted plan](demo/live-study-plan.json) binds the five W2 comparison
-inputs and leaves all three W3 input contracts explicitly deferred. No
-successful v2 head-to-head, scaling result, or uplift is claimed in this
+[precommitted plan](demo/live-study-plan.json) binds the five W2 inputs and two
+dedicated W3 inputs: S1 correlated independence and S2 omitted undercutter.
+[`demo/prepare_w3_inputs.py`](demo/prepare_w3_inputs.py) regenerates those
+fixtures and hash-bound comparison contracts byte for byte, while
+[`tests/test_w3_inputs.py`](tests/test_w3_inputs.py) verifies that S1's shared
+author lineage comes from pinned official arXiv Atom metadata and is absent
+from ordinary input, and that S2's SPC qualification is visible only after a
+raw-source grant. The prescribed S3 qualifier-loss contract alone remains
+design-deferred because its diff and cited sources expose the qualification to
+ordinary review.
+
+The [scaling publisher](demo/summarize_live.py) independently replays recorder
+validation and comparison scoring under a
+[hash-bound policy](demo/live-scaling-adjudication.json), scores each method
+separately, and does not call an unmatched non-Merge run an unsupported
+objection. The ledger retains twelve incomplete, unscored planning rows with
+nullable counts; the viewer renders only completed scaling rows. No successful
+v2 head-to-head, completed scaling result, curve, or uplift is claimed in this
 README.
 
 ## How it works
@@ -159,7 +174,8 @@ there is no database, web server, framework, global graph, or truth score.
 
 - `fake`: committed validated outputs; CI and the judge's zero-key replay.
 - `codex`: isolated `codex exec` with native output schema, read-only sandbox,
-  ephemeral sessions, and effort mapped to low/medium/high reasoning.
+  ephemeral sessions, and fixed high per-call reasoning; effort changes only
+  recorded context breadth and replication.
 - `openrouter`: provider adapter with schema validation and retry; implemented
   and mocked in tests, but intentionally not live-tested for this submission.
 - `claude-code`: unit-tested compatibility adapter; not used for live evidence

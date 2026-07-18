@@ -1,15 +1,16 @@
 # Adversarial self-review
 
 This is the skeptical-judge pass required by Verification item 7. It reviews
-the integrated implementation at commit
-`1594938f51a1580fbd593a90694a8a67f278cabc`. Its current `make verify` and
-fresh-clone regeneration are recorded in
-[`verification_receipt.md`](verification_receipt.md).
+the current offline implementation artifacts. The final integrated commit,
+`make verify` count, and fresh-clone regeneration must be recorded in
+[`verification_receipt.md`](verification_receipt.md) after the current changes
+are committed; the earlier proof in that receipt is not promoted into a proof
+of this working tree.
 
 Statuses below mean:
 
-- **Resolved (verified):** the finding is closed by a committed artifact and
-  the integrated verification run.
+- **Resolved (verified):** the finding is closed by the cited artifact and its
+  focused verification; final integration remains a separate receipt.
 - **Open/deferred:** the required observation or artifact does not exist.
 
 This review makes no merge decision. A model suggestion is not a human
@@ -19,11 +20,13 @@ This review makes no merge decision. A model suggestion is not a human
 
 ### 1. W1 browser and reader acceptance remains open
 
-**Status: Open/deferred.** The in-app browser refused the local `file:` target
-before page load. It therefore did not inspect the rendered 390 px layout, the
-console, or a timed first-reader pass. The structured non-result records all
-three booleans as false in
-[`verification/w1-browser-blocked.json`](verification/w1-browser-blocked.json).
+**Status: Open/deferred.** Two in-app browser attempts refused the local `file:`
+target before page load. Neither inspected the desktop or 390 px layout, the
+console, or a timed first-reader pass. The structured non-results record those
+booleans as false in
+[`verification/w1-browser-blocked.json`](verification/w1-browser-blocked.json)
+and
+[`verification/w1-browser-blocked-20260718-02.json`](verification/w1-browser-blocked-20260718-02.json).
 Static viewer tests cannot be promoted into browser or reader evidence.
 
 ### 2. W1 rail legibility and entity reachability needed another pass
@@ -64,26 +67,26 @@ all-denied run in [`src/epr/model.py`](../src/epr/model.py),
 
 ### 4. The fixture-provenance receipt counted too narrow a set
 
-**Status: Resolved (verified).** The earlier receipt counted 21 payloads
-under `fixtures/*/sources/raw/`. A skeptical fixture-wide count also finds the
-preserved Eggs construction trigger at
+**Status: Resolved (verified).** The earlier receipt counted 22 fixture text
+payloads after including the preserved Eggs construction trigger at
 [`triggering-source.txt`](../fixtures/eggs-wiki/construction-attempts/live-epr-new-01/triggering-source.txt),
 which has its own
 [`provenance sidecar`](../fixtures/eggs-wiki/construction-attempts/live-epr-new-01/triggering-source.provenance.json).
-That makes 22 fixture `.txt`/provenance pairs, not 21, when construction evidence
-is included.
+The two W3 micro-fixtures add three provenance-bound raw payloads, making 25
+fixture `.txt`/provenance pairs in the current tree.
 
-The committed test broadens enumeration from `*/sources/raw/*.txt` to all
-fixture `.txt` files in
-[`tests/test_fixture_provenance.py`](../tests/test_fixture_provenance.py), binds
-the count at 22, and rechecks every adjacent SHA-256 sidecar.
+[`tests/test_fixture_provenance.py`](../tests/test_fixture_provenance.py) binds
+the count at 25 and rechecks every adjacent SHA-256 sidecar; the W3 source bytes
+and their provenance are also exercised by
+[`tests/test_w3_inputs.py`](../tests/test_w3_inputs.py).
 
 ### 5. Complete-only live publication is fail-closed
 
 **Status: Resolved (verified) as publication machinery; experiments remain
 open.** The implementation adds a study plan, a derived live-results ledger,
-strict recorder replay, complete-matrix gating, exact row coverage, all-final
-reachability, and tests against forged or selectively omitted receipts:
+strict independent replay of recorder validation and comparison scoring,
+complete-matrix gating, exact row coverage, all-final reachability, and tests
+against forged or selectively omitted receipts:
 
 - [`demo/live-study-plan.json`](../demo/live-study-plan.json)
 - [`demo/summarize_live.py`](../demo/summarize_live.py)
@@ -92,39 +95,51 @@ reachability, and tests against forged or selectively omitted receipts:
 - [`tests/test_live_results.py`](../tests/test_live_results.py)
 - [`tests/test_viewer.py`](../tests/test_viewer.py)
 
+Scaling uses a separate hash-bound adjudication policy in
+[`demo/live-scaling-adjudication.json`](../demo/live-scaling-adjudication.json).
+It emits method-specific rows and counts only matched precommitted defect
+observations as supported target catches. A non-Merge run with no match remains
+an unmatched non-Merge run, not an unsupported objection; that count stays
+`null` pending finding-level adjudication. The viewer uses the separately
+derived completed-row subset for result rendering.
+
 The derived ledger contains one failed attempt, zero eligible rows, zero
-complete matrices, and zero head-to-head rows. The verified machinery proves
-that incomplete evidence stays unpublished; it does not supply the missing
-experiments.
+complete matrices, zero head-to-head rows, and twelve incomplete/unscored
+scaling planning rows with nullable counts. The verified machinery proves that
+incomplete evidence stays unpublished; it does not supply the missing
+experiments or a scaling curve.
 
-### 6. W3 scenarios, input contracts, and the context ablation do not exist yet
+### 6. W3 S1/S2 inputs exist; S3 and all live observations remain open
 
-**Status: Open/deferred.** The study plan names S1 correlated independence, S2
-omitted undercutter, and hardened S3 LHC transport gap, but marks each input
-contract `deferred` with no comparison hash. No W3 arm has an eligible run.
+**Status: Partially resolved; live evidence and S3 design are open.** Dedicated
+semantic micro-fixtures, comparison hashes, and byte-stable experiment inputs
+now exist for S1 correlated independence and S2 omitted undercutter:
 
-The strengthened plan also requires a matched-schedule `context-ablation` arm
-for W3. That arm is necessary to distinguish “KB memory helped” from “the EPR
-arm simply received more calls or compute.” It has zero observations. The
-mission's N≥3 per arm requirement, the three scenario inputs, the ablation, and
-the N=1/3/5 scaling matrix therefore remain open.
+- [`demo/prepare_w3_inputs.py`](../demo/prepare_w3_inputs.py) builds and verifies
+  both fixtures and input trees;
+- [`demo/live-study-plan.json`](../demo/live-study-plan.json) binds their
+  comparison SHA-256 values and the matched N≥3
+  ordinary/context-ablation/EPR schedule; and
+- [`tests/test_w3_inputs.py`](../tests/test_w3_inputs.py) checks hard-check replay,
+  hash bindings, byte stability, and the intended visibility boundaries.
 
-A claim/source metadata extension is committed to support S1 lineage and
-coherent S3 tag/resolution mutations, with focused tests in
-[`tests/test_claim_metadata.py`](../tests/test_claim_metadata.py). This removes
-neither the need for scenario contracts nor the live runs. A subsequent input
-audit found that metadata coherence is not enough: the S3 diff itself exposes
-the deleted production/capture/accretion conditions and anti-overclaim
-resolution, and the inherited cited sources expose the same caveat. The
-available Eggs S1 pair names its shared author and MRC UCL unit in both complete
-cited raw texts. Restricting either hidden comparison to a KB-only receipt would
-stipulate the desired uplift by refusing to credit a valid ordinary catch.
-The proposed S2 source pair also fails its intended request-only mechanism: the
-cited source deterministically brings an existing shared-source claim into the
-bounded neighborhood, and that claim already quotes the undercutter. Restricting
-credit to the requested raw source would discard a valid neighborhood catch.
-`SPEC.md` records all three conflicts; none is published as the requested
-mechanism.
+S1 derives the shared-author lineage from a pinned official arXiv Atom response
+and exposes it in the EPR corpus manifest; the ordinary diff and cited raw
+abstracts do not contain that author metadata. S2 keeps the exact SPC
+qualification out of the ordinary payload and initial bounded context. Its
+pinned raw source is requestable through the manifest and the qualification is
+visible only after a granted-source rerun. These are input properties, not live
+catches: every S1/S2 arm still has zero observations.
+
+S3 alone remains design-deferred. The metadata extension in
+[`tests/test_claim_metadata.py`](../tests/test_claim_metadata.py) makes a
+coherent tag/resolution mutation representable, but the prescribed S3 diff
+itself exposes the deleted production/capture/accretion conditions and
+anti-overclaim resolution, and the cited sources expose the same caveat. A
+context-only contract would refuse to credit a valid ordinary catch. The
+earlier Eggs shared-author/unit S1 idea and shared-neighbor S2 idea remain
+useful rejected design history in [`SPEC.md`](../SPEC.md); they are not the
+current bound S1/S2 inputs.
 
 The scaling plan has a separate structural floor. Focused enables one check
 role, while the unchanged promotion threshold requires two distinct roles.
@@ -198,7 +213,8 @@ Consequently there are:
 - zero eligible v2 observations;
 - zero complete W2 or W3 matrices;
 - zero current live head-to-head rows; and
-- zero live scaling rows.
+- twelve incomplete/unscored scaling planning rows, but zero completed/scored
+  scaling result rows.
 
 Historical clean-control and ordinary-review artifacts remain useful
 reliability records, but they are not matched v2 EPR/baseline experiments and

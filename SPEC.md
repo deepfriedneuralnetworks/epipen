@@ -144,13 +144,14 @@ The `source_request_cap` values 0/2/4 bound pinned raw texts granted to each
 sample, not manifest entries. Samples use fixed provider settings (OpenRouter
 temperature is `0.2`) rather than a temperature ramp.
 
-Codex maps the tiers to low, medium, and high reasoning effort. Effort expands
+Every Codex arm uses the same high per-call reasoning setting. Effort expands
 bounded context breadth and increases replication sampling; improved precision
-is the falsifiable prediction, not a result claimed here. Effort never
-increases a model vote's authority, lowers the within-role majority, or
-replaces the two-distinct-role promotion rule. Focused can surface and preserve
-a concern but cannot corroborate it alone. Every disposition remains
-deterministic advice; merge authority remains with the separate human decision.
+is the falsifiable prediction, not a result claimed here. Tier selection never
+changes per-call reasoning, increases a model vote's authority, lowers the
+within-role majority, or replaces the two-distinct-role promotion rule. Focused
+can surface and preserve a concern but cannot corroborate it alone. Every
+disposition remains deterministic advice; merge authority remains with the
+separate human decision.
 
 The inherited design history describes v1's union scaling as negative, but the
 underlying per-run receipts are not committed in this repository. This version
@@ -159,6 +160,20 @@ mechanism names union aggregation as the failure mode, preserves every sample,
 and reduces only by within-role majority plus the unchanged cross-role rule.
 Until the committed live scaling matrix exists, this repository treats effort
 as a visible scrutiny budget and makes no scaling or uplift claim.
+
+Scaling publication is deterministic and fail-closed. The publisher replays
+the recorder's strict validation and comparison scoring from archived inputs
+and results rather than trusting booleans copied into a final receipt. It emits
+method-specific rows: a supported target catch is a matched precommitted defect
+observation, while a non-Merge run with no target match is only an unmatched
+non-Merge run. It is not thereby an unsupported objection. That count remains
+`null` until finding-level adjudication exists. Incomplete cells retain their
+plan/status rows with all score fields `null`, and the viewer renders only rows
+whose complete-matrix gate passed. The current ledger has twelve such
+incomplete planning rows and no completed/scored scaling result or curve.
+These boundaries are encoded in `demo/summarize_live.py`,
+`demo/live-scaling-adjudication.json`, `demo/live-results.json`,
+`viewer/build.py`, `tests/test_live_results.py`, and `tests/test_viewer.py`.
 
 ## 6. Threat model
 
@@ -235,9 +250,11 @@ one Codex batch pass, not a PR-grown history.
 
 The Eggs fixture records 10 pinned sources with sidecar hashes, seven claims,
 and three topics. One genuine isolated `epr new` attempt is preserved as an
-epr.v1 historical packet without a DecisionRecord. Because no human authorized
-`epr decide` or a merge, the final knowledge layer uses a disclosed batch
-fallback rather than fabricating a PR-per-source history.
+unvalidated migration-era run receipt without a DecisionRecord. It declares
+`epr.v1` while carrying v2-era fields and is rejected by both supported packet
+readers. Because no human authorized `epr decide` or a merge, the final
+knowledge layer uses a disclosed batch fallback rather than fabricating a
+PR-per-source history.
 
 ## 8. Decisions taken from the merged plan
 
@@ -256,11 +273,12 @@ Adopted on merit:
 Rejected or deferred for the MVP:
 
 - **W1 browser and timing acceptance:** static responsive and hardening tests
-  pass, but the in-app browser refused the local `file:` target and policy did
-  not permit a localhost or data-URL workaround. A real 390 px rendering,
+  pass, but two in-app browser attempts refused the local `file:` target and
+  policy did not permit a localhost or data-URL workaround. A real 390 px rendering,
   zero-console browser run, and timed reader completion are therefore not
   claimed; the exact boundary is recorded in
-  `docs/verification/w1-browser-blocked.json` and
+  `docs/verification/w1-browser-blocked.json`,
+  `docs/verification/w1-browser-blocked-20260718-02.json`, and
   `docs/verification_receipt.md`.
 - **W2 v2 live head-to-heads:** the five existing-case comparison inputs and
   Thorough ordinary/EPR schedule are hash-bound in `demo/live-study-plan.json`.
@@ -274,32 +292,37 @@ Rejected or deferred for the MVP:
   `docs/verification_receipt.md`, the failed `final.json`, and the separate
   non-attempt receipt
   `demo/live/v2/pr32-clean/20260718-epr-thorough-02.blocked.json`.
-- **W3 S1/S2/S3 and scaling outcomes:** deferred input-contract rows reserve the
-  required ordinary/context-ablation/EPR schedule without representing scenario
-  results. The claim schema now supports exact before/after tag and resolution
-  mutations, so a metadata-coherent S3 candidate is representable; this was a
-  necessary code change despite the mission's expectation that S3 needed none.
-  An adversarial input audit found a deeper conflict: the prescribed S3 unified
-  diff necessarily exposes the deleted production/capture/accretion conditions
-  and anti-overclaim resolution, while post-apply citation parity also exposes
-  the inherited qualifying sources. The available Eggs S1 pair likewise names
-  its shared author and MRC UCL unit in both complete cited raw texts. Restricting
-  either comparison contract to a KB-only receipt would suppress valid ordinary
-  catches, so neither is bound as a context-only scenario. The proposed S2 pair
-  fails its request-only mechanism for a different reason: a new claim citing
-  `pubmed:31173548` deterministically pulls the existing heterogeneous-mortality
-  claim into the shared-source neighborhood, and that claim already quotes the
-  `pubmed:35524693` undercutter. Crediting only a granted-source receipt would
-  suppress that valid neighborhood catch. The three scenario inputs,
-  precommitted comparison hashes, matched N≥3 repetitions, and N=1/3/5
-  clean/S3 scaling runs do not yet exist. External-transfer authorization is
-  necessary but not sufficient: honest replacement contracts must be built and
-  committed before execution. The current Focused scaling point also has a
-  structural floor: one enabled role cannot promote a model-only concern under
-  the unchanged two-role rule, so an eventual N=1 observation cannot be
-  interpreted as a replication result without that disclosure. No scenario
-  packet, results row, viewer outcome, scaling curve, or uplift prose substitutes
-  for the missing experiments.
+- **W3 S1/S2/S3 and scaling outcomes:** dedicated semantic micro-fixtures and
+  byte-stable, hash-bound comparison inputs now exist for S1 correlated
+  independence and S2 omitted undercutter. The required
+  ordinary/context-ablation/EPR schedule remains N≥3 per arm. S1 derives its
+  shared-author lineage from a pinned, provenance-bound official arXiv Atom
+  response; the ordinary diff and cited raw abstracts omit that author metadata,
+  while the EPR corpus manifest exposes it. S2 keeps the independent SPC
+  qualification out of the ordinary input and initial bounded context; the
+  source is requestable in the manifest and the exact undercutter becomes
+  visible only in a granted raw-source rerun. The generator, committed inputs,
+  plan binding, and visibility/byte-stability tests are
+  `demo/prepare_w3_inputs.py`, `demo/experiment-inputs/`,
+  `demo/live-study-plan.json`, and `tests/test_w3_inputs.py`.
+
+  S3 alone remains design-deferred. Although the schema can represent its tag
+  and resolution mutations, the prescribed qualifier-loss diff necessarily
+  exposes the deleted production/capture/accretion conditions and anti-overclaim
+  resolution, and the cited sources expose the same caveat. Binding it as a
+  context-only case would suppress a valid ordinary catch. The earlier Eggs S1
+  shared-author/unit pair and Eggs S2 shared-neighbor proposal remain documented
+  as rejected design history; they are not the current S1/S2 contracts. S3 needs
+  an explicitly approved honest replacement before it can be hash-bound.
+
+  No W3 live arm has run. The scaling plan retains twelve method-specific
+  incomplete planning rows across clean control and S3 at N=1/3/5, with score
+  fields `null`; there is no completed/scored scaling row or curve. Focused's
+  one enabled role also cannot promote a model-only concern under the unchanged
+  two-role rule, so any eventual N=1 result must disclose that structural floor.
+  External-transfer authorization is still required for all live execution.
+  Inputs, plan rows, and viewer placeholders are not scenario outcomes or
+  uplift evidence.
 - **W4 source-line budget:** the worker-context behavior is implemented and
   tested, but the implementation commit added 747 net lines under `src/epr`,
   above the mission's approximate 200-line budget. The reproducible arithmetic
@@ -328,8 +351,9 @@ Rejected or deferred for the MVP:
   pretend to be a 20-PR live construction history.
 - **More showcase variants:** the flawed/stale PR #32 variants, additional
   synthetic seeds, and a separate audit-mode demo remain deferred. Uplift and
-  effort-scaling scenarios are not represented by partial artifacts: they ship
-  only after both live arms and all required repetitions can be committed.
+  effort-scaling outcomes ship only after every required arm and repetition is
+  committed; incomplete planning rows and unrun input contracts remain visibly
+  non-results.
 - **Global graph, truth score, routing framework, React/Vite, database, or
   separate audit schema:** none improves the judge's first three minutes enough
   to justify the extra concepts.
@@ -345,6 +369,6 @@ The most important unmeasured question remains the design brief's success
 test: across blinded changes, do thoughtful reviewers catch more epistemic
 defects and miss fewer downstream effects than with a careful ordinary model
 review? This repository implements the hash-bound input, recorder, and
-result-derivation machinery needed for that experiment; the required successful
-live arms and uplift-capable scenarios remain deferred, so it does not claim
-the result in advance.
+result-derivation machinery needed for that experiment. S1 and S2 inputs are
+bound but unrun; S3 design and every required successful live matrix remain
+deferred, so the repository does not claim the result in advance.
