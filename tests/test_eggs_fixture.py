@@ -4,7 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from epr import kb
+from epr.model import LegacyPacketV1, Packet
 ROOT = Path(__file__).parent.parent
 FIXTURE = ROOT / "fixtures" / "eggs-wiki"
 LEDGER = FIXTURE / "discovery-ledger.json"
@@ -99,7 +102,26 @@ def test_eggs_construction_retains_live_attempt_without_inventing_a_decision():
     assert origin["date_basis"].startswith("UTC")
     assert packet_sha == origin["live_protocol_attempt"]["packet_sha256"]
     assert packet["schema_version"] == "epr.v1"
-    assert origin["live_protocol_attempt"]["packet_schema_version"] == "epr.v1"
+    attempt = origin["live_protocol_attempt"]
+    assert attempt["packet_declared_schema_version"] == "epr.v1"
+    assert attempt["artifact_class"] == "migration-era unvalidated run receipt"
+    with pytest.raises(ValueError, match="epr.v2"):
+        Packet.model_validate(packet)
+    with pytest.raises(ValueError, match="v2 packet fields"):
+        LegacyPacketV1.model_validate(packet)
+    boundary = attempt["input_identity_boundary"]
+    assert boundary == {
+        "attempt_base_corpus": "fixtures/attention-wiki",
+        "attempt_source_id": "url:pubmed-ncbi-nlm-nih-gov-29111915",
+        "attempt_raw_sha256": (
+            "284380e017b9115022056614c3193d23c84b2a3c94f52fb21bd0f9a443900233"
+        ),
+        "final_fixture_source_id": "pubmed:29111915",
+        "final_fixture_raw_sha256": (
+            "d68c80835c61a9b2201dc6da217e378dd833442ea38749f018379d1abbe9f96f"
+        ),
+        "equivalence_claimed": False,
+    }
     assert packet["pr_id"] == "eggs-live-construction-01"
     assert packet["effort"]["tier"] == "focused"
     assert packet["suggested_disposition"] == "merge"

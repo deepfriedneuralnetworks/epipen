@@ -23,8 +23,21 @@
     "pr_id": "eggs-live-construction-01",
     "packet": "fixtures/eggs-wiki/construction-attempts/live-epr-new-01/packet.json",
     "packet_sha256": "e08d4fe9cdf1ea1e1253fd1f16f76488b27e05c7e761ed562cc65e049a592796",
-    "packet_schema_version": "epr.v1",
-    "preservation_note": "The attempt ran while the shared worktree's packet schema migration was in progress. Its emitted epr.v1 packet is retained byte-for-byte rather than rewritten to the later schema.",
+    "packet_declared_schema_version": "epr.v1",
+    "artifact_class": "migration-era unvalidated run receipt",
+    "schema_validation": {
+      "current_packet_reader": "rejected: declares epr.v1 and lacks required v2 review_context",
+      "frozen_v1_reader": "rejected: contains v2-era sample_audit fields that cannot be relabeled as frozen epr.v1"
+    },
+    "preservation_note": "The attempt ran while the shared worktree's packet schema migration was in progress. Its mixed-shape artifact is retained byte-for-byte as an unvalidated run receipt, not represented as a valid current or frozen-v1 Packet.",
+    "input_identity_boundary": {
+      "attempt_base_corpus": "fixtures/attention-wiki",
+      "attempt_source_id": "url:pubmed-ncbi-nlm-nih-gov-29111915",
+      "attempt_raw_sha256": "284380e017b9115022056614c3193d23c84b2a3c94f52fb21bd0f9a443900233",
+      "final_fixture_source_id": "pubmed:29111915",
+      "final_fixture_raw_sha256": "d68c80835c61a9b2201dc6da217e378dd833442ea38749f018379d1abbe9f96f",
+      "equivalence_claimed": false
+    },
     "suggested_disposition": "merge",
     "hard_checks": "6/6 pass",
     "promoted_model_concerns": 0,

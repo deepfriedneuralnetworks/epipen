@@ -34,5 +34,13 @@ topics, and readable source records therefore use a disclosed batch-authoring
 fallback. The full attempt packet, terminal transcripts, triggering bytes, and
 proposal files are retained under `construction-attempts/live-epr-new-01/`.
 
+That preserved artifact is a migration-era, unvalidated run receipt rather
+than a schema-valid packet: it declares `epr.v1` while carrying v2-era fields,
+so both the current `Packet` reader and frozen `LegacyPacketV1` reader reject
+it. The attempt also began from `attention-wiki` and retrieved the public page
+as `url:pubmed-ncbi-nlm-nih-gov-29111915` (SHA-256 `284380e0…`); the final Eggs
+fixture independently used canonical NCBI EFetch bytes as `pubmed:29111915`
+(SHA-256 `d68c8083…`). No byte or identity equivalence is claimed.
+
 Traversal is `taxonomy.yaml` → `topics/` → `claims/` → `sources/` → pinned raw
 bytes and provenance.
