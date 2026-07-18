@@ -1,7 +1,7 @@
 {
   "findings": [
     {
-      "allegation": "scope-skeptic found no grounded concern in this family.",
+      "allegation": "ripple-hunter found no grounded concern in this family.",
       "check": "support-fit",
       "evidence_quote": "",
       "family": "evidence_fidelity",
@@ -11,7 +11,7 @@
       "target": "packet"
     },
     {
-      "allegation": "scope-skeptic found no grounded concern in this family.",
+      "allegation": "ripple-hunter found no grounded concern in this family.",
       "check": "scope-preserved",
       "evidence_quote": "",
       "family": "scope_preservation",
@@ -21,7 +21,7 @@
       "target": "packet"
     },
     {
-      "allegation": "scope-skeptic found no grounded concern in this family.",
+      "allegation": "ripple-hunter found no grounded concern in this family.",
       "check": "defeaters-and-lineage",
       "evidence_quote": "",
       "family": "defeaters_independence",
@@ -31,7 +31,7 @@
       "target": "packet"
     },
     {
-      "allegation": "scope-skeptic found no grounded concern in this family.",
+      "allegation": "ripple-hunter found no grounded concern in this family.",
       "check": "ripple-completeness",
       "evidence_quote": "",
       "family": "local_impact",
@@ -41,7 +41,7 @@
       "target": "packet"
     },
     {
-      "allegation": "scope-skeptic found no grounded concern in this family.",
+      "allegation": "ripple-hunter found no grounded concern in this family.",
       "check": "declared-coverage",
       "evidence_quote": "",
       "family": "coverage_resilience",

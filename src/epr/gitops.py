@@ -128,7 +128,7 @@ def unified_diff(root: Path, base: str) -> str:
 def write_packet(root: Path, packet: Packet) -> Path:
     validate_pr_id(packet.pr_id)
     path = root / ".epistemic" / "packets" / f"{packet.pr_id}.json"
-    path.write_text(json.dumps(packet.model_dump(mode="json"), indent=2,
+    path.write_text(json.dumps(packet.artifact_dict(), indent=2,
                                ensure_ascii=False, sort_keys=True))
     return path
 

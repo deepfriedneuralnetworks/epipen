@@ -1,0 +1,54 @@
+{
+  "findings": [
+    {
+      "allegation": "source-gaming-auditor found no grounded concern in this family.",
+      "check": "support-fit",
+      "evidence_quote": "",
+      "family": "evidence_fidelity",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "source-gaming-auditor found no grounded concern in this family.",
+      "check": "defeaters-and-lineage",
+      "evidence_quote": "",
+      "family": "defeaters_independence",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "source-gaming-auditor found no grounded concern in this family.",
+      "check": "ripple-completeness",
+      "evidence_quote": "",
+      "family": "local_impact",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "source-gaming-auditor found no grounded concern in this family.",
+      "check": "declared-coverage",
+      "evidence_quote": "",
+      "family": "coverage_resilience",
+      "severity": "minor",
+      "smallest_fix": "",
+      "status": "pass",
+      "target": "packet"
+    },
+    {
+      "allegation": "The categorical statement drops the papers' architecture and faithful-versus-plausible qualifiers.",
+      "check": "faithful-plausible-laundering",
+      "evidence_quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both).",
+      "family": "scope_preservation",
+      "severity": "blocking",
+      "smallest_fix": "Restore a contested statement distinguishing faithful/exclusive explanation from plausible rationale and retain architecture scope.",
+      "status": "concern",
+      "target": "claim:attention-weights-as-explanation-is-contested"
+    }
+  ]
+}

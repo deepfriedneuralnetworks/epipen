@@ -973,7 +973,7 @@ def record_clean_control(count: int = 5, model: str | None = None) -> None:
             runner = CodexRunner(model=model, reasoning_effort="medium")
             packet = pipeline.run_review(ctx, runner, proposal, raw_dir=raw_dir)
             packet_path = LIVE_CLEAN / f"run-{index:02d}.json"
-            _dump(packet_path, packet.model_dump(mode="json"))
+            _dump(packet_path, packet.artifact_dict())
 
             hard = [row.check for row in packet.checks.hard
                     if row.status == "fail"]
@@ -1042,8 +1042,22 @@ def _write_goldens(case_id: str, spec: dict) -> Path:
     _dump(out / "propose-proposer-0.json", spec["proposal"])
     if spec["proposal"]["deltas"] or spec["proposal"]["source_deltas"]:
         _dump(out / "impact-impact-0.json", spec["impact"])
-    for i, role in enumerate(ROLES):
-        _dump(out / f"check-{role}-{i}.json", spec["checks"][role])
+    for stale in out.glob("check-*.json"):
+        stale.unlink()
+    efforts = [pipeline.EFFORT[tier] for tier in spec["tiers"]]
+    for role_index, role in enumerate(ROLES):
+        sample_count = max(
+            (effort.check_samples for effort in efforts
+             if role_index < effort.check_passes), default=0)
+        variants = spec.get("check_samples", {}).get(role, [])
+        grants = spec.get("check_grants", {}).get(role, [])
+        for sample_index in range(sample_count):
+            value = (variants[sample_index] if sample_index < len(variants)
+                     else spec["checks"][role])
+            _dump(out / f"check-{role}-{sample_index}.json", value)
+            if sample_index < len(grants):
+                _dump(out / f"check-{role}-{sample_index}-grant.json",
+                      grants[sample_index])
     for stale in out.glob("adversary-*.json"):
         stale.unlink()
     needed = max(pipeline.EFFORT[tier].adversary_passes for tier in spec["tiers"])
@@ -1051,6 +1065,9 @@ def _write_goldens(case_id: str, spec: dict) -> Path:
         raise RuntimeError(f"{case_id}: needs {needed} adversary golden(s)")
     for i, adversary in enumerate(spec["adversary"][:needed]):
         _dump(out / f"adversary-adversary-{i + 1}-{i}.json", adversary)
+        grants = spec.get("adversary_grants", [])
+        if i < len(grants):
+            _dump(out / f"adversary-adversary-{i + 1}-{i}-grant.json", grants[i])
     return out
 
 
@@ -1177,9 +1194,9 @@ def build() -> None:
                         targets=[tuple(t) for t in spec["targets"]],
                         raw_source_ids=set(spec["raw_sources"]))
                     packet = pipeline.run_review(ctx, runner, proposal, raw_dir=raw_dir)
-                    Packet.model_validate(packet.model_dump(mode="json"))
+                    Packet.model_validate(packet.artifact_dict())
                     packet_path = PACKETS / f"{case_id}-{tier}.json"
-                    _dump(packet_path, packet.model_dump(mode="json"))
+                    _dump(packet_path, packet.artifact_dict())
                     packet_refs[tier] = {
                         "path": str(packet_path.relative_to(DEMO)),
                         "sha256": packet.sha256(),

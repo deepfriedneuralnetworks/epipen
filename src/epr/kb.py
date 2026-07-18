@@ -111,7 +111,10 @@ def load(root: Path | str) -> KB:
         for p in sorted(base.rglob("*.md")):
             rel = str(p.relative_to(root))
             try:
-                front, body = parse_file(p.read_text())
+                text = p.read_text()
+                if kind == "source" and not FRONTMATTER.match(text):
+                    raise ValueError("source Markdown lacks YAML frontmatter")
+                front, body = parse_file(text)
             except Exception:
                 kb.parse_failures.append(rel)
                 continue
@@ -121,7 +124,12 @@ def load(root: Path | str) -> KB:
                 eid = str(front.get("id") or p.stem)
             else:
                 eid = str(p.relative_to(base).with_suffix(""))
-            kb.entities[(kind, eid)] = Entity(kind, eid, rel, front, body)
+            key = (kind, eid)
+            if kind == "source" and key in kb.entities:
+                kb.parse_failures.append(
+                    f"{rel}: duplicate source id {eid} (also {kb.entities[key].path})")
+                continue
+            kb.entities[key] = Entity(kind, eid, rel, front, body)
     return kb
 
 

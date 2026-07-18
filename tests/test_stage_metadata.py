@@ -1,8 +1,9 @@
 """Prompt provenance and model-facing locator contracts."""
 
+import hashlib
 from pathlib import Path
 
-from epr import pipeline, stages
+from epr import kb, pipeline, stages
 from epr.model import Trigger
 from epr.runner import RunnerResult
 
@@ -27,6 +28,39 @@ def test_propose_payload_exposes_exact_accepted_locators():
         ingested_source_id="arxiv:1234.56789", accepted_locators=accepted)
 
     assert payload["accepted_source_locators"] == accepted
+
+
+def test_corpus_manifest_is_complete_compact_and_in_every_review_payload(tmp_path):
+    raw_root = tmp_path / "sources" / "raw"
+    raw_root.mkdir(parents=True)
+    raw_bytes = b"literal pinned A\r\n"
+    (raw_root / kb.sanitize_source_id("source:a")).with_suffix(".txt").write_bytes(
+        raw_bytes)
+    state = kb.KB(tmp_path, {
+        ("source", "source:b"): kb.Entity(
+            "source", "source:b", "sources/b.md",
+            {"title": "B", "perspective_tags": ["critic"],
+             "lineage": {"group": "lab-b", "dataset": "shared"}},
+            "## Summary\n\nA second source.\n"),
+        ("source", "source:a"): kb.Entity(
+            "source", "source:a", "sources/a.md", {"title": "A"},
+            "## Abstract\n\nA first source.\n"),
+    })
+    manifest = stages.corpus_manifest(state)
+    check = stages.check_payload({}, {}, [], [], [], {}, {}, manifest)
+    adversary = stages.adversary_payload({}, {}, [], manifest)
+
+    assert [item.id for item in manifest] == ["source:a", "source:b"]
+    assert manifest[0].description == "A first source."
+    assert manifest[0].raw_available is True
+    assert manifest[0].raw_sha256 == hashlib.sha256(raw_bytes).hexdigest()
+    assert manifest[1].raw_available is False
+    assert manifest[1].raw_sha256 is None
+    assert manifest[1].perspective_tags == ["critic"]
+    assert manifest[1].lineage == {"dataset": "shared", "group": "lab-b"}
+    assert check["corpus_manifest"] == adversary["corpus_manifest"]
+    assert check["granted_raw_source_texts"] == {}
+    assert adversary["granted_raw_source_texts"] == {}
 
 
 def test_check_run_record_binds_the_role_specific_prompt(monkeypatch, tmp_path):

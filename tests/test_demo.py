@@ -5,8 +5,10 @@ import json
 import runpy
 from pathlib import Path
 
+import pytest
+
 from epr import gitops, pipeline, stages
-from epr.model import Packet, Trigger
+from epr.model import LegacyPacketV1, Packet, Trigger
 from epr.pipeline import PRContext
 from epr.runner import FakeRunner
 
@@ -34,8 +36,19 @@ def test_manifest_packets_validate_and_match_hashes():
             assert (DEMO / source_path).resolve().is_file()
         for tier, ref in case["packets"].items():
             packet = Packet.model_validate_json((DEMO / ref["path"]).read_text())
+            assert packet.schema_version == "epr.v2"
             assert packet.effort.tier == tier
             assert packet.sha256() == ref["sha256"]
+
+
+def test_current_packet_cannot_be_downgraded_to_the_legacy_discriminator():
+    raw = json.loads((DEMO / "packets" / "pr32-clean-thorough.json").read_text())
+    raw["schema_version"] = "epr.v1"
+
+    with pytest.raises(ValueError, match="epr.v2"):
+        Packet.model_validate(raw)
+    with pytest.raises(ValueError, match="cannot be relabeled"):
+        LegacyPacketV1.model_validate(raw)
 
 
 def test_worked_example_dispositions_cover_all_honest_outcomes():
@@ -78,7 +91,8 @@ def test_pr32_clean_fake_runner_replays_byte_stable_packet(tmp_path, monkeypatch
     runner = FakeRunner(DEMO / "goldens" / "pr32-clean")
     proposal = pipeline.run_propose(
         ctx, runner, source_text=spec["source_text"],
-        targets=[tuple(t) for t in spec["targets"]])
+        targets=[tuple(t) for t in spec["targets"]],
+        raw_source_ids=set(spec["raw_sources"]))
     replay = pipeline.run_review(ctx, runner, proposal, raw_dir=raw_dir)
     committed = Packet.model_validate_json(
         (DEMO / "packets" / "pr32-clean-thorough.json").read_text())
@@ -227,7 +241,8 @@ def test_recorded_baselines_are_live_and_bound_to_current_inputs():
 
 def test_live_smoke_is_a_verified_full_pipeline_packet():
     smoke = json.loads((DEMO / "live-smoke.json").read_text())
-    packet = Packet.model_validate_json((DEMO / smoke["packet"]).read_text())
+    packet = LegacyPacketV1.model_validate_json(
+        (DEMO / smoke["packet"]).read_text())
     assert smoke["schema_version"] == "epr.live-smoke.v2"
     assert smoke["artifact_status"] == "verified_packet"
     assert smoke["runner"] == "codex"
@@ -284,7 +299,8 @@ def test_committed_live_clean_control_is_fixed_input_and_hash_bound():
     assert summary["unsupported_blockers"] == 0
     assert len(summary["observations"]) == 5
     for observation in summary["observations"]:
-        packet = Packet.model_validate_json((DEMO / observation["packet"]).read_text())
+        packet = LegacyPacketV1.model_validate_json(
+            (DEMO / observation["packet"]).read_text())
         assert packet.sha256() == observation["packet_sha256"]
         assert packet.runs[0].stage == "propose"
         assert packet.runs[0].runner == "fake"

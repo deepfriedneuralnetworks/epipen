@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -11,6 +12,7 @@ import pytest
 from pydantic import BaseModel, ConfigDict, Field
 
 from epr import cli, gitops, runner as runner_mod
+from epr.model import RunRecord
 
 
 class TinyOutput(BaseModel):
@@ -35,6 +37,24 @@ class DefaultNamedOutput(BaseModel):
     default: int = 3
 
 
+def test_fake_runner_uses_a_distinct_deterministic_source_grant_golden(tmp_path):
+    (tmp_path / "check-reviewer-2.json").write_text('{"value": 1}')
+    (tmp_path / "check-reviewer-2-grant.json").write_text('{"value": 2}')
+    runner = runner_mod.FakeRunner(tmp_path)
+
+    initial = runner.run("check", "reviewer", "prompt", {}, TinyOutput,
+                         pass_index=2)
+    rerun = runner.run(
+        "check", "reviewer", "prompt", {"source_grant": {"round": 1}},
+        TinyOutput, pass_index=2)
+
+    assert initial.output == {"value": 1}
+    assert rerun.output == {"value": 2}
+    assert initial.attempt_traces[0].normalized_output_sha256
+    assert '"source_grant": {"round": 1}' in \
+        rerun.attempt_traces[0].assembled_input
+
+
 def test_codex_runner_uses_isolated_structured_output_and_retries(monkeypatch):
     replies = iter(['{"unexpected": 1}', '{"value": 7}'])
     calls = []
@@ -57,6 +77,10 @@ def test_codex_runner_uses_isolated_structured_output_and_retries(monkeypatch):
 
     assert result.output == {"value": 7}
     assert result.attempts == 2
+    assert len(result.attempt_traces) == 2
+    assert result.attempt_traces[0].validation_error
+    assert result.attempt_traces[1].validation_error is None
+    assert result.attempt_traces[1].assembled_input == calls[1]["kwargs"]["input"]
     assert result.model == "gpt-test"
     assert len(calls) == 2
     for call in calls:
@@ -85,6 +109,31 @@ def test_codex_runner_uses_isolated_structured_output_and_retries(monkeypatch):
                 "browser_use_external", "computer_use", "apps"} <= disabled
     assert "STAGE CONTRACT" in calls[0]["kwargs"]["input"]
     assert "previous output did not validate" in calls[1]["kwargs"]["input"]
+
+    record = RunRecord(
+        stage="check", role="reviewer", runner="codex", model=result.model,
+        prompt_version="deadbeef", attempts=result.attempts,
+        output_sha256=hashlib.sha256(json.dumps(
+            result.output, ensure_ascii=False, sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest(),
+        normalized_output=result.output, attempt_trace_status="complete",
+        attempt_traces=list(result.attempt_traces))
+    altered = record.model_dump(mode="json")
+    retry = altered["attempt_traces"][1]
+    retry["assembled_input"] += " extra"
+    retry["assembled_input_sha256"] = hashlib.sha256(
+        retry["assembled_input"].encode()).hexdigest()
+    with pytest.raises(ValueError, match="recorded correction"):
+        RunRecord.model_validate(altered)
+
+    changed_payload = record.model_dump(mode="json")
+    retry = changed_payload["attempt_traces"][1]
+    retry["assembled_input"] = retry["assembled_input"].replace(
+        '"data"', '"changed"', 1)
+    retry["assembled_input_sha256"] = hashlib.sha256(
+        retry["assembled_input"].encode()).hexdigest()
+    with pytest.raises(ValueError, match="changed the run payload"):
+        RunRecord.model_validate(changed_payload)
 
 
 def test_codex_runner_rejects_unknown_effort():
@@ -144,7 +193,9 @@ class _HTTPResponse:
         return json.dumps(self.value).encode()
 
 
-def test_openrouter_retries_and_sums_usage(monkeypatch):
+@pytest.mark.parametrize("pass_index", [0, 4])
+def test_openrouter_retries_sums_usage_and_keeps_temperature_fixed(
+        monkeypatch, pass_index):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     responses = iter([
         {
@@ -164,7 +215,9 @@ def test_openrouter_retries_and_sums_usage(monkeypatch):
 
     monkeypatch.setattr(runner_mod.urllib.request, "urlopen", fake_urlopen)
     runner = runner_mod.OpenRouterRunner(model="provider/model")
-    result = runner.run("check", "reviewer", "contract", {"x": 1}, TinyOutput)
+    result = runner.run(
+        "check", "reviewer", "contract", {"x": 1}, TinyOutput,
+        pass_index=pass_index)
 
     assert result.output == {"value": 9}
     assert result.attempts == 2
@@ -172,6 +225,9 @@ def test_openrouter_retries_and_sums_usage(monkeypatch):
     assert result.usage.output_tokens == 3
     assert result.usage.cost_usd == pytest.approx(0.12)
     assert "previous output did not validate" in requests[1]["messages"][0]["content"]
+    assert [request["temperature"] for request in requests] == [0.2, 0.2]
+    assert [trace.assembled_input for trace in result.attempt_traces] == [
+        request["messages"][0]["content"] for request in requests]
 
 
 def test_parser_defaults_live_to_codex_and_scenarios_to_fake():

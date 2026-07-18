@@ -7,6 +7,15 @@ deterministic candidate lists (possible duplicates, stale downstreams, shared
 source lineage). Hard checks (quote-verbatim, link resolution, coverage
 arithmetic) already ran — do not repeat them; your job is judgment.
 
+The `corpus_manifest` is a compact index of every source in the KB. If an
+uncited source in that index could materially resolve an `insufficient` finding
+or test a suspected defeater, list its id in `requested_source_ids`. Code may
+grant a tier-bounded number of pinned `sources/raw/*.txt` texts in
+`granted_raw_source_texts` and restart this sample once in a fresh session. On
+that rerun, use the granted raw text and do not rely on any prior-session state.
+`raw_available: false` means no raw text can be granted; a source listed only in
+the manifest is not evidence.
+
 For each check family below, report explicitly. **Silence is not a pass**: a
 family you examined and found clean gets `status: pass`. A finding you cannot
 ground in the provided text gets `status: insufficient`, never `concern`.
@@ -34,7 +43,8 @@ Every `concern` needs: the exact `target`, a one-sentence `allegation`, an
 Blocking is reserved for defects that would make the merged KB *wrong*, not
 merely incomplete.
 
-Return a `CheckPassOutput` object.
+Return a `CheckPassOutput` object, including `requested_source_ids` (an empty
+list when no additional pinned raw text is needed).
 
 ## Role briefs
 

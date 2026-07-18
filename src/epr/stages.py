@@ -16,9 +16,9 @@ from typing import Literal, Optional
 
 from pydantic import model_validator
 
-from .kb import KB, Entity
-from .model import (Attack, CheckFamily, ClaimDelta, Excerpt, NoChange,
-                    OpenQuestion, SourceDelta, Strict)
+from .kb import KB, Entity, sanitize_source_id
+from .model import (Attack, CheckFamily, ClaimDelta, CorpusSource, Excerpt,
+                    NoChange, OpenQuestion, SourceDelta, Strict)
 
 PROMPTS_DIR = Path(os.environ.get("EPR_PROMPTS", Path(__file__).parents[2] / "prompts"))
 
@@ -100,6 +100,7 @@ class FindingOut(Strict):
 
 class CheckPassOutput(Strict):
     findings: list[FindingOut] = []
+    requested_source_ids: list[str] = []
 
     @model_validator(mode="after")
     def _all_families_reported(self) -> "CheckPassOutput":
@@ -113,6 +114,7 @@ class CheckPassOutput(Strict):
 class AdversaryOutput(Strict):
     attacks: list[Attack] = []
     strongest_alternative: str = ""
+    requested_source_ids: list[str] = []
 
 
 class BaselineReview(Strict):
@@ -128,6 +130,59 @@ MAX_NEIGHBOR_CHARS = 2500
 def entity_text(e: Entity, full: bool = True) -> dict:
     body = e.body if full else e.body[:MAX_NEIGHBOR_CHARS]
     return {"kind": e.kind, "id": e.id, "path": e.path, "front": e.front, "body": body}
+
+
+def corpus_manifest(kb: KB, raw_dir: Path | None = None) -> list[CorpusSource]:
+    """Build the stable index, including whether pinned raw text is grantable."""
+    def json_value(value):
+        if isinstance(value, dict):
+            return {str(key): json_value(item) for key, item in sorted(value.items())}
+        if isinstance(value, (list, tuple, set)):
+            return [json_value(item) for item in value]
+        if value is None or isinstance(value, (str, int, float, bool)):
+            return value
+        return value.isoformat() if hasattr(value, "isoformat") else str(value)
+
+    out = []
+    raw_root = raw_dir or (kb.root / "sources" / "raw")
+    for source in sorted(
+            (entity for entity in kb.entities.values() if entity.kind == "source"),
+            key=lambda entity: entity.id):
+        front = source.front
+        description = front.get("description") or front.get("summary") or ""
+        if not description:
+            match = re.search(
+                r"(?ms)^## (?:Summary|Abstract)\s*\n+(.*?)(?=\n\s*\n|\n## |\Z)",
+                source.body)
+            description = match.group(1) if match else source.body
+        description = re.sub(r"\s+", " ", str(description)).strip()[:280]
+
+        perspectives = (front.get("perspective_tags") or
+                        front.get("perspectives") or front.get("perspective") or
+                        front.get("tags") or [])
+        if isinstance(perspectives, str):
+            perspectives = [perspectives]
+
+        lineage = front.get("lineage") or {}
+        if not isinstance(lineage, dict):
+            lineage = {"label": lineage}
+        else:
+            lineage = dict(lineage)
+        for key in ("group", "groups", "research_group", "dataset", "datasets"):
+            if key in front and key not in lineage:
+                lineage[key] = front[key]
+        raw_path = raw_root / f"{sanitize_source_id(source.id)}.txt"
+        raw_bytes = raw_path.read_bytes() if raw_path.is_file() else None
+        out.append(CorpusSource(
+            id=source.id, title=str(front.get("title") or source.id),
+            description=description,
+            perspective_tags=sorted({str(tag) for tag in perspectives}),
+            lineage=json_value(lineage),
+            raw_available=raw_bytes is not None,
+            raw_sha256=(hashlib.sha256(raw_bytes).hexdigest()
+                        if raw_bytes is not None else None),
+        ))
+    return out
 
 
 def propose_payload(trigger: dict, source_text: str | None, targets: list[Entity],
@@ -160,10 +215,13 @@ def impact_payload(deltas: list[dict], explicit: list[dict], candidates: list[di
 def check_payload(packet_draft: dict, source_texts: dict[str, str],
                   duplicate_cands: list[dict], stale_cands: list[dict],
                   lineage_cands: list[dict], qualifier_diffs: dict[str, list[str]],
-                  coverage: dict) -> dict:
+                  coverage: dict, corpus: list[CorpusSource] | None = None,
+                  granted_raw_source_texts: dict[str, str] | None = None) -> dict:
     return {
         "packet_draft": packet_draft,
         "cited_source_texts": source_texts,
+        "corpus_manifest": [item.model_dump(mode="json") for item in (corpus or [])],
+        "granted_raw_source_texts": granted_raw_source_texts or {},
         "duplicate_candidates": duplicate_cands,
         "stale_candidates": stale_cands,
         "lineage_candidates": lineage_cands,
@@ -173,9 +231,13 @@ def check_payload(packet_draft: dict, source_texts: dict[str, str],
 
 
 def adversary_payload(packet_draft: dict, source_texts: dict[str, str],
-                      neighbors: list[Entity]) -> dict:
+                      neighbors: list[Entity],
+                      corpus: list[CorpusSource] | None = None,
+                      granted_raw_source_texts: dict[str, str] | None = None) -> dict:
     return {
         "packet_draft": packet_draft,
         "cited_source_texts": source_texts,
+        "corpus_manifest": [item.model_dump(mode="json") for item in (corpus or [])],
+        "granted_raw_source_texts": granted_raw_source_texts or {},
         "neighborhood": [entity_text(n, full=False) for n in neighbors],
     }

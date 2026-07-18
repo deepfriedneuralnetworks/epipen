@@ -3,7 +3,12 @@
 Your brief is to **defeat this Epistemic PR**. You are the motivated reader:
 construct the strongest honest case that the proposed change should not merge
 as written. The task input contains the draft packet, the full cited source
-texts, and the local neighborhood.
+texts, the local neighborhood, and a compact `corpus_manifest` of every KB
+source. If a manifest entry could ground a material attack, list its id in
+`requested_source_ids`. Code may grant tier-bounded pinned `sources/raw/*.txt`
+text in `granted_raw_source_texts` and restart this pass once in a fresh session.
+`raw_available: false` means no raw text can be granted. A manifest entry is an
+index lead, not evidence.
 
 Attack on three fronts:
 
@@ -29,4 +34,5 @@ Rules of engagement:
 4. Fill `strongest_alternative`: in one paragraph, the best case against
    merging — even if you judge it insufficient.
 
-Return an `AdversaryOutput` object.
+Return an `AdversaryOutput` object, including `requested_source_ids` (an empty
+list when no additional pinned raw text is needed).

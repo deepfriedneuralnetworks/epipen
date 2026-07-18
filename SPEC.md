@@ -54,18 +54,33 @@ The same pipeline follows each trigger:
 
 ## 3. Contracts
 
-`Packet` is deliberately small:
+`Packet` is the immutable review record:
 
 - trigger and git base/branch binding;
-- effort and per-pass run metadata;
+- effort and exact run metadata;
 - per-packet scan roots, source set, hop/candidate limits, exclusions, and
   parse failures;
+- an always-present deterministic corpus manifest, including compact source
+  descriptions, lineage, and pinned-raw availability/SHA-256;
 - claim/source deltas or an explicit no-change;
 - verbatim grounding excerpts with source-bound locators;
 - local impact items;
 - deterministic checks and model findings, visually and structurally distinct;
 - adversarial attacks, dissent, open questions, and a deterministic suggested
   disposition.
+
+For sampled checks and adversaries, the payload is the record: each initial or
+source-grant phase embeds the normalized JSON payload and its hash, references
+exactly one run, and preserves that phase's raises. The initial phase remains
+present when a source-grant rerun becomes the effective output.
+
+Each built-in runner records every validation attempt: the exact assembled
+input, raw output, their hashes, and any validation error used to construct the
+retry. Its `RunRecord` also stores the schema-normalized final output and hash.
+Packet validation cross-checks those traces, phase payloads, requests, grants,
+raw hashes, tier caps, and run indices; every sampled check/adversary run must
+appear exactly once in the sample audit. An external runner that cannot provide
+attempt traces is explicitly labeled `unavailable`, never presented as exact.
 
 Claims may name a topic relation so code can discover a stale topic page, but
 models cannot edit topic prose. Retiring a claim changes status to `refuted` or
@@ -74,6 +89,11 @@ models cannot edit topic prose. Retiring a claim changes status to `refuted` or
 `DecisionRecord` and `IssueRecord` are separate and bind to the packet's
 canonical SHA-256. Packet JSON is immutable once published. Unknown usage is
 `null`, never zero.
+
+Committed packets under `demo/packets/` are designed-scenario artifacts built
+and replayed with `FakeRunner`; they demonstrate deterministic protocol behavior
+and are not live-model evidence. Live observations, where present, are kept
+separately under `demo/live/`.
 
 ## 4. Deterministic/model boundary
 
@@ -85,7 +105,9 @@ Code owns anything that should be reproducible from bytes:
 - link resolution and exact file-diff/semantic-diff path hygiene;
 - coverage arithmetic and status/evidence lints;
 - deterministic, cycle-bounded, stable-order base/head-union neighborhoods;
-- candidate generation, vote deduplication, hashes, and disposition arithmetic.
+- the corpus manifest and raw-availability hashes;
+- source-request caps, grant/denial labels, vote reduction, hashes, audit
+  consistency, and disposition arithmetic.
 
 Models own semantic judgment:
 
@@ -96,25 +118,38 @@ Models own semantic judgment:
 - whether a nearby item really needs reassessment;
 - whether a source or proposal is gaming the process.
 
-A model's repeated wording is not independent corroboration. The implementation
-counts at most one raise per role/pass and ignores model-supplied vote counts.
+Every reviewer initially receives the same deterministic manifest. It may
+request a source id, but code grants only literal text from a pinned
+`sources/raw/*.txt` file. Unknown ids and entries without raw text are denied and
+labeled; body prose is never called a raw grant. A grant restarts that sample
+once in a fresh session. Requests from the rerun are denied because there is no
+third phase.
+
+Each enabled check role receives fresh samples. Code reduces them to one role
+vote only when a strict within-role majority raises the same `(family, target)`;
+an A/B/C union of unrelated sample findings is not corroboration. The complete
+per-sample outputs remain auditable. Cross-role promotion is unchanged: at least
+two distinct roles must independently raise the same keyed concern before it
+can affect the disposition ladder. Model-supplied vote counts are ignored.
 
 ## 5. Effort as fallible scrutiny
 
-| Tier | Local scan | Check roles | Adversaries |
-|---|---|---|---:|
-| Focused | 1 hop, 8 candidates | general reviewer | 0 |
-| Thorough | 1 hop, 16 candidates | + evidence verifier, ripple hunter | 1 |
-| Adversarial | 2 hops, 32 candidates | + scope skeptic, source-gaming auditor | 3 |
+| Tier | Local scan | Enabled check roles | Fresh samples / role | Raw grants / sample | Adversaries |
+|---|---|---|---:|---:|---:|
+| Focused | 1 hop, 8 candidates | general reviewer (1) | 1 | 0 | 0 |
+| Thorough | 1 hop, 16 candidates | + evidence verifier, ripple hunter (3) | 3 | 2 | 1 |
+| Adversarial | 2 hops, 32 candidates | + scope skeptic, source-gaming auditor (5) | 5 | 4 | 3 |
 
-Codex maps these to low, medium, and high reasoning effort. More compute is not
-presented as more truth: the viewer shows both supported findings gained and
-unsupported blockers gained, with dissent preserved.
+The `source_request_cap` values 0/2/4 bound pinned raw texts granted to each
+sample, not manifest entries. Samples use fixed provider settings (OpenRouter
+temperature is `0.2`) rather than a temperature ramp.
 
-The ladder makes that limit concrete. Focused has one check pass, while a
-model blocker needs two independent roles to affect the suggestion. Focused
-can therefore surface a concern but cannot corroborate it by itself. Higher
-tiers buy opportunities for corroboration; they do not buy truth.
+Codex maps the tiers to low, medium, and high reasoning effort. Effort expands
+bounded context breadth and improves replication precision; it never increases
+a model vote's authority, lowers the within-role majority, or replaces the
+two-distinct-role promotion rule. Focused can surface and preserve a concern but
+cannot corroborate it alone. Every disposition remains deterministic advice;
+merge authority remains with the separate human decision.
 
 The sealed v1 comparison was negative. Across twelve reviews per arm, ordinary
 and structured review each got 5 expected dispositions right and accepted 0/6

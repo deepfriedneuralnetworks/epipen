@@ -8,24 +8,35 @@ them into a *suggestion*; only the human DecisionRecord is durable.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import yaml
 
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from pydantic import BaseModel
+
 from . import checks as C
 from . import gitops, kb as kbmod, stages
-from .model import (Adversary, Attack, Checks, Corroboration, CoverageContract,
-                    Effort, ImpactItem, ModelFinding, Packet, RepoBinding,
-                    RunRecord, Scan, Trigger)
-from .runner import Runner, RunnerResult
+from .aggregation import (aggregate_outputs, dedupe_attacks as _dedupe_attacks,
+                          group_findings as _group_findings,
+                          majority_role_findings as _majority_role_findings,
+                          suggest_disposition)
+from .model import (Adversary, Checks, CoverageContract,
+                    CorpusSource, Effort, ImpactItem, ModelFinding, Packet,
+                    RepoBinding, RunRecord, SampleAudit, SamplePhase, Scan, Trigger)
+from .runner import Runner, RunnerResult, build_prompt
 
 EFFORT = {
     "focused":     Effort(tier="focused", check_passes=1, adversary_passes=0,
+                          check_samples=1, source_request_cap=0,
                           hop_limit=1, candidate_limit=8),
     "thorough":    Effort(tier="thorough", check_passes=3, adversary_passes=1,
+                          check_samples=3, source_request_cap=2,
                           hop_limit=1, candidate_limit=16),
     "adversarial": Effort(tier="adversarial", check_passes=5, adversary_passes=3,
+                          check_samples=5, source_request_cap=4,
                           hop_limit=2, candidate_limit=32),
 }
 
@@ -45,13 +56,67 @@ class PRContext:
 
 
 def _record(ctx: PRContext, stage: str, role: str, runner: Runner,
-            result: RunnerResult, prompt_name: str) -> dict:
-    ctx.runs.append(RunRecord(stage=stage, role=role, runner=runner.kind,
-                              model=result.model, usage=result.usage,
-                              prompt_version=stages.prompt_version(
-                                  prompt_name,
-                                  role if prompt_name == "check" else None)))
+            result: RunnerResult, prompt_name: str, *,
+            sample_index: int | None = None,
+            phase: str | None = None) -> dict:
+    traces = list(result.attempt_traces)
+    if traces and len(traces) != result.attempts:
+        raise ValueError("runner returned a partial attempt trace")
+    record = {
+        "stage": stage, "role": role, "runner": runner.kind,
+        "model": result.model, "usage": result.usage,
+        "prompt_version": stages.prompt_version(
+            prompt_name, role if prompt_name == "check" else None),
+        "attempts": result.attempts,
+        "output_sha256": _json_hash(result.output),
+        "normalized_output": result.output,
+        "attempt_trace_status": ("complete" if traces else "unavailable"),
+        "attempt_traces": traces,
+    }
+    if sample_index is not None:
+        record.update(sample_index=sample_index, phase=phase or "initial")
+    ctx.runs.append(RunRecord.model_validate(record))
     return result.output
+
+
+def _json_hash(value: object) -> str:
+    return hashlib.sha256(json.dumps(
+        value, ensure_ascii=False, sort_keys=True,
+        separators=(",", ":")).encode()).hexdigest()
+
+
+def _json_snapshot(value: object) -> object:
+    """Normalize a runner payload to the exact JSON value assembled in its prompt."""
+    def json_default(item):
+        if hasattr(item, "isoformat"):
+            return item.isoformat()
+        if isinstance(item, Path):
+            return str(item)
+        raise TypeError(f"{type(item).__name__} is not JSON serializable")
+
+    return json.loads(json.dumps(
+        value, ensure_ascii=False, sort_keys=True, default=json_default))
+
+
+def _raised_keys(output: BaseModel) -> tuple[list[str], list[str]]:
+    concerns = getattr(output, "findings", [])
+    attacks = getattr(output, "attacks", [])
+    return (
+        sorted({f"{finding.family}|{finding.target}" for finding in concerns
+                if finding.status == "concern"}),
+        sorted({f"{attack.kind}|{attack.target_delta}" for attack in attacks
+                if attack.outcome in {"weakened", "refuted"}}),
+    )
+
+
+def _sample_phase(phase: str, run_index: int, payload: dict,
+                  output: BaseModel) -> SamplePhase:
+    snapshot = _json_snapshot(payload)
+    concerns, attacks = _raised_keys(output)
+    return SamplePhase(
+        phase=phase, run_index=run_index, payload=snapshot,
+        payload_sha256=_json_hash(snapshot),
+        raised_concern_keys=concerns, raised_attack_keys=attacks)
 
 
 def load_coverage(work_kb: Path) -> CoverageContract:
@@ -59,6 +124,98 @@ def load_coverage(work_kb: Path) -> CoverageContract:
     if not f.exists():
         return CoverageContract()
     return CoverageContract.model_validate(yaml.safe_load(f.read_text()) or {})
+
+
+def _require_complete_source_corpus(state: kbmod.KB) -> None:
+    failures = [failure for failure in state.parse_failures
+                if failure.startswith("sources/")]
+    if failures:
+        raise ValueError("cannot review an incomplete source corpus: " +
+                         "; ".join(failures))
+
+
+def _run_requestable(ctx: PRContext, runner: Runner, *, stage: str, role: str,
+                     prompt: str, payload: dict, schema: type[BaseModel],
+                     sample_index: int, source_request_cap: int,
+                     corpus_manifest: list[CorpusSource],
+                     available_raw_source_texts: dict[str, str],
+                     ) -> tuple[BaseModel, SampleAudit]:
+    """Run one isolated sample and, when granted, restart it exactly once."""
+    def input_hash(value: dict) -> str:
+        assembled = build_prompt(prompt, value, schema)
+        return hashlib.sha256(assembled.encode()).hexdigest()
+
+    initial_hash = input_hash(payload)
+    result = runner.run(stage, role, prompt, payload, schema,
+                        pass_index=sample_index)
+    initial_run_index = len(ctx.runs)
+    output = schema.model_validate(_record(
+        ctx, stage, role, runner, result, stage,
+        sample_index=sample_index, phase="initial"))
+    phases = [_sample_phase("initial", initial_run_index, payload, output)]
+    requested = sorted(set(output.requested_source_ids))
+    corpus_by_id = {source.id: source for source in corpus_manifest}
+    granted: list[str] = []
+    denied_reasons: dict[str, str] = {}
+    for source_id in requested:
+        if source_id not in corpus_by_id:
+            denied_reasons[source_id] = "unknown-source"
+        elif source_id not in available_raw_source_texts:
+            denied_reasons[source_id] = "raw-unavailable"
+        elif len(granted) >= max(0, source_request_cap):
+            denied_reasons[source_id] = "cap-exceeded"
+        else:
+            granted.append(source_id)
+    denied = sorted(denied_reasons)
+    rerun_hash = None
+    rerun_requested: list[str] = []
+    rerun_denied: list[str] = []
+    rerun_denied_reasons: dict[str, str] = {}
+    rerun_run_index = None
+
+    if granted:
+        rerun_payload = dict(payload)
+        rerun_payload["granted_raw_source_texts"] = {
+            source_id: available_raw_source_texts[source_id] for source_id in granted}
+        rerun_payload["source_grant"] = {
+            "grant_kind": "pinned-raw-text",
+            "requested_source_ids": requested,
+            "granted_source_ids": granted,
+            "denied_source_ids": denied,
+            "denied_source_reasons": denied_reasons,
+            "granted_raw_sha256": {
+                source_id: corpus_by_id[source_id].raw_sha256
+                for source_id in granted},
+            "round": 1,
+        }
+        rerun_hash = input_hash(rerun_payload)
+        result = runner.run(stage, role, prompt, rerun_payload, schema,
+                            pass_index=sample_index)
+        rerun_run_index = len(ctx.runs)
+        output = schema.model_validate(_record(
+            ctx, stage, role, runner, result, stage,
+            sample_index=sample_index, phase="source-grant"))
+        phases.append(_sample_phase(
+            "source-grant", rerun_run_index, rerun_payload, output))
+        rerun_requested = sorted(set(output.requested_source_ids))
+        rerun_denied = rerun_requested  # one restart is the hard protocol cap
+        rerun_denied_reasons = {
+            source_id: "rerun-not-allowed" for source_id in rerun_denied}
+
+    concerns, attacks = _raised_keys(output)
+    audit = SampleAudit(
+        stage=stage, role=role, sample_index=sample_index,
+        input_sha256=initial_hash, rerun_input_sha256=rerun_hash,
+        initial_run_index=initial_run_index, rerun_run_index=rerun_run_index,
+        requested_source_ids=requested, granted_source_ids=granted,
+        denied_source_ids=denied, denied_source_reasons=denied_reasons,
+        rerun_requested_source_ids=rerun_requested,
+        rerun_denied_source_ids=rerun_denied,
+        rerun_denied_source_reasons=rerun_denied_reasons,
+        raised_concern_keys=concerns, raised_attack_keys=attacks,
+        phases=phases,
+    )
+    return output, audit
 
 
 def run_propose(ctx: PRContext, runner: Runner, *, challenge: bool = False,
@@ -156,6 +313,7 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
     work = ctx.work_kb
     base_kb = kbmod.load_at(work, ctx.base_commit)
     head_kb = kbmod.load(work)
+    _require_complete_source_corpus(head_kb)
     touched = gitops.changed_paths(work, ctx.base_commit)
     coverage = load_coverage(work)
 
@@ -178,6 +336,12 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
     source_texts = _cited_source_texts(
         head_kb, proposal, raw_dir,
         claim_ids=[entity_id for kind, entity_id in review_roots if kind == "claim"])
+    corpus = stages.corpus_manifest(head_kb, raw_dir)
+    available_raw_source_texts = {
+        item.id: raw_text for item in corpus
+        if item.raw_available
+        if (raw_text := _raw_source_text(head_kb, item.id, raw_dir)) is not None}
+    sample_audit: list[SampleAudit] = []
 
     scan = Scan(
         roots=[f"{k}:{i}" for k, i in review_roots],
@@ -216,49 +380,53 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
             _record(ctx, "impact", "impact", runner, result, "impact"))
         impact_items = _merge_impact(explicit_n, candidate_n, out)
 
-    # stage 4: N independent model-check passes with distinct roles
-    findings_raw: list[tuple[str, stages.FindingOut]] = []
+    # stage 4: N fresh samples per enabled role; only a within-role majority
+    # becomes that role's raise. Distinct-role promotion remains unchanged.
     roles = stages.CHECK_ROLES[:max(1, ctx.effort.check_passes)]
     payload = stages.check_payload(draft, source_texts, dup_c, stale_c,
                                    lineage_c, qual_d,
-                                   coverage.model_dump(mode="json"))
-    for i, role in enumerate(roles):
-        result = runner.run("check", role, stages.prompt_text("check", role=role),
-                            payload, stages.CheckPassOutput, pass_index=i)
-        out = stages.CheckPassOutput.model_validate(
-            _record(ctx, "check", role, runner, result, "check"))
-        findings_raw += [(role, f) for f in out.findings]
-    model_findings = _group_findings(findings_raw, len(roles))
+                                   coverage.model_dump(mode="json"), corpus)
+    for role in roles:
+        prompt = stages.prompt_text("check", role=role)
+        for sample_index in range(ctx.effort.check_samples):
+            out, audit = _run_requestable(
+                ctx, runner, stage="check", role=role, prompt=prompt,
+                payload=payload, schema=stages.CheckPassOutput,
+                sample_index=sample_index,
+                source_request_cap=ctx.effort.source_request_cap,
+                corpus_manifest=corpus,
+                available_raw_source_texts=available_raw_source_texts)
+            sample_audit.append(audit)
 
     # stage 5: adversary passes
-    adversary = Adversary()
     if ctx.effort.adversary_passes and changed:
         neighbors = [head_kb.get(*n.target.split(":", 1)) for n in explicit_n]
         payload = stages.adversary_payload(draft, source_texts,
-                                           [n for n in neighbors if n][:12])
-        attacks: list[tuple[str, Attack]] = []
-        strongest = ""
+                                           [n for n in neighbors if n][:12], corpus)
         for i in range(ctx.effort.adversary_passes):
             role = f"adversary-{i+1}"
-            result = runner.run("adversary", role,
-                                stages.prompt_text("adversary"), payload,
-                                stages.AdversaryOutput, pass_index=i)
-            out = stages.AdversaryOutput.model_validate(
-                _record(ctx, "adversary", role, runner, result, "adversary"))
-            attacks += [(role, attack) for attack in out.attacks]
-            strongest = strongest or out.strongest_alternative
-        adversary = Adversary(passes=ctx.effort.adversary_passes,
-                              attacks=_dedupe_attacks(attacks),
-                              strongest_alternative=strongest)
+            out, audit = _run_requestable(
+                ctx, runner, stage="adversary", role=role,
+                prompt=stages.prompt_text("adversary"), payload=payload,
+                schema=stages.AdversaryOutput, sample_index=i,
+                source_request_cap=ctx.effort.source_request_cap,
+                corpus_manifest=corpus,
+                available_raw_source_texts=available_raw_source_texts)
+            sample_audit.append(audit)
 
     # stage 6: aggregate + suggested disposition
+    model_findings, adversary = aggregate_outputs(
+        ctx.runs, sample_audit, ctx.effort, bool(changed))
     checks = Checks(hard=hard, model=model_findings)
     disposition = suggest_disposition(checks, adversary, impact_items, proposal)
+    scan.source_set = sorted(set(scan.source_set) | {
+        source_id for audit in sample_audit for source_id in audit.granted_source_ids})
 
     return Packet(
         pr_id=ctx.pr_id, title=ctx.title, trigger=ctx.trigger,
         repo=RepoBinding(base_commit=ctx.base_commit, branch=f"epr/{ctx.pr_id}"),
         effort=ctx.effort, runs=ctx.runs, scan=scan,
+        corpus_manifest=corpus, sample_audit=sample_audit,
         deltas=proposal.deltas, source_deltas=proposal.source_deltas,
         no_change=proposal.no_change, grounding=proposal.grounding,
         impact=impact_items, checks=checks, adversary=adversary,
@@ -283,15 +451,25 @@ def _cited_source_texts(head_kb: kbmod.KB, proposal: stages.ProposeOutput,
                 for edge in claim.front.get("evidence", [])
                 if edge.get("source")
             }
-    out = {}
-    for sid in sorted(ids):
-        text = ""
-        if raw_dir and (raw_dir / f"{kbmod.sanitize_source_id(sid)}.txt").exists():
-            text = (raw_dir / f"{kbmod.sanitize_source_id(sid)}.txt").read_text()
-        elif (ent := head_kb.get("source", sid)):
-            text = ent.body
-        out[sid] = text
-    return out
+    return {sid: _source_text(head_kb, sid, raw_dir) for sid in sorted(ids)}
+
+
+def _source_text(head_kb: kbmod.KB, source_id: str,
+                 raw_dir: Path | None) -> str:
+    raw_text = _raw_source_text(head_kb, source_id, raw_dir)
+    if raw_text is not None:
+        return raw_text
+    entity = head_kb.get("source", source_id)
+    return entity.body if entity else ""
+
+
+def _raw_source_text(head_kb: kbmod.KB, source_id: str,
+                     raw_dir: Path | None) -> str | None:
+    raw_root = raw_dir or (head_kb.root / "sources" / "raw")
+    raw_path = raw_root / f"{kbmod.sanitize_source_id(source_id)}.txt"
+    if raw_path.is_file():
+        return raw_path.read_bytes().decode("utf-8")
+    return None
 
 
 def _merge_impact(explicit, candidates, out: stages.ImpactOutput) -> list[ImpactItem]:
@@ -318,112 +496,3 @@ def _merge_impact(explicit, candidates, out: stages.ImpactOutput) -> list[Impact
     order = {"yes": 0, "unclear": 1, "no": 2}
     items.sort(key=lambda i: (order[i.affected], i.tier != "explicit"))
     return items
-
-
-def _group_findings(raw: list[tuple[str, stages.FindingOut]],
-                    n_passes: int) -> list[ModelFinding]:
-    """Group by (check, family, target). Corroboration = who raised a concern;
-    dissent = who examined the same family and reported pass. Majority is a
-    signal shown to the human — never authority."""
-    concerns: dict[tuple, ModelFinding] = {}
-    family_passers: dict[str, set[str]] = {}
-    for role, f in raw:
-        if f.status == "pass":
-            family_passers.setdefault(f.family, set()).add(role)
-            continue
-        key = (f.check, f.family, f.target)
-        if key in concerns:
-            existing = concerns[key]
-            if role not in existing.corroboration.raised_by:
-                existing.corroboration.raised_by.append(role)
-            sev_rank = {"blocking": 2, "material": 1, "minor": 0}
-            if sev_rank[f.severity] > sev_rank[existing.severity]:
-                existing.severity = f.severity
-                existing.allegation = f.allegation
-                existing.evidence_quote = f.evidence_quote
-                existing.smallest_fix = f.smallest_fix
-            if f.status == "concern":
-                existing.status = "concern"
-        else:
-            concerns[key] = ModelFinding(
-                check=f.check, family=f.family, target=f.target,
-                status="concern" if f.status == "concern" else "insufficient",
-                severity=f.severity, allegation=f.allegation,
-                evidence_quote=f.evidence_quote, smallest_fix=f.smallest_fix,
-                corroboration=Corroboration(raised_by=[role]))
-    for finding in concerns.values():
-        finding.corroboration.raised_by = sorted(set(finding.corroboration.raised_by))
-        finding.corroboration.dissent = sorted(
-            family_passers.get(finding.family, set()) -
-            set(finding.corroboration.raised_by))
-    # clean families become explicit pass rows (silence is not a pass)
-    out = sorted(concerns.values(), key=lambda f: (f.family, f.target, f.check))
-    flagged = {f.family for f in out}
-    for family, passers in sorted(family_passers.items()):
-        if family not in flagged:
-            passers_sorted = sorted(passers)
-            out.append(ModelFinding(
-                check="family-clean", family=family, target="packet",
-                status="pass", severity="minor",
-                allegation=f"no concerns from {len(passers_sorted)} pass(es)",
-                corroboration=Corroboration(raised_by=passers_sorted)))
-    return out
-
-
-def _dedupe_attacks(attacks: list[tuple[str, Attack]]) -> list[Attack]:
-    """Count at most one matching outcome per independent adversary pass.
-
-    ``raised_by`` is an aggregate owned by code; any count emitted by a model
-    is discarded. A pass that says an attack survived cannot corroborate a
-    different pass's refutation of the proposal.
-    """
-    worse = {"survived": 0, "weakened": 1, "refuted": 2}
-    grouped: dict[tuple[str, str], dict[str, Attack]] = {}
-    for role, attack in attacks:
-        key = (attack.target_delta, attack.kind)
-        by_role = grouped.setdefault(key, {})
-        clean = attack.model_copy(deep=True, update={"raised_by": 1})
-        previous = by_role.get(role)
-        if previous is None or worse[clean.outcome] > worse[previous.outcome]:
-            by_role[role] = clean
-
-    out: list[Attack] = []
-    for key in sorted(grouped):
-        by_role = grouped[key]
-        worst_rank = max(worse[a.outcome] for a in by_role.values())
-        supporters = sorted(role for role, a in by_role.items()
-                            if worse[a.outcome] == worst_rank)
-        representative = by_role[supporters[0]].model_copy(
-            deep=True, update={"raised_by": len(supporters)})
-        out.append(representative)
-    return out
-
-
-def suggest_disposition(checks: Checks, adversary: Adversary,
-                        impact: list[ImpactItem],
-                        proposal: stages.ProposeOutput) -> str:
-    """The deterministic ladder. Model findings never merge or veto on their
-    own: promotion requires either a hard failure or independent corroboration
-    (≥2 raises) — the anti-over-blocking rule learned from v1."""
-    if any(h.status == "fail" for h in checks.hard):
-        return "request_changes"
-    promoted_attacks = [a for a in adversary.attacks
-                        if a.raised_by >= 2 and a.outcome == "refuted"]
-    corroborated_blockers = [
-        f for f in checks.model
-        if f.status == "concern" and f.severity == "blocking"
-        and len(f.corroboration.raised_by) >= 2]
-    if promoted_attacks or corroborated_blockers:
-        return "request_changes"
-    weakened = [a for a in adversary.attacks if a.raised_by >= 2 and a.outcome == "weakened"]
-    material = [f for f in checks.model
-                if f.status == "concern" and f.severity in ("blocking", "material")
-                and len(f.corroboration.raised_by) >= 2]
-    if weakened or material:
-        return "narrow"
-    if proposal.no_change:
-        return "open_issue" if proposal.open_questions else "merge"
-    unclear = [i for i in impact if i.affected == "unclear" and i.tier == "explicit"]
-    if unclear:
-        return "open_issue"
-    return "merge"

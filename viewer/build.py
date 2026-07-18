@@ -87,6 +87,23 @@ def _safe_json(value: Any) -> str:
     )
 
 
+def _viewer_packet(packet: Packet) -> dict[str, Any]:
+    """Project bulky audit evidence to hashes/counts for the offline viewer."""
+    data = packet.model_dump(mode="json")
+    for run in data.get("runs", []):
+        run.pop("normalized_output", None)
+        run["attempt_traces"] = [{
+            "assembled_input_sha256": trace.get("assembled_input_sha256"),
+            "raw_output_sha256": trace.get("raw_output_sha256"),
+            "normalized_output_sha256": trace.get("normalized_output_sha256"),
+            "validation_error_present": trace.get("validation_error") is not None,
+        } for trace in run.get("attempt_traces", [])]
+    for audit in data.get("sample_audit", []):
+        for phase in audit.get("phases", []):
+            phase.pop("payload", None)
+    return data
+
+
 def _packet_spec(
     manifest: dict[str, Any], case: dict[str, Any], tier: str, raw: Any
 ) -> tuple[str, str | None]:
@@ -529,7 +546,7 @@ def _build_case(
                 f"case {case_id}: manifest tier {tier} contains {packet.effort.tier} packet"
             )
         tier_data[tier] = {
-            "packet": packet.model_dump(mode="json"),
+            "packet": _viewer_packet(packet),
             "packet_sha256": canonical_hash,
             "path": _relative(packet_path, root),
         }
@@ -606,7 +623,7 @@ def _add_extra_packets(
         if tier in case["tiers"]:
             raise BuildError(f"duplicate live packet for {packet.pr_id} at tier {tier}")
         case["tiers"][tier] = {
-            "packet": packet.model_dump(mode="json"),
+            "packet": _viewer_packet(packet),
             "packet_sha256": canonical_hash,
             "path": _relative(packet_path, root),
         }
