@@ -1,0 +1,26 @@
+{
+  "schema_version": "epr.flagship-source-preregistration.v1",
+  "registered_at": "2026-07-19",
+  "registered_by": "claude-code implementing agent (round 3)",
+  "kb": "Eggs & cholesterol wiki (fixtures/eggs-wiki), standalone git repo for the run",
+  "door": "2 (challenge — doubt about existing knowledge, no new source)",
+  "target": "claim:moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis",
+  "target_current_status": "established",
+  "why_this_target": [
+    "It is the mundane-but-contested case shape the brief names, entered through the other door (doubt, not new evidence).",
+    "There is a genuine internal tension: this claim reads observational-cohort nulls as `established`, while the KB's own aha-advisory claim explicitly notes residual-confounding concerns about exactly this kind of observational stream. Whether `established` survives that tension is unknown and is what the challenge tests.",
+    "The concern is real and not seeded into the KB: no edit was made to set this up; the question is whether an observational null in general populations warrants `established` given healthy-user / residual-confounding threats and the geographic-subgroup scope limits the claim itself flags."
+  ],
+  "framing_message": "Observational cohorts finding no overall-CVD association are subject to residual confounding and healthy-user effects, and the claim itself notes geographic/subgroup scope limits — does `established` overstate what a general-population observational null can carry, and should the status or scope be narrowed?",
+  "precommitments": [
+    "Door 2: no new source is introduced; the review works from the KB's existing evidence.",
+    "Live run (codex runner, effort thorough); outcome reported whatever it is — a no-change result that upholds `established` is as publishable as a narrowing.",
+    "The human owner decides via epr decide; the agent prepares and never decides.",
+    "No re-rolling of the target."
+  ],
+  "planned_procedure": [
+    "1. epr --kb work/flagship/eggs-kb init --demo --fixture eggs-wiki",
+    "2. epr --kb work/flagship/eggs-kb challenge claim:moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis -m <framing> --runner codex --effort thorough",
+    "3. Commit packet + adjudication note + git bundle to demo/flagship/"
+  ]
+}
