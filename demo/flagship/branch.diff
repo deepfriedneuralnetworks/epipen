@@ -1,0 +1,418 @@
+diff --git a/claims/natural-exposure-needs-transport-and-capture.md b/claims/natural-exposure-needs-transport-and-capture.md
+index d650862..b810907 100644
+--- a/claims/natural-exposure-needs-transport-and-capture.md
++++ b/claims/natural-exposure-needs-transport-and-capture.md
+@@ -1,33 +1,60 @@
+ ---
+ id: natural-exposure-needs-transport-and-capture
+-statement: "Natural-exposure evidence bears on a collider black-hole scenario through explicit transport and capture premises; exposure at comparable energy alone does not establish equal retention or consequences."
++statement: Natural-exposure evidence bears on a collider black-hole scenario through explicit
++  transport and capture premises; exposure at comparable energy alone does not establish equal
++  retention or consequences.
+ topic: safety/natural-exposure-and-capture
+ status: established
+-tags: [lhc, cosmic-rays, transport, capture, argument-structure]
++tags:
++- lhc
++- cosmic-rays
++- transport
++- capture
++- argument-structure
+ evidence:
+-  - source: arxiv:0806.3414
+-    stance: supports
+-    quote: "If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies."
+-    note: "The review supplies a stopping premise after the natural-production premise."
+-  - source: arxiv:0806.3381
+-    stance: supports
+-    quote: |-
+-      We also comment on relevant lifetimes for astronomical objects
+-      that capture primordial black holes.
+-    note: "The full technical treatment treats capture as a separate modeled link."
+-  - source: arxiv:0808.1415
+-    stance: qualifies
+-    quote: "that is not ruled out by astrophyiscal considerations."
+-    note: "Plaga disputes the reach of the astrophysical exclusion for a proposed metastable scenario; 'astrophyiscal' is preserved from the extracted source text."
++- source: arxiv:0806.3414
++  stance: supports
++  quote: If some microscopic black holes were stable, those produced by cosmic rays would
++    be stopped inside the Earth or other astronomical bodies.
++  note: The review supplies a stopping premise after the natural-production premise.
++- source: arxiv:0806.3381
++  stance: supports
++  quote: 'We also comment on relevant lifetimes for astronomical objects
++
++    that capture primordial black holes.'
++  note: The full technical treatment treats capture as a separate modeled link.
++- source: arxiv:0808.1415
++  stance: qualifies
++  quote: that is not ruled out by astrophyiscal considerations.
++  note: Plaga disputes the reach of the astrophysical exclusion for a proposed metastable
++    scenario; 'astrophyiscal' is preserved from the extracted source text.
++- source: arxiv:astro-ph/0512204
++  stance: qualifies
++  quote: 'Hence our result closes the logical loop-
++
++    hole of selection bias and gives reassurance that the risk
++
++    of accelerator-triggered doomsday is extremely small, so
++
++    long as events equivalent to those in our experiments oc-
++
++    cur more frequently in the natural environment.'
++  note: The accelerator-risk inference is explicitly conditional on equivalent natural events
++    occurring more frequently, while the paper separately identifies observer-selection constraints
++    on survival evidence.
+ resolution:
+   state: resolved
+-  summary: "The sources themselves expose the bridge: natural production must be connected to stopping or capture before astronomical survival constrains collider consequences. Plaga's dissent qualifies how generally that bridge applies; it does not make the intermediate premises disappear."
++  summary: 'The sources themselves expose the bridge: natural production must be connected
++    to stopping or capture before astronomical survival constrains collider consequences.
++    Plaga''s dissent qualifies how generally that bridge applies; it does not make the intermediate
++    premises disappear.'
+   open_questions:
+-    - "Which transport and capture assumptions change across stable and metastable models?"
+-  would_resolve: "Model-by-model production, stopping, capture, and accretion calculations checked against astronomical observations."
++  - Which transport and capture assumptions change across stable and metastable models?
++  would_resolve: Model-by-model production, stopping, capture, and accretion calculations
++    checked against astronomical observations.
+ related:
+-  - cosmic-rays-reach-lhc-equivalent-energies
+-  - compact-star-survival-constrains-fast-accretion
++- cosmic-rays-reach-lhc-equivalent-energies
++- compact-star-survival-constrains-fast-accretion
+ ---
+ 
+ ## Discussion
+diff --git a/sources/arxiv-astro-ph-0512204.md b/sources/arxiv-astro-ph-0512204.md
+new file mode 100644
+index 0000000..03b66ad
+--- /dev/null
++++ b/sources/arxiv-astro-ph-0512204.md
+@@ -0,0 +1,15 @@
++---
++id: arxiv:astro-ph/0512204
++type: paper
++title: How Unlikely is a Doomsday Catastrophe?
++reliability: preprint
++description: An analysis of observer-selection bias in bounds on exogenous terminal catastrophes
++  and their conditional application to accelerator risk.
++lineage:
++  publication_note: Extended version of the Brief Communication published in Nature, 438,
++    754.
++---
++
++## Summary
++
++Tegmark and Bostrom argue that Earth's own survival cannot directly establish a low exogenous-catastrophe rate because observers necessarily occupy surviving locations. They propose bounds using planetary and stellar observations and Earth's relatively late formation, then conditionally translate the resulting order-gigayear exogenous-catastrophe timescale into an accelerator-risk bound when equivalent natural events occur more frequently than accelerator events.
+diff --git a/sources/raw/arxiv-astro-ph-0512204.provenance.json b/sources/raw/arxiv-astro-ph-0512204.provenance.json
+new file mode 100644
+index 0000000..5fec23b
+--- /dev/null
++++ b/sources/raw/arxiv-astro-ph-0512204.provenance.json
+@@ -0,0 +1,8 @@
++{
++  "source_id": "arxiv:astro-ph/0512204",
++  "ref": "https://arxiv.org/pdf/astro-ph/0512204",
++  "title": "arXiv:astro-ph/0512204",
++  "retrieved_at": "2026-07-19",
++  "sha256": "b5c7ae31b3ef30d093d0825190c3ccea7fae321413e6078746a20d0ad478fdc2",
++  "retrieval_sha256": "bb96b0eaf5e3af35625ccfe5ed04c8ca019807b5b7a7ff291dc417a0bbe7fcaf"
++}
+\ No newline at end of file
+diff --git a/sources/raw/arxiv-astro-ph-0512204.txt b/sources/raw/arxiv-astro-ph-0512204.txt
+new file mode 100644
+index 0000000..094a1ee
+--- /dev/null
++++ b/sources/raw/arxiv-astro-ph-0512204.txt
+@@ -0,0 +1,289 @@
++arXiv:astro-ph/0512204v2  21 Dec 2005
++How Unlikely is a Doomsday Catastrophe?
++Max Tegmark 1 & Nick Bostrom 2
++1Department of Physics, Massachusetts Institute of Technol ogy,
++Cambridge, MA 02139, USA
++and
++2Future of Humanity Institute, Faculty of Philosophy,
++Oxford University, OX14JJ, Oxford, UK
++(Dated: December 18, 2005. This paper is an extended version of the Brief Communication published in Nature, 438, 754 [1].)
++Numerous Earth-destroying doomsday scenarios have recent ly been analyzed, including break-
++down of a metastable vacuum state and planetary destruction triggered by a “strangelet” or micro-
++scopic black hole. We point out that many previous bounds on t heir frequency give a false sense of
++security: one cannot infer that such events are rare from the the fact that Earth has survived for
++so long, because observers are by deﬁnition in places lucky e nough to have avoided destruction. We
++derive a new upper bound of one per 10 9 years (99.9% c.l.) on the exogenous terminal catastro-
++phe rate that is free of such selection bias, using planetary age distributions and the relatively late
++formation time of Earth.
++I. INTRODUCTION
++As if we humans did not have enough to worry about,
++scientists have recently highlighted catastrophic scenarios
++that could destroy not only our civilization, but perhaps
++even our planet or our entire observable universe. For in-
++stance, fears that heavy ion collisions at the Brookhaven
++Relativistic Heavy Ion Collider (RHIC) might initiate
++such a catastrophic process triggered a detailed technical
++report on the subject [2], focusing on three risk cate-
++gories:
++1. Initiation of a transition to a lower vacuum state,
++which would propagate outward from its source at
++the speed of light, possibly destroying the universe
++as we know it [2, 3, 4].
++2. Formation of a black hole or gravitational singular-
++ity that accretes ordinary matter, possibly destroy-
++ing Earth [2, 4].
++3. Formation of a stable “strangelet” that accretes or-
++dinary matter and converts it to strange matter,
++possibly destroying Earth [2, 5].
++Other catastrophe scenarios range from uncontroversial
++to highly speculative:
++4. Massive asteroid impacts, nearby supernova explo-
++sions and/or gamma-ray bursts, potentially steril-
++izing Earth.
++5. Annihilation by a hostile space-colonizing robot
++race.
++The Brookhaven report [2] concluded that if 1-3 are pos-
++sible, then they will with overwhelming likelihood be
++triggered not by RHIC, but by naturally occurring high-
++energy astrophysical events such as cosmic ray collisions.
++Risks 1-5 should probably all be treated as exogenous,
++i.e., uncorrelated with human activities and our techni-
++cal level of development. The purpose of the present pa-
++per is to assess the likelihood per unit time of exogenous
++catastrophic scenarios such as 1-5.
++One might think that since life here on Earth has sur-
++vived for nearly 4 Gyr (Gigayears), such catastrophic
++events must be extremely rare. Unfortunately, such an
++argument is ﬂawed, giving us a false sense of security.
++It fails to take into account the observation selection ef-
++fect [6, 7] that precludes any observer from observing
++anything other than that their own species has survived
++up to the point where they make the observation. Even
++if the frequency of cosmic catastrophes were very high,
++we should still expect to ﬁnd ourselves on a planet that
++had not yet been destroyed. The fact that we are still
++alive does not even seem to rule out the hypothesis that
++the average cosmic neighborhood is typically sterilized
++by vacuum decay, say, every 10000 years, and that our
++own planet has just been extremely lucky up until now.
++If this hypothesis were true, future prospects would be
++bleak.
++We propose a way to derive an upper bound on cosmic
++catastrophe frequency that is unbiased by such observer
++selection eﬀects. We argue that planetary and stellar age
++distributions bound the rates of many doomsday scenar-
++ios, and that scenarios evading this bound (notably vac-
++uum decay) are instead constrained by the relatively late
++formation time of Earth. The idea is that if catastrophes
++were very frequent, then almost all intelligent civiliza-
++tions would arise much earlier than ours did. Using data
++on planet formation rates, it is possible to calculate the
++distribution of birth dates for intelligent species under
++diﬀerent assumptions about the rate of cosmic steriliza-
++tion. Combining this with the information about our own
++temporal location enables us to conclude that the cosmic
++sterilization rate for a habitable planet is at most of order
++one per Gigayear.
++2
++FIG. 1: The left panel shows the probability distribution for obser ved planet formation time assuming catastrophe timescales τ of ∞
++(shaded), 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1 Gyr, respectively (fro m right to left). The right panel shows the probability of obs erving a
++formation time ≥9.1 Gyr (that for Earth), i.e., the area to the right of the dotted line in the left panel.
++II. AN UPPER BOUND ON THE
++CATASTROPHE RATE
++Suppose planets get randomly sterilized or destroyed at
++some rate τ − 1 which we will now constrain. This means
++that the probability of a planet surviving a time t decays
++exponentially, as e− t/τ .
++The most straightforward way of eliminating observer
++selection bias is to use only information from objects
++whose destruction would not yet have aﬀected life on
++Earth. We know that no planets from Mercury to Nep-
++tune in our solar system have been converted to black
++holes or blobs of strange matter during the past 4.6
++Gyr, since their masses would still be detectable via their
++gravitational perturbations of the orbits of other planets .
++This implies that the destruction timescale τ must be cor-
++respondingly large — unless their destruction is be linked
++to ours, either by a common cause or by their implosion
++resulting in the emission of doomsday particles like black
++holes or strangelets that would in turn destroy Earth.
++This observer selection eﬀect loophole is tightened if we
++consider extrasolar planets that have been seen to par-
++tially eclipse their parent star [8] and are therefore known
++not to have imploded. The doomsday particles discussed
++in the literature would be more readily captured gravi-
++tationally by a star than by a planet, in which case the
++observed abundance of very old ( ∼> 10 Gyr) stars ( e.g.,
++[9]) would further sharpen the lower bound on τ .
++The one disaster scenario that exploits the remaining
++observer bias loophole and evades all these constraints is
++vacuum decay, either spontaneous or triggered by a high-
++energy event. Since the bubble of destruction expands
++with the speed of light, we are prevented from observing
++the destruction of other objects: we only see their de-
++struction at the instant when we ourselves get destroyed.
++In contrast, if scenarios 2 or 3 involved doomsday particle
++emission and proceed as a chain reaction spreading sub-
++luminally, we would observe spherical dark regions cre-
++ated by expanding destruction fronts that have not yet
++reached us. We will now show that the vacuum decay
++timescale can be bounded by a diﬀerent argument.
++The formation rate fp(tp) of habitable planets as a
++function of time since the Big Bang is shown in Figure 1
++(left panel, shaded distribution). This estimate is from
++[10], based on simulations including the eﬀects of heavy
++element buildup, supernova explosions and gamma-ray
++bursts. If regions of space get randomly sterilized or de-
++stroyed at a rate τ − 1, then the probability that a ran-
++dom spatial region remains unscathed decays as e− t/τ .
++This implies that the conditional probability distribu-
++tion f ∗
++p (tp) for the planet formation time tp seen by an
++observer is simply the shaded distribution fp(tp) multi-
++plied by e− tp/τ and rescaled to integrate to unity, giving
++the additional curves in Figure 1 (left panel). 1 As we
++lower the catastrophe timescale τ , the resulting distribu-
++tions (left panel) are seen to peak further to the left and
++1 Proof: Let fo(to) denote the probability distribution for the time
++to after planet formation when an observer measures tp. In our
++case, to = 4 . 6 Gyr. W e obviously know very little about this
++function fo, but it fortunately drops out of our calculation. The
++conditional probability distribution for tp, marginalized over to,
++is
++f ∗
++p (tp) ∝
++∫ ∞
++0
++fo(to)fp(tp)e− to +tp
++τ dto ∝ fp(tp)e− tp
++τ , (1)
++independently of the unknown distribution fo(to), since
++e−(to+tp)/τ = e−to/τ e−tp/τ and hence the entire integrand is
++separable into a factor depending on tp and a factor depending
++on to.
++3
++the probability that Earth formed as late as observed (9.1
++Gyr after the Big Bang) or later drops (right panel). The
++dotted lines show that we can rule out the hypothesis that
++τ < 2. 5 Gyr at 95% conﬁdence, and that the correspond-
++ing 99% and 99.9% conﬁdence limits are τ > 1. 6 Gyr and
++τ > 1. 1 Gyr, respectively.
++Risk category 4 is unique in that we have good direct
++measurements of the frequency of impacts, supernovae
++and gamma-ray bursts that are free from observer se-
++lection eﬀects Our analysis therefore used the habitable
++planet statistics from [10] that folded in such category 4
++measurements.
++Our bounds do not apply in general to disasters of
++anthropogenic origin, such as ones that become possible
++only after certain technologies have been developed, e.g.,
++nuclear annihilation or extinction via engineered microor -
++ganisms or nanotechnology. Nor do they apply to natu-
++ral catastrophes that would not permanently destroy or
++sterilize a planet. In other words, we still have plenty to
++worry about [11, 12, 13, 14]. However, our bounds do ap-
++ply to exogenous catastrophes ( e.g., spontaneous or cos-
++mic ray triggered ones) whose frequency is uncorrelated
++with human activities, as long as they cause permanent
++sterilization.
++Our numerical calculations made a number of assump-
++tions. For instance, we treated the exogenous catastrophe
++rate τ − 1 as constant, even though one could easily imag-
++ine it varying by of order 10% over the relevant timescale,
++since our bound on τ is about 10% of the age of the Uni-
++verse.2 Second, the habitable planet formation rate in-
++volved several assumptions detailed in [10] which could
++readily modulate the results by 20%. Third, the risk
++from events triggered by cosmic rays will vary slightly
++with location if the cosmic ray rate does. Fourth, due
++to cosmological mass density ﬂuctuations, the mass to
++scatter oﬀ of varies by about 10% from one region of
++size cτ ∼ 109 lightyear region to another, so the risk of
++cosmic-ray triggered vacuum decay will vary on the same
++order.
++In summary, although a more detailed calculation
++could change the quantitative bounds by a factor of order
++unity, our basic result that the exogenous extinction rate
++is tiny on human and even geological timescales appears
++2 As pointed out by Jordi Miralda-Escude (private communica-
++tion), the constraint from vacuum decay triggered by bubble nu-
++cleation is even stronger than our conservative estimate. T he
++probability that a given point is not in a decayed domain at ti me
++t is the probability of no bubble nucleations in its backward l ight
++cone, whose spacetime 4-volume ∝ t4 for both matter-dominated
++and radiation-dominated expansion. A constant nucleation rate
++per unit volume per unit time therefore gives a survival prob -
++ability e−(t/τ )4
++for some destruction timescale τ . Repeating
++our analysis with e−t/τ replaced by the sharper cutoﬀ e−(t/τ )4
++sharpens our constraint. Our quoted bound corresponds to th e
++conservative case where τ greatly exceeds the age of the universe
++at the dark energy domination epoch, which gives a backward
++lightcone volume ∝ t.
++rather robust.
++III. CONCLUSIONS
++We have shown that life on our planet is highly unlikely
++to be annihilated by an exogenous catastrophe during
++the next 10 9 years. This numerical limit comes from the
++scenario on on which we have the weakest constraints:
++vacuum decay, constrained only by the relatively late for-
++mation time of Earth. conclusion also translates into a
++bound on hypothetical anthropogenic disasters caused by
++high-energy particle accelerators (risks 1-3).
++This holds because the occurrence of exogenous catas-
++trophes, e.g., resulting from cosmic ray collisions, places
++an upper bound on the frequency of their anthropogenic
++counterparts. Hence our result closes the logical loop-
++hole of selection bias and gives reassurance that the risk
++of accelerator-triggered doomsday is extremely small, so
++long as events equivalent to those in our experiments oc-
++cur more frequently in the natural environment. Specif-
++ically, the Brookhaven Report [2] suggests that possible
++disasters would be triggered at a rate that is at the very
++least 10 3 times higher for naturally occurring events than
++for high-energy particle accelerators. Assuming that this
++is correct, our 1 Gyr limit therefore translates into a con-
++servative upper bound of 1 / 103 × 109 = 10 − 12 on the an-
++nual risk from accelerators, which is reassuringly small.
++4
++Acknowledgements:
++The authors are grateful to Adrian Kent, Jordi
++Miralda-Escude and Frank Zimmermann for spotting
++loopholes in the ﬁrst version of this paper, to the authors
++of [10] for use of their data, and to Milan Circovic, Hunter
++Monroe, John Leslie, Rainer Plaga and Martin Rees
++for helpful comments and discussions, Thanks to Paul
++Davies, Charles Harper, Andrei Linde and the John Tem-
++pleton Foundation for organizing a workshop where this
++work was initiated. This work was supported by NASA
++grant NAG5-11099, NSF CAREER grant AST-0134999,
++and fellowships from the David and Lucile Packard Foun-
++dation and the Research Corporation.
++[1] M. Tegmark and N. Bostrom, Nature, 438, 754 (2005)
++[2] R. L. Jaﬀe, W. Busza, Sandweiss J, and F. Wilczek,
++Rev.Mod.Phys., 72, 1125 (2000)
++[3] P. Frampton, Phys. Rev. Lett. , 37, 1378 (1976)
++[4] P. Hut and M. J. Rees 1983, “How Stable Is Our Vac-
++uum?”, Nature, 302, 508 P. Hut 1984, Nucl.Phys. A ,
++418, 301C
++[5] A. Dar, A. De Rujula, and U. Heinz, Phys.Lett. B , 470,
++142 (1999)
++[6] B. Carter 1974, in IAU Symposium 63 , ed. M. S. Longair
++(Reidel: Dordrecht)
++[7] N. Bostrom, Anthropic Bias: Observation Selection Ef-
++fects in Science and Philosophy (Routledge: New York,
++2002)
++[8] F. Pont, astro-ph/0510846, 2005
++[9] B. M. S Hansen et al. , ApJ, 574, L155 (2002)
++[10] C. H. Lineweaver, Y. Fenner, and B. K. Gibson, Science,
++203, 59 (2004)
++[11] J. Leslie, The End of the World: The Science and Ethics
++of Human Extinction (Routledge: London, 1996)
++[12] N. Bostrom, Journal of Evolution and Technology , 9, 1
++(2002)
++[13] M. J. Rees, Our Final Hour: How Terror, Error, and
++Environmental Disaster Threaten Humankind’s Future in
++This Century — On Earth and Beyond (Perseus: New
++York, 2003)
++[14] R. Posner, Catastrophe: Risk and Response (Oxford
++Univ. Press: Oxford, 2004)
+\ No newline at end of file

@@ -1,0 +1,48 @@
+{
+  "schema_version": "epr.flagship-run-record.v1",
+  "preregistration": "demo/flagship/source-preregistration.json",
+  "preregistration_commit": "51e8fbb",
+  "command": "uv run --extra pdf epr --kb work/flagship/lhc-kb new https://arxiv.org/pdf/astro-ph/0512204 -m \"Does this change what the wiki holds about natural-exposure safety arguments, and which existing claims need review in its light?\" --runner codex --effort thorough",
+  "executed_on": "2026-07-19",
+  "kb_baseline_commit": "cc503153071811a86660dbfc3c9c2e4f08e91ff2",
+  "branch": "epr/new-arxiv-astro-ph-0512204",
+  "branch_head": "96c55afe180443c4551bc4e4725a8059913b3853",
+  "timeline_from_kb_git_history": {
+    "baseline": "2026-07-19T11:41:40-04:00",
+    "raw_ingest": "2026-07-19T11:43:01-04:00",
+    "proposal_applied": "2026-07-19T11:45:19-04:00",
+    "packet_committed": "2026-07-19T12:00:23-04:00",
+    "wall_minutes_ingest_to_packet": 17.4
+  },
+  "ingest": {
+    "ref": "https://arxiv.org/pdf/astro-ph/0512204",
+    "path_taken": "PDF full text (pypdf), arXiv identity bound in the document front",
+    "fallback_used": false
+  },
+  "packet_copy": "demo/flagship/packet.json",
+  "packet_sha256": "49a6a21fb78a283117cdb243da036d3e947f0d4697a90806351ad0a81af19b68",
+  "review_outcome_summary": {
+    "suggested_disposition": "merge",
+    "deltas": [
+      "modify claim natural-exposure-needs-transport-and-capture (adds observer-selection and reference-class qualifications)"
+    ],
+    "source_deltas": ["add source arxiv:astro-ph/0512204"],
+    "hard_checks": "6/6 pass",
+    "model_concerns": 0,
+    "impact_affected": [
+      "claim:compact-star-survival-constrains-fast-accretion",
+      "topic:safety/lhc-micro-black-holes",
+      "topic:safety/natural-exposure-and-capture"
+    ],
+    "open_question": "whether the compact-star and other astronomical-survival observations used in LHC micro-black-hole arguments satisfy the observer-independence requirement the new source imposes",
+    "note": "The impact scan surfaced exactly the interaction the preregistration named as unknown: the compact-star survival argument's dependence on observer-independent evidence. Recorded as it happened; nothing was seeded."
+  },
+  "runs": {"count": 13, "runner": "codex", "usage_reported_by_cli": null},
+  "artifacts": {
+    "bundle": "demo/flagship/lhc-kb.bundle (all refs; recreated after the owner's decision lands)",
+    "branch_diff": "demo/flagship/branch.diff",
+    "raw_source_copy": "demo/case-sources/flagship-astro-ph-0512204.txt",
+    "source_provenance": "demo/flagship/source-provenance.json"
+  },
+  "decision": "PENDING — the human owner decides; see demo/flagship/adjudication.md"
+}
