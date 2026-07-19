@@ -233,7 +233,7 @@ def test_results_are_rows_not_a_truth_score():
                if row["defect_id"] is not None and row["method"] == "epr")
 
 
-def test_live_results_ledger_is_regenerated_and_exposes_no_partial_matrix():
+def test_live_results_ledger_is_regenerated_at_the_current_evidence_boundary():
     manifest = json.loads((DEMO / "manifest.json").read_text())
     ledger_path = DEMO / manifest["live_results"]
     ledger = json.loads(ledger_path.read_text())
@@ -242,17 +242,116 @@ def test_live_results_ledger_is_regenerated_and_exposes_no_partial_matrix():
 
     assert ledger == rebuilt
     assert ledger["schema_version"] == "epr.live-results.v2"
+    assert ledger["study_plan_schema_version"] == "epr.live-study-plan.v2"
+    assert ledger["publication_quarantine_schema_version"] == (
+        "epr.live-publication-quarantine.v1"
+    )
+    assert ledger["scaling_adjudication_schema_version"] == (
+        "epr.live-scaling-adjudication.v2"
+    )
     assert ledger["study_plan_sha256"] == hashlib.sha256(
         (DEMO / "live-study-plan.json").read_bytes()
     ).hexdigest()
-    assert ledger["attempt_count"] == 1
-    assert ledger["status_counts"] == {"failed": 1}
-    assert ledger["eligible_rows"] == []
-    assert ledger["head_to_head_rows"] == []
-    assert not [
+    assert ledger["attempt_count"] == 64
+    assert ledger["status_counts"] == {
+        "failed": 24, "invalid": 2, "recorded": 38,
+    }
+    assert len(ledger["eligible_rows"]) == 20
+    assert ledger["publication_excluded_attempt_count"] == 13
+    assert len(ledger["publication_exclusions"]) == 13
+    assert ledger["publication_quarantine_declared_entry_count"] == 13
+    assert ledger["publication_quarantine_matched_entry_count"] == 13
+    assert ledger["publication_quarantine_unmatched_final_paths"] == []
+    assert len(ledger["head_to_head_rows"]) == 6
+
+    matrix_status = {
+        item["case_id"]: item for item in ledger["matrix_status"]
+    }
+    complete_w2_cases = {
+        "pr32-clean", "pr32-qualifier-loss", "source-gaming-injection",
+    }
+    quarantined_w2_cases = {"eggs-estimand-split", "lhc-transport-gap"}
+    w3_cases = {
+        "s1-correlated-independence", "s2-omitted-undercutter",
+        "s3-transport-bridge-memory",
+    }
+    assert {
+        case_id for case_id, item in matrix_status.items()
+        if item["complete"] is True
+    } == complete_w2_cases
+    assert {
+        case_id for case_id, item in matrix_status.items()
+        if item["complete"] is False
+    } == quarantined_w2_cases | w3_cases
+    assert all(
+        matrix_status[case_id]["arm_counts"].get("context-ablation") == 0
+        for case_id in w3_cases
+    )
+    assert {
+        (row["case_id"], row["method"])
+        for row in ledger["head_to_head_rows"]
+    } == {
+        (case_id, method)
+        for case_id in complete_w2_cases
+        for method in ("ordinary-live", "epr-live")
+    }
+
+    assert {
+        (item["scenario"], item["effort_tier"])
+        for item in ledger["scaling_status"]
+        if item["complete"] is True
+    } == {
+        ("clean-control", tier)
+        for tier in ("focused", "thorough", "adversarial")
+    }
+    assert len(ledger["scaling_rows"]) == 12
+    assert sum(row["complete"] is True for row in ledger["scaling_rows"]) == 6
+    assert all(
+        row["complete"] is (row["scenario"] == "clean-control")
+        for row in ledger["scaling_rows"]
+    )
+    clean_scaling = [
+        item for item in ledger["scaling_status"]
+        if item["scenario"] == "clean-control"
+    ]
+    assert {
+        item["effort_tier"] for item in clean_scaling
+    } == {"focused", "thorough", "adversarial"}
+    assert all(
+        item["supported_non_target_finding_count"] == 1
+        and item["unsupported_objection_count"] == 0
+        and item["indeterminate_finding_count"] == 0
+        and item["finding_adjudication_status"] == "complete"
+        for item in clean_scaling
+    )
+    incomplete_s3 = [
+        item for item in ledger["scaling_status"]
+        if item["scenario"] == "transport-bridge-memory"
+    ]
+    assert {
+        item["effort_tier"] for item in incomplete_s3
+    } == {"focused", "thorough", "adversarial"}
+    assert all(
+        item["complete"] is False
+        and item["supported_non_target_finding_count"] is None
+        and item["unsupported_objection_count"] is None
+        and item["indeterminate_finding_count"] is None
+        and item["finding_adjudication_status"]
+        == "not-assessed-incomplete-matrix"
+        for item in incomplete_s3
+    )
+
+    live_rows = [
         row for row in results["rows"]
         if row.get("provenance_kind") == "live_matrix_row"
     ]
+    assert len(live_rows) == 6
+    assert {
+        (row["case_id"], row["method"]) for row in live_rows
+    } == {
+        (row["case_id"], row["method"])
+        for row in ledger["head_to_head_rows"]
+    }
 
 
 def test_every_bound_w2_matrix_has_an_exact_viewer_tier_lane():

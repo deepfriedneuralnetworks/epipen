@@ -1,0 +1,14 @@
+{
+  "schema_version": "epr.recovery-execution-block.v1",
+  "recorded_at": "2026-07-18T20:51:02Z",
+  "checked_commit": "495f94a1c21f983d494fcd721654d74a30505747",
+  "status": "blocked-before-replacement-execution",
+  "required_precondition": "Commit the tested hash-bound publication quarantine before running any replacement arm.",
+  "blocked_action": "git commit -m 'fix: exclude contaminated live packets fail closed'",
+  "boundary": "The Codex approval service rejected the protected Git write because the account had reached its usage limit.",
+  "reported_retry_after": "2026-07-24T23:26:00-04:00",
+  "replacement_model_calls_attempted": false,
+  "replacement_attempt_directories_created": false,
+  "workarounds_attempted": [],
+  "note": "The already committed runner fix and pre-retry incident receipt remain at commit 495f94a. The publisher integration is staged and tested but not committed. No alternate provider, indirect Git write, or uncommitted replacement run was used."
+}

@@ -50,46 +50,70 @@ clean.
 `tests/test_fixture_provenance.py` enumerates every
 fixture `.txt` payload recursively, requires an adjacent provenance sidecar,
 and recomputes SHA-256 from the exact file bytes. The current fixture tree has
-25 such payloads, including the preserved Eggs construction trigger and the
-three raw payloads added by the two W3 micro-fixtures. The LHC-, Eggs-, and
-W3-specific tests additionally bind ledger rows, source ids, retrieval refs,
-exact quotes, visibility boundaries, and construction disclosures.
+26 such payloads: the preserved Eggs construction trigger, ten Eggs raws,
+eleven LHC raws (including the separately identified CERN artifact), and four
+W3 fixture raws. It also has two provenance-bound Atom metadata payloads. The
+LHC-, Eggs-, and W3-specific tests additionally bind ledger rows, source ids,
+retrieval refs, exact quotes, visibility boundaries, and construction
+disclosures.
 
 ## Live-execution boundary
 
 Relative to the pre-mission verified MVP commit
-`c5bfe6ae7415f36e5d368a78701c361a3111f16a`, the `demo/live/` name-status
-diff through `2acedafd06def19b7446c4d970fd673d3194ca8b` contains 173 additions and
-zero modifications, renames, or deletions. The machine-readable check is
-`docs/verification/live-append-only.json`.
+`c5bfe6ae7415f36e5d368a78701c361a3111f16a`, the committed-evidence head
+`e4ae96b2e82809a0b06ced91415b78c16682b1a8` has 6,355 added paths under
+`demo/live/` and zero modifications, renames, or deletions. This was recomputed
+with:
 
-The first v2 clean-control EPR command was launched inside the restricted
-sandbox. It exited before a model response because Codex could not write its
-state database. The append-only recorder preserved its inputs, stdout, stderr,
-and failed classification at
-`demo/live/v2/pr32-clean/20260718-epr-thorough-01/`.
+```text
+$ git diff --name-status c5bfe6ae7415f36e5d368a78701c361a3111f16a..e4ae96b -- demo/live \
+  | awk '{c[$1]++} END {for(k in c) print k,c[k]}'
+A 6355
+```
 
-The required fresh-ID retry requested execution outside that read-only sandbox.
-The host rejected it before process launch because the command would send
-private repository and fixture contents to a model service that the host did
-not classify as an established trusted destination. The task-level rejection
-is transcribed as a structured, explicitly non-attempt receipt at
-`demo/live/v2/pr32-clean/20260718-epr-thorough-02.blocked.json`. Therefore:
+The machine-readable receipt at
+`docs/verification/live-append-only.json` binds that exact base, evidence head,
+path count, and change-type result. Its test also rejects any later committed
+or working-tree change under `demo/live/` until the receipt is refreshed.
 
-- no `20260718-epr-thorough-02` directory or result exists;
-- no successful v2 arm or head-to-head is claimed;
-- no alternate provider, hidden tool route, or FakeRunner substitution was
-  used;
-- completing W2 requires explicit authorization for the recorded experiment
-  payloads to reach the configured Codex service; W3 S1, S2, and the approved
-  S3 transport-bridge-memory replacement now have immutable scenario inputs
-  and comparison contracts. The prescribed diff-visible qualifier-loss design
-  remains rejected history.
+The strict live publisher replays 64 terminal receipts under `demo/live/v2/`:
+38 recorded, 24 failed, and two invalid. Thirteen exact EPR finals are excluded
+from publication by
+[`demo/live-publication-quarantine.json`](../demo/live-publication-quarantine.json),
+which binds every final, result, and triggering quote-verbatim check hash. The
+runner copied pinned raw sources into the projected KB but omitted that raw
+directory from the review invocation, so the deterministic check forced
+`Request changes`. Those finals remain immutable incident evidence but are not
+efficacy observations. Five otherwise recorded ordinary attempts are separately
+quarantined because they omit model identity. The resulting publishable set is
+20 observations. Every failed, invalid, missing-model, and publication-excluded
+attempt remains reachable from `demo/live-results.json`; none was replaced with
+FakeRunner output.
 
-The exact authorization sentence needed for a live continuation is:
+Three of five W2 Thorough matrices are complete at one publishable ordinary and
+one publishable EPR run per exact input fingerprint, yielding six rows: clean
+control, qualifier loss, and source gaming. In the two complete target cases,
+EPR matches 1/1 and ordinary matches 0/1; both EPR matches are classified
+`diff_or_cited`. The LHC and Eggs EPR finals are exact publication exclusions,
+so those matrices are incomplete. The available W2 rows do not isolate any
+benefit from KB memory.
 
-> I authorize sending committed experiment payloads—diffs, cited sources, and
-> recorded KB context for EPR arms—to the configured Codex model service.
+W3 exposes no complete matrix and no head-to-head row. After quarantine,
+S1/S2/S3 each have zero eligible EPR and zero context-ablation observations;
+their ordinary arms have one, two, and three observations respectively. All
+nine retained W3 EPR finals are incident evidence only. Finishing W3 requires
+nine clean replacement EPR observations under the fixed harness, three
+additional ordinary observations, and nine context-ablation observations. No
+result is imputed for any missing or excluded arm.
+
+Recovery stopped before execution because the protected Git commit required
+before replacement calls was rejected after the approval service reported a
+usage limit. No replacement model call was attempted, no replacement attempt
+directory was created, and no workaround was used. The structured receipt is
+[`recovery-usage-limit-blocked-20260718.json`](verification/recovery-usage-limit-blocked-20260718.json).
+Separate authority is still required for the three ordinary and nine
+context-ablation transmissions; the exact authorization boundary is recorded
+in `docs/judge_report.md`.
 
 ## Offline W3 input boundary
 
@@ -109,9 +133,14 @@ verifies that S2's SPC qualification is absent from ordinary and initial EPR
 context and appears only after the pinned SPC raw source is granted. For S3 it
 verifies that the existing equivalent claim is absent from ordinary input and
 appears in full-KB review through one-hop neighborhood and duplicate-candidate
-lanes. These are visibility and reproducibility results, not live model outcomes.
-The original qualifier-loss S3 remains rejected design history because its diff
-and cited sources expose the qualification.
+lanes. Those tests prove visibility and reproducibility, not the model outcomes;
+the outcomes above come only from validated live receipts. The original
+qualifier-loss S3 remains rejected design history because its diff and cited
+sources expose the qualification. The replacement's precommitted duplicate
+target is context-only, but finding review also identified a separate
+diff-visible qualification concern: the source conditions stopping on
+hypothetical stable microscopic black holes while the candidate states the
+bridge more generally. S3 is therefore not defect-pure.
 
 The earlier rejected Eggs S1 and S2 candidates remain design history in
 [`SPEC.md`](../SPEC.md); they are not the current bound W3 inputs.
@@ -119,19 +148,43 @@ The earlier rejected Eggs S1 and S2 candidates remain design history in
 ## Scaling-publication boundary
 
 [`demo/summarize_live.py`](../demo/summarize_live.py) independently replays the
-strict recorder validation and comparison scoring before accepting an eligible
-final. The hash-bound policy in
+strict recorder validation, grounded catches, and comparison scoring before
+accepting an eligible final. It also rejects an eligible EPR final that matches
+the known raw-directory contamination detector without an exact quarantine
+entry. The hash-bound policy in
 [`demo/live-scaling-adjudication.json`](../demo/live-scaling-adjudication.json)
 scores each method separately. Only a matched precommitted defect observation
 counts as a supported target catch. A non-Merge run with no target match is an
-unmatched non-Merge run, not evidence that its objections were unsupported;
-`unsupported_objection_count` remains `null` pending finding-level
-adjudication.
+unmatched non-Merge run, not evidence that its objections were unsupported.
+Version 2 separately requires an exact final SHA-256, promoted-finding SHA-256,
+and archive-evidence hashes before classifying that finding as supported
+non-target, unsupported, or indeterminate. Classification is never inferred
+from the run disposition. Total promoted catches remain a separate count;
+target-linked catches are excluded from the non-target adjudication requirement,
+and duplicate promoted identities are rejected.
 
 [`demo/live-results.json`](../demo/live-results.json) retains twelve
-method-specific scaling planning rows. Every row is incomplete and unscored,
-with nullable score fields, and the viewer renders only completed rows. There
-is no completed/scored scaling result or curve.
+method-specific scaling rows. Only the six rows for the three complete
+clean-control cells at N=1/3/5 are publishable. The corresponding clean
+observations are:
+
+| N | Ordinary target matches / unmatched non-Merge | EPR target matches / unmatched non-Merge | Exact adjudicated promoted catch |
+|---:|---:|---:|---|
+| 1 | 0 / 1 | 0 / 0 | Ordinary `wp-adversary-inference`: supported non-target |
+| 3 | 0 / 1 | 0 / 0 | Ordinary `rebuttal-adversary-scope`: supported non-target |
+| 5 | 0 / 0 | 0 / 1 | EPR `adversary:missed_impact:attention-weights-as-explanation-is-contested`: supported non-target |
+
+Thus every complete clean cell reports one supported non-target finding, zero
+unsupported objections, and zero indeterminate findings. The full finding,
+final, and evidence SHA-256 values are retained in the v2 adjudication artifact;
+the publisher fails closed if any promoted catch is missing or mismatched.
+
+All three S3 cells are incomplete: their ordinary counts are present, but the
+required EPR finals are among the exact publication exclusions. No S3 target
+match, disposition result, or finding classification is published; supported
+non-target, unsupported, and indeterminate counts all remain `null`. The clean
+receipts establish supported non-target concerns and disposition behavior only,
+not a target-bearing monotone precision curve and not causal uplift.
 
 ## Implementation-size boundary
 
@@ -145,13 +198,15 @@ under `src/epr`, or 747 net. The machine-recomputed receipt is
 
 The viewer build and hardening tests pass, including JSON-island escaping,
 `textContent` construction, hash checks, source/entity allow-lists, and static
-responsive assertions. Two in-app browser attempts refused local `file:`
+responsive assertions. Three in-app browser attempts refused local `file:`
 navigation before page load. The first policy boundary forbade localhost,
 data-URL, alternate-browser, raw-command, and indirect-navigation workarounds;
 the current browser-control retry again explicitly forbade circumvention. The
 structured non-results are retained at
 `docs/verification/w1-browser-blocked.json` and
-`docs/verification/w1-browser-blocked-20260718-02.json`. A real desktop or
+`docs/verification/w1-browser-blocked-20260718-02.json`, with the current
+post-live-evidence retry in
+`docs/verification/w1-browser-blocked-20260718-03.json`. A real desktop or
 390 px rendering, zero-console browser pass, and timed first-reader study are
 therefore not claimed by this receipt.
 
@@ -201,11 +256,10 @@ Both commands exited 0, and the regenerated packet/viewer tree left the clone
 clean. This proof predates the current W3 input and scaling-publication changes;
 it is retained as history and does not verify the current working tree.
 
-## Current integrated implementation verification
+## Most recent pre-live integrated implementation verification (historical)
 
-After the grounded W3 inputs, strict scaling publisher, current input
-regeneration, and honesty audit were integrated, the exact repository target
-completed:
+After the grounded W3 inputs, strict scaling publisher, input regeneration, and
+the pre-live honesty audit were integrated, that repository target completed:
 
 ```text
 $ make verify
@@ -222,7 +276,7 @@ suite, and rebaked the viewer. It required approved read access to the existing
 external `uv` cache after the sandbox denied that cache path; it made no model
 or provider call.
 
-## Current committed-head fresh-checkout proof
+## Most recent pre-live fresh-checkout proof (historical)
 
 A local no-hardlink clone of commit
 `2acedafd06def19b7446c4d970fd673d3194ca8b` was created at
@@ -247,6 +301,23 @@ $ git rev-parse HEAD
 ```
 
 Both commands exited 0, and the regenerated packet/viewer tree left the clone
-clean. The subsequent receipt commit changes documentation and the
-machine-readable checked-head field only; it does not change packets, inputs,
-viewer code, tests, or live evidence.
+clean. This proof predates the committed live matrix and does not verify the
+current branch.
+
+## Final current-head verification and fresh-clone proof
+
+**Blocked/pending.** After the ledger, prose, and skeptical review were
+integrated, `make verify` was invoked. Its first `uv run python demo/build.py`
+step could not read the existing uv cache under the workspace sandbox. The
+required approval request was then rejected because the account had reached its
+usage limit, with retry reported for 2026-07-24 23:26 ET and an explicit ban on
+workarounds. No `make verify` step completed in that invocation. The exact
+non-completion receipt is
+[`make-verify-usage-limit-blocked-20260718.json`](verification/make-verify-usage-limit-blocked-20260718.json).
+
+Before that rejection, direct repository-local runs of `demo/build.py` and
+`viewer/build.py` completed, `tests/test_live_results.py` passed 60 tests, and
+the focused documentation/viewer/demo selections passed. Those checks are
+partial evidence, not a successful `make verify` receipt. A clean checkout
+through `uv sync && make demo` also remains pending until the integration can be
+committed. No earlier command receipt is presented as current-head proof.

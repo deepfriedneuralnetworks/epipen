@@ -1,8 +1,8 @@
 # Adversarial self-review
 
 This is the skeptical-judge pass required by Verification item 7. It reviews
-the current offline implementation artifacts. The final integrated commit,
-`make verify` count, and fresh-clone regeneration must be recorded in
+the current implementation and committed live-evidence artifacts. The final
+integrated commit, `make verify` count, and fresh-clone regeneration must be recorded in
 [`verification_receipt.md`](verification_receipt.md) after the current changes
 are committed; the earlier proof in that receipt is not promoted into a proof
 of this working tree.
@@ -20,13 +20,15 @@ This review makes no merge decision. A model suggestion is not a human
 
 ### 1. W1 browser and reader acceptance remains open
 
-**Status: Open/deferred.** Two in-app browser attempts refused the local `file:`
+**Status: Open/deferred.** Three in-app browser attempts refused the local `file:`
 target before page load. Neither inspected the desktop or 390 px layout, the
 console, or a timed first-reader pass. The structured non-results record those
 booleans as false in
 [`verification/w1-browser-blocked.json`](verification/w1-browser-blocked.json)
 and
-[`verification/w1-browser-blocked-20260718-02.json`](verification/w1-browser-blocked-20260718-02.json).
+[`verification/w1-browser-blocked-20260718-02.json`](verification/w1-browser-blocked-20260718-02.json),
+with the post-live-evidence retry at
+[`verification/w1-browser-blocked-20260718-03.json`](verification/w1-browser-blocked-20260718-03.json).
 Static viewer tests cannot be promoted into browser or reader evidence.
 
 ### 2. W1 rail legibility and entity reachability needed another pass
@@ -67,28 +69,30 @@ all-denied run in [`src/epr/model.py`](../src/epr/model.py),
 
 ### 4. The fixture-provenance receipt counted too narrow a set
 
-**Status: Resolved (verified).** The earlier receipt counted 22 fixture text
-payloads after including the preserved Eggs construction trigger at
+**Status: Resolved (verified).** The fixture tree contains 26 raw text payloads
+with adjacent provenance sidecars. They comprise the preserved Eggs
+construction trigger at
 [`triggering-source.txt`](../fixtures/eggs-wiki/construction-attempts/live-epr-new-01/triggering-source.txt),
-which has its own
+ten canonical Eggs raws, eleven LHC raws (including the separately identified
+CERN artifact), and four W3 fixture raws. The construction trigger has its own
 [`provenance sidecar`](../fixtures/eggs-wiki/construction-attempts/live-epr-new-01/triggering-source.provenance.json).
-The two W3 micro-fixtures add three provenance-bound raw payloads, making 25
-fixture `.txt`/provenance pairs in the current tree.
 
 [`tests/test_fixture_provenance.py`](../tests/test_fixture_provenance.py) binds
-the count at 25 and rechecks every adjacent SHA-256 sidecar; the W3 source bytes
-and their provenance are also exercised by
+the count at 26 and rechecks every adjacent SHA-256 sidecar. It also binds the
+two Atom metadata payloads to their sidecars; the W3 source bytes and their
+provenance are separately exercised by
 [`tests/test_w3_inputs.py`](../tests/test_w3_inputs.py).
 
 ### 5. Complete-only live publication is fail-closed
 
-**Status: Resolved (verified) as publication machinery; experiments remain
-open.** The implementation adds a study plan, a derived live-results ledger,
-strict independent replay of recorder validation and comparison scoring,
+**Status: Resolved (verified) as fail-closed publication machinery; replacement
+execution remains blocked.** The implementation has a study plan, a derived
+live-results ledger, strict independent replay of recorder validation and comparison scoring,
 complete-matrix gating, exact row coverage, all-final reachability, and tests
-against forged or selectively omitted receipts:
+against forged, altered, or selectively omitted receipts:
 
 - [`demo/live-study-plan.json`](../demo/live-study-plan.json)
+- [`demo/live-publication-quarantine.json`](../demo/live-publication-quarantine.json)
 - [`demo/summarize_live.py`](../demo/summarize_live.py)
 - [`demo/build.py`](../demo/build.py)
 - [`viewer/build.py`](../viewer/build.py)
@@ -98,20 +102,48 @@ against forged or selectively omitted receipts:
 Scaling uses a separate hash-bound adjudication policy in
 [`demo/live-scaling-adjudication.json`](../demo/live-scaling-adjudication.json).
 It emits method-specific rows and counts only matched precommitted defect
-observations as supported target catches. A non-Merge run with no match remains
-an unmatched non-Merge run, not an unsupported objection; that count stays
-`null` pending finding-level adjudication. The viewer uses the separately
-derived completed-row subset for result rendering.
+observations as supported target catches. Version 2 additionally binds each
+exact promoted final catch, its final, and cited archive evidence by SHA-256,
+then classifies it as supported non-target, unsupported, or indeterminate. A
+non-Merge run with no target match remains an unmatched non-Merge run; it is not
+an unsupported objection absent an exact adjudication. The viewer uses the
+separately derived completed-row subset for result rendering.
 
-The derived ledger contains one failed attempt, zero eligible rows, zero
-complete matrices, zero head-to-head rows, and twelve incomplete/unscored
-scaling planning rows with nullable counts. The verified machinery proves that
-incomplete evidence stays unpublished; it does not supply the missing
-experiments or a scaling curve.
+A final hostile code-review pass found four fail-open edges before publication:
+the ledger trusted `final.catches` without comparing them to the grounded result
+replay, target catches could enter the non-target adjudication lane, duplicate
+promoted identities could be counted twice, and a recurrence of the known
+raw-directory detector could pass when omitted from the exact quarantine list.
+The publisher now rejects all four cases. Total promoted catches remain visible;
+only promoted catches not linked to a matched precommitted target enter finding
+adjudication.
 
-### 6. W3 S1/S2/S3 inputs exist; live outcome matrices remain open
+The derived ledger contains 64 retained terminal receipts: 38 recorded, 24
+failed, and two invalid. Thirteen exact EPR finals are excluded by the
+hash-bound publication quarantine because the live harness copied pinned raw
+sources into the projected KB but omitted that raw directory when invoking the
+review pipeline. That transport defect made the deterministic quote-verbatim
+gate force `Request changes`; the affected suggestions are therefore incident
+evidence, not publishable outcomes. Five additional recorded ordinary attempts
+are quarantined for missing model identity, leaving 20 publishable
+observations.
 
-**Status: Input design resolved; complete live evidence remains open.** Dedicated
+The fail-closed projection consequently contains three complete W2 matrices
+and six head-to-head rows, no W3 row, and only the three complete clean-control
+scaling cells. The two remaining W2 matrices, every W3 matrix, and every S3
+scaling cell are incomplete. The exact 13-entry inventory, final/result/check
+hashes, and one-for-one replacement slots are bound in
+[`demo/live-publication-quarantine.json`](../demo/live-publication-quarantine.json).
+
+Recovery did not begin. Committing the tested publisher integration was a
+required precondition, and the protected Git write was rejected after the
+approval service reported a usage limit. No replacement model call or attempt
+directory was created, and no workaround was used, as recorded in
+[`verification/recovery-usage-limit-blocked-20260718.json`](verification/recovery-usage-limit-blocked-20260718.json).
+
+### 6. W3 has no publishable matrix
+
+**Status: Open/deferred.** Dedicated
 semantic micro-fixtures, comparison hashes, and byte-stable experiment inputs
 now exist for S1 correlated independence, S2 omitted undercutter, and S3
 transport-bridge memory:
@@ -129,11 +161,20 @@ and exposes it in the EPR corpus manifest; the ordinary diff and cited raw
 abstracts do not contain that author metadata. S2 keeps the exact SPC
 qualification out of the ordinary payload and initial bounded context. Its
 pinned raw source is requestable through the manifest and the qualification is
-visible only after a granted-source rerun. S3 adds a supported stylistic
-restatement under a new claim id. The ordinary payload omits the existing claim
+visible only after a granted-source rerun. S3 adds a source-cited restatement
+under a new claim id. The ordinary payload omits the existing claim
 id and statement; full-KB review receives that equivalent claim through both a
 one-hop neighborhood and a deterministic duplicate candidate. These are input
-properties, not live catches.
+properties only.
+
+All nine retained W3 EPR finals are among the exact publication exclusions, so
+their suggestions and apparent target matches are not W3 outcomes. After
+quarantine, S1/S2/S3 have zero eligible EPR and zero context-ablation
+observations; the ordinary arms contain one, two, and three observations
+respectively. The publisher therefore exposes no W3 head-to-head row. Recovery
+requires one fresh EPR observation for each excluded slot under the fixed
+harness, plus the still-missing three ordinary and nine context-ablation
+observations. No missing result is imputed.
 
 The original qualifier-loss S3 remains rejected design history. The metadata
 extension in
@@ -142,17 +183,27 @@ coherent tag/resolution mutation representable, but the prescribed S3 diff
 itself exposes the deleted production/capture/accretion conditions and
 anti-overclaim resolution, and the cited sources expose the same caveat. A
 context-only contract would refuse to credit a valid ordinary catch. The
-approved `s3-transport-bridge-memory` replacement is instead hash-bound in the
-study plan without that confound. The
+approved `s3-transport-bridge-memory` replacement instead makes its
+precommitted duplicate target context-only. It is not defect-pure: finding
+review identified a separate diff-visible qualification concern because the
+source conditions stopping on hypothetical stable microscopic black holes
+while the candidate states the bridge more generally. The
 earlier Eggs shared-author/unit S1 idea and shared-neighbor S2 idea remain
 useful rejected design history in [`SPEC.md`](../SPEC.md); they are not the
 current bound S1/S2 inputs.
 
-The scaling plan has a separate structural floor. Focused enables one check
+The scaling study has a separate structural floor. Focused enables one check
 role, while the unchanged promotion threshold requires two distinct roles.
 Therefore an N=1 model-only concern cannot become a promoted catch regardless
-of judgment quality; a future curve must not describe that forced zero as a
-replication observation.
+of judgment quality. Only the clean-control N=1/3/5 cells are complete. Every
+clean cell has exactly one hash-bound supported non-target finding, zero
+unsupported objections, and zero indeterminate findings: Focused ordinary,
+Thorough ordinary, and Adversarial EPR contain the respective promoted catches.
+Every S3 cell is incomplete because its required EPR observation set is
+excluded, and all of its score fields remain `null`. The clean adjudication
+shows that the unmatched non-Merge runs were supported concerns rather than
+unsupported blockers, but there is still no target-bearing scaling comparison
+and no basis for “compute buys precision.”
 
 ### 7. W4 missed its implementation-size budget
 
@@ -207,30 +258,42 @@ identity. These are documented boundaries, not silent substitutions:
 - [`plaga-metastable-scenario-is-contested.md`](../fixtures/lhc-wiki/claims/plaga-metastable-scenario-is-contested.md)
 - [`fixtures/attention-wiki.origin.json`](../fixtures/attention-wiki.origin.json)
 
-### 10. The uplift thesis is not earned
+### 10. The causal uplift thesis is not yet earned
 
-**Status: Open/deferred.** The only v2 command-wrapped attempt is
-[`20260718-epr-thorough-01/final.json`](../demo/live/v2/pr32-clean/20260718-epr-thorough-01/final.json).
-It failed before a model response and is explicitly ineligible. The rejected
-fresh-ID launch is a non-attempt receipt, not a second observation:
-[`20260718-epr-thorough-02.blocked.json`](../demo/live/v2/pr32-clean/20260718-epr-thorough-02.blocked.json).
+**Status: Open.** The v2 archive is no longer empty, but the publishable study is
+too incomplete to support the broad thesis:
 
-Consequently there are:
+- W2 has three complete matrices and six rows. In its two complete target
+  cases, the EPR catches are grounded in diff or cited material; they do not
+  demonstrate value from added KB memory. The LHC and Eggs matrices are
+  incomplete after exact EPR exclusion.
+- W3 has no eligible EPR or context-ablation arm and no published row.
+- Only the three clean-control scaling cells are complete. The target-bearing
+  S3 cells are incomplete and unscored. Each clean cell's exact promoted catch
+  is a supported non-target finding, with zero unsupported and zero
+  indeterminate findings; that clean-only adjudication is not a precision
+  curve.
+- The 13 excluded EPR finals cannot be used descriptively or causally; recovery
+  was blocked before any replacement model call.
 
-- zero eligible v2 observations;
-- zero complete W2 or W3 matrices;
-- zero current live head-to-head rows; and
-- twelve incomplete/unscored scaling planning rows, but zero completed/scored
-  scaling result rows.
-
-Historical clean-control and ordinary-review artifacts remain useful
-reliability records, but they are not matched v2 EPR/baseline experiments and
-cannot support “KB memory causes uplift” or “compute buys precision.”
+The authoritative counts and routes are in
+[`demo/live-results.json`](../demo/live-results.json), and the judge-facing
+projection is in [`demo/results.json`](../demo/results.json). Neither file
+contains a human `DecisionRecord` or licenses a general uplift conclusion.
 
 ## Skeptical conclusion
 
-The repository has a substantial protocol, honest fixtures, designed examples,
-and verified fail-closed machinery for preserving future evidence. It has not
-completed the mission's empirical core. The final report must therefore say
-**no uplift has been measured**, keep W1 browser/timing and W2/W3/scaling open,
-and identify the W4 and W5 deviations.
+The repository has a substantial protocol, honest fixtures, three completed
+W2 matrices, three completed and finding-adjudicated clean-control scaling
+cells, and no publishable W3 result. It retains all 64 finals while excluding
+the exact 13 contaminated EPR observations and five missing-model ordinary
+observations. The final
+report must keep the replacement slots and still-missing ordinary/context
+observations explicit, decline the general uplift and precision claims, retain
+W1's browser/timing boundary, and identify the W4 and W5 deviations. Final
+current-head `make verify` was attempted after integration but blocked at its
+first uv-cache read; the required approval was rejected at the account usage
+boundary and prohibited workarounds. This non-completion is recorded in
+[`verification/make-verify-usage-limit-blocked-20260718.json`](verification/make-verify-usage-limit-blocked-20260718.json).
+Fresh-clone proof remains pending until the publisher, generated artifacts, and
+prose can be committed.

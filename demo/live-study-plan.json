@@ -3,6 +3,13 @@
     "ordinary-live",
     "epr-live"
   ],
+  "publication_quarantine": {
+    "algorithm": "sha256",
+    "path": "demo/live-publication-quarantine.json",
+    "path_scope": "repository",
+    "schema_version": "epr.live-publication-quarantine.v1",
+    "sha256": "337554981cf84ffe70a627d487c8fa4eba31bf2753c3703965be337a6e01d67c"
+  },
   "matrix_requirements": [
     {
       "case_id": "eggs-estimand-split",
@@ -89,8 +96,8 @@
     "algorithm": "sha256",
     "path": "demo/live-scaling-adjudication.json",
     "path_scope": "repository",
-    "schema_version": "epr.live-scaling-adjudication.v1",
-    "sha256": "c153cd9f0b74bbec8f64fde0292e6139d21978694815565b34ec6ab9e3dfa058"
+    "schema_version": "epr.live-scaling-adjudication.v2",
+    "sha256": "bc7b0d5ec32d26ea69850d963c77c4f3b0e29397e37a0f576708f2ca49828ebe"
   },
   "scaling_plan": [
     {
@@ -160,5 +167,5 @@
       "scenario": "transport-bridge-memory"
     }
   ],
-  "schema_version": "epr.live-study-plan.v1"
+  "schema_version": "epr.live-study-plan.v2"
 }

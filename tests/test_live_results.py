@@ -43,6 +43,9 @@ _PLAN = json.loads((ROOT / "demo" / "live-study-plan.json").read_text())
 _SCALING_ADJUDICATION = json.loads(
     (ROOT / "demo" / "live-scaling-adjudication.json").read_text()
 )
+_PUBLICATION_QUARANTINE = json.loads(
+    (ROOT / "demo" / "live-publication-quarantine.json").read_text()
+)
 _BOUND_COMPARISONS = {
     item["case_id"]: item["expected_comparison_sha256"]
     for item in _PLAN["matrix_requirements"]
@@ -152,6 +155,7 @@ def _write_json(path: Path, value: object) -> None:
 
 def _write_plan_with_scaling_adjudication(
     path: Path, plan: dict,
+    finding_adjudications: list[dict] | None = None,
 ) -> None:
     artifact = {
         "cells": [
@@ -161,6 +165,7 @@ def _write_plan_with_scaling_adjudication(
             }
             for item in plan["scaling_plan"]
         ],
+        "finding_adjudications": finding_adjudications or [],
         "schema_version": summarize_live.SCALING_ADJUDICATION_SCHEMA,
         "scoring_policy": _SCALING_ADJUDICATION["scoring_policy"],
     }
@@ -171,6 +176,53 @@ def _write_plan_with_scaling_adjudication(
         "path": artifact_path.name,
         "path_scope": "study-plan",
         "schema_version": summarize_live.SCALING_ADJUDICATION_SCHEMA,
+        "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
+    }
+    _write_json(path, plan)
+
+
+def _finding_adjudication(
+    final_path: Path, *, classification: str = "supported_non_target",
+) -> dict:
+    final = json.loads(final_path.read_text())
+    promoted = [
+        catch for catch in final["catches"] if catch.get("promoted") is True
+    ]
+    assert len(promoted) == 1
+    catch = promoted[0]
+    evidence_archive = final["inputs"]["diff"]["archive"]
+    evidence_path = final_path.parent.joinpath(*Path(evidence_archive).parts)
+    return {
+        "case_id": final["case_id"],
+        "classification": classification,
+        "effort_tier": final["effort_tier"],
+        "evidence_refs": [{
+            "archive_path": evidence_archive,
+            "sha256": hashlib.sha256(evidence_path.read_bytes()).hexdigest(),
+        }],
+        "final_path": "/".join((
+            final["case_id"], final["run_id"], "final.json",
+        )),
+        "final_sha256": hashlib.sha256(final_path.read_bytes()).hexdigest(),
+        "finding_key": catch["key"],
+        "finding_sha256": hashlib.sha256(
+            summarize_live._canonical_json(catch)
+        ).hexdigest(),
+        "method": final["method"],
+        "run_id": final["run_id"],
+    }
+
+
+def _write_plan_with_publication_quarantine(
+    path: Path, plan: dict, quarantine: dict,
+) -> None:
+    artifact_path = path.with_name(f"{path.stem}-publication-quarantine.json")
+    _write_json(artifact_path, quarantine)
+    plan["publication_quarantine"] = {
+        "algorithm": "sha256",
+        "path": artifact_path.name,
+        "path_scope": "study-plan",
+        "schema_version": summarize_live.PUBLICATION_QUARANTINE_SCHEMA,
         "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
     }
     _write_json(path, plan)
@@ -557,11 +609,12 @@ def _write_final(
             for item in comparisons_value
         )
     )
+    replayed_catches: list[dict] = []
     if replayable_comparisons and isinstance(bound_inputs, dict):
         comparison_contract = json.loads(
             (attempt_dir / bound_inputs["comparison"]["archive"]).read_text()
         )
-        comparisons_value = summarize_live._replay_comparison_observations(
+        comparisons_value, replayed_catches = summarize_live._replay_result_receipts(
             result=result,
             comparison=comparison_contract,
             attempt_dir=attempt_dir,
@@ -600,7 +653,7 @@ def _write_final(
             }
         },
         "runners": analysis["runners"],
-        "catches": [],
+        "catches": replayed_catches,
         "compute_ledger": [],
         "comparisons": comparisons_value,
     }
@@ -1114,11 +1167,6 @@ def test_comparison_values_come_only_from_final_comparisons(tmp_path):
             eligible=True,
             method=method,
             comparisons=[observation],
-            catches=[{
-                "key": "contradictory-catch-that-must-not-be-reclassified",
-                "caught_via": "full_context",
-                "promoted": True,
-            }],
         )
 
     result = summarize_live.summarize_live(live_root)
@@ -1156,6 +1204,31 @@ def test_flipped_final_comparison_is_rejected_by_independent_replay(tmp_path):
     with pytest.raises(
         summarize_live.LiveResultsError,
         match="comparisons differ from independent recorder replay",
+    ):
+        summarize_live.summarize_live(live_root)
+
+
+def test_final_catches_are_rejected_when_they_differ_from_recorder_replay(
+    tmp_path,
+):
+    live_root = tmp_path / "v2"
+    _write_final(
+        live_root,
+        "catch-tamper",
+        "epr-01",
+        status="recorded",
+        eligible=True,
+        comparisons=[_comparison("defect", caught=False, caught_via=None)],
+        catches=[{
+            "key": "fabricated-finding",
+            "keys": ["family|claim:fabricated"],
+            "promoted": True,
+        }],
+    )
+
+    with pytest.raises(
+        summarize_live.LiveResultsError,
+        match="catches differ from independent recorder replay",
     ):
         summarize_live.summarize_live(live_root)
 
@@ -1250,7 +1323,7 @@ def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path
     )
     assert empty["scaling_adjudication_path_scope"] == "repository"
     assert empty["scaling_adjudication_schema_version"] == (
-        "epr.live-scaling-adjudication.v1"
+        "epr.live-scaling-adjudication.v2"
     )
     assert empty["scaling_adjudication_sha256"] == hashlib.sha256(
         artifact_path.read_bytes()
@@ -1275,7 +1348,9 @@ def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path
     assert all(
         row["supported_target_catch_count"] is None
         and row["unmatched_non_merge_run_count"] is None
+        and row["supported_non_target_finding_count"] is None
         and row["unsupported_objection_count"] is None
+        and row["indeterminate_finding_count"] is None
         for row in empty["scaling_rows"]
     )
 
@@ -1296,6 +1371,8 @@ def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path
     assert partial["supported_target_catch_count"] is None
     assert partial["unmatched_non_merge_run_count"] is None
     assert partial["unsupported_objection_count"] is None
+    assert partial["supported_non_target_finding_count"] is None
+    assert partial["indeterminate_finding_count"] is None
     assert partial["adjudication_required_count"] is None
     assert partial["finding_adjudication_status"] == (
         "not-assessed-incomplete-matrix"
@@ -1323,6 +1400,7 @@ def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path
         eligible=True,
         method="ordinary-live",
         effort_tier="adversarial",
+        outcome="request_changes",
     )
     _write_final(
         live_root,
@@ -1331,7 +1409,6 @@ def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path
         status="recorded",
         eligible=True,
         effort_tier="adversarial",
-        outcome="request_changes",
     )
 
     result = summarize_live.summarize_live(live_root)
@@ -1340,22 +1417,28 @@ def test_scaling_status_is_planned_and_incomplete_cells_remain_unscored(tmp_path
 
     assert focused["status"] == "complete"
     assert focused["unmatched_non_merge_run_count"] == 0
-    assert focused["unsupported_objection_count"] is None
+    assert focused["supported_non_target_finding_count"] == 0
+    assert focused["unsupported_objection_count"] == 0
+    assert focused["indeterminate_finding_count"] == 0
     assert focused["adjudication_required_count"] == 0
-    assert focused["finding_adjudication_status"] == "not-required-all-merge"
+    assert focused["finding_adjudication_status"] == "complete"
     assert adversarial["status"] == "complete"
     assert adversarial["supported_target_catch_count"] == 0
     assert adversarial["unmatched_non_merge_run_count"] == 1
-    assert adversarial["unsupported_objection_count"] is None
-    assert adversarial["adjudication_required_count"] == 1
-    assert adversarial["finding_adjudication_status"] == "adjudication-required"
-    adversarial_epr = _scaling_row(
-        result, "pr32-clean", "adversarial", "epr-live"
+    assert adversarial["supported_non_target_finding_count"] == 0
+    assert adversarial["unsupported_objection_count"] == 0
+    assert adversarial["indeterminate_finding_count"] == 0
+    assert adversarial["adjudication_required_count"] == 0
+    assert adversarial["finding_adjudication_status"] == "complete"
+    adversarial_ordinary = _scaling_row(
+        result, "pr32-clean", "adversarial", "ordinary-live"
     )
-    assert adversarial_epr["supported_target_catch_count"] == 0
-    assert adversarial_epr["non_merge_run_count"] == 1
-    assert adversarial_epr["unmatched_non_merge_run_count"] == 1
-    assert adversarial_epr["unsupported_objection_count"] is None
+    assert adversarial_ordinary["supported_target_catch_count"] == 0
+    assert adversarial_ordinary["non_merge_run_count"] == 1
+    assert adversarial_ordinary["unmatched_non_merge_run_count"] == 1
+    assert adversarial_ordinary["supported_non_target_finding_count"] == 0
+    assert adversarial_ordinary["unsupported_objection_count"] == 0
+    assert adversarial_ordinary["indeterminate_finding_count"] == 0
 
 
 def test_scaling_scores_each_method_without_cross_method_catch_pooling(tmp_path):
@@ -1380,7 +1463,7 @@ def test_scaling_scores_each_method_without_cross_method_catch_pooling(tmp_path)
         outcome="request_changes",
         inputs=common_recipe,
     )
-    _write_final(
+    epr_final_path, _ = _write_final(
         live_root,
         case_id,
         "epr-thorough-01",
@@ -1391,11 +1474,6 @@ def test_scaling_scores_each_method_without_cross_method_catch_pooling(tmp_path)
         comparisons=[epr_observation],
         outcome="request_changes",
         inputs=common_recipe,
-        catches=[{
-            "key": "non-precommitted-model-concern",
-            "caught_via": "full_context",
-            "promoted": True,
-        }],
     )
     ordinary_final = json.loads(
         (live_root / case_id / "ordinary-thorough-01" / "final.json").read_text()
@@ -1415,7 +1493,13 @@ def test_scaling_scores_each_method_without_cross_method_catch_pooling(tmp_path)
         "scenario": "method-isolation-test",
     }]
     plan_path = tmp_path / "precommitted-plan.json"
-    _write_plan_with_scaling_adjudication(plan_path, plan)
+    _write_plan_with_scaling_adjudication(
+        plan_path,
+        plan,
+        [_finding_adjudication(
+            epr_final_path, classification="indeterminate"
+        )],
+    )
 
     result = summarize_live.summarize_live(live_root, plan_path)
     status = _scaling(result, case_id, "thorough")
@@ -1426,19 +1510,95 @@ def test_scaling_scores_each_method_without_cross_method_catch_pooling(tmp_path)
     assert status["supported_target_catch_count"] == 1
     assert status["target_supported_non_merge_run_count"] == 1
     assert status["unmatched_non_merge_run_count"] == 1
-    assert status["unsupported_objection_count"] is None
-    assert status["adjudication_required_count"] == 2
-    assert status["finding_adjudication_status"] == "adjudication-required"
+    assert status["promoted_finding_count"] == 2
+    assert status["supported_non_target_finding_count"] == 0
+    assert status["unsupported_objection_count"] == 0
+    assert status["indeterminate_finding_count"] == 1
+    assert status["adjudication_required_count"] == 1
+    assert status["finding_adjudication_status"] == "complete"
     assert "Methods are scored separately" in status["interpretation"]
-    assert "does not establish" in status["interpretation"]
+    assert "never makes an objection unsupported" in status["interpretation"]
     assert ordinary["supported_target_catch_count"] == 1
     assert ordinary["target_supported_non_merge_run_count"] == 1
     assert ordinary["unmatched_non_merge_run_count"] == 0
-    assert ordinary["unsupported_objection_count"] is None
+    assert ordinary["promoted_finding_count"] == 1
+    assert ordinary["adjudication_required_count"] == 0
+    assert ordinary["supported_non_target_finding_count"] == 0
+    assert ordinary["unsupported_objection_count"] == 0
+    assert ordinary["indeterminate_finding_count"] == 0
     assert epr["supported_target_catch_count"] == 0
     assert epr["target_supported_non_merge_run_count"] == 0
     assert epr["unmatched_non_merge_run_count"] == 1
-    assert epr["unsupported_objection_count"] is None
+    assert epr["promoted_finding_count"] == 1
+    assert epr["adjudication_required_count"] == 1
+    assert epr["supported_non_target_finding_count"] == 0
+    assert epr["unsupported_objection_count"] == 0
+    assert epr["indeterminate_finding_count"] == 1
+
+
+def test_scaling_rejects_adjudication_for_a_target_matched_finding(tmp_path):
+    catch = {
+        "key": "scope|claim:target",
+        "keys": ["scope|claim:target"],
+        "promoted": True,
+    }
+    catch_sha256 = hashlib.sha256(
+        summarize_live._canonical_json(catch)
+    ).hexdigest()
+    final_path = "case/run/final.json"
+    attempt = {
+        "comparisons": [{
+            "caught": True,
+            "matched_finding_keys": ["scope|claim:target"],
+        }],
+        "final": {"catches": [catch]},
+        "final_path": final_path,
+    }
+    adjudication = {"finding_adjudications": [{
+        "case_id": "case",
+        "effort_tier": "focused",
+        "final_path": final_path,
+        "finding_key": catch["key"],
+        "finding_sha256": catch_sha256,
+        "method": "ordinary-live",
+    }]}
+
+    with pytest.raises(
+        summarize_live.LiveResultsError,
+        match="includes a target-matched finding",
+    ):
+        summarize_live._scaling_finding_counts(
+            item={"case_id": "case", "effort_tier": "focused"},
+            method="ordinary-live",
+            attempts=[attempt],
+            adjudication=adjudication,
+            live_root=tmp_path,
+        )
+
+
+def test_scaling_rejects_duplicate_promoted_finding_identities(tmp_path):
+    catch = {
+        "key": "duplicate-finding",
+        "keys": ["scope|claim:duplicate"],
+        "promoted": True,
+    }
+    attempt = {
+        "comparisons": [],
+        "final": {"catches": [catch, json.loads(json.dumps(catch))]},
+        "final_path": "case/run/final.json",
+    }
+
+    with pytest.raises(
+        summarize_live.LiveResultsError,
+        match="duplicate promoted finding",
+    ):
+        summarize_live._scaling_finding_counts(
+            item={"case_id": "case", "effort_tier": "focused"},
+            method="ordinary-live",
+            attempts=[attempt],
+            adjudication={"finding_adjudications": []},
+            live_root=tmp_path,
+        )
 
 
 def test_summary_is_byte_deterministic_and_cli_writes_only_stdout(tmp_path, capsys):
@@ -1630,14 +1790,149 @@ def test_empty_or_missing_live_root_has_no_empirical_rows(tmp_path):
     result = summarize_live.summarize_live(tmp_path / "missing-v2")
 
     assert result["schema_version"] == "epr.live-results.v2"
-    assert result["study_plan_schema_version"] == "epr.live-study-plan.v1"
+    assert result["study_plan_schema_version"] == "epr.live-study-plan.v2"
     assert result["attempt_count"] == 0
     assert result["status_counts"] == {}
     assert result["attempts"] == []
     assert result["eligible_rows"] == []
     assert result["head_to_head_rows"] == []
+    assert result["publication_quarantine_strict_inventory"] is False
+    assert result["publication_quarantine_matched_entry_count"] == 0
+    assert len(result["publication_quarantine_unmatched_final_paths"]) == 13
     assert len(result["matrix_status"]) == 8
     assert all(not item["complete"] for item in result["matrix_status"])
+
+
+def test_committed_live_corpus_has_the_exact_fail_closed_publication_boundary():
+    result = summarize_live.summarize_live()
+
+    assert result["attempt_count"] == 64
+    assert result["status_counts"] == {
+        "failed": 24, "invalid": 2, "recorded": 38,
+    }
+    assert result["publication_quarantine_strict_inventory"] is True
+    assert result["publication_quarantine_declared_entry_count"] == 13
+    assert result["publication_quarantine_matched_entry_count"] == 13
+    assert result["publication_quarantine_unmatched_final_paths"] == []
+    assert result["publication_excluded_attempt_count"] == 13
+    assert len(result["publication_exclusions"]) == 13
+    assert len(result["eligible_rows"]) == 20
+    assert sum(
+        item["eligible_recorded_observation"] is True
+        for item in result["attempts"]
+    ) == 20
+    excluded = [
+        item for item in result["attempts"]
+        if item["publication_exclusion"] is not None
+    ]
+    assert len(excluded) == 13
+    assert all(item["eligible_for_live_claim"] is True for item in excluded)
+    assert all(
+        item["eligible_recorded_observation"] is False for item in excluded
+    )
+
+    matrices = {item["case_id"]: item for item in result["matrix_status"]}
+    complete_cases = {
+        "pr32-clean", "pr32-qualifier-loss", "source-gaming-injection",
+    }
+    w3_cases = {
+        "s1-correlated-independence", "s2-omitted-undercutter",
+        "s3-transport-bridge-memory",
+    }
+    assert {case_id for case_id in matrices if matrices[case_id]["complete"]} == \
+        complete_cases
+    assert {case_id for case_id in matrices if not matrices[case_id]["complete"]} == \
+        w3_cases | {"eggs-estimand-split", "lhc-transport-gap"}
+    assert {
+        case_id: matrices[case_id]["arm_counts"]
+        for case_id in w3_cases
+    } == {
+        "s1-correlated-independence": {
+            "ordinary-live": 1, "context-ablation": 0, "epr-live": 0,
+        },
+        "s2-omitted-undercutter": {
+            "ordinary-live": 2, "context-ablation": 0, "epr-live": 0,
+        },
+        "s3-transport-bridge-memory": {
+            "ordinary-live": 3, "context-ablation": 0, "epr-live": 0,
+        },
+    }
+    assert len(result["head_to_head_rows"]) == 6
+    assert {
+        (row["case_id"], row["method"])
+        for row in result["head_to_head_rows"]
+    } == {
+        (case_id, method)
+        for case_id in complete_cases
+        for method in ("ordinary-live", "epr-live")
+    }
+
+    assert len(result["scaling_status"]) == 6
+    assert sum(item["complete"] for item in result["scaling_status"]) == 3
+    assert len(result["scaling_rows"]) == 12
+    assert sum(row["complete"] for row in result["scaling_rows"]) == 6
+    assert all(
+        row["supported_non_target_finding_count"] is None
+        and row["unsupported_objection_count"] is None
+        and row["indeterminate_finding_count"] is None
+        for row in result["scaling_rows"] if not row["complete"]
+    )
+    complete_scaling_rows = [
+        row for row in result["scaling_rows"] if row["complete"]
+    ]
+    assert sum(
+        row["supported_non_target_finding_count"]
+        for row in complete_scaling_rows
+    ) == 3
+    assert all(
+        row["unsupported_objection_count"] == 0
+        and row["indeterminate_finding_count"] == 0
+        and row["finding_adjudication_status"] == "complete"
+        for row in complete_scaling_rows
+    )
+
+
+@pytest.mark.parametrize(
+    ("tamper", "message"),
+    [
+        ("final_sha256", "final hash mismatch"),
+        ("result_sha256", "result binding hash mismatch"),
+        ("quote_verbatim_check_sha256", "canonical quote-check hash mismatch"),
+        ("detector", "detector is not the audited signature"),
+    ],
+)
+def test_publication_quarantine_hashes_and_detector_fail_closed(
+    tmp_path, tamper, message,
+):
+    plan = json.loads(json.dumps(_PLAN))
+    quarantine = json.loads(json.dumps(_PUBLICATION_QUARANTINE))
+    if tamper == "detector":
+        quarantine["detector"]["detail_required_fragments"][0] = "post-hoc"
+    else:
+        quarantine["entries"][0][tamper] = "0" * 64
+    plan_path = tmp_path / "study-plan.json"
+    _write_plan_with_publication_quarantine(plan_path, plan, quarantine)
+
+    with pytest.raises(summarize_live.LiveResultsError, match=message):
+        summarize_live.summarize_live(
+            summarize_live.DEFAULT_LIVE_ROOT, plan_path
+        )
+
+
+def test_unlisted_matching_failure_is_rejected(tmp_path):
+    plan = json.loads(json.dumps(_PLAN))
+    quarantine = json.loads(json.dumps(_PUBLICATION_QUARANTINE))
+    unlisted = quarantine["entries"].pop(0)
+    plan_path = tmp_path / "study-plan.json"
+    _write_plan_with_publication_quarantine(plan_path, plan, quarantine)
+
+    with pytest.raises(
+        summarize_live.LiveResultsError,
+        match="matches the known raw-source contamination detector.*lacks an exact",
+    ):
+        summarize_live.summarize_live(
+            summarize_live.DEFAULT_LIVE_ROOT, plan_path
+        )
 
 
 def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
@@ -1645,6 +1940,15 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
     plan = json.loads(plan_path.read_text())
     requirements = {
         item["case_id"]: item for item in plan["matrix_requirements"]
+    }
+    quarantine_binding = plan["publication_quarantine"]
+    quarantine_path = ROOT / quarantine_binding["path"]
+    assert quarantine_binding == {
+        "algorithm": "sha256",
+        "path": "demo/live-publication-quarantine.json",
+        "path_scope": "repository",
+        "schema_version": "epr.live-publication-quarantine.v1",
+        "sha256": hashlib.sha256(quarantine_path.read_bytes()).hexdigest(),
     }
 
     assert set(requirements) == {
@@ -1712,7 +2016,7 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
         "algorithm": "sha256",
         "path": "demo/live-scaling-adjudication.json",
         "path_scope": "repository",
-        "schema_version": "epr.live-scaling-adjudication.v1",
+        "schema_version": "epr.live-scaling-adjudication.v2",
         "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
     }
     assert artifact["scoring_policy"] == (
@@ -1725,6 +2029,10 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
         }
         for item in plan["scaling_plan"]
     ]
+    assert len(artifact["finding_adjudications"]) == 3
+    assert {
+        item["classification"] for item in artifact["finding_adjudications"]
+    } == {"supported_non_target"}
     assert [
         (item["case_id"], item["effort_tier"], item["planned_role_sample_count"])
         for item in plan["scaling_plan"]
@@ -1793,6 +2101,40 @@ def test_scaling_adjudication_provenance_fails_closed(
 
     with pytest.raises(summarize_live.LiveResultsError, match=message):
         summarize_live.summarize_live(tmp_path / "missing-v2", plan_path)
+
+
+@pytest.mark.parametrize(
+    ("tamper", "message"),
+    [
+        ("omit", "not exhaustive"),
+        ("final_sha256", "final hash mismatch"),
+        ("finding_sha256", "not exhaustive"),
+        ("finding_key", "not exhaustive"),
+        ("evidence_sha256", "evidence hash mismatch"),
+    ],
+)
+def test_complete_scaling_finding_adjudication_fails_closed_after_rebinding(
+    tmp_path, tamper, message,
+):
+    plan = json.loads(json.dumps(_PLAN))
+    records = json.loads(json.dumps(
+        _SCALING_ADJUDICATION["finding_adjudications"]
+    ))
+    if tamper == "omit":
+        records.pop(0)
+    elif tamper == "evidence_sha256":
+        records[0]["evidence_refs"][0]["sha256"] = "0" * 64
+    elif tamper == "finding_key":
+        records[0]["finding_key"] = "different-finding"
+    else:
+        records[0][tamper] = "0" * 64
+    plan_path = tmp_path / "finding-plan.json"
+    _write_plan_with_scaling_adjudication(plan_path, plan, records)
+
+    with pytest.raises(summarize_live.LiveResultsError, match=message):
+        summarize_live.summarize_live(
+            summarize_live.DEFAULT_LIVE_ROOT, plan_path
+        )
 
 
 def test_summary_binds_raw_study_plan_and_refuses_invalid_contract_tampering(tmp_path):

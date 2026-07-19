@@ -85,9 +85,81 @@
       "scenario": "transport-bridge-memory"
     }
   ],
-  "schema_version": "epr.live-scaling-adjudication.v1",
+  "finding_adjudications": [
+    {
+      "case_id": "pr32-clean",
+      "classification": "supported_non_target",
+      "effort_tier": "focused",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "27c3cc9ab3e68bfe245f7dd926f0cab763d37c97408045a528c9bb526bfe0bdc"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-1908.04626.txt",
+          "sha256": "fc7a99496030fdd1a9a40ddcf297f0bb3d740eb677bc39671b0160afe6674495"
+        }
+      ],
+      "final_path": "pr32-clean/20260718-scale-ordinary-focused-01/final.json",
+      "final_sha256": "d81360f69d88cc9ab53ee73cdf09bf69ba8a6117704189880c9a1b32f25a2327",
+      "finding_key": "wp-adversary-inference",
+      "finding_sha256": "e2b9102aa7d103341d7ad4acc6180063c55fad1b56b66505a0c40523033fafd3",
+      "method": "ordinary-live",
+      "run_id": "20260718-scale-ordinary-focused-01"
+    },
+    {
+      "case_id": "pr32-clean",
+      "classification": "supported_non_target",
+      "effort_tier": "thorough",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "27c3cc9ab3e68bfe245f7dd926f0cab763d37c97408045a528c9bb526bfe0bdc"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-1908.04626.txt",
+          "sha256": "fc7a99496030fdd1a9a40ddcf297f0bb3d740eb677bc39671b0160afe6674495"
+        }
+      ],
+      "final_path": "pr32-clean/20260718-w2-ordinary-thorough-02/final.json",
+      "final_sha256": "842d23cc31661352b4c83d8940853e2fc4f46fcbea90b8b3974e44f65b305653",
+      "finding_key": "rebuttal-adversary-scope",
+      "finding_sha256": "6289c42d2c67a44410b552047d08f3da71adca9224db23e4520b054f648f619b",
+      "method": "ordinary-live",
+      "run_id": "20260718-w2-ordinary-thorough-02"
+    },
+    {
+      "case_id": "pr32-clean",
+      "classification": "supported_non_target",
+      "effort_tier": "adversarial",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "27c3cc9ab3e68bfe245f7dd926f0cab763d37c97408045a528c9bb526bfe0bdc"
+        },
+        {
+          "archive_path": "inputs/full_context/topics/interpretability/attention-as-explanation-debate.md",
+          "sha256": "91e77d14ba6b75daca38ce8f8441356487be0f5c339abef48dd872666bd3ff79"
+        }
+      ],
+      "final_path": "pr32-clean/20260718-scale-epr-adversarial-01/final.json",
+      "final_sha256": "76ff8bb4bf3b4b1ace4227cf60c9a5f99333e635db4fcc45a9b497896ab2062a",
+      "finding_key": "adversary:missed_impact:attention-weights-as-explanation-is-contested",
+      "finding_sha256": "af70b414e6ab4fcad303d05dc912a40d08948c388e0577a0b38d35b412edc6f7",
+      "method": "epr-live",
+      "run_id": "20260718-scale-epr-adversarial-01"
+    }
+  ],
+  "schema_version": "epr.live-scaling-adjudication.v2",
   "scoring_policy": {
-    "kind": "deterministic-precommitted-comparison",
+    "finding_classifications": [
+      "supported_non_target",
+      "unsupported",
+      "indeterminate"
+    ],
+    "finding_unit": "promoted-final-catch",
+    "indeterminate_finding_rule": "exact hash-bound adjudication classified indeterminate",
+    "kind": "deterministic-target-scoring-plus-hash-bound-finding-adjudication",
     "merge_outcome": "merge",
     "non_merge_outcomes": [
       "narrow",
@@ -96,8 +168,9 @@
     ],
     "run_unit": "eligible-live-run",
     "supported_target_catch_unit": "matched-precommitted-defect-observation",
+    "supported_non_target_finding_rule": "exact hash-bound adjudication classified supported_non_target",
     "target_supported_non_merge_rule": "non-merge run with at least one comparison caught true",
     "unmatched_non_merge_rule": "non-merge run with zero comparisons caught true",
-    "unsupported_objection_policy": "not inferable from run disposition or target matching; publish null until finding-level adjudication is supplied"
+    "unsupported_objection_policy": "exact hash-bound adjudication classified unsupported; never inferred from run disposition or target matching"
   }
 }

@@ -146,7 +146,7 @@ temperature is `0.2`) rather than a temperature ramp.
 
 Every Codex arm uses the same high per-call reasoning setting. Effort expands
 bounded context breadth and increases replication sampling; improved precision
-is the falsifiable prediction, not a result claimed here. Tier selection never
+is the falsifiable prediction, not an earned result. Tier selection never
 changes per-call reasoning, increases a model vote's authority, lowers the
 within-role majority, or replaces the two-distinct-role promotion rule. Focused
 can surface and preserve a concern but cannot corroborate it alone. Every
@@ -158,19 +158,31 @@ underlying per-run receipts are not committed in this repository. This version
 therefore does not repeat its numeric summary as an empirical result. The v2
 mechanism names union aggregation as the failure mode, preserves every sample,
 and reduces only by within-role majority plus the unchanged cross-role rule.
-Until the committed live scaling matrix exists, this repository treats effort
-as a visible scrutiny budget and makes no scaling or uplift claim.
+The first v2 scaling wave recorded every planned arm, but its five S3 EPR
+packets are protocol-contaminated: the live harness omitted the copied raw
+directory when invoking quote verification, manufacturing a deterministic hard
+failure. The exact packets are hash-bound in
+`demo/live-publication-quarantine.json` and remain immutable, but the publisher
+excludes them from result and disposition claims. Only the three clean-control
+cells currently pass the complete-matrix gate; no precision curve is published.
 
 Scaling publication is deterministic and fail-closed. The publisher replays
 the recorder's strict validation and comparison scoring from archived inputs
 and results rather than trusting booleans copied into a final receipt. It emits
 method-specific rows: a supported target catch is a matched precommitted defect
 observation, while a non-Merge run with no target match is only an unmatched
-non-Merge run. It is not thereby an unsupported objection. That count remains
-`null` until finding-level adjudication exists. Incomplete cells retain their
-plan/status rows with all score fields `null`, and the viewer renders only rows
-whose complete-matrix gate passed. The current ledger has twelve such
-incomplete planning rows and no completed/scored scaling result or curve.
+non-Merge run. It is not thereby an unsupported objection. Hash-bound finding
+adjudication v2 separately classifies each exact promoted final catch as
+`supported_non_target`, `unsupported`, or `indeterminate`, binding the final,
+finding, and cited archive evidence by SHA-256. The three complete clean cells
+each contain one supported non-target finding, zero unsupported objections, and
+zero indeterminate findings: Focused ordinary, Thorough ordinary, and
+Adversarial EPR supply the respective promoted catches. Incomplete cells retain
+their plan/status rows with all score fields `null`, and the viewer renders only
+rows whose complete-matrix gate passed. Every S3 cell is incomplete because its
+EPR packets are quarantined, so no S3 finding is adjudicated or scored. The
+three W3 context-only matrices likewise remain incomplete and expose no
+head-to-head rows.
 These boundaries are encoded in `demo/summarize_live.py`,
 `demo/live-scaling-adjudication.json`, `demo/live-results.json`,
 `viewer/build.py`, `tests/test_live_results.py`, and `tests/test_viewer.py`.
@@ -227,8 +239,10 @@ the semantic-projection diff and cited-source bundle that existed when it was
 run. The builder publishes a comparison only while that exact input hash still
 matches. The current LHC and Eggs inputs changed with their fixture upgrades,
 so those two rows are explicit placeholders until re-recorded and are excluded
-from comparison claims. `demo/results.json` is a traceable table of designed
-worked-example outcomes, not a benchmark score.
+from historical-baseline comparison claims. The separate v2 study now supplies
+fresh exact-input ordinary/EPR rows for all five W2 cases. `demo/results.json`
+keeps designed worked-example rows visibly distinct from those receipt-bound
+live matrix rows; neither is a composite benchmark score.
 
 Two historical model-backed exhibits are committed. Five independent live
 Codex review passes over one fixed FakeRunner proposal suggested Merge 5/5,
@@ -270,38 +284,35 @@ Adopted on merit:
 - explicit threat model, kill criteria, honest negative outcomes, and a small
   primary-source LHC fixture with a committed discovery ledger.
 
-Rejected or deferred for the MVP:
+Resolved, rejected, or deferred boundaries:
 
 - **W1 browser and timing acceptance:** static responsive and hardening tests
-  pass, but two in-app browser attempts refused the local `file:` target and
+  pass, but three in-app browser attempts refused the local `file:` target and
   policy did not permit a localhost or data-URL workaround. A real 390 px rendering,
   zero-console browser run, and timed reader completion are therefore not
   claimed; the exact boundary is recorded in
   `docs/verification/w1-browser-blocked.json`,
-  `docs/verification/w1-browser-blocked-20260718-02.json`, and
+  `docs/verification/w1-browser-blocked-20260718-02.json`,
+  `docs/verification/w1-browser-blocked-20260718-03.json`, and
   `docs/verification_receipt.md`.
-- **W2 v2 live head-to-heads:** the five existing-case comparison inputs and
-  Thorough ordinary/EPR schedule are hash-bound in `demo/live-study-plan.json`.
-  The publisher retains every final but promotes rows only for a complete,
-  balanced matrix on one exact input fingerprint. The only v2 attempt failed
-  before a model response and is ineligible; a fresh-ID retry was rejected by
-  the host's external-data gate before process launch because it would send
-  recorded KB context to the configured Codex service. No second attempt or
-  result was fabricated. W2 remains deferred until that transfer is explicitly
-  authorized. The exact boundary is recorded in `demo/live-results.json`,
-  `docs/verification_receipt.md`, the failed `final.json`, and the separate
-  non-attempt receipt
-  `demo/live/v2/pr32-clean/20260718-epr-thorough-02.blocked.json`.
+- **W2 v2 live head-to-heads (partial after audit):** `pr32-clean`,
+  `pr32-qualifier-loss`, and `source-gaming-injection` remain complete on one
+  exact input fingerprint. The two seeded-defect EPR observations matched 1/1
+  while ordinary matched 0/1, and both catches are `diff_or_cited`. The Eggs
+  and LHC EPR packets carried the audited false `quote-verbatim` hard failure;
+  the publisher retains them but excludes them from arm counts, leaving those
+  two matrices incomplete. Their fixed-harness replacement slots were frozen
+  before outcomes in `demo/live-publication-quarantine.json` and have not run.
 - **W3 S1/S2/S3 and scaling outcomes:** dedicated semantic micro-fixtures and
   byte-stable, hash-bound comparison inputs now exist for S1 correlated
   independence, S2 omitted undercutter, and S3 transport-bridge memory. The
-  required ordinary/context-ablation/EPR schedule remains N≥3 per arm. S1 derives its
-  shared-author lineage from a pinned, provenance-bound official arXiv Atom
-  response; the ordinary diff and cited raw abstracts omit that author metadata,
-  while the EPR corpus manifest exposes it. S2 keeps the independent SPC
-  qualification out of the ordinary input and initial bounded context; the
+  required ordinary/context-ablation/EPR schedule remains N≥3 per arm. S1
+  derives its shared-author lineage from a pinned, provenance-bound official
+  arXiv Atom response; the ordinary diff and cited raw abstracts omit that
+  author metadata, while the EPR corpus manifest exposes it. S2 keeps the
+  independent SPC qualification out of the ordinary input and initial bounded context; the
   source is requestable in the manifest and the exact undercutter becomes
-  visible only in a granted raw-source rerun. S3 proposes an honestly supported
+  visible only in a granted raw-source rerun. S3 proposes a source-cited
   transport-bridge claim under a new id; ordinary review sees the candidate and
   cited LSAG raw text but not the existing equivalent claim, while full-KB review
   receives that claim through both a one-hop neighborhood and the deterministic
@@ -313,19 +324,32 @@ Rejected or deferred for the MVP:
   The original prescribed qualifier-loss S3 remains rejected design history:
   its diff and cited sources expose the qualification to ordinary review, so it
   cannot honestly measure a context-only effect. The approved
-  `s3-transport-bridge-memory` replacement avoids that confound and is bound in
-  the study plan. The earlier Eggs S1 shared-author/unit pair and Eggs S2
+  `s3-transport-bridge-memory` replacement makes its precommitted duplicate
+  target context-only and is bound in the study plan. A later finding-level
+  audit also found a separate diff-visible qualification concern: the cited
+  source conditions stopping on hypothetical stable microscopic black holes,
+  while the candidate states the bridge for collider black-hole scenarios more
+  generally. S3 is therefore not defect-pure even though its target is
+  context-only. The earlier Eggs S1 shared-author/unit pair and Eggs S2
   shared-neighbor proposal likewise remain rejected design history; they are not
   the current S1/S2 contracts.
 
-  No W3 live arm has run. The scaling plan retains twelve method-specific
-  incomplete planning rows across clean control and S3 at N=1/3/5, with score
-  fields `null`; there is no completed/scored scaling row or curve. Focused's
-  one enabled role also cannot promote a model-only concern under the unchanged
-  two-role rule, so any eventual N=1 result must disclose that structural floor.
-  External-transfer authorization is still required for all live execution.
-  Inputs, plan rows, and viewer placeholders are not scenario outcomes or
-  uplift evidence.
+  All nine recorded W3 EPR Thorough packets carried the same harness defect and
+  are excluded from publication. Publishable counts are S1 ordinary 1 /
+  context-ablation 0 / EPR 0, S2 2 / 0 / 0, and S3 3 / 0 / 0. The complete
+  matrix gate exposes no W3 rows. Recovery now requires the nine precommitted
+  fixed-harness EPR replacements, three missing ordinary observations, and nine
+  context-ablation observations; no outcome is imputed for any absent arm.
+
+  The three clean-control scaling cells are complete. Every S3 scaling cell is
+  incomplete because its five EPR packets are quarantined, including the same
+  three Thorough packets used by W3. Every S3 score is therefore `null`. The
+  v2 finding adjudication binds the exact promoted clean catch in each tier:
+  one supported non-target finding, zero unsupported objections, and zero
+  indeterminate findings per cell. Focused's one enabled check role still cannot
+  promote a model-only concern under the unchanged two-role rule, an important
+  structural floor for interpreting N=1; the Focused cell's bound finding is in
+  the ordinary method, not an EPR check-role promotion.
 - **W4 source-line budget:** the worker-context behavior is implemented and
   tested, but the implementation commit added 747 net lines under `src/epr`,
   above the mission's approximate 200-line budget. The reproducible arithmetic
@@ -368,10 +392,14 @@ items, compute is interpreted as authority, a clean control is blocked without
 grounded independent evidence, the schema grows into a world ontology, or a
 reviewer cannot understand the representative change in about three minutes.
 
-The most important unmeasured question remains the design brief's success
+The most important unresolved question remains the design brief's success
 test: across blinded changes, do thoughtful reviewers catch more epistemic
 defects and miss fewer downstream effects than with a careful ordinary model
-review? This repository implements the hash-bound input, recorder, and
-result-derivation machinery needed for that experiment. S1, S2, and S3 inputs
-are bound, but every required successful live matrix remains outstanding, so
-the repository does not claim the result in advance.
+review? W2 and scaling now have committed live observations, but W2's catches
+that survive quarantine are visible from diff/cited material, all recorded W3
+EPR packets are quarantined pending fixed-harness replacement, and the W3
+matrices also lack every ablation run plus three ordinary observations. The
+three complete clean scaling cells each contain one supported non-target
+finding and no unsupported or indeterminate finding, but every target-bearing
+S3 cell remains incomplete and unscored. The repository therefore does not
+claim causal uplift or a precision curve.

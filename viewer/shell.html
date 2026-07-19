@@ -1224,12 +1224,13 @@
         el("h2", { text: "Method-specific scaling results", attrs: { id: "scaling-title" } }),
         el("p", {
           className: "detail-copy",
-          text: "Target catches are matched precommitted observations. An unmatched non-Merge run is not an unsupported objection; finding-level adjudication remains separate."
+          text: "Target catches are matched precommitted observations. Every other promoted finding is bound to its final, finding, and archived evidence hashes before it is classified as supported, unsupported, or indeterminate. A non-Merge result alone never makes an objection unsupported."
         }),
         el("div", { className: "table-wrap" }, el("table", {}, [
           el("thead", {}, el("tr", {}, [
             "Scenario", "Tier / planned N", "Method", "Supported target catches",
-            "Unmatched non-Merge runs", "Unsupported objections"
+            "Supported non-target findings", "Unsupported objections",
+            "Indeterminate findings"
           ].map(value => el("th", { text: value })))),
           el("tbody", {}, rows.map(row => el("tr", {}, [
             el("td", {}, [
@@ -1247,16 +1248,20 @@
               false
             )]),
             el("td", {}, [scalingMetric(
-              row.unmatched_non_merge_run_count,
-              row.non_merge_run_count,
+              row.supported_non_target_finding_count,
+              row.adjudication_required_count,
+              false
+            )]),
+            el("td", {}, [scalingMetric(
+              row.unsupported_objection_count,
+              row.adjudication_required_count,
               true
             )]),
-            el("td", {
-              text: row.unsupported_objection_count == null
-                ? (row.finding_adjudication_status === "adjudication-required"
-                    ? "Adjudication required" : "—")
-                : String(row.unsupported_objection_count)
-            })
+            el("td", {}, [scalingMetric(
+              row.indeterminate_finding_count,
+              row.adjudication_required_count,
+              true
+            )])
           ])))
         ]))
       ]);

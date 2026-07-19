@@ -12,7 +12,14 @@ BROWSER_BLOCK = ROOT / "docs" / "verification" / "w1-browser-blocked.json"
 BROWSER_BLOCK_RETRY = (
     ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-02.json"
 )
+BROWSER_BLOCK_LIVE_RETRY = (
+    ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-03.json"
+)
 LIVE_APPEND_ONLY = ROOT / "docs" / "verification" / "live-append-only.json"
+RECOVERY_USAGE_BLOCK = (
+    ROOT / "docs" / "verification" /
+    "recovery-usage-limit-blocked-20260718.json"
+)
 W4_LINE_BUDGET = ROOT / "docs" / "verification" / "w4-line-budget.json"
 
 
@@ -66,6 +73,24 @@ def test_browser_retry_receipt_preserves_the_second_blocked_attempt():
     assert receipt["workarounds_attempted"] == []
 
 
+def test_browser_live_retry_preserves_the_third_blocked_attempt():
+    receipt = json.loads(BROWSER_BLOCK_LIVE_RETRY.read_text())
+
+    assert receipt["schema_version"] == "epr.viewer-browser-check.v2"
+    assert receipt["attempt_number"] == 3
+    assert receipt["checked_commit"] == (
+        "e4ae96b2e82809a0b06ced91415b78c16682b1a8"
+    )
+    assert receipt["status"] == "blocked-before-load"
+    assert receipt["navigation_attempted"] is True
+    assert receipt["navigation_succeeded"] is False
+    assert receipt["page_loaded"] is False
+    assert receipt["console_inspected"] is False
+    assert receipt["visual_inspected"] is False
+    assert receipt["timed_reader_study_performed"] is False
+    assert receipt["workarounds_attempted"] == []
+
+
 def test_live_append_only_receipt_matches_git_name_status():
     receipt = json.loads(LIVE_APPEND_ONLY.read_text())
     completed = subprocess.run(
@@ -83,11 +108,42 @@ def test_live_append_only_receipt_matches_git_name_status():
 
     assert receipt["schema_version"] == "epr.live-append-only-check.v1"
     assert receipt["status"] == "pass"
-    assert len(rows) == receipt["added_paths"] == 173
+    assert len(rows) == receipt["added_paths"] == 6355
     assert all(line.startswith("A\t") for line in rows)
     assert receipt["modified_paths"] == 0
     assert receipt["renamed_paths"] == 0
     assert receipt["deleted_paths"] == 0
+
+    # The receipt is the current live-evidence boundary, not a historical
+    # prefix that later live changes can silently outrun.
+    for revision_range in (
+        f"{receipt['checked_head']}..HEAD",
+        receipt["checked_head"],
+    ):
+        current = subprocess.run(
+            ["git", "diff", "--quiet", revision_range, "--", receipt["path"]],
+            cwd=ROOT,
+            check=False,
+        )
+        assert current.returncode == 0
+
+
+def test_recovery_usage_limit_receipt_preserves_the_fail_closed_boundary():
+    receipt = json.loads(RECOVERY_USAGE_BLOCK.read_text())
+
+    assert receipt["schema_version"] == "epr.recovery-execution-block.v1"
+    assert receipt["checked_commit"] == (
+        "495f94a1c21f983d494fcd721654d74a30505747"
+    )
+    assert receipt["status"] == "blocked-before-replacement-execution"
+    assert receipt["required_precondition"] == (
+        "Commit the tested hash-bound publication quarantine before running "
+        "any replacement arm."
+    )
+    assert receipt["replacement_model_calls_attempted"] is False
+    assert receipt["replacement_attempt_directories_created"] is False
+    assert receipt["workarounds_attempted"] == []
+    assert receipt["reported_retry_after"] == "2026-07-24T23:26:00-04:00"
 
 
 def test_w4_line_budget_receipt_recomputes_and_records_the_miss():

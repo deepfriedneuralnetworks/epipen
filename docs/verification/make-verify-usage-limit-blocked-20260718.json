@@ -1,0 +1,21 @@
+{
+  "schema_version": "epr.verification-execution-block.v1",
+  "recorded_at": "2026-07-18T21:25:40Z",
+  "checked_commit": "495f94a1c21f983d494fcd721654d74a30505747",
+  "command": "make verify",
+  "status": "blocked-before-required-target-completed",
+  "first_block": "The workspace sandbox denied uv access to /Users/hkamdar/.cache/uv/sdists-v9/.git at the packets step.",
+  "approval_request_made": true,
+  "approval_result": "rejected",
+  "approval_boundary": "The approval service reported that the account had reached its usage limit and prohibited workaround, indirect execution, or policy circumvention.",
+  "reported_retry_after": "2026-07-24T23:26:00-04:00",
+  "target_steps_completed_by_make": [],
+  "workarounds_attempted_after_rejection": [],
+  "preexisting_local_checks": [
+    "demo/build.py completed before the make invocation",
+    "viewer/build.py completed before the make invocation",
+    "tests/test_live_results.py completed with 60 passing tests before the make invocation",
+    "focused documentation and viewer/demo test selections completed before the make invocation"
+  ],
+  "note": "These earlier local checks are retained as partial evidence, but they are not reported as a successful make verify run. The required target remains unverified."
+}

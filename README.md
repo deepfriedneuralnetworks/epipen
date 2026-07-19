@@ -127,34 +127,56 @@ unsupported blockers. A separate historical
 all six hard checks passing. These are reliability observations for one worked
 input, not v2 head-to-head evidence, an uplift claim, or a human decision.
 
-The v2 recorder preserves failures as evidence too. Its first
-[thorough clean-control attempt](demo/live/v2/pr32-clean/20260718-epr-thorough-01/final.json)
-failed before a model response because the sandbox made Codex's state database
-read-only; it is ineligible for a live claim. The generated
-[live-study ledger](demo/live-results.json) therefore contains one failed
-attempt, zero eligible observations, and zero head-to-head rows. Its
-[precommitted plan](demo/live-study-plan.json) binds the five W2 inputs and three
-dedicated W3 inputs: S1 correlated independence, S2 omitted undercutter, and S3
-transport-bridge memory.
-[`demo/prepare_w3_inputs.py`](demo/prepare_w3_inputs.py) regenerates those
-fixtures and hash-bound comparison contracts byte for byte, while
-[`tests/test_w3_inputs.py`](tests/test_w3_inputs.py) verifies that S1's shared
-author lineage comes from pinned official arXiv Atom metadata and is absent
-from ordinary input, and that S2's SPC qualification is visible only after a
-raw-source grant. It also verifies S3's context-only entity-fragmentation
-boundary: ordinary review lacks the existing equivalent claim, while full-KB
-review receives it through a one-hop neighborhood and duplicate-candidate lane.
-The original qualifier-loss S3 remains rejected design history because its diff
-and cited sources expose the qualification to ordinary review.
+The v2 recorder preserves failures as evidence too. The generated
+[live-study ledger](demo/live-results.json) replays 64 immutable final receipts:
+38 recorded, 24 failed, and two invalid. A post-run audit found that the EPR
+live harness copied pinned raw sources but failed to pass their directory into
+quote verification. That implementation defect manufactured a
+`quote-verbatim` hard failure in 13 recorded EPR packets and could force
+`Request changes`. The exact final, result, and failed-check hashes were frozen
+before any recovery outcome in
+[`demo/live-publication-quarantine.json`](demo/live-publication-quarantine.json),
+and the runner regression lives in
+[`tests/test_live_arm.py`](tests/test_live_arm.py).
+
+The fail-closed publisher retains those 13 packets but excludes them from
+eligible rows and arm counts. Five additional recorded ordinary runs remain
+quarantined because they do not identify a model, leaving 20 publishable
+observations. Every excluded, failed, and invalid attempt remains reachable
+under [`demo/live/v2/`](demo/live/v2/).
+
+Three W2 matrices remain complete: `pr32-clean`, `pr32-qualifier-loss`, and
+`source-gaming-injection`. In the two seeded-defect matrices, ordinary review
+matched 0/1 and EPR matched 1/1; both EPR matches are `diff_or_cited`, not
+`full_context`. The Eggs and LHC EPR packets are among the 13 quarantined runs,
+so their matrices are incomplete rather than silently reinterpreted. The exact
+rows and interpretation paragraphs are in
+[`demo/results.json`](demo/results.json) and
+[`demo/live-results.json`](demo/live-results.json).
+
+All nine W3 EPR Thorough packets are quarantined by the same exact incident.
+The publishable arm counts are therefore S1 ordinary 1 / context ablation 0 /
+EPR 0, S2 2 / 0 / 0, and S3 3 / 0 / 0. The ledger exposes no W3 head-to-head
+rows and makes no causal uplift claim. Thirteen fixed-harness EPR replacements
+were precommitted but have not run; no recovery outcome is imputed. The
+[precommitted plan](demo/live-study-plan.json),
+[`demo/prepare_w3_inputs.py`](demo/prepare_w3_inputs.py), and
+[`tests/test_w3_inputs.py`](tests/test_w3_inputs.py) bind the input identities
+and visibility boundaries; they are not substituted for the missing live
+observations.
 
 The [scaling publisher](demo/summarize_live.py) independently replays recorder
 validation and comparison scoring under a
-[hash-bound policy](demo/live-scaling-adjudication.json), scores each method
-separately, and does not call an unmatched non-Merge run an unsupported
-objection. The ledger retains twelve incomplete, unscored planning rows with
-nullable counts; the viewer renders only completed scaling rows. No successful
-v2 head-to-head, completed scaling result, curve, or uplift is claimed in this
-README.
+[hash-bound policy](demo/live-scaling-adjudication.json). Only the three clean
+control cells are complete. Every S3 EPR scaling packet is quarantined, so the
+Focused, Thorough, and Adversarial S3 cells are incomplete and every score is
+`null`. Hash-bound finding adjudication v2 classifies the exact promoted catch
+in each clean cell as one supported non-target finding: Focused ordinary,
+Thorough ordinary, and Adversarial EPR. Each clean cell therefore reports one
+supported non-target finding, zero unsupported objections, and zero
+indeterminate findings. These supported concerns on a clean input do not create
+a target-bearing scaling comparison, so there is still no publishable precision
+curve.
 
 ## How it works
 

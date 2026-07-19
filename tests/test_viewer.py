@@ -403,7 +403,7 @@ def add_complete_live_matrix(manifest: Path) -> tuple[Path, Path]:
         final_paths.append(path)
 
     plan = {
-        "schema_version": "epr.live-study-plan.v1",
+        "schema_version": LIVE_SUMMARY["STUDY_PLAN_SCHEMA"],
         "head_to_head_methods": ["ordinary-live", "epr-live"],
         "matrix_requirements": [{
             "case_id": "case", "effort_tier": "thorough",
@@ -416,6 +416,7 @@ def add_complete_live_matrix(manifest: Path) -> tuple[Path, Path]:
         "scaling_plan": [],
     }
     plan_path = demo / "live-study-plan.json"
+    bind_publication_quarantine(plan_path, plan)
     plan_path.write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")
     ledger = LIVE_SUMMARY["summarize_live"](live_root, plan_path)
     ledger_path = demo / "live-results.json"
@@ -462,6 +463,7 @@ def bind_scaling_adjudication(plan_path: Path, plan: dict) -> None:
             }
             for item in plan["scaling_plan"]
         ],
+        "finding_adjudications": [],
         "schema_version": LIVE_SUMMARY["SCALING_ADJUDICATION_SCHEMA"],
         "scoring_policy": LIVE_SUMMARY["SCALING_ADJUDICATION_POLICY"],
     }
@@ -472,6 +474,19 @@ def bind_scaling_adjudication(plan_path: Path, plan: dict) -> None:
         "path": artifact_path.name,
         "path_scope": "study-plan",
         "schema_version": LIVE_SUMMARY["SCALING_ADJUDICATION_SCHEMA"],
+        "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
+    }
+
+
+def bind_publication_quarantine(plan_path: Path, plan: dict) -> None:
+    source = ROOT / "demo" / "live-publication-quarantine.json"
+    artifact_path = plan_path.with_name("live-publication-quarantine.json")
+    shutil.copyfile(source, artifact_path)
+    plan["publication_quarantine"] = {
+        "algorithm": "sha256",
+        "path": artifact_path.name,
+        "path_scope": "study-plan",
+        "schema_version": LIVE_SUMMARY["PUBLICATION_QUARANTINE_SCHEMA"],
         "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
     }
 
@@ -517,6 +532,44 @@ def test_build_is_deterministic_and_emits_only_index(tmp_path):
     assert "statement: Some systems work." in entities["claim:old"]["text"]
     assert entities["topic:foundations/test"]["version"] == "current"
     assert "The bounded topic body." in entities["topic:foundations/test"]["text"]
+
+
+def test_primary_enum_labels_are_sentence_cased_before_display():
+    shell = (ROOT / "viewer" / "shell.html").read_text()
+
+    assert '.replaceAll("_", " ")' in shell
+    assert '.replaceAll("-", " ")' in shell
+    for binding in (
+        "text: sentence(name)",
+        "text: sentence(packet.trigger.kind)",
+        'text: "Suggested: " + sentence(packet.suggested_disposition)',
+        "const status = sentence(attempt.status",
+        "const method = sentence(attempt.method",
+        "const tier = sentence(attempt.effort_tier",
+        "text: sentence(row.scenario || row.case_id)",
+        "text: sentence(row.effort_tier)",
+        "text: sentence(row.status)",
+        "text: sentence(row.method)",
+        "text: sentence(row.suggested_disposition)",
+        "row.caught_via ? sentence(row.caught_via)",
+    ):
+        assert binding in shell
+
+    # Identifiers and hashes may remain verbatim in secondary mono/path rows,
+    # but enum-like values must not be wired straight into primary labels.
+    for direct_binding in (
+        "text: packet.trigger.kind",
+        "text: packet.suggested_disposition",
+        "text: attempt.status",
+        "text: attempt.method",
+        "text: attempt.effort_tier",
+        "text: row.scenario",
+        "text: row.effort_tier",
+        "text: row.status",
+        "text: row.method",
+        "text: row.suggested_disposition",
+    ):
+        assert direct_binding not in shell
 
 
 def test_embedded_packet_is_a_hash_only_audit_projection(tmp_path):
@@ -946,12 +999,15 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
                 row["method"],
                 row["supported_target_catch_count"],
                 row["unmatched_non_merge_run_count"],
+                row["supported_non_target_finding_count"],
                 row["unsupported_objection_count"],
+                row["indeterminate_finding_count"],
+                row["finding_adjudication_status"],
             )
             for row in ledger["scaling_rows"]
         ] == [
-            ("ordinary-live", 1, 0, None),
-            ("epr-live", 1, 0, None),
+            ("ordinary-live", 1, 0, 0, 0, 0, "complete"),
+            ("epr-live", 1, 0, 0, 0, 0, "complete"),
         ]
     assert ledger["head_to_head_rows"] == []
     results_path = tmp_path / "demo" / "results.json"
@@ -986,14 +1042,22 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
         assert [row["unmatched_non_merge_run_count"] for row in scaling_rows] == [
             0, 0
         ]
+        assert [row["promoted_finding_count"] for row in scaling_rows] == [0, 0]
+        assert [row["adjudication_required_count"] for row in scaling_rows] == [
+            0, 0
+        ]
         assert data["results"]["completed_scaling_rows"] == scaling_rows
         assert "Method-specific scaling results" in rendered
         assert "Supported target catches" in rendered
-        assert "Unmatched non-Merge runs" in rendered
+        assert "Supported non-target findings" in rendered
         assert "Unsupported objections" in rendered
+        assert "Indeterminate findings" in rendered
+        assert "Every other promoted finding is bound" in rendered
 
 
-def test_committed_incomplete_scaling_rows_do_not_render_as_results(tmp_path):
+def test_committed_scaling_rows_render_only_the_three_complete_clean_cells(
+    tmp_path,
+):
     output = tmp_path / "committed-viewer.html"
     rendered = build(
         ROOT / "demo" / "manifest.json", output_path=output
@@ -1001,9 +1065,58 @@ def test_committed_incomplete_scaling_rows_do_not_render_as_results(tmp_path):
     data = viewer_data(rendered)
 
     assert len(data["results"]["scaling_rows"]) == 12
-    assert all(row["complete"] is False for row in data["results"]["scaling_rows"])
-    assert data["results"]["completed_scaling_rows"] == []
+    assert sum(
+        row["complete"] is True
+        for row in data["results"]["scaling_rows"]
+    ) == 6
+    assert len(data["results"]["completed_scaling_rows"]) == 6
+    assert all(
+        row["complete"] is (row["scenario"] == "clean-control")
+        for row in data["results"]["scaling_rows"]
+    )
+    assert {
+        (row["scenario"], row["effort_tier"], row["method"])
+        for row in data["results"]["completed_scaling_rows"]
+    } == {
+        (scenario, tier, method)
+        for scenario in ("clean-control",)
+        for tier in ("focused", "thorough", "adversarial")
+        for method in ("ordinary-live", "epr-live")
+    }
+    completed = data["results"]["completed_scaling_rows"]
+    assert all(
+        row["adjudication_schema_version"]
+        == "epr.live-scaling-adjudication.v2"
+        and row["finding_adjudication_status"] == "complete"
+        for row in completed
+    )
+    for tier in ("focused", "thorough", "adversarial"):
+        cell = [row for row in completed if row["effort_tier"] == tier]
+        assert len(cell) == 2
+        assert sum(row["promoted_finding_count"] for row in cell) == 1
+        assert sum(row["adjudication_required_count"] for row in cell) == 1
+        assert sum(row["supported_non_target_finding_count"] for row in cell) == 1
+        assert sum(row["unsupported_objection_count"] for row in cell) == 0
+        assert sum(row["indeterminate_finding_count"] for row in cell) == 0
+
+    incomplete_s3 = [
+        row for row in data["results"]["scaling_rows"]
+        if row["scenario"] == "transport-bridge-memory"
+    ]
+    assert len(incomplete_s3) == 6
+    assert all(
+        row["complete"] is False
+        and row["supported_non_target_finding_count"] is None
+        and row["unsupported_objection_count"] is None
+        and row["indeterminate_finding_count"] is None
+        and row["finding_adjudication_status"]
+        == "not-assessed-incomplete-matrix"
+        for row in incomplete_s3
+    )
     assert "DATA.results.completed_scaling_rows" in rendered
+    assert "Method-specific scaling results" in rendered
+    assert "Supported non-target findings" in rendered
+    assert "Indeterminate findings" in rendered
 
 
 def test_failed_final_for_an_unlisted_case_is_reachable_without_a_claim(tmp_path):

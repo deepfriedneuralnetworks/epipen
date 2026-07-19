@@ -1,0 +1,25 @@
+{
+  "attempt_number": 3,
+  "browser": "Codex In-app Browser",
+  "browser_plugin_version": "26.707.51957",
+  "checked_commit": "e4ae96b2e82809a0b06ced91415b78c16682b1a8",
+  "console_inspected": false,
+  "navigation_attempted": true,
+  "navigation_succeeded": false,
+  "page_loaded": false,
+  "policy_boundary": "Browser Use rejected the local file URL under its URL policy and explicitly prohibited workaround, indirect execution, raw CDP or browser commands, alternate browser surfaces, or policy circumvention.",
+  "recorded_at_utc": "2026-07-18T20:17:16Z",
+  "requested_checks": [
+    "desktop visual inspection",
+    "390x844 visual inspection",
+    "console inspection",
+    "timed first-reader study"
+  ],
+  "schema_version": "epr.viewer-browser-check.v2",
+  "status": "blocked-before-load",
+  "target": "dist/index.html",
+  "timed_reader_study_performed": false,
+  "visual_inspected": false,
+  "workarounds_attempted": [],
+  "worktree_note": "The viewer was freshly rebuilt from the committed live finals and regenerated live ledger before navigation; generated ledger/report edits were not yet committed."
+}
