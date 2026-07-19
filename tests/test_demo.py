@@ -36,9 +36,9 @@ def test_manifest_packets_validate_and_match_hashes():
         if item["complete"] is True and item["case_id"] in W3_VIEWER_CASES
     }
     assert manifest["schema_version"] == "epr.demo.v1"
-    assert manifest["default_case"] == "pr32-clean"
+    assert manifest["default_case"] == "flagship-tegmark-bostrom"
     assert {c["id"] for c in manifest["cases"]} == (
-        set(SCENARIOS) | completed_w3
+        set(SCENARIOS) | completed_w3 | {"flagship-tegmark-bostrom"}
     )
     for case in manifest["cases"]:
         assert (ROOT / case["fixture"]).is_dir()

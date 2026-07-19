@@ -1,6 +1,25 @@
 {
   "cases": [
     {
+      "baseline": null,
+      "description": "Pre-registered new source, live thorough review, real KB git history; the owner decides.",
+      "diff": "flagship/branch.diff",
+      "fixture": "fixtures/lhc-wiki",
+      "id": "flagship-tegmark-bostrom",
+      "kind": "worked_example",
+      "label": "Tegmark & Bostrom 2005 enters the LHC safety wiki",
+      "packets": {
+        "thorough": {
+          "path": "flagship/packet.json",
+          "sha256": "12a0c95776e83d7800aae06fadfdeb7f7cab269d0d842dcdf15f9695c3bc3e9f"
+        }
+      },
+      "sources": {
+        "arxiv:astro-ph/0512204": "case-sources/flagship-astro-ph-0512204.txt"
+      },
+      "upstream_diff": null
+    },
+    {
       "baseline": "baselines/pr32-clean.json",
       "description": "A claim-and-evidence semantic projection of attention-wiki PR #32.",
       "diff": "diffs/pr32-clean.diff",
@@ -253,7 +272,36 @@
       "upstream_diff": null
     }
   ],
-  "default_case": "pr32-clean",
+  "default_case": "flagship-tegmark-bostrom",
+  "flagship": {
+    "case": "flagship-tegmark-bostrom",
+    "kb": "lhc-wiki",
+    "preregistration": "flagship/source-preregistration.json",
+    "run_record": "flagship/run-record.json"
+  },
+  "kbs": [
+    {
+      "description": "A curated-debate KB about attention interpretability: does attention explain model behavior, and how exact are efficient variants?",
+      "id": "attention-wiki",
+      "origin": "fixtures/attention-wiki.origin.json",
+      "path": "fixtures/attention-wiki",
+      "title": "Attention wiki"
+    },
+    {
+      "description": "A confident-answer-with-complex-evidence KB: how natural-exposure, transport, and capture premises bound collider black-hole scenarios.",
+      "id": "lhc-wiki",
+      "origin": "fixtures/lhc-wiki.origin.json",
+      "path": "fixtures/lhc-wiki",
+      "title": "LHC safety wiki"
+    },
+    {
+      "description": "A mundane-but-contested nutrition KB: eggs, dietary cholesterol, biomarkers, and event outcomes kept as distinct estimands.",
+      "id": "eggs-wiki",
+      "origin": "fixtures/eggs-wiki.origin.json",
+      "path": "fixtures/eggs-wiki",
+      "title": "Eggs & cholesterol wiki"
+    }
+  ],
   "live_results": "live-results.json",
   "results": "results.json",
   "schema_version": "epr.demo.v1"

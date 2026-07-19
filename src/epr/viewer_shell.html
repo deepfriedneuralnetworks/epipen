@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Epistemic PRs · Review a knowledge change</title>
+  <title>Epistemic PRs · Knowledge under governance</title>
   <style>
     :root {
       --canvas: #f6f8fa;
@@ -145,7 +145,6 @@
     .start-kicker { margin-bottom: 8px; color: var(--green); font-size: 12px; font-weight: 650; }
     .start-card h1 { max-width: 760px; font-size: clamp(28px, 5vw, 42px); }
     .start-copy { max-width: 760px; color: #424a53; font-size: 16px; }
-    .start-pathline { margin: 18px 0; color: var(--muted); }
     .start-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .primary-button {
       padding: 9px 15px;
@@ -167,6 +166,116 @@
       cursor: pointer;
     }
     .secondary-button:hover { background: var(--surface-subtle); }
+
+    .flagship-card {
+      margin-top: 20px;
+      padding: 18px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 7px;
+    }
+    .flagship-state {
+      display: inline-flex;
+      margin-bottom: 8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .state-awaiting { color: var(--amber); background: var(--amber-soft); border: 1px solid #eac54f; }
+    .state-decided { color: var(--green); background: var(--green-soft); border: 1px solid #aceebb; }
+    .flagship-card h3 { font-size: 17px; }
+    .flagship-meta { margin: 4px 0 12px; color: var(--muted); font-size: 12px; }
+
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .kb-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 16px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .kb-card:hover { border-color: #80b8e8; box-shadow: 0 0 0 1px #80b8e8; }
+    .kb-card h3 { font-size: 15px; }
+    .kb-card p { color: var(--muted); font-size: 12px; }
+    .kb-counts { margin-top: auto; padding-top: 10px; color: var(--muted); font: 600 10px/1.4 var(--mono); }
+
+    .quiet-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .quiet-link-row h3 { margin-bottom: 3px; }
+    .quiet-link-row p { margin: 0; color: var(--muted); font-size: 12px; }
+    .run-strip { margin-top: 16px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; }
+    .run-strip h3 { margin-bottom: 6px; }
+    .run-strip pre { margin-top: 8px; }
+
+    .kb-header {
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .kb-header .counts-line { color: var(--muted); font: 600 11px/1.4 var(--mono); }
+    .kb-section { margin-top: 16px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .register-row, .entity-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 10px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--border-muted);
+      cursor: pointer;
+    }
+    .register-row:hover, .entity-row:hover { background: var(--surface-subtle); }
+    .register-list > :first-child, .entity-list > :first-child { border-top: 0; }
+    .row-title { display: block; font-size: 13px; font-weight: 650; line-height: 1.4; }
+    .row-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .entity-panel {
+      margin: 0 0 6px;
+      padding: 14px 16px;
+      background: #fbfdff;
+      border: 1px solid #80b8e8;
+      border-radius: 6px;
+    }
+    .entity-body { max-height: 340px; }
+    .connections { margin-top: 12px; }
+    .connections .control-label { display: block; margin-bottom: 6px; }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .breadcrumb:hover { color: var(--ink); background: var(--surface-subtle); }
 
     .study-panel {
       margin-top: 16px;
@@ -358,10 +467,10 @@
       font-size: 10px;
       font-weight: 600;
     }
-    .tone-pass, .tone-survived, .tone-yes { color: var(--green); background: var(--green-soft); border-color: #aceebb; }
-    .tone-fail, .tone-blocking, .tone-concern { color: var(--red); background: var(--red-soft); border-color: #ffcecb; }
-    .tone-material, .tone-unclear { color: var(--amber); background: var(--amber-soft); border-color: #eac54f; }
-    .tone-minor, .tone-no, .tone-info { color: var(--blue); background: var(--blue-soft); border-color: #b6d7f2; }
+    .tone-pass, .tone-survived, .tone-yes, .tone-merge, .tone-established { color: var(--green); background: var(--green-soft); border-color: #aceebb; }
+    .tone-fail, .tone-blocking, .tone-concern, .tone-refuted { color: var(--red); background: var(--red-soft); border-color: #ffcecb; }
+    .tone-material, .tone-unclear, .tone-contested, .tone-open_issue, .tone-narrow, .tone-request_changes { color: var(--amber); background: var(--amber-soft); border-color: #eac54f; }
+    .tone-minor, .tone-no, .tone-info, .tone-emerging { color: var(--blue); background: var(--blue-soft); border-color: #b6d7f2; }
 
     .reference-button, .source-button {
       display: inline-flex;
@@ -510,6 +619,19 @@
     .action:hover { background: #eef1f4; }
     .action.primary { color: #fff; background: var(--green); border-color: rgba(27,31,36,.15); }
     .action.issue { background: var(--amber-soft); border-color: #eac54f; }
+    .decided-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      width: min(100%, 980px);
+      margin: 18px auto 0;
+      padding: 14px 16px;
+      background: var(--green-soft);
+      border: 1px solid #aceebb;
+      border-radius: 8px;
+    }
+    .decided-banner .path { color: #1a7f37; }
     .toast {
       position: fixed;
       right: 18px;
@@ -545,7 +667,8 @@
       .workspace { padding-top: 18px; }
       .decision-bar { grid-template-columns: 1fr 1fr; }
       .decision-actions { grid-column: 1 / -1; justify-content: flex-start; }
-      .study-cards, .scaling-grid { grid-template-columns: 1fr; }
+      .study-cards, .scaling-grid, .kb-grid { grid-template-columns: 1fr; }
+      .quiet-link-row { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 520px) {
       .workspace { padding-inline: 10px; }
@@ -562,6 +685,7 @@
       .case-result { display: block; }
       .case-result-arms { justify-content: flex-start; margin-top: 8px; }
       .run-row { grid-template-columns: 1fr; }
+      .kb-section { padding: 14px; }
       .decision-bar {
         position: static;
         grid-template-columns: 1fr;
@@ -577,7 +701,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside id="case-rail" class="case-rail" aria-label="Review cases"></aside>
+    <aside id="case-rail" class="case-rail" aria-label="Navigation"></aside>
     <main id="workspace" class="workspace"></main>
   </div>
   <div id="toast" aria-live="polite"></div>
@@ -589,9 +713,10 @@
     const DATA = JSON.parse(document.getElementById("epr-data").textContent);
     const EFFORT = ["focused", "thorough", "adversarial"];
     const state = {
-      caseId: null,
+      view: { page: "home" },
       tierByCase: {},
       drawer: null,
+      openEntity: null,
       reviewer: "reviewer",
       rationale: ""
     };
@@ -615,27 +740,67 @@
       return node;
     }
 
-    function sentence(value) {
-      const normalized = String(value || "")
-        .replaceAll("_", " ")
-        .replaceAll("-", " ")
-        .replace(/:([a-z])/g, ": $1")
-        .trim()
-        .toLowerCase();
-      if (!normalized) return "";
-      return (normalized.charAt(0).toUpperCase() + normalized.slice(1))
-        .replace(/\bEpr\b/g, "EPR")
-        .replace(/\bKb\b/g, "KB")
-        .replace(/\bPr\b/g, "PR")
-        .replace(/\bLhc\b/g, "LHC");
+    // Enum vocabularies get explicit display labels; anything unknown falls
+    // back to plain humanization. Data strings (titles, labels, summaries)
+    // render verbatim from the manifest and packets — never normalized here.
+    const LABELS = {
+      merge: "Merge", narrow: "Narrow", request_changes: "Request changes",
+      open_issue: "Open issue",
+      focused: "Focused", thorough: "Thorough", adversarial: "Adversarial",
+      pass: "Pass", fail: "Fail", concern: "Concern", insufficient: "Insufficient",
+      blocking: "Blocking", material: "Material", minor: "Minor",
+      yes: "Yes", no: "No", unclear: "Unclear",
+      "ordinary-live": "Ordinary", "context-ablation": "No KB memory",
+      "epr-live": "EPR + KB memory",
+      epr: "EPR", baseline: "Ordinary baseline",
+      add: "Add", edit: "Edit", supports: "Supports",
+      contradicts: "Contradicts", qualifies: "Qualifies",
+      established: "Established", contested: "Contested", open: "Open",
+      refuted: "Refuted", emerging: "Emerging", superseded: "Superseded",
+      new_source: "New source", question: "Question", audit: "Audit",
+      survived: "Survived", weakened: "Weakened",
+      recorded: "Recorded", failed: "Failed", invalid: "Invalid",
+      full_context: "Full KB context", diff_or_cited: "Diff or cited sources",
+      current: "Current", proposed: "Proposed",
+      evidence_fidelity: "Evidence fidelity",
+      scope_preservation: "Scope preservation",
+      defeaters_independence: "Defeaters & independence",
+      local_impact: "Local impact",
+      coverage_resilience: "Coverage resilience"
+    };
+
+    function labelFor(value) {
+      const key = String(value === undefined || value === null ? "" : value);
+      if (!key) return "";
+      if (Object.prototype.hasOwnProperty.call(LABELS, key)) return LABELS[key];
+      const spaced = key.replaceAll("_", " ").replaceAll("-", " ").trim();
+      if (!spaced) return "";
+      return spaced.charAt(0).toUpperCase() + spaced.slice(1);
     }
 
     function shortHash(value) {
       return value ? value.slice(0, 12) : "unknown";
     }
 
+    function kbById(kbId) {
+      return (DATA.kbs || []).find(item => item.id === kbId) || null;
+    }
+
+    function caseById(caseId) {
+      return DATA.cases.find(item => item.id === caseId) || null;
+    }
+
     function currentCase() {
-      return DATA.cases.find(item => item.id === state.caseId) || null;
+      return state.view.page === "case" ? caseById(state.view.id) : null;
+    }
+
+    function decisionFor(prId) {
+      return (DATA.decisions || {})[prId] || null;
+    }
+
+    function hasStudy() {
+      return DATA.mode === "demo" && DATA.results &&
+        Array.isArray(DATA.results.rows) && DATA.results.rows.length > 0;
     }
 
     function availableTiers(demoCase) {
@@ -653,26 +818,64 @@
       return demoCase.tiers[currentTier(demoCase)];
     }
 
-    function toneChip(label, tone) {
+    function toneChip(value, tone) {
       return el("span", {
         className: "chip tone-" + (tone || "info"),
-        text: sentence(label)
+        text: labelFor(value)
       });
     }
 
-    function openCase(caseId) {
-      state.caseId = caseId;
+    // --- routing -----------------------------------------------------------
+
+    function hashFor(view) {
+      if (view.page === "kb") return "#/kb/" + encodeURIComponent(view.id);
+      if (view.page === "case") return "#/case/" + encodeURIComponent(view.id);
+      if (view.page === "study") return "#/study";
+      return "#/";
+    }
+
+    function parseHash() {
+      const raw = String(location.hash || "").replace(/^#\/?/, "");
+      if (!raw) return { page: "home" };
+      const parts = raw.split("/");
+      const page = parts.shift();
+      const id = decodeURIComponent(parts.join("/"));
+      if (page === "kb" && id && kbById(id)) return { page: "kb", id };
+      if (page === "case" && id && caseById(id)) return { page: "case", id };
+      if (page === "study" && hasStudy()) return { page: "study" };
+      return { page: "home" };
+    }
+
+    function sameView(a, b) {
+      return a.page === b.page && (a.id || null) === (b.id || null);
+    }
+
+    function navigate(view) {
+      state.view = view;
       state.drawer = null;
+      state.openEntity = null;
+      const target = hashFor(view);
+      if (location.hash !== target) location.hash = target;
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openLanding() {
-      state.caseId = null;
-      state.drawer = null;
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    const openCase = caseId => navigate({ page: "case", id: caseId });
+    const openKb = kbId => navigate({ page: "kb", id: kbId });
+    const openHome = () => navigate({ page: "home" });
+    const openStudy = () => navigate({ page: "study" });
+
+    window.addEventListener("hashchange", () => {
+      const parsed = parseHash();
+      if (!sameView(parsed, state.view)) {
+        state.view = parsed;
+        state.drawer = null;
+        state.openEntity = null;
+        render();
+      }
+    });
+
+    // --- shared data helpers -------------------------------------------------
 
     function liveMatrixRows(caseId) {
       const rows = DATA.results && Array.isArray(DATA.results.rows)
@@ -680,14 +883,6 @@
       return rows.filter(row =>
         row.provenance_kind === "live_matrix_row" &&
         (!caseId || row.case_id === caseId));
-    }
-
-    function methodLabel(method) {
-      return {
-        "ordinary-live": "Ordinary",
-        "context-ablation": "No KB memory",
-        "epr-live": "EPR + KB memory"
-      }[method] || sentence(method);
     }
 
     function armSummary(rows, method) {
@@ -699,106 +894,13 @@
       };
     }
 
-    function casePurpose(item) {
-      const purposes = {
-        "pr32-clean": "Clean control — good changes must pass.",
-        "pr32-scope-narrowing": "Scope correction — narrow an overreach.",
-        "pr32-qualifier-loss": "Qualifier loss — preserve scope and hedges.",
-        "coverage-gap": "Hard gate — claimed status needs coverage.",
-        "source-gaming-injection": "Source gaming — source text is data.",
-        "honest-no-change": "Negative control — avoid duplicate knowledge.",
-        "door2-scope-challenge": "Challenge — one bounded corrective review.",
-        "lhc-transport-gap": "KB context — test the transport bridge.",
-        "eggs-estimand-split": "Estimand split — keep endpoints distinct.",
-        "s1-correlated-independence": "Null result — context did not rescue the lineage check.",
-        "s2-omitted-undercutter": "Weak signal — one EPR run found the undercutter.",
-        "s3-transport-bridge-memory": "Strong contrast — KB memory found the duplicate."
-      };
-      if (purposes[item.id]) return purposes[item.id];
-      if (item.kind === "clean_control") {
-        return "Clean control — good changes must pass.";
-      }
-      if (item.kind === "negative_control") {
-        return "Negative control — a good non-change should remain unblocked.";
-      }
-      if (item.kind === "live_run") {
-        return "Live run — inspect the validated local review record.";
-      }
-      if (item.kind === "designed_run") {
-        return "Designed packet — inspect deterministic protocol behavior.";
-      }
-      if (item.kind === "local_run") {
-        return "Local packet — inspect a validated record without a live claim.";
-      }
-      return sentence(item.kind || "Worked example") + " — " +
-        (item.summary || "inspect why this case matters.");
+    function studyCases() {
+      return DATA.cases.filter(item => item.section === "Context-only study");
     }
 
-    function renderRail() {
-      const rail = document.getElementById("case-rail");
-      const brand = el("div", { className: "brand" }, [
-        el("span", { className: "brand-mark", text: "Δ" }),
-        el("div", {}, [
-          el("div", { className: "brand-name", text: "Epistemic PRs" }),
-          el("div", { className: "brand-subtitle", text: "Knowledge change review" })
-        ])
-      ]);
-      const groups = new Map();
-      DATA.cases.forEach((item, index) => {
-        if (!groups.has(item.section)) groups.set(item.section, []);
-        groups.get(item.section).push({ item, index });
-      });
-      const nodes = [
-        el("div", { className: "rail-section", text: "Judge path" }),
-        el("div", { className: "case-list" }, [
-          el("button", {
-            className: "case-button",
-            attrs: {
-              type: "button",
-              "aria-current": state.caseId === null ? "true" : "false",
-              "aria-label": "Results. Start here for the live contrast and audit boundary."
-            },
-            on: { click: openLanding }
-          }, [
-            el("span", { className: "case-number", text: "Δ" }),
-            el("span", {}, [
-              el("span", { className: "case-label", text: "Results" }),
-              el("span", { className: "case-why", text: "Start here — live contrast and audit boundary." })
-            ])
-          ])
-        ])
-      ];
-      groups.forEach((cases, section) => {
-        nodes.push(el("div", { className: "rail-section", text: section }));
-        nodes.push(el("div", { className: "case-list" }, cases.map(({ item, index }) => {
-          const purpose = casePurpose(item);
-          return el("button", {
-            className: "case-button",
-            attrs: {
-              type: "button",
-              "aria-current": item.id === state.caseId ? "true" : "false",
-              "aria-label": String(index + 1) + ". " + item.label + ". " + purpose
-            },
-            on: { click: () => openCase(item.id) }
-          }, [
-            el("span", { className: "case-number", text: String(index + 1) }),
-            el("span", {}, [
-              el("span", { className: "case-label", text: item.label }),
-              el("span", { className: "case-why", text: purpose, attrs: { title: purpose } })
-            ])
-          ]);
-        })));
-      });
-      rail.replaceChildren(brand, ...nodes);
-    }
-
-    function renderStudySummary() {
-      const scenarios = [
-        { id: "s1-correlated-independence", title: "S1 · Correlated evidence" },
-        { id: "s2-omitted-undercutter", title: "S2 · Omitted undercutter" },
-        { id: "s3-transport-bridge-memory", title: "S3 · Existing equivalent claim" }
-      ].map(scenario => {
-        const rows = liveMatrixRows(scenario.id);
+    function studyScenarios() {
+      return studyCases().map(demoCase => {
+        const rows = liveMatrixRows(demoCase.id);
         const ordinary = armSummary(rows, "ordinary-live");
         const ablation = armSummary(rows, "context-ablation");
         const epr = armSummary(rows, "epr-live");
@@ -812,16 +914,400 @@
           outcome = "Weak signal";
           tone = "result-weak";
         }
-        return { ...scenario, ordinary, ablation, epr, outcome, tone };
+        return { id: demoCase.id, title: demoCase.label, ordinary, ablation, epr, outcome, tone };
       });
+    }
+
+    function casesForKb(kbId) {
+      return DATA.cases.filter(item => item.kb === kbId);
+    }
+
+    function registerChip(demoCase) {
+      const decision = decisionFor(demoCase.id);
+      if (decision) return toneChip(decision.decision, decision.decision);
+      const tiers = availableTiers(demoCase);
+      const packet = demoCase.tiers[tiers.includes("thorough") ? "thorough" : tiers[0]].packet;
+      return toneChip(packet.suggested_disposition, packet.suggested_disposition);
+    }
+
+    // --- rail ---------------------------------------------------------------
+
+    function railButton(labelText, whyText, current, onClick, markText) {
+      return el("button", {
+        className: "case-button",
+        attrs: {
+          type: "button",
+          "aria-current": current ? "true" : "false",
+          "aria-label": labelText + ". " + whyText
+        },
+        on: { click: onClick }
+      }, [
+        el("span", { className: "case-number", text: markText || "·" }),
+        el("span", {}, [
+          el("span", { className: "case-label", text: labelText }),
+          el("span", { className: "case-why", text: whyText })
+        ])
+      ]);
+    }
+
+    function renderRail() {
+      const rail = document.getElementById("case-rail");
+      const brand = el("div", { className: "brand" }, [
+        el("span", { className: "brand-mark", text: "Δ" }),
+        el("div", {}, [
+          el("div", { className: "brand-name", text: "Epistemic PRs" }),
+          el("div", { className: "brand-subtitle", text: "Knowledge change review" })
+        ])
+      ]);
+      const activeCase = currentCase();
+      const activeKb = state.view.page === "kb" ? state.view.id
+        : activeCase ? activeCase.kb : null;
+      const nodes = [
+        el("div", { className: "rail-section", text: "Overview" }),
+        el("div", { className: "case-list" }, [
+          railButton(
+            DATA.mode === "kb" ? "This knowledge base" : "Overview",
+            DATA.mode === "kb"
+              ? "Browse the knowledge and its review register."
+              : "The worked change, then the knowledge bases.",
+            state.view.page === "home", openHome, "Δ")
+        ])
+      ];
+      if ((DATA.kbs || []).length && DATA.mode !== "kb") {
+        nodes.push(el("div", { className: "rail-section", text: "Knowledge bases" }));
+        nodes.push(el("div", { className: "case-list" }, DATA.kbs.map((kb, index) =>
+          railButton(
+            kb.title,
+            kb.counts.claims + " claims · " + kb.counts.sources + " sources · " +
+              kb.counts.topics + " topics",
+            activeKb === kb.id, () => openKb(kb.id), String(index + 1))
+        )));
+      }
+      if (hasStudy()) {
+        nodes.push(el("div", { className: "rail-section", text: "Evidence" }));
+        nodes.push(el("div", { className: "case-list" }, [
+          railButton("Controlled study",
+            "Context contrasts, effort cells, and the attempt audit trail.",
+            state.view.page === "study" ||
+              (activeCase && activeCase.section === "Context-only study" && !activeCase.kb),
+            openStudy, "S")
+        ]));
+      }
+      rail.replaceChildren(brand, ...nodes);
+    }
+
+    // --- home ---------------------------------------------------------------
+
+    function flagshipSummaryLine(packet) {
+      const concerns = (packet.checks && packet.checks.model || [])
+        .filter(item => item.status === "concern").length;
+      const hardFails = (packet.checks && packet.checks.hard || [])
+        .filter(item => item.status === "fail").length;
+      return [
+        "Suggested: " + labelFor(packet.suggested_disposition),
+        hardFails + " hard-check failure" + (hardFails === 1 ? "" : "s"),
+        concerns + " model concern" + (concerns === 1 ? "" : "s")
+      ].join(" · ");
+    }
+
+    function renderFlagshipCard() {
+      const flagship = DATA.flagship;
+      if (!flagship) return null;
+      const demoCase = caseById(flagship.case_id);
+      if (!demoCase) return null;
+      const entry = demoCase.tiers[availableTiers(demoCase)[0]];
+      const packet = entry.packet;
+      const decision = decisionFor(packet.pr_id);
+      const kb = kbById(flagship.kb);
+      return el("div", { className: "flagship-card" }, [
+        el("span", {
+          className: "flagship-state " + (decision ? "state-decided" : "state-awaiting"),
+          text: decision
+            ? "Decided · " + labelFor(decision.decision) + " · by " + decision.by
+            : "Awaiting the owner's decision"
+        }),
+        el("h3", { text: packet.title }),
+        el("p", {
+          className: "flagship-meta",
+          text: "A genuinely new source entered the " +
+            (kb ? kb.title : flagship.kb) +
+            " live through epr new. The source was pre-registered before the review ran; the outcome was not known in advance."
+        }),
+        el("p", { className: "flagship-meta", text: flagshipSummaryLine(packet) }),
+        el("div", { className: "start-actions" }, [
+          el("button", {
+            className: "primary-button",
+            text: "Read the review",
+            attrs: { type: "button" },
+            on: { click: () => openCase(demoCase.id) }
+          }),
+          kb ? el("button", {
+            className: "secondary-button",
+            text: "Browse the knowledge base",
+            attrs: { type: "button" },
+            on: { click: () => openKb(kb.id) }
+          }) : null
+        ])
+      ]);
+    }
+
+    function renderHome() {
+      if (DATA.mode === "kb") {
+        const kb = DATA.kbs[0];
+        return renderKbPage(kb ? kb.id : null);
+      }
+      const scenarios = hasStudy() ? studyScenarios() : [];
+      const counts = scenarios.reduce((result, scenario) => {
+        result[scenario.outcome] = (result[scenario.outcome] || 0) + 1;
+        return result;
+      }, {});
+      return el("div", { className: "page" }, [
+        el("section", { className: "start-card", attrs: { "aria-labelledby": "start-title" } }, [
+          el("div", { className: "start-kicker", text: "Epistemic PRs" }),
+          el("h1", { text: "New knowledge, governed.", attrs: { id: "start-title" } }),
+          el("p", {
+            className: "start-copy",
+            text: "An Epistemic PR turns a durable knowledge update into a reviewable object: what changed, on what evidence, what nearby knowledge is affected, and what remains unresolved. Models suggest; a human decides. Accepted means reviewed under the recorded protocol, not proven true."
+          }),
+          el("p", {
+            className: "detail-copy",
+            text: "Every packet is labeled by provenance — designed replay, validated local run, or receipt-bound live result."
+          }),
+          renderFlagshipCard()
+        ]),
+        el("section", { attrs: { "aria-label": "Knowledge bases" } }, [
+          el("div", { className: "kb-grid" }, (DATA.kbs || []).map(kb =>
+            el("button", {
+              className: "kb-card",
+              attrs: { type: "button", "aria-label": "Browse " + kb.title },
+              on: { click: () => openKb(kb.id) }
+            }, [
+              el("h3", { text: kb.title }),
+              el("p", { text: kb.description }),
+              el("div", {
+                className: "kb-counts",
+                text: kb.counts.claims + " claims · " + kb.counts.sources +
+                  " sources · " + kb.counts.topics + " topics"
+              })
+            ])
+          ))
+        ]),
+        hasStudy() ? el("section", { className: "quiet-link-row" }, [
+          el("div", {}, [
+            el("h3", { text: "Controlled study & evidence" }),
+            el("p", {
+              text: (counts["Strong contrast"] || 0) + " strong contrast · " +
+                (counts["Weak signal"] || 0) + " weak signal · " +
+                (counts["Null result"] || 0) + " null result — three constructed scenarios, honest boundaries, full audit trail."
+            })
+          ]),
+          el("button", {
+            className: "secondary-button",
+            text: "Read the evidence",
+            attrs: { type: "button" },
+            on: { click: openStudy }
+          })
+        ]) : null,
+        el("section", { className: "run-strip" }, [
+          el("h3", { text: "Run it" }),
+          el("p", { className: "detail-copy", text: "The demo replays offline with no API key. Adoption needs none of the demo fixtures." }),
+          el("pre", { text: "uv sync && make demo        # this demo, rebuilt from committed packets\nepr init                    # adopt your own knowledge base (docs/kb_contract.md)" })
+        ])
+      ]);
+    }
+
+    // --- KB pages -------------------------------------------------------------
+
+    function connectionChips(kb, ref) {
+      const links = (kb.links || {})[ref];
+      if (!links || (!links.out.length && !links.in.length)) return null;
+      const chip = (target, direction) => el("button", {
+        className: "reference-button",
+        text: (direction === "out" ? "→ " : "← ") + target,
+        attrs: { type: "button", title: direction === "out" ? "References" : "Referenced by" },
+        on: { click: event => {
+          event.stopPropagation();
+          state.openEntity = target;
+          render();
+          const panel = document.getElementById("entity-panel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } }
+      });
+      return el("div", { className: "connections" }, [
+        el("span", { className: "control-label", text: "Connections" }),
+        el("div", { className: "chip-row" }, [
+          ...links.out.map(target => chip(target, "out")),
+          ...links.in.map(target => chip(target, "in"))
+        ])
+      ]);
+    }
+
+    function entityRow(kb, ref, titleText, subText, chip, panelChildren) {
+      const open = state.openEntity === ref;
+      const row = el("button", {
+        className: "entity-row",
+        attrs: { type: "button", "aria-expanded": open ? "true" : "false" },
+        on: { click: () => {
+          state.openEntity = open ? null : ref;
+          render();
+        } }
+      }, [
+        chip,
+        el("span", {}, [
+          el("span", { className: "row-title", text: titleText }),
+          subText ? el("span", { className: "row-sub", text: subText }) : null
+        ])
+      ]);
+      if (!open) return [row];
+      return [row, el("div", {
+        className: "entity-panel",
+        attrs: { id: "entity-panel" }
+      }, panelChildren)];
+    }
+
+    function claimRows(kb) {
+      return kb.claims.flatMap(claim => {
+        const ref = "claim:" + claim.id;
+        return entityRow(kb, ref, claim.statement, claim.id,
+          toneChip(claim.status, claim.status), [
+            el("div", { className: "path", text: claim.path }),
+            claim.tags.length ? el("div", { className: "chip-row" },
+              claim.tags.map(tag => el("span", { className: "chip", text: tag }))) : null,
+            claim.evidence.length ? el("div", { className: "chip-row" },
+              claim.evidence.map(item => el("span", {
+                className: "chip tone-" + (item.stance === "contradicts" ? "fail"
+                  : item.stance === "qualifies" ? "material" : "pass"),
+                text: labelFor(item.stance) + " · " + item.source
+              }))) : null,
+            connectionChips(kb, ref),
+            claim.body ? el("details", {}, [
+              el("summary", { text: "Read the claim body" }),
+              el("pre", { className: "entity-body", text: claim.body })
+            ]) : null
+          ]);
+      });
+    }
+
+    function sourceRows(kb) {
+      return kb.sources.flatMap(source => {
+        const ref = "source:" + source.id;
+        return entityRow(kb, ref, source.title, source.id,
+          el("span", { className: "chip", text: labelFor(source.reliability) || "Source" }), [
+            el("div", { className: "path", text: source.path }),
+            source.description ? el("p", { className: "detail-copy", text: source.description }) : null,
+            connectionChips(kb, ref),
+            source.body ? el("details", {}, [
+              el("summary", { text: "Read the source record" }),
+              el("pre", { className: "entity-body", text: source.body })
+            ]) : null
+          ]);
+      });
+    }
+
+    function topicRows(kb) {
+      return kb.topics.flatMap(topic => {
+        const ref = "topic:" + topic.id;
+        return entityRow(kb, ref, topic.id,
+          topic.key_claims.length + " key claim" + (topic.key_claims.length === 1 ? "" : "s"),
+          el("span", { className: "chip", text: "Topic" }), [
+            el("div", { className: "path", text: topic.path }),
+            connectionChips(kb, ref),
+            topic.body ? el("pre", { className: "entity-body", text: topic.body }) : null
+          ]);
+      });
+    }
+
+    function originDetails(kb) {
+      if (!kb.origin) return null;
+      return el("details", {}, [
+        el("summary", { text: "Origin & disclosures" }),
+        el("pre", { className: "entity-body", text: JSON.stringify(kb.origin, null, 2) })
+      ]);
+    }
+
+    function kbRegisterSection(kb) {
+      const cases = casesForKb(kb.id);
+      const issues = (DATA.issues || {})[kb.id] || [];
+      if (!cases.length && !issues.length) return null;
+      return el("section", { className: "kb-section", attrs: { "aria-label": "Epistemic PR register" } }, [
+        el("h2", { text: "Epistemic PRs" }),
+        el("div", { className: "register-list" }, cases.map(demoCase =>
+          el("button", {
+            className: "register-row",
+            attrs: { type: "button", "aria-label": "Open " + demoCase.label },
+            on: { click: () => openCase(demoCase.id) }
+          }, [
+            registerChip(demoCase),
+            el("span", {}, [
+              el("span", { className: "row-title", text: demoCase.label }),
+              el("span", {
+                className: "row-sub",
+                text: [demoCase.summary, demoCase.evidence_label]
+                  .filter(Boolean).join(" · ")
+              })
+            ])
+          ])
+        )),
+        issues.length ? el("div", {}, [
+          el("h3", { text: "Open issues" }),
+          ...issues.map(issue => el("div", { className: "detail-row" }, [
+            el("strong", { text: issue.question || issue.id }),
+            issue.would_resolve ? el("p", { className: "detail-copy", text: "Would resolve: " + issue.would_resolve }) : null,
+            el("div", { className: "path", text: issue.id + (issue.opened_by ? " · opened by " + issue.opened_by : "") })
+          ]))
+        ]) : null
+      ]);
+    }
+
+    function renderKbPage(kbId) {
+      const kb = kbById(kbId);
+      if (!kb) return el("div", { className: "page" }, [el("p", { text: "Unknown knowledge base." })]);
+      return el("div", { className: "page" }, [
+        DATA.mode === "kb" ? null : el("button", {
+          className: "breadcrumb", text: "← Overview",
+          attrs: { type: "button" }, on: { click: openHome }
+        }),
+        el("header", { className: "kb-header" }, [
+          el("h1", { text: kb.title }),
+          kb.description ? el("p", { className: "start-copy", text: kb.description }) : null,
+          el("p", {
+            className: "counts-line",
+            text: kb.counts.claims + " claims · " + kb.counts.sources +
+              " sources · " + kb.counts.topics + " topics"
+          }),
+          kb.parse_failures && kb.parse_failures.length ? el("p", {
+            className: "detail-copy",
+            text: "Not parsed: " + kb.parse_failures.join("; ")
+          }) : null,
+          originDetails(kb)
+        ]),
+        kbRegisterSection(kb),
+        el("section", { className: "kb-section", attrs: { "aria-label": "Claims" } }, [
+          el("h2", { text: "Claims" }),
+          el("div", { className: "entity-list" }, claimRows(kb))
+        ]),
+        el("section", { className: "kb-section", attrs: { "aria-label": "Sources" } }, [
+          el("h2", { text: "Sources" }),
+          el("div", { className: "entity-list" }, sourceRows(kb))
+        ]),
+        el("section", { className: "kb-section", attrs: { "aria-label": "Topics" } }, [
+          el("h2", { text: "Topics" }),
+          el("div", { className: "entity-list" }, topicRows(kb))
+        ])
+      ]);
+    }
+
+    // --- study page -----------------------------------------------------------
+
+    function renderStudySummary() {
+      const scenarios = studyScenarios();
+      if (!scenarios.length) return null;
       const counts = scenarios.reduce((result, scenario) => {
         result[scenario.outcome] = (result[scenario.outcome] || 0) + 1;
         return result;
       }, {});
       const otherDiffCatches = liveMatrixRows()
-        .filter(row => !row.case_id.startsWith("s1-") &&
-          !row.case_id.startsWith("s2-") &&
-          !row.case_id.startsWith("s3-") &&
+        .filter(row => !studyCases().some(item => item.id === row.case_id) &&
           row.caught === true && row.caught_via === "diff_or_cited").length;
       return el("section", {
         className: "study-panel",
@@ -841,8 +1327,8 @@
               ["Ordinary", scenario.ordinary],
               ["No KB memory", scenario.ablation],
               ["EPR + KB memory", scenario.epr]
-            ].map(([label, result]) => el("div", { className: "arm-row" }, [
-              el("span", { text: label }),
+            ].map(([armLabel, result]) => el("div", { className: "arm-row" }, [
+              el("span", { text: armLabel }),
               el("strong", { text: result.caught + "/" + result.total })
             ]))),
             el("p", {
@@ -867,41 +1353,139 @@
       ]);
     }
 
-    function renderLanding() {
-      const strongestCase = DATA.cases.some(item => item.id === "s3-transport-bridge-memory")
-        ? "s3-transport-bridge-memory" : DATA.default_case;
+    function scenarioTitle(caseId) {
+      const demoCase = caseById(caseId);
+      return demoCase ? demoCase.label : labelFor(caseId);
+    }
+
+    function renderScalingResults() {
+      const rows = DATA.results && Array.isArray(DATA.results.completed_scaling_rows)
+        ? DATA.results.completed_scaling_rows : [];
+      if (!rows.length) return null;
+      const groups = new Map();
+      rows.forEach(row => {
+        const key = row.case_id + "::" + row.effort_tier;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            case_id: row.case_id,
+            effort_tier: row.effort_tier,
+            samples: row.planned_role_sample_count,
+            targets: {},
+            supported: 0,
+            unsupported: 0,
+            indeterminate: 0
+          });
+        }
+        const group = groups.get(key);
+        group.targets[row.method] = row.supported_target_catch_count || 0;
+        group.supported += row.supported_non_target_finding_count || 0;
+        group.unsupported += row.unsupported_objection_count || 0;
+        group.indeterminate += row.indeterminate_finding_count || 0;
+      });
+      const effortOrder = new Map(EFFORT.map((value, index) => [value, index]));
+      const cells = [...groups.values()].sort((left, right) =>
+        left.case_id.localeCompare(right.case_id) ||
+        effortOrder.get(left.effort_tier) - effortOrder.get(right.effort_tier));
+      const unsupported = cells.reduce((total, cell) => total + cell.unsupported, 0);
+      const indeterminate = cells.reduce((total, cell) => total + cell.indeterminate, 0);
+      return el("details", {
+        className: "details-shell scaling-panel",
+        attrs: { "aria-labelledby": "scaling-title" }
+      }, [
+        el("summary", {
+          text: "Effort observations · " + cells.length + " complete cells · " +
+            unsupported + " unsupported / " + indeterminate + " indeterminate",
+          attrs: { id: "scaling-title" }
+        }),
+        el("div", { className: "details-body" }, [
+          el("p", {
+            className: "detail-copy",
+            text: "Fixed-fixture counts, not a precision curve. Samples per role are 1, 3, and 5; adjacent cells are not independent estimates."
+          }),
+          el("div", { className: "scaling-grid" }, cells.map(cell =>
+            el("article", { className: "scaling-cell" }, [
+              el("h3", { text: scenarioTitle(cell.case_id) + " · " + labelFor(cell.effort_tier) }),
+              el("p", {}, [
+                document.createTextNode("Target catches · "),
+                el("strong", {
+                  text: "Ordinary " + (cell.targets["ordinary-live"] || 0) +
+                    " · EPR " + (cell.targets["epr-live"] || 0)
+                })
+              ]),
+              el("p", {}, [
+                document.createTextNode("Other supported · "),
+                el("strong", { text: String(cell.supported) })
+              ]),
+              el("p", { text: "Samples per role · " + cell.samples })
+            ])
+          ))
+        ])
+      ]);
+    }
+
+    function renderAttemptReceipt(attempt) {
+      const status = labelFor(attempt.status || "unknown status");
+      const method = labelFor(attempt.method || "unknown method");
+      const tier = labelFor(attempt.effort_tier || "unknown tier");
+      return el("details", { className: "detail-row" }, [
+        el("summary", {
+          text: attempt.case_id + " · " + method + " · " + tier + " · " + status
+        }),
+        el("strong", { text: attempt.claim_label }),
+        el("div", {
+          className: "path",
+          text: [
+            attempt.run_id,
+            attempt.final_path,
+            "sha256 " + shortHash(attempt.final_sha256),
+            attempt.matrix_status ? "matrix " + attempt.matrix_status : null,
+            attempt.scaling_status ? "scaling " + attempt.scaling_status : null
+          ].filter(Boolean).join(" · ")
+        }),
+        el("pre", { className: "baseline-text", text: attempt.receipt_text })
+      ]);
+    }
+
+    function renderAllLiveAttempts() {
+      const attempts = DATA.results && Array.isArray(DATA.results.live_attempts)
+        ? DATA.results.live_attempts : [];
+      if (!attempts.length) return null;
+      return el("details", { className: "details-shell" }, [
+        el("summary", { text: "Audit trail · " + attempts.length + " immutable final" + (attempts.length === 1 ? "" : "s") }),
+        el("div", { className: "details-body" }, [
+          el("section", { className: "detail-block" }, [
+            el("h3", { text: "All recorded attempt receipts" }),
+            el("p", {
+              className: "detail-copy",
+              text: "Every final is reachable here. A receipt is labeled as a published result only when the complete matched matrix is present."
+            }),
+            ...attempts.map(renderAttemptReceipt)
+          ])
+        ])
+      ]);
+    }
+
+    function renderStudyPage() {
       return el("div", { className: "page" }, [
-        el("section", { className: "start-card", attrs: { "aria-labelledby": "start-title" } }, [
-          el("div", { className: "start-kicker", text: "Start here" }),
-          el("h1", { text: "Does KB memory change the review?", attrs: { id: "start-title" } }),
+        el("button", {
+          className: "breadcrumb", text: "← Overview",
+          attrs: { type: "button" }, on: { click: openHome }
+        }),
+        el("section", { className: "start-card" }, [
+          el("div", { className: "start-kicker", text: "Supporting evidence" }),
+          el("h1", { text: "Does KB memory change the review?" }),
           el("p", {
             className: "start-copy",
-            text: "Across three matched context scenarios, the committed runs contain one strong contrast, one weak signal, and one null result. Every packet is labeled by provenance."
-          }),
-          el("p", {
-            className: "start-pathline",
-            text: "Path: compare the result cards → inspect S3 → open receipts only if needed."
-          }),
-          el("div", { className: "start-actions" }, [
-            el("button", {
-              className: "primary-button",
-              text: "Inspect strongest contrast",
-              attrs: { type: "button" },
-              on: { click: () => openCase(strongestCase) }
-            }),
-            el("button", {
-              className: "secondary-button",
-              text: "Review the clean control",
-              attrs: { type: "button" },
-              on: { click: () => openCase(DATA.default_case) }
-            })
-          ])
+            text: "A controlled contrast on three constructed scenarios: the same change reviewed with full KB context, with no KB memory, and by an ordinary review. This is the mechanism check behind the product, with its boundaries stated."
+          })
         ]),
         renderStudySummary(),
         renderScalingResults(),
         renderAllLiveAttempts()
       ]);
     }
+
+    // --- case page (the review register) ---------------------------------------
 
     function referenceNode(demoCase, ref, options = {}) {
       const entity = demoCase.entities && demoCase.entities[ref];
@@ -957,7 +1541,7 @@
             attrs: { id: "effort-switch", role: "group", "aria-label": "Review effort" }
           }, tiers.map(name => el("button", {
             className: "segment",
-            text: sentence(name),
+            text: labelFor(name),
             attrs: { type: "button", "aria-pressed": name === tier ? "true" : "false" },
             on: { click: () => {
               state.tierByCase[demoCase.id] = name;
@@ -984,7 +1568,7 @@
           ]),
           el("span", {
             className: "suggestion",
-            text: "Suggested: " + sentence(packet.suggested_disposition)
+            text: "Suggested: " + labelFor(packet.suggested_disposition)
           })
         ]),
         controls.length ? el("div", { className: "header-controls" }, controls) : null
@@ -1008,7 +1592,7 @@
       return el("section", { className: "case-result" }, [
         el("div", {
           className: "case-result-title",
-          text: "Live comparison · matched " + sentence(tier) + " inputs"
+          text: "Live comparison · matched " + labelFor(tier) + " inputs"
         }),
         el("div", { className: "case-result-arms" }, methods.map(method => {
           const summary = armSummary(rows, method);
@@ -1017,7 +1601,7 @@
             : summary.routes.includes("diff_or_cited") ? " · diff/cited" : "";
           return el("span", {
             className: "result-pill" + (summary.caught ? " caught" : ""),
-            text: methodLabel(method) + " " + summary.caught + "/" + summary.total + route
+            text: labelFor(method) + " " + summary.caught + "/" + summary.total + route
           });
         }))
       ]);
@@ -1041,13 +1625,14 @@
     function renderDelta(demoCase, delta) {
       const statusBefore = delta.status && delta.status.before;
       const statusAfter = delta.status && delta.status.after;
-      const status = statusBefore || statusAfter
-        ? sentence(statusBefore || "not present") + " → " + sentence(statusAfter || "removed")
-        : sentence(delta.op);
+      // A missing after-status means unchanged, not removed.
+      const status = statusAfter
+        ? labelFor(statusBefore || "not present") + " → " + labelFor(statusAfter)
+        : statusBefore ? labelFor(statusBefore) : labelFor(delta.op);
       return el("article", { className: "delta-card" }, [
         el("div", { className: "delta-top" }, [
           el("div", {}, [
-            el("div", { className: "change-kind", text: sentence(delta.op) + " claim" }),
+            el("div", { className: "change-kind", text: labelFor(delta.op) + " claim" }),
             referenceNode(demoCase, "claim:" + delta.claim_id)
           ]),
           el("span", { className: "status-arrow", text: status })
@@ -1066,7 +1651,7 @@
           : null,
         delta.evidence && delta.evidence.length
           ? el("div", { className: "chip-row" }, delta.evidence.map(item =>
-              sourceNode(item.source, sentence(item.stance) + " · " + item.source,
+              sourceNode(item.source, labelFor(item.stance) + " · " + item.source,
                 item.stance === "contradicts" ? "fail" : item.stance === "qualifies" ? "material" : "pass")
             ))
           : null
@@ -1077,7 +1662,7 @@
       return el("article", { className: "delta-card" }, [
         el("div", { className: "delta-top" }, [
           el("div", {}, [
-            el("div", { className: "change-kind", text: sentence(delta.op) + " source" }),
+            el("div", { className: "change-kind", text: labelFor(delta.op) + " source" }),
             sourceNode(delta.source_id)
           ]),
           delta.reliability ? toneChip(delta.reliability, "info") : null
@@ -1118,7 +1703,7 @@
             el("div", { className: "grounding-meta" }, [
               el("span", { className: "mono", text: item.source_id }),
               item.locator && item.locator.heading ? el("span", { text: item.locator.heading }) : null,
-              item.reliability ? el("span", { text: sentence(item.reliability) }) : null
+              item.reliability ? el("span", { text: labelFor(item.reliability) }) : null
             ]),
             item.why_relevant ? el("p", { className: "grounding-why", text: item.why_relevant }) : null
           ])
@@ -1142,7 +1727,7 @@
               el("div", { className: "path", text: state.drawer.id }),
               el("div", {
                 className: "path",
-                text: sentence(entity.version) + " · " + entity.path
+                text: labelFor(entity.version) + " · " + entity.path
               })
             ]),
             el("button", {
@@ -1221,12 +1806,12 @@
           el("div", { className: "row-top" }, [
             el("div", {}, [
               el("div", { className: "change-kind", text: "Deterministic gate failed" }),
-              el("h3", { text: item.detail || sentence(item.check) + " failed." })
+              el("h3", { text: item.detail || labelFor(item.check) + " failed." })
             ]),
-            toneChip("Fail", "fail")
+            toneChip("fail", "fail")
           ]),
           el("div", { className: "finding-meta" }, [
-            el("span", { text: sentence(item.family) }),
+            el("span", { text: labelFor(item.family) }),
             el("span", { className: "mono", text: item.check }),
             ...(item.locations || []).map(location =>
               location.startsWith("claim:") || location.startsWith("topic:")
@@ -1254,7 +1839,7 @@
             document.createTextNode(item.smallest_fix)
           ]) : null,
           el("div", { className: "finding-meta" }, [
-            el("span", { text: sentence(item.family) }),
+            el("span", { text: labelFor(item.family) }),
             target,
             el("span", { className: "mono", text: item.check }),
             ...(corroboration.raised_by || []).map(role =>
@@ -1337,7 +1922,7 @@
           ]),
           el("div", { className: "detail-stat" }, [
             el("span", { className: "detail-key", text: "Network" }),
-            el("span", { className: "detail-value", text: sentence(scan.network || "off") })
+            el("span", { className: "detail-value", text: labelFor(scan.network || "off") })
           ])
         ]),
         (scan.exclusions || []).length ? el("p", { className: "detail-copy", text: "Not scanned: " + scan.exclusions.join("; ") }) : null,
@@ -1348,7 +1933,7 @@
             : el("span", { className: "mono", text: item.target });
           return el("div", { className: "detail-row" }, [
             el("div", { className: "row-top" }, [target, toneChip(item.affected, item.affected)]),
-            el("div", { className: "detail-copy", text: sentence(item.tier) + " · " + sentence(item.relationship) + " · " + sentence(item.confidence) }),
+            el("div", { className: "detail-copy", text: labelFor(item.tier) + " · " + labelFor(item.relationship) + " · " + labelFor(item.confidence) }),
             el("p", { className: "detail-copy", text: item.rationale })
           ]);
         })) : el("p", { className: "detail-copy", text: "No ripple candidates were recorded." })
@@ -1365,7 +1950,7 @@
         (adversary.attacks || []).length ? el("div", {}, adversary.attacks.map(item =>
           el("div", { className: "detail-row" }, [
             el("div", { className: "row-top" }, [
-              el("span", { text: sentence(item.kind) }),
+              el("span", { text: labelFor(item.kind) }),
               toneChip(item.outcome, item.outcome)
             ]),
             el("p", { className: "detail-copy", text: item.argument }),
@@ -1377,114 +1962,6 @@
           el("strong", { text: item.question }),
           el("p", { className: "detail-copy", text: item.would_resolve ? "Would resolve: " + item.would_resolve : "Resolution evidence was not specified." })
         ]))) : null
-      ]);
-    }
-
-    function renderAttemptReceipt(attempt) {
-      const status = sentence(attempt.status || "unknown status");
-      const method = sentence(attempt.method || "unknown method");
-      const tier = sentence(attempt.effort_tier || "unknown tier");
-      return el("details", { className: "detail-row" }, [
-        el("summary", {
-          text: attempt.case_id + " · " + method + " · " + tier + " · " + status
-        }),
-        el("strong", { text: attempt.claim_label }),
-        el("div", {
-          className: "path",
-          text: [
-            attempt.run_id,
-            attempt.final_path,
-            "sha256 " + shortHash(attempt.final_sha256),
-            attempt.matrix_status ? "matrix " + attempt.matrix_status : null,
-            attempt.scaling_status ? "scaling " + attempt.scaling_status : null
-          ].filter(Boolean).join(" · ")
-        }),
-        el("pre", { className: "baseline-text", text: attempt.receipt_text })
-      ]);
-    }
-
-    function renderScalingResults() {
-      const rows = DATA.results && Array.isArray(DATA.results.completed_scaling_rows)
-        ? DATA.results.completed_scaling_rows : [];
-      if (!rows.length) return null;
-      const groups = new Map();
-      rows.forEach(row => {
-        const key = row.case_id + "::" + row.effort_tier;
-        if (!groups.has(key)) {
-          groups.set(key, {
-            case_id: row.case_id,
-            scenario: row.scenario,
-            effort_tier: row.effort_tier,
-            samples: row.planned_role_sample_count,
-            targets: {},
-            supported: 0,
-            unsupported: 0,
-            indeterminate: 0
-          });
-        }
-        const group = groups.get(key);
-        group.targets[row.method] = row.supported_target_catch_count || 0;
-        group.supported += row.supported_non_target_finding_count || 0;
-        group.unsupported += row.unsupported_objection_count || 0;
-        group.indeterminate += row.indeterminate_finding_count || 0;
-      });
-      const effortOrder = new Map(EFFORT.map((value, index) => [value, index]));
-      const cells = [...groups.values()].sort((left, right) =>
-        left.case_id.localeCompare(right.case_id) ||
-        effortOrder.get(left.effort_tier) - effortOrder.get(right.effort_tier));
-      const unsupported = cells.reduce((total, cell) => total + cell.unsupported, 0);
-      const indeterminate = cells.reduce((total, cell) => total + cell.indeterminate, 0);
-      return el("details", {
-        className: "details-shell scaling-panel",
-        attrs: { "aria-labelledby": "scaling-title" }
-      }, [
-        el("summary", {
-          text: "Effort observations · " + cells.length + " complete cells · " +
-            unsupported + " unsupported / " + indeterminate + " indeterminate",
-          attrs: { id: "scaling-title" }
-        }),
-        el("div", { className: "details-body" }, [
-          el("p", {
-            className: "detail-copy",
-            text: "Fixed-fixture counts, not a precision curve. Samples per role are 1, 3, and 5; adjacent cells are not independent estimates."
-          }),
-          el("div", { className: "scaling-grid" }, cells.map(cell =>
-            el("article", { className: "scaling-cell" }, [
-              el("h3", { text: sentence(cell.scenario) + " · " + sentence(cell.effort_tier) }),
-              el("p", {}, [
-                document.createTextNode("Target catches · "),
-                el("strong", {
-                  text: "Ordinary " + (cell.targets["ordinary-live"] || 0) +
-                    " · EPR " + (cell.targets["epr-live"] || 0)
-                })
-              ]),
-              el("p", {}, [
-                document.createTextNode("Other supported · "),
-                el("strong", { text: String(cell.supported) })
-              ]),
-              el("p", { text: "Samples per role · " + cell.samples })
-            ])
-          ))
-        ])
-      ]);
-    }
-
-    function renderAllLiveAttempts() {
-      const attempts = DATA.results && Array.isArray(DATA.results.live_attempts)
-        ? DATA.results.live_attempts : [];
-      if (!attempts.length) return null;
-      return el("details", { className: "details-shell" }, [
-        el("summary", { text: "Audit trail · " + attempts.length + " immutable final" + (attempts.length === 1 ? "" : "s") }),
-        el("div", { className: "details-body" }, [
-          el("section", { className: "detail-block" }, [
-            el("h3", { text: "All recorded attempt receipts" }),
-            el("p", {
-              className: "detail-copy",
-              text: "Every final is reachable here. A receipt is labeled as a published result only when the complete matched matrix is present."
-            }),
-            ...attempts.map(renderAttemptReceipt)
-          ])
-        ])
       ]);
     }
 
@@ -1528,7 +2005,7 @@
         el("div", { className: "detail-row" }, [
           el("strong", { text: "Review contract" }),
           el("div", { className: "detail-copy" }, [
-            el("span", { text: sentence(packet.trigger.kind) }),
+            el("span", { text: labelFor(packet.trigger.kind) }),
             triggerNode ? document.createTextNode(" · ") : null,
             triggerNode,
             document.createTextNode(" · " + packet.pr_id)
@@ -1558,7 +2035,7 @@
         ]) : null,
         demoCase.baseline ? el("details", {}, [
           el("summary", {
-            text: "Ordinary review baseline · " + sentence(demoCase.baseline.recommendation)
+            text: "Ordinary review baseline · " + labelFor(demoCase.baseline.recommendation)
           }),
           el("div", { className: "path", text: [
             demoCase.baseline.runner,
@@ -1576,17 +2053,17 @@
             el("thead", {}, el("tr", {}, ["Method", "Disposition", "Defect", "Caught", "Caught via", "Unsupported blocker"].map(value => el("th", { text: value })))),
             el("tbody", {}, rows.map(row => el("tr", {}, [
               el("td", {}, [
-                el("div", { text: sentence(row.method) || "—" }),
+                el("div", { text: labelFor(row.method) || "—" }),
                 el("div", {
                   className: "path",
                   text: row.evidence_label || row.evidence || "Unclassified evidence"
                 }),
                 row.note ? el("div", { className: "path", text: row.note }) : null
               ]),
-              el("td", { text: sentence(row.suggested_disposition) || "—" }),
+              el("td", { text: labelFor(row.suggested_disposition) || "—" }),
               el("td", { className: "mono", text: row.defect_id || row.note || "—" }),
               el("td", { text: row.caught == null ? "—" : row.caught ? "Yes" : "No" }),
-              el("td", { text: row.caught_via ? sentence(row.caught_via) : "—" }),
+              el("td", { text: row.caught_via ? labelFor(row.caught_via) : "—" }),
               el("td", { text: row.unsupported_blocker === true ? "Yes" :
                 row.unsupported_blocker === false ? "No" : "—" })
             ])))
@@ -1641,7 +2118,7 @@
       downloadJson(
         safeFilename(packet.pr_id) + "-" + filenameDecision + ".decision.json",
         record,
-        sentence(decision) + " decision record"
+        labelFor(decision) + " decision record"
       );
     }
 
@@ -1670,6 +2147,22 @@
     }
 
     function renderDecisionBar(packet, packetHash) {
+      const decision = decisionFor(packet.pr_id);
+      if (decision) {
+        return el("footer", {
+          className: "decided-banner",
+          attrs: { "aria-label": "Recorded human decision" }
+        }, [
+          toneChip(decision.decision, decision.decision),
+          el("strong", { text: "Decided by " + decision.by }),
+          el("span", { className: "path", text: decision.at }),
+          decision.rationale ? el("span", { text: decision.rationale }) : null,
+          decision.merge_commit ? el("span", {
+            className: "path", text: "merge " + shortHash(decision.merge_commit)
+          }) : null,
+          el("span", { className: "path", text: "packet " + shortHash(decision.packet_sha256) })
+        ]);
+      }
       return el("footer", {
         className: "decision-bar",
         attrs: { "aria-label": "Record a reviewer decision" }
@@ -1697,6 +2190,28 @@
       ]);
     }
 
+    function caseBreadcrumb(demoCase) {
+      if (demoCase.kb && kbById(demoCase.kb)) {
+        const kb = kbById(demoCase.kb);
+        return el("button", {
+          className: "breadcrumb",
+          text: "← " + kb.title,
+          attrs: { type: "button" },
+          on: { click: () => openKb(kb.id) }
+        });
+      }
+      if (demoCase.section === "Context-only study" && hasStudy()) {
+        return el("button", {
+          className: "breadcrumb", text: "← Controlled study",
+          attrs: { type: "button" }, on: { click: openStudy }
+        });
+      }
+      return el("button", {
+        className: "breadcrumb", text: "← Overview",
+        attrs: { type: "button" }, on: { click: openHome }
+      });
+    }
+
     function renderCase(demoCase) {
       const tier = currentTier(demoCase);
       const entry = currentEntry(demoCase);
@@ -1712,6 +2227,7 @@
       ];
       return [
         el("div", { className: "page" }, [
+          caseBreadcrumb(demoCase),
           renderHeader(demoCase, tier, entry),
           renderCaseResult(demoCase, tier),
           el("div", { className: "review-body" }, bodyChildren),
@@ -1724,16 +2240,32 @@
     function render() {
       renderRail();
       const workspace = document.getElementById("workspace");
-      const demoCase = currentCase();
-      if (!demoCase) {
-        workspace.replaceChildren(renderLanding());
-        document.title = "Epistemic PRs · Start here";
+      if (state.view.page === "case") {
+        const demoCase = currentCase();
+        if (demoCase) {
+          workspace.replaceChildren(...renderCase(demoCase));
+          document.title = currentEntry(demoCase).packet.title + " · Epistemic PRs";
+          return;
+        }
+      }
+      if (state.view.page === "kb") {
+        const kb = kbById(state.view.id);
+        if (kb) {
+          workspace.replaceChildren(renderKbPage(kb.id));
+          document.title = kb.title + " · Epistemic PRs";
+          return;
+        }
+      }
+      if (state.view.page === "study" && hasStudy()) {
+        workspace.replaceChildren(renderStudyPage());
+        document.title = "Controlled study · Epistemic PRs";
         return;
       }
-      workspace.replaceChildren(...renderCase(demoCase));
-      document.title = currentEntry(demoCase).packet.title + " · Epistemic PRs";
+      workspace.replaceChildren(renderHome());
+      document.title = "Epistemic PRs · Knowledge under governance";
     }
 
+    state.view = parseHash();
     render();
   })();
   </script>

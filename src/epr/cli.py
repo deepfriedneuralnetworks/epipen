@@ -78,6 +78,11 @@ def build_parser() -> argparse.ArgumentParser:
     aud.add_argument("source_pr_id", help="merged Epistemic PR id to audit")
     _common(aud, has_message=False)
 
+    view = sub.add_parser("view", help="bake a self-contained viewer for the KB")
+    view.add_argument("--output", default=None,
+                      help="output HTML path (default: <kb>/.epistemic/viewer.html)")
+    view.add_argument("--open", action="store_true", help="open it in a browser")
+
     sub.add_parser("history", help="decision history from git")
     return p
 
@@ -91,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return {"init": cmd_init, "new": cmd_new, "challenge": cmd_challenge,
                 "run": cmd_run, "decide": cmd_decide, "audit": cmd_audit,
-                "history": cmd_history}[args.cmd](args)
+                "view": cmd_view, "history": cmd_history}[args.cmd](args)
     except (RuntimeError, ValueError) as exc:
         recovery_error = ""
         if recover_run:
@@ -336,6 +341,18 @@ def cmd_audit(args) -> int:
     runner = _runner(args, ctx)
     proposal = pipeline.run_propose(ctx, runner, challenge=True, targets=targets)
     return _finish(ctx, runner, proposal, open_viewer=args.open)
+
+
+def cmd_view(args) -> int:
+    """Bake the two-layer viewer (KB browser + Epistemic PR register)."""
+    _require_kb()
+    from . import viewer as viewer_mod
+    output = Path(args.output).expanduser() if args.output else None
+    path = viewer_mod.build_kb_view(WORK_KB, output)
+    print(path)
+    if args.open:
+        webbrowser.open(path.resolve().as_uri())
+    return 0
 
 
 def cmd_history(args) -> int:

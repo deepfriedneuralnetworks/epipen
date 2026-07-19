@@ -24,14 +24,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+from epr import viewer as viewer_mod  # noqa: E402
 from epr.model import LegacyPacketV1, Packet  # noqa: E402
 from epr.stages import BaselineReview  # noqa: E402
 
 
-TEMPLATE = Path(__file__).with_name("shell.html")
-DATA_MARKER = "__EPR_VIEWER_DATA__"
+DATA_MARKER = viewer_mod.DATA_MARKER
 DEMO_SCHEMA = "epr.demo.v1"
-VIEWER_SCHEMA = "epr.viewer.v1"
+VIEWER_SCHEMA = viewer_mod.VIEWER_SCHEMA
 EFFORT_ORDER = ("focused", "thorough", "adversarial")
 
 
@@ -77,18 +77,7 @@ def _relative(path: Path, root: Path) -> str:
         return path.resolve().as_posix()
 
 
-def _safe_json(value: Any) -> str:
-    """Serialize deterministically and prevent data from ending the script tag."""
-    text = json.dumps(
-        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    )
-    return (
-        text.replace("&", "\\u0026")
-        .replace("<", "\\u003c")
-        .replace(">", "\\u003e")
-        .replace("\u2028", "\\u2028")
-        .replace("\u2029", "\\u2029")
-    )
+_safe_json = viewer_mod.safe_json
 
 
 def _canonical_sha(value: Any) -> str:
@@ -99,19 +88,7 @@ def _canonical_sha(value: Any) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
-def _viewer_packet(packet: Packet) -> dict[str, Any]:
-    """Project bulky audit evidence to hashes/counts for the offline viewer."""
-    data = packet.model_dump(mode="json")
-    for run in data.get("runs", []):
-        run.pop("payload", None)
-        run.pop("normalized_output", None)
-        run["attempt_traces"] = [{
-            "assembled_input_sha256": trace.get("assembled_input_sha256"),
-            "raw_output_sha256": trace.get("raw_output_sha256"),
-            "normalized_output_sha256": trace.get("normalized_output_sha256"),
-            "validation_error_present": trace.get("validation_error") is not None,
-        } for trace in run.get("attempt_traces", [])]
-    return data
+_viewer_packet = viewer_mod.viewer_packet
 
 
 def _packet_spec(
@@ -626,11 +603,7 @@ def _slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-") or "run"
 
 
-def _packet_evidence_class(packet: Packet) -> tuple[str, str]:
-    runners = {run.runner for run in packet.runs}
-    if runners == {"fake"}:
-        return "designed", "Designed FakeRunner example"
-    return "local", "Validated local packet"
+_packet_evidence_class = viewer_mod.packet_evidence_class
 
 
 def _add_extra_packets(
@@ -659,6 +632,7 @@ def _add_extra_packets(
                 "id": case_id,
                 "label": packet.title,
                 "kind": kind,
+                "kb": None,
                 "section": section,
                 "evidence_class": evidence_class,
                 "evidence_label": evidence_label,
@@ -1449,6 +1423,111 @@ def _load_results(
     }
 
 
+def _load_kbs(root: Path, manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    """Browsable KB summaries: the generic layer under the demo overlay."""
+    raw = manifest.get("kbs", [])
+    if not isinstance(raw, list):
+        raise BuildError("manifest kbs must be a list")
+    kbs: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for index, entry in enumerate(raw):
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            raise BuildError(f"manifest kbs[{index}] needs an id")
+        kb_id = entry["id"]
+        if kb_id in seen:
+            raise BuildError(f"duplicate kb id {kb_id!r}")
+        seen.add(kb_id)
+        path_value = entry.get("path")
+        if not isinstance(path_value, str) or not path_value:
+            raise BuildError(f"kb {kb_id}: path is required")
+        kb_dir = _real_directory_within(
+            _resolve(root, path_value), root, f"kb {kb_id} path"
+        )
+        origin = None
+        origin_value = entry.get("origin")
+        if origin_value:
+            origin = _read_json(
+                _confined_file_value(root, str(origin_value), f"kb {kb_id} origin")
+            )
+        summary = viewer_mod.kb_summary(
+            kb_dir, kb_id,
+            title=str(entry.get("title") or kb_id),
+            description=str(entry.get("description") or ""),
+            origin=origin,
+        )
+        kbs.append(summary)
+    return kbs
+
+
+def _case_kb(raw_case: dict[str, Any], kb_ids: set[str]) -> str | None:
+    fixture = raw_case.get("fixture")
+    if isinstance(fixture, str):
+        name = Path(fixture).name
+        if name in kb_ids:
+            return name
+    return None
+
+
+def _load_flagship(
+    root: Path, manifest: dict[str, Any], cases: list[dict[str, Any]],
+    kb_ids: set[str],
+) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    """The flagship block: pointer to a case plus the owner's decision state.
+
+    A decision is only surfaced when a committed DecisionRecord binds to the
+    exact packet hash of the flagship case — the manifest cannot assert one.
+    """
+    block = manifest.get("flagship")
+    if block is None:
+        return None, {}
+    if not isinstance(block, dict):
+        raise BuildError("manifest flagship must be an object")
+    case_id = block.get("case")
+    case = next((item for item in cases if item["id"] == case_id), None)
+    if case is None:
+        raise BuildError(f"flagship case {case_id!r} is not a manifest case")
+    kb_id = block.get("kb")
+    if kb_id not in kb_ids:
+        raise BuildError(f"flagship kb {kb_id!r} is not a manifest kb")
+    for key in ("preregistration", "run_record"):
+        value = block.get(key)
+        if not isinstance(value, str) or not value:
+            raise BuildError(f"flagship requires a {key} artifact path")
+        _confined_file_value(root, value, f"flagship {key}")
+
+    decisions: dict[str, Any] = {}
+    decision_value = block.get("decision")
+    if decision_value:
+        decision_path = _confined_file_value(
+            root, str(decision_value), "flagship decision"
+        )
+        record = _read_json(decision_path)
+        tiers = case["tiers"]
+        packet_hashes = {entry["packet_sha256"] for entry in tiers.values()}
+        pr_ids = {entry["packet"]["pr_id"] for entry in tiers.values()}
+        if (
+            not isinstance(record, dict)
+            or record.get("pr_id") not in pr_ids
+            or record.get("packet_sha256") not in packet_hashes
+            or record.get("decision") not in {
+                "merge", "narrow", "request_changes", "open_issue"}
+            or not isinstance(record.get("by"), str) or not record["by"]
+            or not isinstance(record.get("at"), str) or not record["at"]
+        ):
+            raise BuildError(
+                "flagship decision record does not bind to the flagship packet"
+            )
+        decisions[record["pr_id"]] = record
+
+    flagship = {
+        "case_id": case_id,
+        "kb": kb_id,
+        "preregistration": str(block["preregistration"]),
+        "run_record": str(block["run_record"]),
+    }
+    return flagship, decisions
+
+
 def build(
     manifest_path: str | Path = PROJECT_ROOT / "demo" / "manifest.json",
     *,
@@ -1464,23 +1543,33 @@ def build(
     if not isinstance(raw_cases, list) or not raw_cases:
         raise BuildError("demo manifest needs at least one case")
 
+    kbs = _load_kbs(root, manifest)
+    kb_ids = {kb["id"] for kb in kbs}
     cases = [_build_case(root, manifest, case) for case in raw_cases]
+    for case, raw_case in zip(cases, raw_cases):
+        case["kb"] = _case_kb(raw_case, kb_ids)
     ids = [case["id"] for case in cases]
     if len(ids) != len(set(ids)):
         raise BuildError("demo case ids must be unique")
     default_case = manifest.get("default_case") or ids[0]
     if default_case not in ids:
         raise BuildError(f"default_case {default_case!r} is not in manifest cases")
+    flagship, decisions = _load_flagship(root, manifest, cases, kb_ids)
 
     data: dict[str, Any] = {
         "schema_version": VIEWER_SCHEMA,
+        "mode": "demo",
         "default_case": default_case,
+        "kbs": kbs,
+        "flagship": flagship,
+        "decisions": decisions,
+        "issues": {},
         "cases": cases,
         "results": _load_results(root, manifest, cases),
     }
     _add_extra_packets(data, root, extra_packets)
 
-    template = TEMPLATE.read_text()
+    template = viewer_mod.template_text()
     if template.count(DATA_MARKER) != 1:
         raise BuildError(f"viewer template must contain exactly one {DATA_MARKER}")
     html = template.replace(DATA_MARKER, _safe_json(data))

@@ -546,7 +546,7 @@ def test_build_is_deterministic_and_emits_only_index(tmp_path):
                 "dist/index.html"
             ]
     data = viewer_data(first.decode())
-    assert data["schema_version"] == "epr.viewer.v1"
+    assert data["schema_version"] == "epr.viewer.v2"
     assert data["cases"][0]["tiers"]["thorough"]["packet_sha256"] == packet_for().sha256()
     baseline = data["cases"][0]["baseline"]
     assert baseline["attempts"] == 2
@@ -564,7 +564,7 @@ def test_inline_viewer_javascript_parses_when_node_is_available():
     node = shutil.which("node")
     if node is None:
         pytest.skip("Node is optional; browser execution remains a separate gate")
-    shell = (ROOT / "viewer" / "shell.html").read_text()
+    shell = (ROOT / "src" / "epr" / "viewer_shell.html").read_text()
     scripts = re.findall(
         r"<script(?: [^>]*)?>([\s\S]*?)</script>", shell
     )
@@ -576,22 +576,23 @@ def test_inline_viewer_javascript_parses_when_node_is_available():
     )
 
 
-def test_primary_enum_labels_are_sentence_cased_before_display():
-    shell = (ROOT / "viewer" / "shell.html").read_text()
+def test_primary_enum_labels_use_the_explicit_vocabulary():
+    shell = (ROOT / "src" / "epr" / "viewer_shell.html").read_text()
 
-    assert '.replaceAll("_", " ")' in shell
-    assert '.replaceAll("-", " ")' in shell
+    # Enum values route through the explicit LABELS vocabulary with a plain
+    # humanization fallback; data strings (titles, labels, summaries) render
+    # verbatim from the manifest and packets.
+    assert "const LABELS = {" in shell
     for binding in (
-        "text: sentence(name)",
-        "text: sentence(packet.trigger.kind)",
-        'text: "Suggested: " + sentence(packet.suggested_disposition)',
-        "const status = sentence(attempt.status",
-        "const method = sentence(attempt.method",
-        "const tier = sentence(attempt.effort_tier",
-        "text: sentence(cell.scenario)",
-        "text: sentence(row.method)",
-        "text: sentence(row.suggested_disposition)",
-        "row.caught_via ? sentence(row.caught_via)",
+        "text: labelFor(name)",
+        "text: labelFor(packet.trigger.kind)",
+        'text: "Suggested: " + labelFor(packet.suggested_disposition)',
+        "const status = labelFor(attempt.status",
+        "const method = labelFor(attempt.method",
+        "const tier = labelFor(attempt.effort_tier",
+        "text: labelFor(row.method)",
+        "text: labelFor(row.suggested_disposition)",
+        "row.caught_via ? labelFor(row.caught_via)",
     ):
         assert binding in shell
 
@@ -607,13 +608,13 @@ def test_primary_enum_labels_are_sentence_cased_before_display():
         "text: row.suggested_disposition",
     ):
         assert direct_binding not in shell
-    for acronym_binding in (
-        '.replace(/\\bEpr\\b/g, "EPR")',
-        '.replace(/\\bKb\\b/g, "KB")',
-        '.replace(/\\bPr\\b/g, "PR")',
-        '.replace(/\\bLhc\\b/g, "LHC")',
-    ):
-        assert acronym_binding in shell
+
+    # The old runtime normalizer and its acronym patch-ups are gone: casing
+    # is fixed in the data, not repaired at render time.
+    assert "function sentence(" not in shell
+    assert "function casePurpose(" not in shell
+    assert '.replace(/\\bEpr\\b/g' not in shell
+    assert '.replace(/\\bKb\\b/g' not in shell
 
 
 def test_embedded_packet_is_a_hash_only_audit_projection(tmp_path):
@@ -651,7 +652,8 @@ def test_source_text_cannot_escape_json_and_core_controls_are_baked(tmp_path):
     assert "innerHTML" not in html
     for label in (
         "case-rail", "effort-switch", "Raw file diff",
-        "Start here", "What changed", "Evidence", "Concerns", "Details",
+        "New knowledge, governed.", "Knowledge bases", "Controlled study",
+        "What changed", "Evidence", "Concerns", "Details",
         "Request changes", "Download request changes decision record",
         "Read full bundled source", "found no concerns.",
         "Caught via",
@@ -682,24 +684,26 @@ def test_primary_concerns_include_hard_failures_but_not_insufficient_rows(tmp_pa
     assert "Established status needs two independent supporting sources." in html
 
 
-def test_header_uses_trigger_note_and_rail_uses_narrative_purpose(tmp_path):
+def test_header_uses_trigger_note_and_register_uses_manifest_labels(tmp_path):
     manifest, _ = write_demo(tmp_path)
     html = build(manifest).read_text()
     header_source = html.split("function renderHeader", 1)[1].split(
-        "function sectionHeading", 1
+        "function renderCaseResult", 1
     )[0]
-    rail_source = html.split("function casePurpose", 1)[1].split(
-        "function renderLanding", 1
+    register_source = html.split("function kbRegisterSection", 1)[1].split(
+        "function renderKbPage", 1
     )[0]
     assert 'text: packet.trigger.note || demoCase.summary ||' in header_source
     assert 'text: demoCase.summary || packet.trigger.note ||' not in header_source
     assert "Check the scope." in html
-    assert "Clean control — good changes must pass." in rail_source
-    assert "Null result — context did not rescue the lineage check." in rail_source
-    assert "Weak signal — one EPR run found the undercutter." in rail_source
-    assert "Strong contrast — KB memory found the duplicate." in rail_source
-    assert "const purpose = casePurpose(item);" in rail_source
-    assert 'className: "case-why", text: purpose' in rail_source
+    # Register rows show the manifest label and summary verbatim — there is
+    # no hardcoded narrative map in the shell.
+    assert 'text: demoCase.label' in register_source
+    assert "demoCase.summary" in register_source
+    assert "function casePurpose" not in html
+    # Navigation is KB-centric: rail groups, not a case list.
+    assert '"Knowledge bases"' in html
+    assert '"Controlled study"' in html
     case_why_css = html.split(".case-why {", 1)[1].split("}", 1)[0]
     assert "text-overflow" not in case_why_css
     assert "white-space" not in case_why_css
@@ -778,7 +782,7 @@ def test_landing_context_contrast_uses_only_complete_live_matrix_rows(tmp_path):
 
 
 def test_raw_file_diff_is_reachable_in_details_not_a_primary_mode():
-    shell = (ROOT / "viewer" / "shell.html").read_text()
+    shell = (ROOT / "src" / "epr" / "viewer_shell.html").read_text()
     header_source = shell.split("function renderHeader", 1)[1].split(
         "function renderCaseResult", 1
     )[0]

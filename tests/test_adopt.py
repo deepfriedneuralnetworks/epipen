@@ -60,7 +60,7 @@ def test_adopt_creates_only_epr_surfaces_and_a_git_baseline(tmp_path):
 
     assert (kb / ".epistemic" / "packets").is_dir()
     assert (kb / ".epistemic" / "decisions").is_dir()
-    assert (kb / ".epistemic" / ".gitignore").read_text() == "runs/\n"
+    assert (kb / ".epistemic" / ".gitignore").read_text() == "runs/\nviewer.html\n"
     assert (kb / "issues" / ".gitkeep").exists()
     assert (kb / "coverage.yaml").exists()
     # nothing copied from fixtures, nothing rewritten

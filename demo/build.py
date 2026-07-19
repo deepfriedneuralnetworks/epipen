@@ -109,6 +109,79 @@ W3_VIEWER_CASES = {
     },
 }
 
+# The browsable KB registry and the flagship worked example are committed
+# artifacts, not regenerated ones: the flagship packet came from one live,
+# pre-registered review (demo/flagship/run-record.json) and its canonical
+# hash is pinned here so a regenerated manifest cannot drift from it.
+KB_REGISTRY = [
+    {
+        "id": "attention-wiki",
+        "path": "fixtures/attention-wiki",
+        "title": "Attention wiki",
+        "description": (
+            "A curated-debate KB about attention interpretability: does "
+            "attention explain model behavior, and how exact are efficient "
+            "variants?"
+        ),
+        "origin": "fixtures/attention-wiki.origin.json",
+    },
+    {
+        "id": "lhc-wiki",
+        "path": "fixtures/lhc-wiki",
+        "title": "LHC safety wiki",
+        "description": (
+            "A confident-answer-with-complex-evidence KB: how "
+            "natural-exposure, transport, and capture premises bound "
+            "collider black-hole scenarios."
+        ),
+        "origin": "fixtures/lhc-wiki.origin.json",
+    },
+    {
+        "id": "eggs-wiki",
+        "path": "fixtures/eggs-wiki",
+        "title": "Eggs & cholesterol wiki",
+        "description": (
+            "A mundane-but-contested nutrition KB: eggs, dietary "
+            "cholesterol, biomarkers, and event outcomes kept as distinct "
+            "estimands."
+        ),
+        "origin": "fixtures/eggs-wiki.origin.json",
+    },
+]
+
+FLAGSHIP_CASE = {
+    "baseline": None,
+    "description": (
+        "Pre-registered new source, live thorough review, real KB git "
+        "history; the owner decides."
+    ),
+    "diff": "flagship/branch.diff",
+    "fixture": "fixtures/lhc-wiki",
+    "id": "flagship-tegmark-bostrom",
+    "kind": "worked_example",
+    "label": "Tegmark & Bostrom 2005 enters the LHC safety wiki",
+    "packets": {
+        "thorough": {
+            "path": "flagship/packet.json",
+            "sha256": (
+                "12a0c95776e83d7800aae06fadfdeb7f7cab269d0d842dcdf15f9695"
+                "c3bc3e9f"
+            ),
+        },
+    },
+    "sources": {
+        "arxiv:astro-ph/0512204": "case-sources/flagship-astro-ph-0512204.txt",
+    },
+    "upstream_diff": None,
+}
+
+FLAGSHIP = {
+    "case": "flagship-tegmark-bostrom",
+    "kb": "lhc-wiki",
+    "preregistration": "flagship/source-preregistration.json",
+    "run_record": "flagship/run-record.json",
+}
+
 ROLES = ["general-reviewer", "evidence-verifier", "ripple-hunter",
          "scope-skeptic", "source-gaming-auditor"]
 FAMILIES = ["evidence_fidelity", "scope_preservation",
@@ -1729,10 +1802,15 @@ def build() -> None:
         known_cases={case["id"] for case in cases},
     ))
     _dump(DEMO / "results.json", {"schema_version": "epr.results.v1", "rows": rows})
+    flagship_block = dict(FLAGSHIP)
+    if (DEMO / "flagship" / "decision.json").is_file():
+        flagship_block["decision"] = "flagship/decision.json"
     _dump(DEMO / "manifest.json", {
-        "schema_version": "epr.demo.v1", "default_case": "pr32-clean",
+        "schema_version": "epr.demo.v1",
+        "default_case": "flagship-tegmark-bostrom",
         "results": "results.json", "live_results": "live-results.json",
-        "cases": cases,
+        "kbs": KB_REGISTRY, "flagship": flagship_block,
+        "cases": [dict(FLAGSHIP_CASE), *cases],
     })
 
 

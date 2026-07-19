@@ -103,8 +103,9 @@ def adopt_kb(work_kb: Path) -> tuple[str, list[str]]:
 
     ensure(work_kb / ".epistemic" / "packets")
     ensure(work_kb / ".epistemic" / "decisions")
-    # run transcripts live beside the records but never enter the user's history
-    ensure(work_kb / ".epistemic" / ".gitignore", "runs/\n")
+    # run transcripts and the baked viewer live beside the records but never
+    # enter the user's history
+    ensure(work_kb / ".epistemic" / ".gitignore", "runs/\nviewer.html\n")
     ensure(work_kb / "issues" / ".gitkeep", "")
     ensure(work_kb / "coverage.yaml",
            yaml.safe_dump(DEFAULT_COVERAGE, sort_keys=False))

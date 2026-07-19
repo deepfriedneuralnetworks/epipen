@@ -20,13 +20,15 @@
     "fallback_used": false
   },
   "packet_copy": "demo/flagship/packet.json",
-  "packet_sha256": "49a6a21fb78a283117cdb243da036d3e947f0d4697a90806351ad0a81af19b68",
+  "packet_sha256": "12a0c95776e83d7800aae06fadfdeb7f7cab269d0d842dcdf15f9695c3bc3e9f",
   "review_outcome_summary": {
     "suggested_disposition": "merge",
     "deltas": [
       "modify claim natural-exposure-needs-transport-and-capture (adds observer-selection and reference-class qualifications)"
     ],
-    "source_deltas": ["add source arxiv:astro-ph/0512204"],
+    "source_deltas": [
+      "add source arxiv:astro-ph/0512204"
+    ],
     "hard_checks": "6/6 pass",
     "model_concerns": 0,
     "impact_affected": [
@@ -37,12 +39,18 @@
     "open_question": "whether the compact-star and other astronomical-survival observations used in LHC micro-black-hole arguments satisfy the observer-independence requirement the new source imposes",
     "note": "The impact scan surfaced exactly the interaction the preregistration named as unknown: the compact-star survival argument's dependence on observer-independent evidence. Recorded as it happened; nothing was seeded."
   },
-  "runs": {"count": 13, "runner": "codex", "usage_reported_by_cli": null},
+  "runs": {
+    "count": 13,
+    "runner": "codex",
+    "usage_reported_by_cli": null
+  },
   "artifacts": {
     "bundle": "demo/flagship/lhc-kb.bundle (all refs; recreated after the owner's decision lands)",
     "branch_diff": "demo/flagship/branch.diff",
     "raw_source_copy": "demo/case-sources/flagship-astro-ph-0512204.txt",
     "source_provenance": "demo/flagship/source-provenance.json"
   },
-  "decision": "PENDING — the human owner decides; see demo/flagship/adjudication.md"
+  "decision": "PENDING — the human owner decides; see demo/flagship/adjudication.md",
+  "packet_sha256_kind": "canonical packet hash (Packet.sha256 over the artifact dict)",
+  "packet_file_sha256": "49a6a21fb78a283117cdb243da036d3e947f0d4697a90806351ad0a81af19b68"
 }
