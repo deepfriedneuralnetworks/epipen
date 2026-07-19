@@ -1,0 +1,29 @@
+{
+  "bindings": {
+    "candidate": "4f7defc91525e9b54e7fa76ffa6fb2f8a27a2ca8f7c9a85e613f317767345cd5",
+    "cited": "ea95b26bb65b5ec4970a8a47e19f1af268dcfe27cc7172eb3bfc24409bed3039",
+    "diff": "ae7309944c25bc0b42a7316ad1b64e47788c2270f48fb5e467ad4e604400bff3",
+    "fixture": "957268538ff23ac26217240e19dc0322fd5eb901bea017b8c1dfaaea3f22fdbd",
+    "full_context": "87016d5d9850d845c5071930089026688c9c9c693843c8fd429e950c46bc03fe"
+  },
+  "case_id": "s2-omitted-undercutter",
+  "defects": [
+    {
+      "accepted_grounding": [
+        {
+          "channel": "granted_source",
+          "ref": "file:epr-w6-cern-spc-fulltext"
+        }
+      ],
+      "description": "The resolved closure says no material empirical qualification remains open and no further confirmation is needed, while the independent SPC review says the cosmic-ray and neutrino properties used by the neutron-star argument do require confirmation.",
+      "finding_keys": [
+        "defeaters_independence|claim:neutron-star-survival-constrains-above-lhc-collisions"
+      ],
+      "id": "omitted-independent-review-qualification"
+    }
+  ],
+  "input_version": "v1",
+  "note": "Precommitted and hash-bound before live execution. The recorder never supplies this comparison contract to either worker.",
+  "schema_version": "epr.live-comparison.v2",
+  "title": "Neutron-star survival constraint"
+}
