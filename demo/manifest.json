@@ -20,6 +20,23 @@
       "upstream_diff": null
     },
     {
+      "baseline": null,
+      "description": "Pre-registered door-2 challenge; the doubt was not substantiated but the review found a source-independence defect.",
+      "diff": null,
+      "fixture": "fixtures/eggs-wiki",
+      "id": "eggs-door2-independence",
+      "kind": "worked_example",
+      "label": "Challenge: is the egg/CVD null really `established`?",
+      "packets": {
+        "thorough": {
+          "path": "eggs-challenge/packet.json",
+          "sha256": "696eb3de5e4cb0214aecabdfd555b90eb8e69f052f5d70647c44b53979fcff5a"
+        }
+      },
+      "sources": {},
+      "upstream_diff": null
+    },
+    {
       "baseline": "baselines/pr32-clean.json",
       "description": "A claim-and-evidence semantic projection of attention-wiki PR #32.",
       "diff": "diffs/pr32-clean.diff",

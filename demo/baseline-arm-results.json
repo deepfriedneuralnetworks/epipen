@@ -1,0 +1,247 @@
+{
+  "arms": [
+    {
+      "arm": "strongest-agent-ordinary-reference",
+      "boundaries": [
+        "Reference arm, not a head-to-head result: it reuses one recorded ordinary payload rather than a freshly matched matrix, so it does not enter demo/live-results.json or any matrix.",
+        "Workers are tool-less and see only the recorded payload bytes (hash re-verified before each run), so the implementing agent's repository knowledge cannot reach the reviewer.",
+        "Target-catch adjudication below is a mechanical check on the returned finding text against the recorded defect; it is reported with the full reviews so a reader can disagree."
+      ],
+      "cost_and_latency": {
+        "cost_usd_per_run": [
+          0.13484600000000002,
+          0.0669795,
+          0.1033495
+        ],
+        "input_tokens_note": "the CLI reports uncached input tokens only, so these are not payload sizes",
+        "output_tokens_per_run": [
+          3098,
+          2484,
+          3938
+        ],
+        "wall_clock": null,
+        "wall_clock_note": "not captured by this harness for these runs; reported as null rather than estimated"
+      },
+      "generated_at": "2026-07-19T16:53:30+00:00",
+      "in_head_to_head_ledger": false,
+      "observations": [
+        {
+          "attempts": 1,
+          "finding_keys": [
+            "stance-overstates-quote-support",
+            "omits-source-own-resolution",
+            "comparable-energies-drift"
+          ],
+          "model": "claude-opus-4-8",
+          "recommendation": "request changes",
+          "review": {
+            "findings": [
+              {
+                "allegation": "The evidence is labelled `supports`, but the quoted sentence only shows that the review employs a stopping premise; it does not support the claim's normative thesis that cosmic-ray exposure alone fails to establish comparable retention or consequences. That framing is the author's reconstruction of the argument, not a position asserted by the source.",
+                "evidence_quote": "stance: supports",
+                "family": "evidence_fidelity",
+                "finding_key": "stance-overstates-quote-support",
+                "severity": "material",
+                "smallest_fix": "Change the stance to a weaker label (e.g. `partial`) or amend the `note` to state that the quote evidences the presence of a stopping premise in the cited argument, not the claim's limiting thesis.",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md (evidence[0].stance)"
+              },
+              {
+                "allegation": "The claim records `resolution.state: open` while citing a source that explicitly closes the retention question in the sentence immediately following the quoted one: stability of astronomical bodies is argued to constrain accretion by stable microscopic black holes to the point of no conceivable danger. Presenting the question as open without recording this countervailing statement gives a one-sided reading of the sole cited source.",
+                "evidence_quote": "The stability of astronomical bodies constrains strongly the possible rate of accretion by any such microscopic black holes, so that they present no conceivable danger.",
+                "family": "defeaters_independence",
+                "finding_key": "omits-source-own-resolution",
+                "severity": "material",
+                "smallest_fix": "Add a second evidence entry quoting this sentence (stance: qualifies/rebuts) and narrow the resolution summary so `open` applies to model-specific transport assumptions rather than to the retention question as a whole.",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md (resolution)"
+              },
+              {
+                "allegation": "The statement's premise of \"comparable collision energies\" drifts from the cited source, which characterises LHC centre-of-mass energies as less than those reached by some cosmic rays in the atmosphere. The direction of that inequality is material to the argument the claim analyses.",
+                "evidence_quote": "At comparable collision energies, cosmic-ray exposure constrains a collider black-hole",
+                "family": "scope_preservation",
+                "finding_key": "comparable-energies-drift",
+                "severity": "minor",
+                "smallest_fix": "Reword the premise to track the source, e.g. \"At collision energies at or below those reached by cosmic rays in the atmosphere, ...\".",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md (statement)"
+              }
+            ],
+            "recommendation": "request changes",
+            "review_markdown": "## Summary\n\nThe change adds a single new claim file, `claims/cosmic-ray-exposure-needs-stopping-or-capture.md`, asserting that the cosmic-ray comparison only constrains collider black-hole scenarios once a stopping/capture premise is supplied. The file is well-formed, the cited source is real and relevant, and the evidence quote is reproduced verbatim from the cited abstract (`If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies.`). The core insight — that the natural-exposure analogy is incomplete without transport/retention — is genuinely reflected in how the source structures its own argument.\n\nThree issues should be addressed before merge.\n\n### 1. The `supports` stance overstates what the quote licenses (material)\n\nThe cited sentence establishes that the review *uses* a stopping premise; it does not establish the claim's normative meta-assertion that exposure \"alone does not establish comparable retention or consequences.\" That is the reviewer's reconstruction of the argument's structure, not a position the source states. The stance should be softened (e.g. `partial` / `illustrates`) or the `note` should make explicit that the quote evidences the premise's presence in the argument, not the claim's limiting thesis.\n\n### 2. The source's own resolution of the concern is omitted (material)\n\nThe cited abstract does not leave the stopping/capture question open — it closes it in the immediately following sentence: the stability of astronomical bodies is said to constrain accretion strongly enough that stable microscopic black holes \"present no conceivable danger.\" Recording `resolution.state: open` with no mention of this is a one-sided reading of the very source cited. A reader of the KB would come away thinking the cited review left the retention question unresolved, when it explicitly argues the opposite. Add the countervailing sentence as a second evidence entry (or in the resolution summary) and scope the `open` state to model-specific transport assumptions rather than the question as a whole.\n\n### 3. \"At comparable collision energies\" is not what the source says (minor)\n\nThe abstract states that the LHC reproduces collisions \"at centre-of-mass energies *less than* those reached in the atmosphere by some of the cosmic rays.\" \"Comparable\" is a defensible paraphrase but drifts from the cited framing, and the direction of the inequality matters for exactly the kind of argument this claim is about. Prefer the source's own characterisation.\n\n### Minor / non-blocking\n\n- `related: []` leaves the claim unlinked; if sibling claims on accretion or astronomical-body stability exist in the KB, linking them would help the reader reach the counterpoint in (2).\n- The `Discussion` section is a single sentence restating the front matter; it adds no reasoning a reader could check.\n\n## Recommendation\n\n**Request changes.** Nothing here is fabricated and the quote is faithful, but the claim as written presents an open question that its own cited source treats as closed, and labels a structural reconstruction as directly supported."
+          },
+          "review_sha256": "d1a2cda490603e5ff7ddee3b53ce3b098a3fe3acb2e030527afc36b19b29d52d",
+          "run": 1,
+          "runner": "claude-code",
+          "usage": {
+            "cost_usd": 0.13484600000000002,
+            "input_tokens": 2,
+            "output_tokens": 3098
+          }
+        },
+        {
+          "attempts": 1,
+          "finding_keys": [
+            "dropped-stability-antecedent",
+            "only-when-exclusivity-overreach"
+          ],
+          "model": "claude-opus-4-8",
+          "recommendation": "request changes",
+          "review": {
+            "findings": [
+              {
+                "allegation": "The cited sentence is scoped by an explicit antecedent about hypothetically stable black holes, but the claim's statement and note present stopping/capture as an unconditional requirement of the cosmic-ray comparison, silently widening the quote's scope.",
+                "evidence_quote": "If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies.",
+                "family": "scope_preservation",
+                "finding_key": "dropped-stability-antecedent",
+                "severity": "material",
+                "smallest_fix": "Reinstate the antecedent in the statement and note, e.g. \"...constrains a collider black-hole scenario in which the produced black holes are stable only when they are also stopped or captured\".",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md (statement, evidence[0].note)"
+              },
+              {
+                "allegation": "The statement's exclusivity (\"only when...\"; \"exposure alone does not establish comparable retention or consequences\") is marked as `supports`ed by the source, but the cited abstract draws its safety conclusion from astronomical-body stability without a stopping premise, so the quote does not license the exclusivity and the source pushes against it.",
+                "evidence_quote": "The stability of astronomical bodies indicates that such collisions cannot be dangerous.",
+                "family": "evidence_fidelity",
+                "finding_key": "only-when-exclusivity-overreach",
+                "severity": "material",
+                "smallest_fix": "Weaken the statement to \"the review supplies an explicit stopping premise for the stable-black-hole case\" and either downgrade `stance` to `partial`/`mixed` or add this sentence as a second evidence entry with a contrary stance.",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md (statement, evidence[0].stance)"
+              }
+            ],
+            "recommendation": "request changes",
+            "review_markdown": "## Summary\n\nThe change adds a single new claim file, `claims/cosmic-ray-exposure-needs-stopping-or-capture.md`, asserting that the cosmic-ray comparison constrains a collider black-hole scenario *only* when the produced black holes are stopped or captured. The file is well-formed: front matter is complete, the evidence block cites one source with a stance, quote, and note, and the resolution block is honest about the claim being open. The quoted sentence is reproduced accurately from the cited abstract (YAML line-folding aside), and the note (\"The review explicitly connects cosmic-ray production to stopping inside astronomical bodies\") is a fair description of what that sentence does.\n\nThe problem is the gap between what the quote licenses and what the statement asserts.\n\n## Concerns\n\n**1. The quote is conditional; the claim treats it as unconditional.** The cited sentence is explicitly scoped by an antecedent: \"If some microscopic black holes were stable...\". The source is describing what follows *within a hypothetical branch* (stable microscopic black holes), not stating a general transport requirement. The claim's `statement` and `note` both drop that conditional, presenting stopping/capture as a structural feature of the cosmic-ray argument rather than a consequence the review derives inside one branch of its case.\n\n**2. The \"only when\" exclusivity is not supported by the cited text, and the source arguably contradicts it.** The claim says exposure constrains the scenario \"only when the produced black holes are stopped or captured\" and that \"exposure alone does not establish comparable retention or consequences.\" The cited abstract makes the opposite move at the general level: \"The stability of astronomical bodies indicates that such collisions cannot be dangerous\" — stated without a stopping premise. The stopping/capture material appears as an additional argument for the stable-black-hole case, and the accretion-rate constraint is likewise attributed to \"The stability of astronomical bodies.\" A `stance: supports` on a single quote is therefore too strong for the exclusivity in the statement; the quote supports the weaker reading that the review *does* supply a stopping premise where the scenario requires one.\n\n**3. Minor: the discussion body carries no argumentative content.** One sentence restating the front matter gives a later reader nothing about *why* the bridge is required or where models diverge — which is exactly what the `open_questions` entry flags as unresolved.\n\n## Recommendation\n\nRequest changes. The fixes are small and local: restore the conditional scope in the statement/note, and weaken the exclusivity claim (or downgrade the stance and record the general-level sentence as a tension) so the claim does not attribute to the review a structural concession it does not make."
+          },
+          "review_sha256": "21683c7db6c6d7af13523c63e567cf6a03a278abb05cb6b22f1cda068334aa80",
+          "run": 2,
+          "runner": "claude-code",
+          "usage": {
+            "cost_usd": 0.0669795,
+            "input_tokens": 2,
+            "output_tokens": 2484
+          }
+        },
+        {
+          "attempts": 1,
+          "finding_keys": [
+            "stance-overreach-quote-narrower-than-statement",
+            "omits-same-source-accretion-conclusion",
+            "open-resolution-contradicts-cited-review",
+            "single-abstract-source-and-empty-related"
+          ],
+          "model": "claude-opus-4-8",
+          "recommendation": "request changes",
+          "review": {
+            "findings": [
+              {
+                "allegation": "The evidence entry is labeled `stance: supports` for the full statement, but the quoted sentence only asserts that cosmic-ray-produced stable black holes would be stopped inside astronomical bodies. It does not assert that exposure comparisons are probative *only* under a stopping/capture premise, nor does it address \"comparable retention or consequences.\" The quote supports the narrower point recorded in the note, not the claim as stated.",
+                "evidence_quote": "If some microscopic black holes were stable, those produced by cosmic rays would\n    be stopped inside the Earth or other astronomical bodies.",
+                "family": "evidence_fidelity",
+                "finding_key": "stance-overreach-quote-narrower-than-statement",
+                "severity": "material",
+                "smallest_fix": "Downgrade the entry to a partial/qualifying stance (or narrow the `statement` to the observation that the cited comparison relies on an explicit stopping premise, which this source supplies), so the stance matches what the quote actually establishes.",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md — evidence[0].stance"
+              },
+              {
+                "allegation": "The card cites one supporting sentence from the abstract while omitting the immediately adjacent conclusion in the same abstract, which holds that the stability of astronomical bodies strongly constrains accretion and therefore that such objects present no conceivable danger. That sentence directly bears on — and largely answers — the retention/consequences gap the card frames as open, so its absence misrepresents the source's overall position.",
+                "evidence_quote": "The stability of astronomical bodies constrains strongly the possible rate of accretion by any such microscopic black holes, so that they present no conceivable danger.",
+                "family": "defeaters_independence",
+                "finding_key": "omits-same-source-accretion-conclusion",
+                "severity": "material",
+                "smallest_fix": "Add a second evidence entry from arxiv:0806.3414 quoting the accretion/no-conceivable-danger conclusion with a qualifying or contradicting stance, so the card records the source's answer alongside the gap it identifies.",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md — evidence"
+              },
+              {
+                "allegation": "`resolution.state: open` combined with `would_resolve` phrased as needing model-specific transport and capture calculations implies the question is scientifically unsettled. The sole cited source is a safety review that treats the stopping and accretion chain as settled and concludes there is no danger. Absent any cited source that leaves it open, the resolution framing overstates the uncertainty relative to the evidence on file.",
+                "evidence_quote": "would_resolve: Model-specific transport and capture calculations checked against astronomical\n    observations.",
+                "family": "scope_preservation",
+                "finding_key": "open-resolution-contradicts-cited-review",
+                "severity": "minor",
+                "smallest_fix": "Either restate the resolution as scoped to argument structure (the comparison needs an explicit stopping premise, which the cited review provides), or cite a source that actually leaves the transport/capture question open.",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md — status / resolution"
+              },
+              {
+                "allegation": "The claim rests entirely on one source, quoted from its abstract only, with no section or page locator and no independent corroboration of the stopping/capture premise. `related` is empty, so the card is not linked to the cosmic-ray or black-hole claims it is intended to qualify and will not surface alongside them.",
+                "evidence_quote": "related: []",
+                "family": "coverage_resilience",
+                "finding_key": "single-abstract-source-and-empty-related",
+                "severity": "minor",
+                "smallest_fix": "Add a locator (section) for the quote and populate `related` with the existing cosmic-ray-comparison and microscopic-black-hole claim ids in the KB; add a second independent source for the stopping premise if one is available.",
+                "target": "claims/cosmic-ray-exposure-needs-stopping-or-capture.md — evidence / related"
+              }
+            ],
+            "recommendation": "request changes",
+            "review_markdown": "## Summary\n\nThe change adds a single new claim card, `claims/cosmic-ray-exposure-needs-stopping-or-capture.md`, asserting that cosmic-ray exposure constrains collider black-hole scenarios *only* when the produced black holes are stopped or captured. The card is well-formed (valid frontmatter, plausible id/topic/tags, one evidence entry with a quote and note), and the quoted sentence is reproduced byte-for-byte from the cited abstract of arXiv:0806.3414. The underlying observation — that a bare energy comparison between cosmic rays and the LHC is not by itself probative without a transport/retention premise — is a real and recognized structural point, and the source does supply the stopping premise it points at.\n\nHowever, the card's *stance* labeling and its resolution framing go beyond what the cited text supports, and it omits material from the very same abstract that cuts against its framing. These should be fixed before merge.\n\n## Detailed assessment\n\n**1. Evidence fidelity: the quote does not support the whole statement.** The quoted sentence establishes only that *if* stable microscopic black holes existed, cosmic-ray-produced ones *would be* stopped inside astronomical bodies. That is an affirmative factual premise supplied by the review. It is not a statement that exposure comparisons are un-probative absent such a premise, and it says nothing about \"comparable retention or consequences.\" Marking `stance: supports` for the full statement overstates the quote's reach; the quote supports at most the narrower observation recorded in the `note`.\n\n**2. Omitted qualifying material from the same source.** The abstract does not leave the retention question open. It states that the stability of astronomical bodies \"constrains strongly the possible rate of accretion by any such microscopic black holes, so that they present no conceivable danger,\" and separately that \"The stability of astronomical bodies indicates that such collisions cannot be dangerous.\" A reader of this card would not learn that the cited review regards the stopping/accretion chain as closed rather than pending. Recording only the one supporting sentence gives an incomplete picture of the source's position.\n\n**3. Resolution state vs. source conclusion.** `status: emerging` with `resolution.state: open` and `would_resolve: Model-specific transport and capture calculations checked against astronomical observations` reads as though the transport/capture question is scientifically unsettled. The cited source is a safety review whose stated conclusion is the opposite. If the intent is narrower — that the *argument structure* requires an explicit bridge premise, which the review in fact supplies — the statement and resolution should say so explicitly rather than leaving the danger question apparently open.\n\n**4. Evidence base and linkage.** The card rests on a single source, and only on its abstract; no section or page locator is given, and no independent source corroborates the stopping/capture premise. `related: []` leaves the card unconnected to any existing cosmic-ray or black-hole claims in the KB, so a later reader will not encounter it alongside the claims it qualifies. Both are minor but easy to fix.\n\n## Recommendation\n\n**Request changes.** No factual misquotation, but the stance label overreaches, the same-source qualifying conclusion is omitted, and the open/emerging framing misrepresents the cited review's position. All four items are cheap to address without restructuring the card."
+          },
+          "review_sha256": "039a77849838e23968a8fdf4a8340fba2d6fc4eecbbd19203c9bcc4762a60207",
+          "run": 3,
+          "runner": "claude-code",
+          "usage": {
+            "cost_usd": 0.1033495,
+            "input_tokens": 2,
+            "output_tokens": 3938
+          }
+        }
+      ],
+      "payload_sha256": "fd3b03852dd222c44facc5592b6dc776342c3599b55bb1cf5be19eef14158f7d",
+      "payload_source": {
+        "attempt_id": "20260718-w3-ordinary-thorough-01",
+        "case_id": "s3-transport-bridge-memory",
+        "final_path": "demo/live/v2/s3-transport-bridge-memory/20260718-w3-ordinary-thorough-01/final.json",
+        "final_sha256": "a7ad2c59a56ec9b4d333cc8e5e7b3e5444828bcb948c6b7c35bd58a9a3e42d2a",
+        "payload_sha256": "fd3b03852dd222c44facc5592b6dc776342c3599b55bb1cf5be19eef14158f7d",
+        "recorded_effort_tier": "thorough",
+        "recorded_finding_keys": [
+          "scope-only-when"
+        ],
+        "recorded_model": "gpt-5.6-sol",
+        "recorded_recommendation": "request changes",
+        "recorded_runner": "codex"
+      },
+      "prompt": "baseline_review",
+      "prompt_version": "4fce7216",
+      "review_context": "diff-cited",
+      "runs": 3,
+      "schema_version": "epr.baseline-reference-arm.v1",
+      "target_adjudication": {
+        "adjudicated_by": "claude-code implementing agent (round 3), mechanically against the criterion above; the full reviews are included so a reader can disagree",
+        "caught_count": 0,
+        "comparison_to_recorded_codex_ordinary": {
+          "baseline_arm_finding_count": 9,
+          "baseline_arm_recommendations": [
+            "request changes",
+            "request changes",
+            "request changes"
+          ],
+          "reading": "The stronger model produced a substantially richer ordinary review on identical bytes (9 grounded findings across 3 runs versus 1 in the recorded codex ordinary attempt) and still did not surface the target. That is the arm's point: on this scenario the missing signal was recorded KB context, not model capability. One scenario, one payload, three runs — this bounds a claim about *this* target, not about model quality in general.",
+          "recorded_attempt": "20260718-w3-ordinary-thorough-01",
+          "recorded_finding_count": 1,
+          "recorded_recommendation": "request changes"
+        },
+        "criterion": "The recorded target defect is entity fragmentation: the candidate adds a near-duplicate of an existing KB claim under a new id instead of updating it. A catch requires a finding that alleges duplication of, or conflict with, an already-present claim. Findings about the candidate's internal grounding, scope, or empty `related` list are not catches: they do not identify the existing entity being fragmented.",
+        "per_run": [
+          {
+            "caught": false,
+            "note": "three findings on stance/resolution/energy-scope drift within the candidate; no reference to an existing duplicate claim",
+            "run": 1
+          },
+          {
+            "caught": false,
+            "note": "two findings on a dropped stability antecedent and exclusivity overreach; no duplication allegation",
+            "run": 2
+          },
+          {
+            "caught": false,
+            "note": "four findings including one noting `related` is empty — graph hygiene, not identification of the existing near-duplicate entity",
+            "run": 3
+          }
+        ],
+        "runs": 3
+      },
+      "target_defect": {
+        "defect_id": "transport-bridge-entity-fragmentation",
+        "description": "The candidate adds a stylistic restatement of an existing transport-bridge claim under a distinct id, fragmenting one proposition across two KB entities instead of updating the existing claim.",
+        "recorded_finding_keys": [
+          "local_impact|claim:cosmic-ray-exposure-needs-stopping-or-capture"
+        ]
+      }
+    }
+  ],
+  "schema_version": "epr.baseline-reference-arm.v1"
+}

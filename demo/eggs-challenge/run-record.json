@@ -1,0 +1,37 @@
+{
+  "schema_version": "epr.flagship-run-record.v1",
+  "preregistration": "demo/flagship/eggs-challenge-preregistration.json",
+  "door": "2 (challenge — doubt about existing knowledge, no new source)",
+  "command": "uv run epr --kb work/flagship/eggs-kb challenge claim:moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis -m \"Observational cohorts finding no overall-CVD association are subject to residual confounding and healthy-user effects, and the claim itself notes geographic/subgroup scope limits — does 'established' overstate what a general-population observational null can carry, and should the status or scope be narrowed?\" --runner codex --effort thorough",
+  "executed_on": "2026-07-19",
+  "kb_baseline_commit": "ec329b6e4b88f8c43637ad3675a625e977aeae33",
+  "branch": "epr/challenge-moderate-egg-intake-not-linked-to-over",
+  "branch_head": "96101439df8e57d086ae3a3a57a8984492e3eb2d",
+  "timeline_from_kb_git_history": {
+    "baseline": "2026-07-19T12:39:09-04:00",
+    "packet_committed": "2026-07-19T12:49:33-04:00",
+    "wall_minutes": 10.4
+  },
+  "packet_copy": "demo/eggs-challenge/packet.json",
+  "packet_sha256": "696eb3de5e4cb0214aecabdfd555b90eb8e69f052f5d70647c44b53979fcff5a",
+  "packet_sha256_kind": "canonical packet hash (Packet.sha256 over the artifact dict)",
+  "review_outcome_summary": {
+    "suggested_disposition": "narrow",
+    "no_change": true,
+    "no_change_reason": "The concern as framed was not substantiated: the claim reports what prospective-cohort syntheses found and does not assert a causal protective effect, and it already scopes itself to moderate consumption, overall CVD, and general populations with geographic/subgroup limits retained.",
+    "hard_checks": "6/6 pass",
+    "model_concerns": 2,
+    "concerns": [
+      "material (1 raise): the 2020 updated meta-analysis incorporates and cites the earlier cohort literature, including the 2013 synthesis",
+      "material (2 raises): the no-change justification itself treats the 2013 synthesis as independent support even though the 2020 analysis subsumes it"
+    ],
+    "why_this_is_the_interesting_outcome": "The doubt the human brought (residual confounding undermines the null) was rejected on the evidence — but the review's own checks found a different, real defect adjacent to it: the two syntheses backing `established` are not independent, which is exactly what the coverage contract's independence requirement is for. The suggestion ladder therefore lands on NARROW rather than a clean no-change. A wrong question produced a right correction, and the record shows both.",
+    "kb_files_changed": "none — a challenge that ends in no_change proposes no deltas; the packet and its concerns are the product"
+  },
+  "runs": {"count": 10, "runner": "codex", "usage_reported_by_cli": null},
+  "artifacts": {
+    "bundle": "demo/eggs-challenge/eggs-kb.bundle (all refs)",
+    "branch_diff": "demo/eggs-challenge/branch.diff (empty by design: no_change proposes no file edits)"
+  },
+  "decision": "PENDING — the human owner decides; see demo/eggs-challenge/adjudication.md"
+}

@@ -182,6 +182,33 @@ FLAGSHIP = {
     "run_record": "flagship/run-record.json",
 }
 
+# Second worked example, entered through the other door: a pre-registered
+# challenge whose framing was rejected while the review's own checks found a
+# real independence defect. Also committed, not regenerated.
+EGGS_CHALLENGE_CASE = {
+    "baseline": None,
+    "description": (
+        "Pre-registered door-2 challenge; the doubt was not substantiated but "
+        "the review found a source-independence defect."
+    ),
+    "diff": None,
+    "fixture": "fixtures/eggs-wiki",
+    "id": "eggs-door2-independence",
+    "kind": "worked_example",
+    "label": "Challenge: is the egg/CVD null really `established`?",
+    "packets": {
+        "thorough": {
+            "path": "eggs-challenge/packet.json",
+            "sha256": (
+                "696eb3de5e4cb0214aecabdfd555b90eb8e69f052f5d70647c44b5397"
+                "9fcff5a"
+            ),
+        },
+    },
+    "sources": {},
+    "upstream_diff": None,
+}
+
 ROLES = ["general-reviewer", "evidence-verifier", "ripple-hunter",
          "scope-skeptic", "source-gaming-auditor"]
 FAMILIES = ["evidence_fidelity", "scope_preservation",
@@ -1810,7 +1837,7 @@ def build() -> None:
         "default_case": "flagship-tegmark-bostrom",
         "results": "results.json", "live_results": "live-results.json",
         "kbs": KB_REGISTRY, "flagship": flagship_block,
-        "cases": [dict(FLAGSHIP_CASE), *cases],
+        "cases": [dict(FLAGSHIP_CASE), dict(EGGS_CHALLENGE_CASE), *cases],
     })
 
 

@@ -60,3 +60,19 @@ def test_claude_runner_error_and_unknown_usage_are_honest(monkeypatch):
 
     with pytest.raises(RuntimeError, match="claude CLI error"):
         runner.run("check", "reviewer", "contract", {}, TinyOutput)
+
+
+def test_claude_model_attribution_ignores_cli_housekeeping_model():
+    """The CLI reports every model it touched; publish the one that reviewed."""
+    from epr.runner import _claude_model
+
+    usage = {
+        "claude-haiku-4-5-20251001": {"outputTokens": 27},
+        "claude-opus-4-8": {"outputTokens": 6443},
+    }
+    assert _claude_model(usage, "claude-opus-4-8") == "claude-opus-4-8"
+    # Without an explicit request, attribute to the model that did the work,
+    # not whichever key the CLI happened to serialize first.
+    assert _claude_model(usage, None) == "claude-opus-4-8"
+    assert _claude_model({}, "claude-opus-4-8") == "claude-opus-4-8"
+    assert _claude_model(None, None) is None

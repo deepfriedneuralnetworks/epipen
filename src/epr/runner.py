@@ -732,10 +732,31 @@ class ClaudeCodeRunner:
             ),
         )
         usage = _claude_usage(responses)
-        model_usage = responses[-1].get("modelUsage")
-        model = next(iter(model_usage), None) if isinstance(model_usage, dict) else None
+        model = _claude_model(responses[-1].get("modelUsage"), self.model)
         return RunnerResult(output=output, model=model or self.model, usage=usage,
                             attempts=attempts, attempt_traces=traces)
+
+
+def _claude_model(model_usage: object, requested: str | None) -> Optional[str]:
+    """Attribute the review to the model that actually produced it.
+
+    The CLI reports every model it touched, including a small one it uses for
+    its own housekeeping, so taking the first key can publish the wrong model
+    identity. Prefer the requested model when the CLI confirms it ran;
+    otherwise attribute to the model that generated the most output.
+    """
+    if not isinstance(model_usage, dict) or not model_usage:
+        return requested
+    if requested in model_usage:
+        return requested
+
+    def output_tokens(entry: object) -> int:
+        value = entry.get("outputTokens") if isinstance(entry, dict) else None
+        if value is None and isinstance(entry, dict):
+            value = entry.get("output_tokens")
+        return value if isinstance(value, int) else 0
+
+    return max(model_usage, key=lambda name: output_tokens(model_usage[name]))
 
 
 def _claude_usage(responses: list[dict]) -> Optional[Usage]:

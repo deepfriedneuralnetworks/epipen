@@ -38,11 +38,15 @@ def test_manifest_packets_validate_and_match_hashes():
     assert manifest["schema_version"] == "epr.demo.v1"
     assert manifest["default_case"] == "flagship-tegmark-bostrom"
     assert {c["id"] for c in manifest["cases"]} == (
-        set(SCENARIOS) | completed_w3 | {"flagship-tegmark-bostrom"}
+        set(SCENARIOS) | completed_w3
+        | {"flagship-tegmark-bostrom", "eggs-door2-independence"}
     )
     for case in manifest["cases"]:
         assert (ROOT / case["fixture"]).is_dir()
-        assert (DEMO / case["diff"]).is_file()
+        # A door-2 challenge ending in no_change proposes no file edits, so it
+        # legitimately carries no diff.
+        if case["diff"] is not None:
+            assert (DEMO / case["diff"]).is_file()
         if case["baseline"]:
             assert (DEMO / case["baseline"]).is_file()
         for source_path in case["sources"].values():
