@@ -1,0 +1,149 @@
+{
+  "artifact_type": "unassessed",
+  "artifacts": {},
+  "attempted_model_calls": [],
+  "case_id": "s3-transport-bridge-memory",
+  "catches": [],
+  "comparisons": [
+    {
+      "caught": null,
+      "caught_via": null,
+      "defect_id": "transport-bridge-entity-fragmentation",
+      "matched_finding_keys": [],
+      "matched_grounding": [],
+      "reason": "result is not an eligible all-live artifact"
+    }
+  ],
+  "compute_ledger": [],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": true
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "focused",
+  "eligible_for_live_claim": false,
+  "execution_class": "unknown",
+  "execution_origin": "command",
+  "exit_code": 1,
+  "finished_at": "2026-07-19T00:37:23+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2223,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "45f419e6be2e2112b1c95a70b995b73f99b6afac2a9cc3c2179eec33c7cba0b8",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 2562,
+      "files": 4,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "ddbecfbd4ebc2093d81e026ea31e959824a47d31afee85f56bf39de44f724221",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1587,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "124716baf77e123b6b5a6fafee7de7da4e1d90aa21e56eb9940c8aef395f2aa4",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 1462,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 4139,
+      "files": 7,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "dc883259021fa96ed6f1974cbe7e5e34fd933b9c7cdd5e107b6f8e69c22499e8",
+      "source": "fixtures/w3-transport-memory-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 5409,
+      "files": 10,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "ad3c20f7053c16ad7447d883353f9db0b983099ea0774a6d49881cef2b1f473f",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "epr-live",
+  "outcome": null,
+  "outputs": {
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 2735,
+      "files": 1,
+      "kind": "file",
+      "sha256": "ecc7054a836a107c8ccbde81851c30e921ac330cf0aba9f5f46d3ce9c0993987"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "phase": "complete",
+  "result_error": "result artifact is missing: /Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/demo/live/v2/s3-transport-bridge-memory/20260718-scale-epr-focused-02/result.json",
+  "run_id": "20260718-scale-epr-focused-02",
+  "runners": [],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "failed"
+}
