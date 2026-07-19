@@ -157,8 +157,10 @@ git diff --name-status c5bfe6ae HEAD -- demo/live
 The expected ledger boundary is 91 terminal attempts, 63 recorded, 26 failed,
 two invalid, 13 exact publication exclusions, five additional missing-model
 recorded ineligible attempts, 45 eligible observations, 37 head-to-head rows,
-eight complete matrices, and six complete scaling cells. Browser acceptance and
-fresh-clone proof remain separate pending checks.
+eight complete matrices, and six complete scaling cells. Browser acceptance
+remains blocked before load; the no-local fresh-clone `make verify` replay at
+commit `d871fb18bbfb91405eb1091efb4b435f218472b8` passed 353 tests and left the
+clone clean.
 
 ## Suggested disposition
 

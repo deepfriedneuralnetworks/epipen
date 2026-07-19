@@ -2,9 +2,9 @@
 
 This is the skeptical-judge pass required by Verification item 7. It reviews
 the current implementation and the final 91-attempt live-evidence ledger.
-Browser acceptance remains blocked and fresh-clone regeneration remains a
-separate pending check; neither is claimed without a receipt in
-[`verification_receipt.md`](verification_receipt.md).
+Browser acceptance remains blocked. Fresh-clone regeneration is now verified
+at integration commit `d871fb18bbfb91405eb1091efb4b435f218472b8` and recorded
+in [`verification_receipt.md`](verification_receipt.md).
 
 Statuses below mean:
 
@@ -311,5 +311,5 @@ while S1 remained null. It must decline a general uplift percentage and
 precision curve, retain S3's defect-purity/scope and semantic-overlap caveats,
 preserve W1's browser/timing boundary, and identify the W4 and W5 deviations.
 The earlier execution authorization is satisfied and historical. Browser
-acceptance and fresh-clone reproduction remain pending and must not be claimed
-until their own receipts exist.
+acceptance remains blocked and must not be claimed; the no-local fresh-clone
+reproduction passed 353 tests and left the clone clean.

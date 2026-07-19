@@ -327,5 +327,32 @@ and viewer inputs before running the full suite. It used approved read access to
 the existing external uv cache and made no model/provider call. The older
 [`make-verify-usage-limit-blocked-20260718.json`](verification/make-verify-usage-limit-blocked-20260718.json)
 remains an immutable receipt for an earlier failed invocation, not the final
-state. The exact integration commit and no-local fresh-clone replay are recorded
-below after that commit exists.
+state.
+
+The integrated evidence/report tree was committed as
+`d871fb18bbfb91405eb1091efb4b435f218472b8`. A local no-hardlink clone was then
+created at `/private/tmp/epipr-final-d871.96iTZb/repo`; no untracked workspace
+file was copied into it. The independent replay completed:
+
+```text
+$ uv sync
+Using CPython 3.12.11
+Resolved 14 packages
+Installed 7 packages
+
+$ make verify
+built 12 packets across 9 worked examples
+353 passed in 152.31s (0:02:32)
+/private/tmp/epipr-final-d871.96iTZb/repo/dist/index.html
+
+$ git status --porcelain=v1
+<no output>
+
+$ git rev-parse HEAD
+d871fb18bbfb91405eb1091efb4b435f218472b8
+```
+
+Both commands exited 0, and regeneration plus the viewer build left the clone
+clean. This proves the committed experiment ledger, generated artifacts, tests,
+and audited prose reproduce without untracked workspace inputs. The later
+receipt-only commit does not alter live evidence or generated result inputs.
