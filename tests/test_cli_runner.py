@@ -1435,13 +1435,13 @@ def test_init_preserves_existing_kb_unless_forced(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "FIXTURE", fixture)
     monkeypatch.setattr(cli, "WORK_KB", work)
 
-    assert cli.cmd_init(SimpleNamespace(force=False)) == 0
+    assert cli.cmd_init(SimpleNamespace(force=False, demo=True)) == 0
     sentinel = work / "review-in-progress.txt"
     sentinel.write_text("keep me")
-    assert cli.cmd_init(SimpleNamespace(force=False)) == 2
+    assert cli.cmd_init(SimpleNamespace(force=False, demo=True)) == 2
     assert sentinel.read_text() == "keep me"
 
-    assert cli.cmd_init(SimpleNamespace(force=True)) == 0
+    assert cli.cmd_init(SimpleNamespace(force=True, demo=True)) == 0
     assert not sentinel.exists()
     assert gitops._git(work, "rev-parse", "--abbrev-ref", "HEAD") == "main"
 

@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -27,10 +28,11 @@ from .pipeline import EFFORT, PRContext
 from .runner import resolve as resolve_runner
 
 ROOT = Path.cwd()
-WORK_KB = ROOT / "work" / "kb"
+DEMO_KB = ROOT / "work" / "kb"
+FIXTURE = ROOT / "fixtures" / "attention-wiki"    # demo-only: repo checkout
+GOLDENS = ROOT / "demo" / "goldens"               # demo-only: repo checkout
+WORK_KB = DEMO_KB          # rebound per invocation by _resolve_paths()
 RUNS = ROOT / "work" / "runs"
-FIXTURE = ROOT / "fixtures" / "attention-wiki"
-GOLDENS = ROOT / "demo" / "goldens"
 CODEX_REASONING_EFFORT = "high"
 RUNNER_CHOICES = ["codex", "openrouter", "fake", "claude-code", "claude"]
 
@@ -38,13 +40,21 @@ RUNNER_CHOICES = ["codex", "openrouter", "fake", "claude-code", "claude"]
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="epr", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--kb", default=None,
+                   help="path to the knowledge base "
+                        "(default: $EPR_KB, else a KB at cwd, else ./work/kb)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    init = sub.add_parser("init", help="create the working KB from the pinned fixture")
+    init = sub.add_parser(
+        "init", help="adopt the KB at cwd (or --kb); --demo scaffolds the demo KB")
+    init.add_argument("--demo", action="store_true",
+                      help="scaffold the demo working KB from a pinned fixture "
+                           "(repo checkout only)")
     init.add_argument("--force", action="store_true",
-                      help="replace an existing working KB (destructive)")
+                      help="with --demo: replace an existing demo KB (destructive)")
     init.add_argument("--fixture", default="attention-wiki",
-                      help="fixture directory name under fixtures/ (default: attention-wiki)")
+                      help="with --demo: fixture directory name under fixtures/ "
+                           "(default: attention-wiki)")
 
     new = sub.add_parser("new", help="propose a PR from a new source (arxiv/URL/file)")
     new.add_argument("ref")
@@ -74,6 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    _resolve_paths(args.kb)
     recover_run = (
         args.cmd in {"new", "challenge", "run", "audit"}
         and _run_starts_from_main())
@@ -109,14 +120,63 @@ def _common(sp: argparse.ArgumentParser, has_message: bool = True,
 
 # --- commands ---------------------------------------------------------------------
 
+def _kb_layout_missing(root: Path) -> list[str]:
+    return [d for d in gitops.KB_LAYOUT if not (root / d).is_dir()]
+
+
+def _resolve_paths(kb_arg: str | None) -> None:
+    """Bind this invocation to one KB: --kb, $EPR_KB, a KB at cwd, or the demo KB.
+
+    Run transcripts stay out of git either way: the demo keeps them in
+    work/runs beside the demo KB; an adopted KB keeps them under
+    .epistemic/runs, which adoption gitignores.
+    """
+    global WORK_KB, RUNS
+    explicit = kb_arg or os.environ.get("EPR_KB")
+    if explicit:
+        WORK_KB = Path(explicit).expanduser().resolve()
+    elif not _kb_layout_missing(ROOT):
+        WORK_KB = ROOT
+    else:
+        WORK_KB = DEMO_KB
+    RUNS = (ROOT / "work" / "runs" if WORK_KB == DEMO_KB
+            else WORK_KB / ".epistemic" / "runs")
+
+
 def cmd_init(args) -> int:
+    if getattr(args, "demo", False):
+        if WORK_KB == ROOT:
+            print("refusing to scaffold the demo over the KB at the current "
+                  "directory; run --demo from a repo checkout or pass --kb",
+                  file=sys.stderr)
+            return 2
+        try:
+            fixture = _fixture_path(getattr(args, "fixture", "attention-wiki"))
+            base = gitops.init_kb(fixture, WORK_KB, force=args.force)
+        except FileExistsError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        print(f"working KB at {WORK_KB} (baseline {base[:12]})")
+        return 0
+
+    # `epr init` in a non-KB directory should complain about cwd, not work/kb
+    target = ROOT if (WORK_KB == DEMO_KB and not WORK_KB.is_dir()) else WORK_KB
     try:
-        fixture = _fixture_path(getattr(args, "fixture", "attention-wiki"))
-        base = gitops.init_kb(fixture, WORK_KB, force=args.force)
-    except FileExistsError as exc:
-        print(str(exc), file=sys.stderr)
+        base, created = gitops.adopt_kb(target)
+    except ValueError as exc:
+        print(f"{exc}\n(to scaffold the bundled demo instead: epr init --demo)",
+              file=sys.stderr)
         return 2
-    print(f"working KB at {WORK_KB} (baseline {base[:12]})")
+    kb = kbmod.load(target)
+    for failure in kb.parse_failures:
+        print(f"warning: could not parse {failure}", file=sys.stderr)
+    counts = {kind: sum(1 for e in kb.entities.values() if e.kind == kind)
+              for kind in ("claim", "source", "topic")}
+    print(f"adopted KB at {target} (baseline {base[:12]}) — "
+          f"{counts['claim']} claims, {counts['source']} sources, "
+          f"{counts['topic']} topics")
+    if created:
+        print("created: " + ", ".join(created))
     return 0
 
 
@@ -312,7 +372,8 @@ def _run_starts_from_main() -> bool:
 
 def _require_kb() -> None:
     if not WORK_KB.exists():
-        print("no working KB — run `epr init` first", file=sys.stderr)
+        print("no working KB — run `epr init` first (inside your KB to adopt "
+              "it, or `epr init --demo` from a repo checkout)", file=sys.stderr)
         raise SystemExit(1)
 
 

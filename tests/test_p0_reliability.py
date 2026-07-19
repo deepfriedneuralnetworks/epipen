@@ -73,7 +73,7 @@ def test_main_reports_run_error_and_recovers_main_without_losing_work(
 
     monkeypatch.setattr(cli, "cmd_run", fail)
 
-    assert cli.main(["run", "unused"]) == 1
+    assert cli.main(["--kb", str(root), "run", "unused"]) == 1
     stderr = capsys.readouterr().err
     assert stderr.strip() == "epr: runner failed cleanly"
     assert gitops._git(root, "rev-parse", "--abbrev-ref", "HEAD") == "main"
@@ -90,7 +90,7 @@ def test_main_keeps_original_error_when_recovery_also_fails(
         cli.gitops, "return_to_main",
         lambda _root: (_ for _ in ()).throw(RuntimeError("checkout failed")))
 
-    assert cli.main(["run", "unused"]) == 1
+    assert cli.main(["--kb", str(tmp_path / "missing"), "run", "unused"]) == 1
     lines = capsys.readouterr().err.strip().splitlines()
     assert lines == [
         "epr: bad output",
@@ -110,7 +110,7 @@ def test_main_never_unwinds_a_branch_it_did_not_create(
         cli, "cmd_run",
         lambda _args: (_ for _ in ()).throw(RuntimeError("wrong starting branch")))
 
-    assert cli.main(["run", "unused"]) == 1
+    assert cli.main(["--kb", str(root), "run", "unused"]) == 1
     assert "wrong starting branch" in capsys.readouterr().err
     assert gitops._git(root, "rev-parse", "--abbrev-ref", "HEAD") == "human-work"
     assert note.read_text() == "still editing"
@@ -241,5 +241,6 @@ def test_init_uses_the_named_fixture(tmp_path, monkeypatch):
         lambda fixture, target, force=False: calls.append(
             (fixture, target, force)) or "b" * 40)
 
-    assert cli.cmd_init(SimpleNamespace(fixture="eggs-wiki", force=False)) == 0
+    assert cli.cmd_init(SimpleNamespace(fixture="eggs-wiki", force=False,
+                                        demo=True)) == 0
     assert calls == [(custom.resolve(), work, False)]

@@ -74,6 +74,60 @@ def init_kb(fixture: Path, work_kb: Path, coverage: dict | None = None,
     return _git(work_kb, "rev-parse", "HEAD")
 
 
+KB_LAYOUT = ("claims", "sources", "topics")
+
+
+def adopt_kb(work_kb: Path) -> tuple[str, list[str]]:
+    """Adopt an existing knowledge base in place: add epr's record directories
+    and the coverage contract without touching the knowledge itself.
+
+    Never re-inits git on an existing repo and never overwrites an existing
+    coverage.yaml. Returns (baseline commit sha, repo-relative paths created).
+    """
+    missing = [d for d in KB_LAYOUT if not (work_kb / d).is_dir()]
+    if missing:
+        raise ValueError(
+            f"not a knowledge base: {work_kb} is missing {'/'.join(missing)}/ "
+            "(see docs/kb_contract.md for the expected layout)")
+    created: list[str] = []
+
+    def ensure(path: Path, content: str | None = None) -> None:
+        if path.exists():
+            return
+        if content is None:
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+        created.append(str(path.relative_to(work_kb)))
+
+    ensure(work_kb / ".epistemic" / "packets")
+    ensure(work_kb / ".epistemic" / "decisions")
+    # run transcripts live beside the records but never enter the user's history
+    ensure(work_kb / ".epistemic" / ".gitignore", "runs/\n")
+    ensure(work_kb / "issues" / ".gitkeep", "")
+    ensure(work_kb / "coverage.yaml",
+           yaml.safe_dump(DEFAULT_COVERAGE, sort_keys=False))
+
+    probe = subprocess.run(["git", "-C", str(work_kb), "rev-parse",
+                            "--is-inside-work-tree"],
+                           capture_output=True, text=True)
+    if probe.returncode != 0 or probe.stdout.strip() != "true":
+        _git(work_kb, "init", "-b", "main")
+        _git(work_kb, "add", "-A")
+        _git(work_kb, "-c", "user.name=epr", "-c", "user.email=epr@local",
+             "commit", "-q", "-m", "baseline: adopt existing knowledge base")
+        return _git(work_kb, "rev-parse", "HEAD"), created
+
+    tracked_new = [p for p in created if (work_kb / p).is_file()]
+    if tracked_new:
+        _git(work_kb, "add", "--", *tracked_new)
+        if _git(work_kb, "diff", "--cached", "--name-only"):
+            _git(work_kb, "-c", "user.name=epr", "-c", "user.email=epr@local",
+                 "commit", "-q", "-m", "epr: adopt knowledge base")
+    return _git(work_kb, "rev-parse", "HEAD"), created
+
+
 def start_pr(root: Path, pr_id: str) -> str:
     validate_pr_id(pr_id)
     branch = f"epr/{pr_id}"

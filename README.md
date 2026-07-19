@@ -87,7 +87,7 @@ trigger → semantic deltas → exact grounding → bounded ripple
 Offline, deterministic replay:
 
 ```bash
-uv run epr init
+uv run epr init --demo
 uv run epr run pr32-clean --runner fake --effort thorough --open
 ```
 

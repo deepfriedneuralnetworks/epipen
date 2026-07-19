@@ -20,9 +20,9 @@ demo: packets viewer
 packets:
 	uv run python demo/build.py
 
-# Initialize a fresh working KB (git repo) from the pinned fixture.
+# Initialize a fresh demo working KB (git repo) from the pinned fixture.
 seed:
-	uv run epr init
+	uv run epr init --demo
 
 # Full offline verification: regenerate, test, and bake the viewer.
 verify: packets test viewer

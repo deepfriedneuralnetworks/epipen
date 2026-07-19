@@ -1,9 +1,9 @@
 """Stage contracts: (prompt, input bundle, output schema) per pipeline stage.
 
-The prompt files under prompts/ are the single source of truth — the Python
-pipeline, the Claude Code skill, and the Codex AGENTS.md all reference the
-same text. Prompt versions are content hashes, so a packet's RunRecords pin
-exactly which instructions produced each output.
+The prompt files under src/epr/prompts/ are the single source of truth and
+ship as package data, so an installed `epr` works from any directory. Prompt
+versions are content hashes, so a packet's RunRecords pin exactly which
+instructions produced each output.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+from importlib import resources
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -21,7 +22,9 @@ from .model import (Attack, CheckFamily, ClaimDelta, CorpusSource, Excerpt,
                     FindingBasis, NoChange, NonBlankText, OpenQuestion,
                     ReviewContext, SourceDelta, Strict)
 
-PROMPTS_DIR = Path(os.environ.get("EPR_PROMPTS", Path(__file__).parents[2] / "prompts"))
+_PROMPTS_ENV = os.environ.get("EPR_PROMPTS")
+PROMPTS_DIR = (Path(_PROMPTS_ENV) if _PROMPTS_ENV
+               else resources.files("epr").joinpath("prompts"))
 
 CHECK_ROLES = ["general-reviewer", "evidence-verifier", "ripple-hunter",
                "scope-skeptic", "source-gaming-auditor"]
