@@ -1,6 +1,6 @@
 # Verification receipt
 
-This receipt records the checks actually run on 2026-07-18 UTC. It is not a
+This receipt records the checks actually run through 2026-07-19 UTC. It is not a
 substitute for a missing experiment: failed or policy-blocked gates remain
 failed or blocked below.
 
@@ -201,9 +201,10 @@ The viewer build and hardening tests pass, including JSON-island escaping,
 `textContent` construction, hash checks, source/entity allow-lists, and static
 responsive assertions. Three in-app browser attempts refused local `file:`
 navigation before page load. A fourth retry against the fully regenerated
-91-attempt viewer was blocked at the same boundary. The first policy boundary forbade localhost,
+91-attempt viewer was blocked at the same boundary. Those attempts predate the
+current result-first viewer and do not validate it. The first policy boundary forbade localhost,
 data-URL, alternate-browser, raw-command, and indirect-navigation workarounds;
-the current browser-control retry again explicitly forbade circumvention. The
+the fourth browser-control retry again explicitly forbade circumvention. The
 structured non-results are retained at
 `docs/verification/w1-browser-blocked.json` and
 `docs/verification/w1-browser-blocked-20260718-02.json`, with the current
@@ -307,7 +308,7 @@ Both commands exited 0, and the regenerated packet/viewer tree left the clone
 clean. This proof predates the committed live matrix and does not verify the
 current branch.
 
-## Final current-head verification and fresh-clone proof
+## Prior integration-head verification and fresh-clone proof
 
 The final integrated working tree completed the repository target immediately
 before its integration commit:
@@ -353,6 +354,6 @@ d871fb18bbfb91405eb1091efb4b435f218472b8
 ```
 
 Both commands exited 0, and regeneration plus the viewer build left the clone
-clean. This proves the committed experiment ledger, generated artifacts, tests,
-and audited prose reproduce without untracked workspace inputs. The later
-receipt-only commit does not alter live evidence or generated result inputs.
+clean. This proved that integration snapshot's experiment ledger, generated
+artifacts, tests, and audited prose reproduced without untracked workspace
+inputs. The current result-first cleanup is recorded separately below.

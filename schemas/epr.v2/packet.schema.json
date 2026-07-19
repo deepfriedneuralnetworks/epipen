@@ -1,0 +1,1470 @@
+{
+  "$defs": {
+    "Adversary": {
+      "additionalProperties": false,
+      "properties": {
+        "attacks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Attack"
+          },
+          "title": "Attacks",
+          "type": "array"
+        },
+        "passes": {
+          "default": 0,
+          "title": "Passes",
+          "type": "integer"
+        },
+        "strongest_alternative": {
+          "default": "",
+          "title": "Strongest Alternative",
+          "type": "string"
+        }
+      },
+      "title": "Adversary",
+      "type": "object"
+    },
+    "Attack": {
+      "additionalProperties": false,
+      "properties": {
+        "argument": {
+          "title": "Argument",
+          "type": "string"
+        },
+        "basis": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FindingBasis"
+          },
+          "title": "Basis",
+          "type": "array"
+        },
+        "evidence_quote": {
+          "default": "",
+          "title": "Evidence Quote",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "refute",
+            "missed_impact",
+            "gaming"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "survived",
+            "weakened",
+            "refuted"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "raised_by": {
+          "default": 1,
+          "title": "Raised By",
+          "type": "integer"
+        },
+        "target_delta": {
+          "title": "Target Delta",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_delta",
+        "kind",
+        "argument",
+        "outcome"
+      ],
+      "title": "Attack",
+      "type": "object"
+    },
+    "BeforeAfter": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        }
+      },
+      "title": "BeforeAfter",
+      "type": "object"
+    },
+    "Checks": {
+      "additionalProperties": false,
+      "properties": {
+        "hard": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/HardCheck"
+          },
+          "title": "Hard",
+          "type": "array"
+        },
+        "model": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ModelFinding"
+          },
+          "title": "Model",
+          "type": "array"
+        }
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "ClaimDelta": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 128,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceDelta"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "op": {
+          "enum": [
+            "add",
+            "modify",
+            "retire"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "qualifiers_changed": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Qualifiers Changed",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResolutionBeforeAfter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "statement": {
+          "$ref": "#/$defs/BeforeAfter",
+          "default": {
+            "after": null,
+            "before": null
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/BeforeAfter",
+          "default": {
+            "after": null,
+            "before": null
+          }
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TagsBeforeAfter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "topic": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Topic"
+        }
+      },
+      "required": [
+        "op",
+        "claim_id",
+        "rationale"
+      ],
+      "title": "ClaimDelta",
+      "type": "object"
+    },
+    "CorpusSource": {
+      "additionalProperties": false,
+      "description": "Compact, deterministic source index supplied to every reviewer.",
+      "properties": {
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "lineage": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Lineage",
+          "type": "object"
+        },
+        "perspective_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Perspective Tags",
+          "type": "array"
+        },
+        "raw_available": {
+          "default": false,
+          "title": "Raw Available",
+          "type": "boolean"
+        },
+        "raw_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Sha256"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "CorpusSource",
+      "type": "object"
+    },
+    "Corroboration": {
+      "additionalProperties": false,
+      "properties": {
+        "dissent": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Dissent",
+          "type": "array"
+        },
+        "raised_by": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Raised By",
+          "type": "array"
+        }
+      },
+      "title": "Corroboration",
+      "type": "object"
+    },
+    "Effort": {
+      "additionalProperties": false,
+      "properties": {
+        "adversary_passes": {
+          "title": "Adversary Passes",
+          "type": "integer"
+        },
+        "candidate_limit": {
+          "title": "Candidate Limit",
+          "type": "integer"
+        },
+        "check_passes": {
+          "title": "Check Passes",
+          "type": "integer"
+        },
+        "check_samples": {
+          "default": 1,
+          "title": "Check Samples",
+          "type": "integer"
+        },
+        "hop_limit": {
+          "title": "Hop Limit",
+          "type": "integer"
+        },
+        "source_request_cap": {
+          "default": 0,
+          "title": "Source Request Cap",
+          "type": "integer"
+        },
+        "tier": {
+          "enum": [
+            "focused",
+            "thorough",
+            "adversarial"
+          ],
+          "title": "Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tier",
+        "check_passes",
+        "adversary_passes",
+        "hop_limit",
+        "candidate_limit"
+      ],
+      "title": "Effort",
+      "type": "object"
+    },
+    "EvidenceDelta": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "add",
+            "remove",
+            "restance"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "stance": {
+          "enum": [
+            "supports",
+            "contradicts",
+            "qualifies",
+            "mentions"
+          ],
+          "title": "Stance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "source",
+        "stance",
+        "quote"
+      ],
+      "title": "EvidenceDelta",
+      "type": "object"
+    },
+    "Excerpt": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "$ref": "#/$defs/Locator"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "reliability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reliability"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "why_relevant": {
+          "title": "Why Relevant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "quote",
+        "locator",
+        "why_relevant"
+      ],
+      "title": "Excerpt",
+      "type": "object"
+    },
+    "FindingBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "candidate",
+            "cited_source",
+            "corpus_manifest",
+            "granted_source",
+            "neighborhood",
+            "candidate_list"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "ref": {
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "ref"
+      ],
+      "title": "FindingBasis",
+      "type": "object"
+    },
+    "HardCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "evidence_fidelity",
+            "scope_preservation",
+            "defeaters_independence",
+            "local_impact",
+            "coverage_resilience"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "locations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "family",
+        "status"
+      ],
+      "title": "HardCheck",
+      "type": "object"
+    },
+    "ImpactItem": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "enum": [
+            "yes",
+            "no",
+            "unclear"
+          ],
+          "title": "Affected",
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "corroboration": {
+          "$ref": "#/$defs/Corroboration",
+          "default": {
+            "dissent": [],
+            "raised_by": []
+          }
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "relationship": {
+          "title": "Relationship",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "explicit",
+            "suggested"
+          ],
+          "title": "Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "tier",
+        "affected",
+        "relationship",
+        "rationale",
+        "confidence"
+      ],
+      "title": "ImpactItem",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Locator": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heading"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "Locator",
+      "type": "object"
+    },
+    "ModelFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "allegation": {
+          "title": "Allegation",
+          "type": "string"
+        },
+        "basis": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FindingBasis"
+          },
+          "title": "Basis",
+          "type": "array"
+        },
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "corroboration": {
+          "$ref": "#/$defs/Corroboration",
+          "default": {
+            "dissent": [],
+            "raised_by": []
+          }
+        },
+        "evidence_quote": {
+          "default": "",
+          "title": "Evidence Quote",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "evidence_fidelity",
+            "scope_preservation",
+            "defeaters_independence",
+            "local_impact",
+            "coverage_resilience"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "blocking",
+            "material",
+            "minor"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "smallest_fix": {
+          "default": "",
+          "title": "Smallest Fix",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "concern",
+            "insufficient"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "family",
+        "target",
+        "status",
+        "severity",
+        "allegation"
+      ],
+      "title": "ModelFinding",
+      "type": "object"
+    },
+    "NoChange": {
+      "additionalProperties": false,
+      "properties": {
+        "is_no_change": {
+          "default": true,
+          "title": "Is No Change",
+          "type": "boolean"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "NoChange",
+      "type": "object"
+    },
+    "OpenQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "would_resolve": {
+          "default": "",
+          "title": "Would Resolve",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "title": "OpenQuestion",
+      "type": "object"
+    },
+    "RepoBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "base_commit": {
+          "title": "Base Commit",
+          "type": "string"
+        },
+        "branch": {
+          "title": "Branch",
+          "type": "string"
+        }
+      },
+      "required": [
+        "base_commit",
+        "branch"
+      ],
+      "title": "RepoBinding",
+      "type": "object"
+    },
+    "ResolutionBeforeAfter": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        }
+      },
+      "title": "ResolutionBeforeAfter",
+      "type": "object"
+    },
+    "RunAttempt": {
+      "additionalProperties": false,
+      "description": "One exact provider attempt, including validation-retry inputs.",
+      "properties": {
+        "assembled_input": {
+          "title": "Assembled Input",
+          "type": "string"
+        },
+        "assembled_input_sha256": {
+          "title": "Assembled Input Sha256",
+          "type": "string"
+        },
+        "normalized_output_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Output Sha256"
+        },
+        "raw_output": {
+          "title": "Raw Output",
+          "type": "string"
+        },
+        "raw_output_sha256": {
+          "title": "Raw Output Sha256",
+          "type": "string"
+        },
+        "validation_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validation Error"
+        }
+      },
+      "required": [
+        "assembled_input",
+        "assembled_input_sha256",
+        "raw_output",
+        "raw_output_sha256"
+      ],
+      "title": "RunAttempt",
+      "type": "object"
+    },
+    "RunRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_trace_status": {
+          "default": "unavailable",
+          "enum": [
+            "complete",
+            "unavailable"
+          ],
+          "title": "Attempt Trace Status",
+          "type": "string"
+        },
+        "attempt_traces": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RunAttempt"
+          },
+          "title": "Attempt Traces",
+          "type": "array"
+        },
+        "attempts": {
+          "default": 1,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "normalized_output": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Output"
+        },
+        "output_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Sha256"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payload"
+        },
+        "payload_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payload Sha256"
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "enum": [
+                "initial",
+                "source-grant"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "runner": {
+          "title": "Runner",
+          "type": "string"
+        },
+        "sample_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Index"
+        },
+        "source_request_audit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRequestAudit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Usage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "stage",
+        "role",
+        "runner",
+        "prompt_version"
+      ],
+      "title": "RunRecord",
+      "type": "object"
+    },
+    "Scan": {
+      "additionalProperties": false,
+      "description": "Per-packet locality/coverage contract: what was and wasn't inspected.",
+      "properties": {
+        "candidate_limit": {
+          "title": "Candidate Limit",
+          "type": "integer"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "hop_limit": {
+          "title": "Hop Limit",
+          "type": "integer"
+        },
+        "network": {
+          "default": "off",
+          "enum": [
+            "off",
+            "allowed"
+          ],
+          "title": "Network",
+          "type": "string"
+        },
+        "parse_failures": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Parse Failures",
+          "type": "array"
+        },
+        "roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roots",
+          "type": "array"
+        },
+        "source_set": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Set",
+          "type": "array"
+        }
+      },
+      "required": [
+        "roots",
+        "source_set",
+        "hop_limit",
+        "candidate_limit"
+      ],
+      "title": "Scan",
+      "type": "object"
+    },
+    "SourceDelta": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "lineage": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lineage"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "add",
+            "amend"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "perspective_tags": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Perspective Tags"
+        },
+        "reliability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reliability"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "op",
+        "source_id"
+      ],
+      "title": "SourceDelta",
+      "type": "object"
+    },
+    "SourceRequestAudit": {
+      "additionalProperties": false,
+      "description": "Canonical disposition of every source id requested by one model run.",
+      "properties": {
+        "denied_source_reasons": {
+          "additionalProperties": {
+            "enum": [
+              "unknown-source",
+              "raw-unavailable",
+              "cap-exceeded",
+              "no-third-phase"
+            ],
+            "type": "string"
+          },
+          "default": {},
+          "title": "Denied Source Reasons",
+          "type": "object"
+        },
+        "granted_source_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Granted Source Ids",
+          "type": "array"
+        },
+        "requested_source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requested Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requested_source_ids"
+      ],
+      "title": "SourceRequestAudit",
+      "type": "object"
+    },
+    "TagsBeforeAfter": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        }
+      },
+      "title": "TagsBeforeAfter",
+      "type": "object"
+    },
+    "Trigger": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "new_source",
+            "correction",
+            "audit",
+            "question"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Usd"
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        }
+      },
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "$id": "urn:epistemic-prs:schema:epr.v2:packet",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adversary": {
+      "$ref": "#/$defs/Adversary",
+      "default": {
+        "attacks": [],
+        "passes": 0,
+        "strongest_alternative": ""
+      }
+    },
+    "checks": {
+      "$ref": "#/$defs/Checks",
+      "default": {
+        "hard": [],
+        "model": []
+      }
+    },
+    "corpus_manifest": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CorpusSource"
+      },
+      "title": "Corpus Manifest",
+      "type": "array"
+    },
+    "deltas": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ClaimDelta"
+      },
+      "title": "Deltas",
+      "type": "array"
+    },
+    "effort": {
+      "$ref": "#/$defs/Effort"
+    },
+    "grounding": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Excerpt"
+      },
+      "title": "Grounding",
+      "type": "array"
+    },
+    "impact": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ImpactItem"
+      },
+      "title": "Impact",
+      "type": "array"
+    },
+    "no_change": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NoChange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "open_questions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/OpenQuestion"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "pr_id": {
+      "title": "Pr Id",
+      "type": "string"
+    },
+    "repo": {
+      "$ref": "#/$defs/RepoBinding"
+    },
+    "review_context": {
+      "enum": [
+        "full-kb",
+        "diff-cited"
+      ],
+      "title": "Review Context",
+      "type": "string"
+    },
+    "runs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RunRecord"
+      },
+      "title": "Runs",
+      "type": "array"
+    },
+    "scan": {
+      "$ref": "#/$defs/Scan"
+    },
+    "schema_version": {
+      "const": "epr.v2",
+      "default": "epr.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_deltas": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceDelta"
+      },
+      "title": "Source Deltas",
+      "type": "array"
+    },
+    "suggested_disposition": {
+      "enum": [
+        "merge",
+        "narrow",
+        "request_changes",
+        "open_issue"
+      ],
+      "title": "Suggested Disposition",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "trigger": {
+      "$ref": "#/$defs/Trigger"
+    }
+  },
+  "required": [
+    "pr_id",
+    "title",
+    "trigger",
+    "repo",
+    "effort",
+    "review_context",
+    "scan",
+    "suggested_disposition"
+  ],
+  "title": "Packet",
+  "type": "object"
+}

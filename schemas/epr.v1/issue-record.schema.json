@@ -1,0 +1,60 @@
+{
+  "$id": "urn:epistemic-prs:schema:epr.v1:issue-record",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Epistemic debt, promoted from a packet. Written as kb/issues/<id>.md.",
+  "properties": {
+    "issue_id": {
+      "title": "Issue Id",
+      "type": "string"
+    },
+    "opened_by": {
+      "title": "Opened By",
+      "type": "string"
+    },
+    "packet_sha256": {
+      "title": "Packet Sha256",
+      "type": "string"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "epr.v1",
+      "default": "epr.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "default": "open",
+      "enum": [
+        "open",
+        "closed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "targets": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "would_resolve": {
+      "default": "",
+      "title": "Would Resolve",
+      "type": "string"
+    }
+  },
+  "required": [
+    "issue_id",
+    "opened_by",
+    "packet_sha256",
+    "question"
+  ],
+  "title": "IssueRecord",
+  "type": "object"
+}

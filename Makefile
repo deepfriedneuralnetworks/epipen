@@ -3,7 +3,19 @@
 
 # Rebuild the worked examples, bake the viewer, and open it when available.
 demo: packets viewer
-	@open dist/index.html 2>/dev/null || echo "Open dist/index.html"
+	@viewer_path="$$(pwd)/dist/index.html"; \
+	platform="$$(uname -s 2>/dev/null || true)"; \
+	case "$$platform" in \
+		Darwin) opener="open" ;; \
+		Linux) opener="xdg-open" ;; \
+		*) opener="" ;; \
+	esac; \
+	if [ -n "$$opener" ] && command -v "$$opener" >/dev/null 2>&1; then \
+		"$$opener" "$$viewer_path" >/dev/null 2>&1 \
+			|| printf 'Viewer: %s\n' "$$viewer_path"; \
+	else \
+		printf 'Viewer: %s\n' "$$viewer_path"; \
+	fi
 
 packets:
 	uv run python demo/build.py

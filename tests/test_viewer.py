@@ -5,6 +5,7 @@ import json
 import re
 import runpy
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -559,6 +560,22 @@ def test_build_is_deterministic_and_emits_only_index(tmp_path):
     assert "The bounded topic body." in entities["topic:foundations/test"]["text"]
 
 
+def test_inline_viewer_javascript_parses_when_node_is_available():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is optional; browser execution remains a separate gate")
+    shell = (ROOT / "viewer" / "shell.html").read_text()
+    scripts = re.findall(
+        r"<script(?: [^>]*)?>([\s\S]*?)</script>", shell
+    )
+
+    assert len(scripts) == 2
+    subprocess.run(
+        [node, "--check", "-"], input=scripts[-1], text=True,
+        check=True, capture_output=True,
+    )
+
+
 def test_primary_enum_labels_are_sentence_cased_before_display():
     shell = (ROOT / "viewer" / "shell.html").read_text()
 
@@ -571,9 +588,7 @@ def test_primary_enum_labels_are_sentence_cased_before_display():
         "const status = sentence(attempt.status",
         "const method = sentence(attempt.method",
         "const tier = sentence(attempt.effort_tier",
-        "text: sentence(row.scenario || row.case_id)",
-        "text: sentence(row.effort_tier)",
-        "text: sentence(row.status)",
+        "text: sentence(cell.scenario)",
         "text: sentence(row.method)",
         "text: sentence(row.suggested_disposition)",
         "row.caught_via ? sentence(row.caught_via)",
@@ -588,13 +603,17 @@ def test_primary_enum_labels_are_sentence_cased_before_display():
         "text: attempt.status",
         "text: attempt.method",
         "text: attempt.effort_tier",
-        "text: row.scenario",
-        "text: row.effort_tier",
-        "text: row.status",
         "text: row.method",
         "text: row.suggested_disposition",
     ):
         assert direct_binding not in shell
+    for acronym_binding in (
+        '.replace(/\\bEpr\\b/g, "EPR")',
+        '.replace(/\\bKb\\b/g, "KB")',
+        '.replace(/\\bPr\\b/g, "PR")',
+        '.replace(/\\bLhc\\b/g, "LHC")',
+    ):
+        assert acronym_binding in shell
 
 
 def test_embedded_packet_is_a_hash_only_audit_projection(tmp_path):
@@ -631,7 +650,7 @@ def test_source_text_cannot_escape_json_and_core_controls_are_baked(tmp_path):
     assert html.count('<script id="epr-data"') == 1
     assert "innerHTML" not in html
     for label in (
-        "case-rail", "effort-switch", "Epistemic diff", "File diff",
+        "case-rail", "effort-switch", "Raw file diff",
         "Start here", "What changed", "Evidence", "Concerns", "Details",
         "Request changes", "Download request changes decision record",
         "Read full bundled source", "found no concerns.",
@@ -676,6 +695,9 @@ def test_header_uses_trigger_note_and_rail_uses_narrative_purpose(tmp_path):
     assert 'text: demoCase.summary || packet.trigger.note ||' not in header_source
     assert "Check the scope." in html
     assert "Clean control — good changes must pass." in rail_source
+    assert "Null result — context did not rescue the lineage check." in rail_source
+    assert "Weak signal — one EPR run found the undercutter." in rail_source
+    assert "Strong contrast — KB memory found the duplicate." in rail_source
     assert "const purpose = casePurpose(item);" in rail_source
     assert 'className: "case-why", text: purpose' in rail_source
     case_why_css = html.split(".case-why {", 1)[1].split("}", 1)[0]
@@ -691,10 +713,84 @@ def test_mobile_breakpoints_and_full_rail_purposes_are_static_invariants(tmp_pat
     )[0]
     phone = html.split("@media (max-width: 520px)", 1)[1].split("</style>", 1)[0]
     assert ".app-shell { display: block; }" in tablet
-    assert ".case-rail" in tablet and "overflow-x: auto" in tablet
+    assert ".case-rail" in tablet and "display: flex" in tablet
+    assert "overflow-x: auto" in tablet
+    assert ".case-list { display: flex; flex: 0 0 auto;" in tablet
     assert ".case-button { width: 220px; }" in tablet
+    assert ".case-why { display: none; }" in tablet
     assert ".workspace { padding-inline: 10px; }" in phone
     assert "grid-template-columns: 1fr" in phone
+
+
+def test_landing_context_contrast_uses_only_complete_live_matrix_rows(tmp_path):
+    output = tmp_path / "committed-viewer.html"
+    rendered = build(
+        ROOT / "demo" / "manifest.json", output_path=output
+    ).read_text()
+    data = viewer_data(rendered)
+    rows = [
+        row for row in data["results"]["rows"]
+        if row.get("provenance_kind") == "live_matrix_row"
+        and row["case_id"].startswith(("s1-", "s2-", "s3-"))
+    ]
+
+    actual = {}
+    for case_id in (
+        "s1-correlated-independence",
+        "s2-omitted-undercutter",
+        "s3-transport-bridge-memory",
+    ):
+        actual[case_id] = {}
+        for method in ("ordinary-live", "context-ablation", "epr-live"):
+            arm = [
+                row for row in rows
+                if row["case_id"] == case_id and row["method"] == method
+            ]
+            actual[case_id][method] = (
+                sum(row["caught"] is True for row in arm), len(arm)
+            )
+
+    assert len(rows) == 27
+    assert actual == {
+        "s1-correlated-independence": {
+            "ordinary-live": (0, 3),
+            "context-ablation": (0, 3),
+            "epr-live": (0, 3),
+        },
+        "s2-omitted-undercutter": {
+            "ordinary-live": (0, 3),
+            "context-ablation": (0, 3),
+            "epr-live": (1, 3),
+        },
+        "s3-transport-bridge-memory": {
+            "ordinary-live": (0, 3),
+            "context-ablation": (0, 3),
+            "epr-live": (3, 3),
+        },
+    }
+    study_source = rendered.split("function liveMatrixRows", 1)[1].split(
+        "function referenceNode", 1
+    )[0]
+    assert 'row.provenance_kind === "live_matrix_row"' in study_source
+    assert "What the live study found" in study_source
+    assert "not a population uplift estimate" in study_source
+    assert "not KB-memory evidence" in study_source
+
+
+def test_raw_file_diff_is_reachable_in_details_not_a_primary_mode():
+    shell = (ROOT / "viewer" / "shell.html").read_text()
+    header_source = shell.split("function renderHeader", 1)[1].split(
+        "function renderCaseResult", 1
+    )[0]
+    details_source = shell.split("function renderDetails", 1)[1].split(
+        "function safeFilename", 1
+    )[0]
+
+    assert "state.mode" not in shell
+    assert "Review object" not in header_source
+    assert "diff-switch" not in header_source
+    assert "demoCase.diff ? renderFileDiff(demoCase) : null" in details_source
+    assert "Raw file diff" in shell
 
 
 def test_trigger_and_hard_check_kb_references_are_bundled(tmp_path):
@@ -920,7 +1016,7 @@ def test_complete_live_matrix_is_receipt_bound_and_reachable(tmp_path):
     }
     assert all('"eligible_for_live_claim": true' in attempt["receipt_text"]
                for attempt in attempts)
-    assert "Live attempt register" in html
+    assert "Audit trail" in html
     assert "Live attempt receipts for this tier" in html
     assert "attempt.effort_tier === tier" in html
 
@@ -1072,12 +1168,12 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
             0, 0
         ]
         assert data["results"]["completed_scaling_rows"] == scaling_rows
-        assert "Method-specific scaling results" in rendered
-        assert "Supported target catches" in rendered
-        assert "Supported non-target findings" in rendered
-        assert "Unsupported objections" in rendered
-        assert "Indeterminate findings" in rendered
-        assert "Every other promoted finding is bound" in rendered
+        assert "Effort observations" in rendered
+        assert "Target catches" in rendered
+        assert "Other supported" in rendered
+        assert "unsupported / " in rendered
+        assert "indeterminate" in rendered
+        assert "Fixed-fixture counts, not a precision curve." in rendered
 
 
 def test_committed_scaling_rows_render_all_six_complete_cells(
@@ -1159,9 +1255,10 @@ def test_committed_scaling_rows_render_all_six_complete_cells(
         for row in s3_rows
     )
     assert "DATA.results.completed_scaling_rows" in rendered
-    assert "Method-specific scaling results" in rendered
-    assert "Supported non-target findings" in rendered
-    assert "Indeterminate findings" in rendered
+    assert "Effort observations" in rendered
+    assert "Other supported" in rendered
+    assert "Fixed-fixture counts, not a precision curve." in rendered
+    assert "scaling-track" not in rendered
 
 
 def test_failed_final_for_an_unlisted_case_is_reachable_without_a_claim(tmp_path):

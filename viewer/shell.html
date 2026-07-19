@@ -136,17 +136,17 @@
       padding-bottom: 30px;
     }
     .start-card {
-      max-width: 680px;
-      margin: clamp(24px, 9vh, 90px) auto;
-      padding: clamp(24px, 5vw, 44px);
+      margin: 18px auto 16px;
+      padding: clamp(24px, 5vw, 40px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
     }
     .start-kicker { margin-bottom: 8px; color: var(--green); font-size: 12px; font-weight: 650; }
-    .start-card h1 { font-size: clamp(28px, 5vw, 42px); }
-    .start-path { margin: 24px 0; padding-left: 22px; }
-    .start-path li { margin: 7px 0; padding-left: 3px; }
+    .start-card h1 { max-width: 760px; font-size: clamp(28px, 5vw, 42px); }
+    .start-copy { max-width: 760px; color: #424a53; font-size: 16px; }
+    .start-pathline { margin: 18px 0; color: var(--muted); }
+    .start-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .primary-button {
       padding: 9px 15px;
       color: #fff;
@@ -157,6 +157,81 @@
       cursor: pointer;
     }
     .primary-button:hover { background: #116329; }
+    .secondary-button {
+      padding: 9px 15px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .secondary-button:hover { background: var(--surface-subtle); }
+
+    .study-panel {
+      margin-top: 16px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .study-panel > p { max-width: 760px; color: var(--muted); }
+    .study-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .study-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 15px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-muted);
+      border-radius: 7px;
+    }
+    .study-card.result-strong { background: var(--green-soft); border-color: #aceebb; }
+    .study-card.result-weak { background: var(--amber-soft); border-color: #eac54f; }
+    .study-outcome { margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .study-card h3 { min-height: 38px; margin-bottom: 10px; font-size: 15px; }
+    .arm-list { display: grid; gap: 5px; margin-bottom: 12px; }
+    .arm-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .arm-row span { color: var(--muted); }
+    .arm-row strong { white-space: nowrap; }
+    .study-route { min-height: 33px; margin: 0 0 12px; color: var(--muted); font-size: 11px; }
+    .study-card .secondary-button { align-self: flex-start; margin-top: auto; padding: 6px 9px; font-size: 11px; }
+    .study-boundary {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--border);
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+    }
+
+    .case-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      background: #fbfdff;
+      border: 1px solid var(--border);
+      border-top: 0;
+    }
+    .case-result-title { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .case-result-arms { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .result-pill {
+      padding: 5px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .result-pill.caught { color: var(--green); background: var(--green-soft); border-color: #aceebb; }
+    .result-pill.no-target { color: var(--muted); background: var(--surface-subtle); }
 
     .case-header {
       padding: 22px 24px;
@@ -171,14 +246,6 @@
       gap: 24px;
     }
     .trigger-line { max-width: 760px; margin-bottom: 8px; color: var(--muted); font-size: 15px; }
-    .secondary-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px 9px;
-      color: var(--muted);
-      font-size: 11px;
-    }
     .mono { overflow-wrap: anywhere; font-family: var(--mono); font-size: .92em; }
     .suggestion {
       flex: 0 0 auto;
@@ -234,7 +301,6 @@
     }
     .segment[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 1px 2px rgba(31,35,40,.12); }
     .segment:disabled { opacity: .45; cursor: default; }
-    .protocol-note { margin-left: auto; color: var(--muted); font-size: 10px; }
 
     .review-body {
       background: var(--surface);
@@ -394,18 +460,17 @@
     table { width: 100%; min-width: 620px; margin-top: 10px; border-collapse: collapse; font-size: 10px; }
     th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border-muted); vertical-align: top; }
     th { color: var(--muted); font-size: 9px; font-weight: 650; }
-    .scaling-panel { padding: 18px; }
-    .scaling-panel h2 { margin-bottom: 5px; }
-    .scaling-track {
-      width: 88px;
-      height: 5px;
-      margin-top: 5px;
-      overflow: hidden;
-      background: var(--border-muted);
-      border-radius: 999px;
+    .scaling-panel > summary { display: flex; justify-content: space-between; gap: 12px; }
+    .scaling-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
     }
-    .scaling-fill { display: block; height: 100%; background: var(--blue); }
-    .scaling-fill-unmatched { background: var(--amber); }
+    .scaling-cell { padding: 12px; background: var(--surface-subtle); border-radius: 6px; }
+    .scaling-cell h3 { margin-bottom: 6px; }
+    .scaling-cell p { margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+    .scaling-cell strong { color: var(--ink); }
 
     .decision-bar {
       position: sticky;
@@ -461,6 +526,8 @@
     @media (max-width: 900px) {
       .app-shell { display: block; }
       .case-rail {
+        display: flex;
+        gap: 3px;
         position: sticky;
         z-index: 30;
         height: auto;
@@ -472,24 +539,28 @@
         border-bottom: 1px solid var(--border);
       }
       .brand, .rail-section { display: none; }
-      .case-list { display: flex; width: max-content; }
+      .case-list { display: flex; flex: 0 0 auto; width: max-content; }
       .case-button { width: 220px; }
+      .case-why { display: none; }
       .workspace { padding-top: 18px; }
       .decision-bar { grid-template-columns: 1fr 1fr; }
       .decision-actions { grid-column: 1 / -1; justify-content: flex-start; }
+      .study-cards, .scaling-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .workspace { padding-inline: 10px; }
       .start-card { margin-top: 18px; padding: 22px; }
+      .start-actions { display: grid; }
       .case-header, .review-section { padding: 18px 16px; }
       .header-main { display: block; }
       .suggestion { display: inline-block; margin: 5px 0 12px; }
       .header-controls { align-items: flex-start; }
       .control-group { align-items: flex-start; flex-direction: column; }
-      .protocol-note { width: 100%; margin-left: 0; }
       .delta-top, .row-top { gap: 8px; }
       .status-arrow { white-space: normal; text-align: right; }
       .detail-grid { grid-template-columns: 1fr; }
+      .case-result { display: block; }
+      .case-result-arms { justify-content: flex-start; margin-top: 8px; }
       .run-row { grid-template-columns: 1fr; }
       .decision-bar {
         position: static;
@@ -520,7 +591,6 @@
     const state = {
       caseId: null,
       tierByCase: {},
-      mode: "epistemic",
       drawer: null,
       reviewer: "reviewer",
       rationale: ""
@@ -552,7 +622,12 @@
         .replace(/:([a-z])/g, ": $1")
         .trim()
         .toLowerCase();
-      return normalized ? normalized.charAt(0).toUpperCase() + normalized.slice(1) : "";
+      if (!normalized) return "";
+      return (normalized.charAt(0).toUpperCase() + normalized.slice(1))
+        .replace(/\bEpr\b/g, "EPR")
+        .replace(/\bKb\b/g, "KB")
+        .replace(/\bPr\b/g, "PR")
+        .replace(/\bLhc\b/g, "LHC");
     }
 
     function shortHash(value) {
@@ -588,9 +663,40 @@
     function openCase(caseId) {
       state.caseId = caseId;
       state.drawer = null;
-      state.mode = "epistemic";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLanding() {
+      state.caseId = null;
+      state.drawer = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function liveMatrixRows(caseId) {
+      const rows = DATA.results && Array.isArray(DATA.results.rows)
+        ? DATA.results.rows : [];
+      return rows.filter(row =>
+        row.provenance_kind === "live_matrix_row" &&
+        (!caseId || row.case_id === caseId));
+    }
+
+    function methodLabel(method) {
+      return {
+        "ordinary-live": "Ordinary",
+        "context-ablation": "No KB memory",
+        "epr-live": "EPR + KB memory"
+      }[method] || sentence(method);
+    }
+
+    function armSummary(rows, method) {
+      const matching = rows.filter(row => row.method === method && row.caught != null);
+      return {
+        caught: matching.filter(row => row.caught === true).length,
+        total: matching.length,
+        routes: [...new Set(matching.map(row => row.caught_via).filter(Boolean))]
+      };
     }
 
     function casePurpose(item) {
@@ -603,7 +709,10 @@
         "honest-no-change": "Negative control — avoid duplicate knowledge.",
         "door2-scope-challenge": "Challenge — one bounded corrective review.",
         "lhc-transport-gap": "KB context — test the transport bridge.",
-        "eggs-estimand-split": "Estimand split — keep endpoints distinct."
+        "eggs-estimand-split": "Estimand split — keep endpoints distinct.",
+        "s1-correlated-independence": "Null result — context did not rescue the lineage check.",
+        "s2-omitted-undercutter": "Weak signal — one EPR run found the undercutter.",
+        "s3-transport-bridge-memory": "Strong contrast — KB memory found the duplicate."
       };
       if (purposes[item.id]) return purposes[item.id];
       if (item.kind === "clean_control") {
@@ -639,7 +748,26 @@
         if (!groups.has(item.section)) groups.set(item.section, []);
         groups.get(item.section).push({ item, index });
       });
-      const nodes = [];
+      const nodes = [
+        el("div", { className: "rail-section", text: "Judge path" }),
+        el("div", { className: "case-list" }, [
+          el("button", {
+            className: "case-button",
+            attrs: {
+              type: "button",
+              "aria-current": state.caseId === null ? "true" : "false",
+              "aria-label": "Results. Start here for the live contrast and audit boundary."
+            },
+            on: { click: openLanding }
+          }, [
+            el("span", { className: "case-number", text: "Δ" }),
+            el("span", {}, [
+              el("span", { className: "case-label", text: "Results" }),
+              el("span", { className: "case-why", text: "Start here — live contrast and audit boundary." })
+            ])
+          ])
+        ])
+      ];
       groups.forEach((cases, section) => {
         nodes.push(el("div", { className: "rail-section", text: section }));
         nodes.push(el("div", { className: "case-list" }, cases.map(({ item, index }) => {
@@ -664,25 +792,112 @@
       rail.replaceChildren(brand, ...nodes);
     }
 
+    function renderStudySummary() {
+      const scenarios = [
+        { id: "s1-correlated-independence", title: "S1 · Correlated evidence" },
+        { id: "s2-omitted-undercutter", title: "S2 · Omitted undercutter" },
+        { id: "s3-transport-bridge-memory", title: "S3 · Existing equivalent claim" }
+      ].map(scenario => {
+        const rows = liveMatrixRows(scenario.id);
+        const ordinary = armSummary(rows, "ordinary-live");
+        const ablation = armSummary(rows, "context-ablation");
+        const epr = armSummary(rows, "epr-live");
+        const controlCatches = ordinary.caught + ablation.caught;
+        let outcome = "Null result";
+        let tone = "";
+        if (epr.total && epr.caught === epr.total && controlCatches === 0) {
+          outcome = "Strong contrast";
+          tone = "result-strong";
+        } else if (epr.caught > 0 && controlCatches === 0) {
+          outcome = "Weak signal";
+          tone = "result-weak";
+        }
+        return { ...scenario, ordinary, ablation, epr, outcome, tone };
+      });
+      const counts = scenarios.reduce((result, scenario) => {
+        result[scenario.outcome] = (result[scenario.outcome] || 0) + 1;
+        return result;
+      }, {});
+      const otherDiffCatches = liveMatrixRows()
+        .filter(row => !row.case_id.startsWith("s1-") &&
+          !row.case_id.startsWith("s2-") &&
+          !row.case_id.startsWith("s3-") &&
+          row.caught === true && row.caught_via === "diff_or_cited").length;
+      return el("section", {
+        className: "study-panel",
+        attrs: { "aria-labelledby": "study-title" }
+      }, [
+        el("h2", { text: "What the live study found", attrs: { id: "study-title" } }),
+        el("p", {
+          text: (counts["Strong contrast"] || 0) + " strong contrast · " +
+            (counts["Weak signal"] || 0) + " weak signal · " +
+            (counts["Null result"] || 0) + " null result"
+        }),
+        el("div", { className: "study-cards" }, scenarios.map(scenario =>
+          el("article", { className: "study-card " + scenario.tone }, [
+            el("div", { className: "study-outcome", text: scenario.outcome }),
+            el("h3", { text: scenario.title }),
+            el("div", { className: "arm-list" }, [
+              ["Ordinary", scenario.ordinary],
+              ["No KB memory", scenario.ablation],
+              ["EPR + KB memory", scenario.epr]
+            ].map(([label, result]) => el("div", { className: "arm-row" }, [
+              el("span", { text: label }),
+              el("strong", { text: result.caught + "/" + result.total })
+            ]))),
+            el("p", {
+              className: "study-route",
+              text: scenario.epr.routes.includes("full_context")
+                ? "Caught via full KB context."
+                : "KB context did not rescue this target."
+            }),
+            el("button", {
+              className: "secondary-button",
+              text: "Inspect case",
+              attrs: { type: "button" },
+              on: { click: () => openCase(scenario.id) }
+            })
+          ])
+        )),
+        el("p", {
+          className: "study-boundary",
+          text: "Earned boundary: three constructed scenarios and one configured model, not a population uplift estimate. " +
+            otherDiffCatches + " other live target catches were visible in the diff or cited sources, so they are not KB-memory evidence. S3 also has a separate diff-visible scope concern."
+        })
+      ]);
+    }
+
     function renderLanding() {
+      const strongestCase = DATA.cases.some(item => item.id === "s3-transport-bridge-memory")
+        ? "s3-transport-bridge-memory" : DATA.default_case;
       return el("div", { className: "page" }, [
         el("section", { className: "start-card", attrs: { "aria-labelledby": "start-title" } }, [
           el("div", { className: "start-kicker", text: "Start here" }),
-          el("h1", { text: "Follow the intended three-minute review path", attrs: { id: "start-title" } }),
-          el("p", { text: "Each case follows one short path from the proposed change to the evidence, concern, and suggested disposition. Every packet is labeled by provenance; unbound local packets are never presented as live evidence." }),
-          el("ol", { className: "start-path" }, [
-            el("li", { text: "Read the before and after statements." }),
-            el("li", { text: "Open each grounding quote to inspect its bundled source." }),
-            el("li", { text: "Read only the concerns that were actually raised." }),
-            el("li", { text: "Check the suggestion; use Details only when you need the audit trail." })
-          ]),
-          el("button", {
-            className: "primary-button",
-            text: "Start with case 1",
-            attrs: { type: "button" },
-            on: { click: () => openCase(DATA.default_case) }
-          })
+          el("h1", { text: "Does KB memory change the review?", attrs: { id: "start-title" } }),
+          el("p", {
+            className: "start-copy",
+            text: "Across three matched context scenarios, the committed runs contain one strong contrast, one weak signal, and one null result. Every packet is labeled by provenance."
+          }),
+          el("p", {
+            className: "start-pathline",
+            text: "Path: compare the result cards → inspect S3 → open receipts only if needed."
+          }),
+          el("div", { className: "start-actions" }, [
+            el("button", {
+              className: "primary-button",
+              text: "Inspect strongest contrast",
+              attrs: { type: "button" },
+              on: { click: () => openCase(strongestCase) }
+            }),
+            el("button", {
+              className: "secondary-button",
+              text: "Review the clean control",
+              attrs: { type: "button" },
+              on: { click: () => openCase(DATA.default_case) }
+            })
+          ])
         ]),
+        renderStudySummary(),
         renderScalingResults(),
         renderAllLiveAttempts()
       ]);
@@ -752,45 +967,6 @@
           })))
         ]));
       }
-      if (demoCase.diff) {
-        controls.push(el("div", { className: "control-group" }, [
-          el("span", { className: "control-label", text: "Review object" }),
-          el("div", {
-            className: "segmented",
-            attrs: { id: "diff-switch", role: "group", "aria-label": "Review object" }
-          }, [
-            el("button", {
-              className: "segment",
-              text: "Epistemic diff",
-              attrs: { type: "button", "aria-pressed": state.mode === "epistemic" ? "true" : "false" },
-              on: { click: () => { state.mode = "epistemic"; state.drawer = null; render(); } }
-            }),
-            el("button", {
-              className: "segment",
-              text: "File diff",
-              attrs: { type: "button", "aria-pressed": state.mode === "file" ? "true" : "false" },
-              on: { click: () => { state.mode = "file"; state.drawer = null; render(); } }
-            })
-          ])
-        ]));
-      }
-      controls.push(el("span", { className: "protocol-note" }, [
-        document.createTextNode("Packet "),
-        el("span", { className: "mono", text: shortHash(entry.packet_sha256) }),
-        document.createTextNode(" · Review does not prove truth.")
-      ]));
-
-      const triggerChildren = [
-        el("span", { text: sentence(packet.trigger.kind) })
-      ];
-      if (packet.trigger.ref) {
-        triggerChildren.push(document.createTextNode(" · "));
-        if (packet.trigger.ref.startsWith("claim:") || packet.trigger.ref.startsWith("topic:")) {
-          triggerChildren.push(referenceNode(demoCase, packet.trigger.ref));
-        } else {
-          triggerChildren.push(el("span", { className: "mono", text: packet.trigger.ref }));
-        }
-      }
       return el("header", { className: "case-header" }, [
         el("div", { className: "header-main" }, [
           el("div", {}, [
@@ -804,18 +980,46 @@
             el("p", {
               className: "trigger-line",
               text: packet.trigger.note || demoCase.summary || "Review the recorded knowledge change."
-            }),
-            el("div", { className: "secondary-line" }, [
-              ...triggerChildren,
-              el("span", { className: "mono", text: packet.pr_id })
-            ])
+            })
           ]),
           el("span", {
             className: "suggestion",
             text: "Suggested: " + sentence(packet.suggested_disposition)
           })
         ]),
-        el("div", { className: "header-controls" }, controls)
+        controls.length ? el("div", { className: "header-controls" }, controls) : null
+      ]);
+    }
+
+    function renderCaseResult(demoCase, tier) {
+      const rows = liveMatrixRows(demoCase.id);
+      if (!rows.length) return null;
+      const methods = ["ordinary-live", "context-ablation", "epr-live"]
+        .filter(method => rows.some(row => row.method === method));
+      const targetRows = rows.filter(row => row.caught != null);
+      if (!targetRows.length) {
+        return el("section", { className: "case-result" }, [
+          el("div", { className: "case-result-title", text: "Live clean control" }),
+          el("div", { className: "case-result-arms" }, [
+            el("span", { className: "result-pill no-target", text: "No target defect" })
+          ])
+        ]);
+      }
+      return el("section", { className: "case-result" }, [
+        el("div", {
+          className: "case-result-title",
+          text: "Live comparison · matched " + sentence(tier) + " inputs"
+        }),
+        el("div", { className: "case-result-arms" }, methods.map(method => {
+          const summary = armSummary(rows, method);
+          const route = summary.routes.includes("full_context")
+            ? " · full KB context"
+            : summary.routes.includes("diff_or_cited") ? " · diff/cited" : "";
+          return el("span", {
+            className: "result-pill" + (summary.caught ? " caught" : ""),
+            text: methodLabel(method) + " " + summary.caught + "/" + summary.total + route
+          });
+        }))
       ]);
     }
 
@@ -1078,8 +1282,9 @@
     }
 
     function renderFileDiff(demoCase) {
-      return el("section", { className: "review-section" }, [
-        sectionHeading("File diff", demoCase.diff_path || "Bundled diff"),
+      return el("section", { className: "detail-block" }, [
+        el("h3", { text: "Raw file diff" }),
+        el("div", { className: "path", text: demoCase.diff_path || "Bundled diff" }),
         el("pre", { className: "diff-view", text: demoCase.diff || "No file diff was bundled." }),
         demoCase.upstream_diff && demoCase.upstream_diff !== demoCase.diff ? el("details", {}, [
           el("summary", { text: "Inspect the original upstream diff" }),
@@ -1198,72 +1403,69 @@
       ]);
     }
 
-    function scalingMetric(value, denominator, unmatched) {
-      if (value == null) return el("span", { text: "—" });
-      const maximum = Math.max(1, Number(denominator) || 0, Number(value) || 0);
-      const width = Math.max(0, Math.min(100, 100 * Number(value) / maximum));
-      return el("div", {}, [
-        el("strong", { text: String(value) }),
-        el("div", { className: "scaling-track", attrs: { "aria-hidden": "true" } }, [
-          el("span", {
-            className: "scaling-fill" + (unmatched ? " scaling-fill-unmatched" : ""),
-            attrs: { style: "width: " + width + "%" }
-          })
-        ])
-      ]);
-    }
-
     function renderScalingResults() {
       const rows = DATA.results && Array.isArray(DATA.results.completed_scaling_rows)
         ? DATA.results.completed_scaling_rows : [];
       if (!rows.length) return null;
-      return el("section", {
+      const groups = new Map();
+      rows.forEach(row => {
+        const key = row.case_id + "::" + row.effort_tier;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            case_id: row.case_id,
+            scenario: row.scenario,
+            effort_tier: row.effort_tier,
+            samples: row.planned_role_sample_count,
+            targets: {},
+            supported: 0,
+            unsupported: 0,
+            indeterminate: 0
+          });
+        }
+        const group = groups.get(key);
+        group.targets[row.method] = row.supported_target_catch_count || 0;
+        group.supported += row.supported_non_target_finding_count || 0;
+        group.unsupported += row.unsupported_objection_count || 0;
+        group.indeterminate += row.indeterminate_finding_count || 0;
+      });
+      const effortOrder = new Map(EFFORT.map((value, index) => [value, index]));
+      const cells = [...groups.values()].sort((left, right) =>
+        left.case_id.localeCompare(right.case_id) ||
+        effortOrder.get(left.effort_tier) - effortOrder.get(right.effort_tier));
+      const unsupported = cells.reduce((total, cell) => total + cell.unsupported, 0);
+      const indeterminate = cells.reduce((total, cell) => total + cell.indeterminate, 0);
+      return el("details", {
         className: "details-shell scaling-panel",
         attrs: { "aria-labelledby": "scaling-title" }
       }, [
-        el("h2", { text: "Method-specific scaling results", attrs: { id: "scaling-title" } }),
-        el("p", {
-          className: "detail-copy",
-          text: "Target catches are matched precommitted observations. Every other promoted finding is bound to its final, finding, and archived evidence hashes before it is classified as supported, unsupported, or indeterminate. A non-Merge result alone never makes an objection unsupported."
+        el("summary", {
+          text: "Effort observations · " + cells.length + " complete cells · " +
+            unsupported + " unsupported / " + indeterminate + " indeterminate",
+          attrs: { id: "scaling-title" }
         }),
-        el("div", { className: "table-wrap" }, el("table", {}, [
-          el("thead", {}, el("tr", {}, [
-            "Scenario", "Tier / planned N", "Method", "Supported target catches",
-            "Supported non-target findings", "Unsupported objections",
-            "Indeterminate findings"
-          ].map(value => el("th", { text: value })))),
-          el("tbody", {}, rows.map(row => el("tr", {}, [
-            el("td", {}, [
-              el("div", { text: sentence(row.scenario || row.case_id) }),
-              el("div", { className: "path", text: row.case_id })
-            ]),
-            el("td", {}, [
-              el("div", { text: sentence(row.effort_tier) + " / N=" + row.planned_role_sample_count }),
-              el("div", { className: "path", text: sentence(row.status) })
-            ]),
-            el("td", { text: sentence(row.method) }),
-            el("td", {}, [scalingMetric(
-              row.supported_target_catch_count,
-              row.precommitted_target_observation_count,
-              false
-            )]),
-            el("td", {}, [scalingMetric(
-              row.supported_non_target_finding_count,
-              row.adjudication_required_count,
-              false
-            )]),
-            el("td", {}, [scalingMetric(
-              row.unsupported_objection_count,
-              row.adjudication_required_count,
-              true
-            )]),
-            el("td", {}, [scalingMetric(
-              row.indeterminate_finding_count,
-              row.adjudication_required_count,
-              true
-            )])
-          ])))
-        ]))
+        el("div", { className: "details-body" }, [
+          el("p", {
+            className: "detail-copy",
+            text: "Fixed-fixture counts, not a precision curve. Samples per role are 1, 3, and 5; adjacent cells are not independent estimates."
+          }),
+          el("div", { className: "scaling-grid" }, cells.map(cell =>
+            el("article", { className: "scaling-cell" }, [
+              el("h3", { text: sentence(cell.scenario) + " · " + sentence(cell.effort_tier) }),
+              el("p", {}, [
+                document.createTextNode("Target catches · "),
+                el("strong", {
+                  text: "Ordinary " + (cell.targets["ordinary-live"] || 0) +
+                    " · EPR " + (cell.targets["epr-live"] || 0)
+                })
+              ]),
+              el("p", {}, [
+                document.createTextNode("Other supported · "),
+                el("strong", { text: String(cell.supported) })
+              ]),
+              el("p", { text: "Samples per role · " + cell.samples })
+            ])
+          ))
+        ])
       ]);
     }
 
@@ -1272,7 +1474,7 @@
         ? DATA.results.live_attempts : [];
       if (!attempts.length) return null;
       return el("details", { className: "details-shell" }, [
-        el("summary", { text: "Live attempt register · " + attempts.length + " immutable final" + (attempts.length === 1 ? "" : "s") }),
+        el("summary", { text: "Audit trail · " + attempts.length + " immutable final" + (attempts.length === 1 ? "" : "s") }),
         el("div", { className: "details-body" }, [
           el("section", { className: "detail-block" }, [
             el("h3", { text: "All recorded attempt receipts" }),
@@ -1310,6 +1512,12 @@
 
     function renderMetadata(demoCase, packet, tier) {
       const rows = comparisonRows(demoCase, tier);
+      const entry = demoCase.tiers[tier];
+      const triggerRef = packet.trigger.ref;
+      const triggerNode = triggerRef &&
+        (triggerRef.startsWith("claim:") || triggerRef.startsWith("topic:"))
+        ? referenceNode(demoCase, triggerRef)
+        : triggerRef ? el("span", { className: "mono", text: triggerRef }) : null;
       const nonEntityTargets = [...new Set((packet.checks && packet.checks.model || [])
         .map(item => item.target)
         .filter(target => target &&
@@ -1317,6 +1525,20 @@
           !(demoCase.entities && demoCase.entities[target] && demoCase.entities[target].text)))];
       return el("section", { className: "detail-block" }, [
         el("h3", { text: "Run metadata" }),
+        el("div", { className: "detail-row" }, [
+          el("strong", { text: "Review contract" }),
+          el("div", { className: "detail-copy" }, [
+            el("span", { text: sentence(packet.trigger.kind) }),
+            triggerNode ? document.createTextNode(" · ") : null,
+            triggerNode,
+            document.createTextNode(" · " + packet.pr_id)
+          ]),
+          el("div", {
+            className: "path",
+            text: "Packet " + shortHash(entry.packet_sha256) +
+              " · Accepted means reviewed under this protocol, not proven true."
+          })
+        ]),
         el("div", { className: "run-table" }, packet.runs.map(run =>
           el("div", { className: "run-row" }, [
             el("span", { className: "mono", text: run.stage + " · " + run.role }),
@@ -1380,6 +1602,7 @@
           el("section", { className: "detail-block" }, [renderHardGates(packet)]),
           renderRipple(demoCase, packet),
           renderAdversary(packet),
+          demoCase.diff ? renderFileDiff(demoCase) : null,
           renderLiveAttempts(demoCase, tier),
           renderMetadata(demoCase, packet, tier)
         ])
@@ -1481,13 +1704,16 @@
       const drawerSection = state.drawer
         ? el("section", { className: "review-section" }, [renderDrawer()])
         : null;
-      const bodyChildren = state.mode === "file"
-        ? [renderFileDiff(demoCase), drawerSection, renderFindings(demoCase, packet)]
-        : [renderChanges(demoCase, packet), renderGrounding(packet), drawerSection,
-            renderFindings(demoCase, packet)];
+      const bodyChildren = [
+        renderChanges(demoCase, packet),
+        renderGrounding(packet),
+        drawerSection,
+        renderFindings(demoCase, packet)
+      ];
       return [
         el("div", { className: "page" }, [
           renderHeader(demoCase, tier, entry),
+          renderCaseResult(demoCase, tier),
           el("div", { className: "review-body" }, bodyChildren),
           renderDetails(demoCase, packet, tier)
         ]),

@@ -2,9 +2,9 @@
 
 This is the skeptical-judge pass required by Verification item 7. It reviews
 the current implementation and the final 91-attempt live-evidence ledger.
-Browser acceptance remains blocked. Fresh-clone regeneration is now verified
-at integration commit `d871fb18bbfb91405eb1091efb4b435f218472b8` and recorded
-in [`verification_receipt.md`](verification_receipt.md).
+Browser acceptance remains blocked. The exact prior and current integration
+proofs are recorded in
+[`verification_receipt.md`](verification_receipt.md).
 
 Statuses below mean:
 
@@ -34,24 +34,21 @@ and
 [`verification/w1-browser-blocked-20260718-04.json`](verification/w1-browser-blocked-20260718-04.json).
 Static viewer tests cannot be promoted into browser or reader evidence.
 
-### 2. W1 rail legibility and entity reachability needed another pass
+### 2. W1 judge attention and rail legibility needed another pass
 
 **Status: Resolved (verified) for static presentation; browser acceptance stays
-open.** A skeptical reading found four presentation
-problems after the committed viewer rewrite:
+open.** The earlier rewrite fixed clipped rail purposes and missing trigger/hard
+check entities, but a second judge-path audit found that the viewer still led
+with generic instructions, a 12-row scaling table, and the 91-attempt archive
+instead of the earned W3 result.
 
-- “Review a knowledge change in three minutes” sounded measured even though no
-  timed study exists;
-- rail explanations were clipped with `nowrap`/ellipsis, leaving the complete
-  reason inaccessible on touch-only narrow layouts;
-- trigger references and hard-check locations were not included in the KB
-  entity bundle; and
-- the receipt's “static responsive assertions” wording was stronger than the
-  then-current breakpoint tests.
-
-The committed implementation changes the heading to an intended path, shortens and
-unclips rail purposes, includes trigger and valid hard-check entity references,
-and adds source-level breakpoint/entity tests in
+The current implementation derives a null/weak/strong landing directly from
+published live-matrix rows, opens S3 or the clean control in one click, groups
+12 method rows into six collapsed plain-number effort cells, keeps all 91
+finals in a collapsed audit trail, moves the raw file diff into Details, and
+uses a single horizontal mobile rail. It retains the earlier source/entity and
+full-purpose fixes. Source-level tests bind the W3 aggregates, publication-row
+filter, raw-diff reachability, mobile structure, and hardening contracts in
 [`viewer/shell.html`](../viewer/shell.html),
 [`viewer/build.py`](../viewer/build.py), and
 [`tests/test_viewer.py`](../tests/test_viewer.py). The static fixes are verified;
@@ -312,4 +309,5 @@ precision curve, retain S3's defect-purity/scope and semantic-overlap caveats,
 preserve W1's browser/timing boundary, and identify the W4 and W5 deviations.
 The earlier execution authorization is satisfied and historical. Browser
 acceptance remains blocked and must not be claimed; the no-local fresh-clone
-reproduction passed 353 tests and left the clone clean.
+results for the exact integration snapshots are recorded in the verification
+receipt.

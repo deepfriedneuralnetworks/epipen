@@ -1,0 +1,66 @@
+{
+  "$id": "urn:epistemic-prs:schema:epr.v1:decision-record",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The durable human decision. Lives beside the packet, never inside it.",
+  "properties": {
+    "at": {
+      "title": "At",
+      "type": "string"
+    },
+    "by": {
+      "title": "By",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "merge",
+        "narrow",
+        "request_changes",
+        "open_issue"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "merge_commit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Merge Commit"
+    },
+    "packet_sha256": {
+      "title": "Packet Sha256",
+      "type": "string"
+    },
+    "pr_id": {
+      "title": "Pr Id",
+      "type": "string"
+    },
+    "rationale": {
+      "default": "",
+      "title": "Rationale",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "epr.v1",
+      "default": "epr.v1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pr_id",
+    "packet_sha256",
+    "decision",
+    "by",
+    "at"
+  ],
+  "title": "DecisionRecord",
+  "type": "object"
+}

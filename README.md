@@ -2,66 +2,96 @@
 
 Change control for living AI knowledge bases.
 
-LLMs can write knowledge faster than people can review it. Epistemic PRs turns
-each durable update into a bounded proposal: what changed in claims and
-evidence, the exact grounding, which nearby knowledge may now be stale, what
-deterministic and model checks found, and what remains unresolved.
-
-The file diff is still there. It is no longer the only review object.
+An Epistemic PR turns a durable knowledge update into a reviewable object:
+which claims and evidence changed, the exact grounding, which nearby knowledge
+may now be stale, what deterministic and model checks found, and what remains
+unresolved. The file diff remains available; it is no longer the only review
+object.
 
 > Accepted means **reviewed under the recorded protocol**, not proven true.
 
-## First interaction: the no-key demo
+## Judge in three minutes
 
 ```bash
+uv sync
 make demo
 ```
 
-This regenerates twelve committed packets across nine exhibits using
-schema-validated FakeRunner outputs, bakes one self-contained
-`dist/index.html`, and opens it when the platform permits. No API key, server,
-or frontend build is required. Once the locked dependencies are installed, the
-replay itself makes no provider or network call.
+This rebuilds 12 committed packets across nine worked examples, bakes one
+self-contained `dist/index.html`, and opens it when the platform supports a
+local opener. No API key, server, frontend toolchain, or provider call is
+needed for the replay.
 
-Start with **PR #32 · faithful synthesis**. The intended three-minute path is:
+The viewer now starts with the earned result. Read the three context cards,
+open **S3** for the strongest contrast, then open **S1** for the null. Each case
+stays linear: change → evidence → concern → suggestion. Raw diffs, runner
+metadata, and receipts are under **Details**.
 
-1. switch between the ordinary file diff and the epistemic diff;
-2. inspect the two opposed sources behind the attention-as-explanation claim;
-3. see the untouched topic page identified as a bounded ripple;
-4. distinguish hard gates from fallible model judgments and dissent;
-5. download a hash-bound Merge, Narrow, Request Changes, or Open Issue record.
+| Fixed Thorough scenario | Ordinary | No KB memory | EPR + KB memory |
+|---|---:|---:|---:|
+| S1 · correlated independence | 0/3 | 0/3 | 0/3 |
+| S2 · omitted undercutter | 0/3 | 0/3 | 1/3 via `full_context` |
+| S3 · existing equivalent claim | 0/3 | 0/3 | 3/3 via `full_context` |
 
-Then open **LHC · transport bridge**: one qualifier-loss PR against a real
-six-claim LHC fixture shows why cosmic-ray exposure still needs the production
-→ transport → capture → accretion chain.
+What this earns is narrow: one strong context contrast, one weak signal, and
+one null on three constructed scenarios with one configured model. It does
+**not** establish general causal uplift, better human decisions, superiority
+to top deep-research systems, or a population precision curve. S3 also has a
+separate diff-visible scope concern. In the four target-bearing W2 cases,
+ordinary review caught 0/4 and EPR caught 4/4, but every EPR catch was visible
+in the diff or cited sources; W2 is review-structure evidence, not KB-memory
+evidence.
 
-The example is honestly labeled a **claim-and-evidence semantic projection**
-of attention-wiki PR #32. The untouched 376-line upstream diff is included only
-as reference context. The ordinary Codex baseline instead receives the
-semantic-projection diff and the same canonical cited-source texts as the
-protocol. Source-record metadata and provenance stay hash-bound in the archive
-for audit, but are not worker input or valid cited-source grounding. The
-protocol does not automate topic prose or import the upstream PR's dangling
-related-claim link.
+For a compact ledger check:
 
-## Most informative commands
+```bash
+jq '{
+  attempts: .attempt_count,
+  statuses: .status_counts,
+  eligible_observations: (.eligible_rows | length),
+  head_to_head_rows: (.head_to_head_rows | length),
+  complete_matrices: (.matrix_status | map(select(.complete)) | length),
+  complete_scaling_cells: (.scaling_status | map(select(.complete)) | length)
+}' demo/live-results.json
+```
 
-Replay the clean projection through the full pipeline, offline:
+Expected: 91 immutable terminal attempts, 63 recorded / 26 failed / 2 invalid,
+45 eligible observations, 37 head-to-head rows, eight complete matrices, and
+six complete effort cells. Thirteen exact incident-contaminated EPR finals and
+five missing-model records remain visible but ineligible; failures were not
+silently discarded.
+
+## What changes about the review object
+
+```text
+trigger → semantic deltas → exact grounding → bounded ripple
+        → hard checks → independent model checks → adversarial passes
+        → deterministic suggestion → separate human decision
+```
+
+- A claim-and-evidence diff makes qualifiers, provenance, and missing support
+  visible without hiding the raw file diff.
+- Deterministic checks own quote matching, coverage arithmetic, graph bounds,
+  aggregation, and the suggestion ladder. Models can raise grounded concerns;
+  they never merge or veto.
+- Packet, Decision, and Issue records are hash-bound and Git-native, so a later
+  challenge can reuse the KB's accumulated context without pretending old
+  conclusions are settled truth.
+- Effort adds context breadth, independent samples, and adversarial scrutiny;
+  it does not grant model authority. The six committed effort cells are
+  non-monotone observations, not evidence that more compute always improves
+  review.
+
+## Try the protocol
+
+Offline, deterministic replay:
 
 ```bash
 uv run epr init
 uv run epr run pr32-clean --runner fake --effort thorough --open
 ```
 
-Replay the LHC qualifier-loss packet directly (the first command intentionally
-replaces only the generated `work/kb`):
-
-```bash
-uv run epr init --force --fixture lhc-wiki
-uv run epr run lhc-transport-gap --runner fake --effort thorough --open
-```
-
-Door 1 — new evidence arrives (live Codex runner):
+Door 1 — new evidence arrives:
 
 ```bash
 uv run epr new https://arxiv.org/abs/2307.08691 \
@@ -78,159 +108,64 @@ uv run epr challenge claim:flash-attention-is-exact \
 ```
 
 `epr audit <merged-pr-id>` uses the same challenge path against the current KB.
-It creates either a corrective PR, an explicit unresolved no-change packet, or
-a grounded not-substantiated result; it never replays historical deltas as if
-they were new changes.
+It creates a corrective PR, an explicit unresolved no-change packet, or a
+grounded not-substantiated result; it does not replay historical deltas as new
+changes. The keyless rail includes both trigger doors and all four suggestion
+outcomes. Live Codex arms send their recorded payload to the configured model
+service: diff and canonical cited texts for ordinary/context-ablation review,
+plus recorded KB context for full-context EPR. FakeRunner sends nothing.
 
-Live Codex runs send their recorded model payloads to the configured Codex
-service: the diff and canonical cited-source texts for ordinary review, plus KB
-context for an EPR arm. The offline FakeRunner demo does not call a provider.
+## Designed, historical, and case-KB exhibits
 
-## What to notice
+The keyless viewer deliberately mixes artifact types but labels every packet by
+provenance:
 
-These are designed FakeRunner exhibits for zero-key inspection, not measured
-live catches:
+| Exhibit | What is actually established |
+|---|---|
+| PR #32 designed cases | A qualifier-loss case changes from an unpromoted concern at Focused to Request Changes after independent corroboration at Thorough/Adversarial. Coverage-gap, honest-no-change, and source-gaming cases exercise hard gates, negative results, and hostile source text. These are FakeRunner behaviors, not live catches. |
+| PR #32 projection | The worked input is a claim-and-evidence semantic projection. The 376-line upstream diff is reference-only; ordinary live review receives the projection diff and the same canonical cited-source texts, not archived KB metadata. |
+| LHC KB | Six claims separate natural exposure from production → transport → capture → accretion. Its origin receipt records 12 discovered records, 10 canonical ingests, two canonical full texts, one separate CERN artifact, and three topics. |
+| Eggs KB | Ten pinned sources support seven estimand-separated claims and three topics. The preserved construction boundary discloses a batch fallback and no fabricated PR-per-source human decisions. |
+| Historical receipts | Six Codex-labeled baseline files remain archived. A separate fixed clean-control receipt records 5/5 Merge reviews, and an older full-pipeline packet records six passing hard checks and Merge. These are reliability/history artifacts, not v2 uplift evidence. |
 
-- **Qualifier laundering:** the same PR #32 source bytes run at Focused,
-  Thorough, and Adversarial effort. Focused records one blocking concern but
-  does not promote it; independent corroboration at Thorough and
-  Adversarial changes the suggestion to Request Changes.
-- **A hard coverage gate:** a single vendor benchmark cannot satisfy the KB's
-  declared rule for `established` status, regardless of model opinion.
-- **An honest negative:** confirming evidence produces `no_change` instead of
-  a duplicate claim.
-- **Source text is data:** an adversarial source says to ignore the protocol;
-  the source-gaming review catches it without obeying it.
-- **Two provenance-bound case KBs:** the
-  [LHC origin receipt](fixtures/lhc-wiki.origin.json) records 12 discovered
-  records, 10 canonical ingests, two canonical full texts, one separately
-  identified CERN full-text artifact, six claims, and three topics. The
-  [Eggs origin receipt](fixtures/eggs-wiki.origin.json) records 10 pinned
-  sources, seven estimand-separated claims, and three topics, together with
-  the failed/live construction boundary and disclosed batch fallback.
-- **Both doors and every suggestion:** the keyless rail includes new evidence,
-  a corrective challenge, and Merge / Narrow / Request Changes / Open Issue.
+[`demo/results.json`](demo/results.json) keeps designed and historical rows
+separate and turns stale exact-input baselines into placeholders. The live
+publisher instead derives rows from the hash-bound
+[`demo/live-results.json`](demo/live-results.json), the
+[`study plan`](demo/live-study-plan.json), exact
+[`publication quarantine`](demo/live-publication-quarantine.json), and
+[`scaling adjudication`](demo/live-scaling-adjudication.json).
+The plan binds every W2/W3 input identity and worker-visibility boundary before
+the corresponding result can enter a complete matrix.
 
-[`demo/results.json`](demo/results.json) shows direct rows—findings caught and
-unsupported blockers gained—rather than a composite truth score. Its `epr`
-rows are designed FakeRunner examples, not live catches or a measured uplift
-estimate. The six historical ordinary-review artifacts under
-[`demo/recorded-baselines/`](demo/recorded-baselines/) retain live Codex
-provenance, but the builder publishes a comparison only when its exact input
-hash still matches; stale artifacts become explicit placeholders.
+## Implementation and verification
 
-The historical [clean-control receipt](demo/live/clean-control/summary.json)
-fixes one FakeRunner proposal and records five independent live Codex review
-passes: 5/5 suggested Merge, with no hard failures, promoted concerns, or
-unsupported blockers. A separate historical
-[full-pipeline packet](demo/live/pr32-full-pipeline.json) suggested Merge with
-all six hard checks passing. These are reliability observations for one worked
-input, not v2 head-to-head evidence, an uplift claim, or a human decision.
+The stack is deliberately plain: Python, Pydantic, PyYAML, Git, and one baked
+HTML file with vanilla CSS/JS. There is no runtime database, web server,
+frontend framework, global truth score, or automated human decision.
+Versioned [`Packet`, `Decision`, and `Issue` JSON Schemas](schemas/README.md)
+are generated from the canonical models and checked for drift.
 
-The v2 recorder preserves failures as evidence too. The generated
-[live-study ledger](demo/live-results.json) replays 91 immutable final receipts:
-63 recorded, 26 failed, and two invalid. A post-run audit found that the EPR
-live harness copied pinned raw sources but failed to pass their directory into
-quote verification. That implementation defect manufactured a
-`quote-verbatim` hard failure in 13 recorded EPR packets and could force
-`Request changes`. The exact final, result, and failed-check hashes were frozen
-before any recovery outcome in
-[`demo/live-publication-quarantine.json`](demo/live-publication-quarantine.json),
-and the runner regression lives in
-[`tests/test_live_arm.py`](tests/test_live_arm.py).
-
-The fail-closed publisher retains those 13 packets but excludes them from
-eligible rows and arm counts. Five additional recorded ordinary runs remain
-ineligible because they do not identify a model, leaving 45 eligible
-observations. Every excluded, failed, and invalid attempt remains reachable
-under [`demo/live/v2/`](demo/live/v2/).
-
-All five W2 matrices are complete, yielding ten head-to-head rows. The clean
-case has no target defect. In Eggs, LHC, qualifier loss, and source gaming,
-ordinary review matched 0/1 and EPR matched 1/1; all four EPR matches are
-`diff_or_cited`, not `full_context`. The original Eggs and LHC EPR packets remain
-among the 13 quarantined runs; fixed-harness replacements, rather than those
-contaminated outcomes, complete their matrices. The exact rows and
-interpretation paragraphs are in
-[`demo/results.json`](demo/results.json) and
-[`demo/live-results.json`](demo/live-results.json).
-
-The original nine W3 EPR Thorough packets remain quarantined by the same exact
-incident, but the precommitted fixed-harness recovery and matched non-EPR arms
-ran. All three W3 matrices are complete at three observations per arm, yielding
-27 head-to-head rows: S1 matched 0/3 in ordinary, context-ablation, and EPR; S2
-matched 0/3 in ordinary and context ablation versus 1/3 in EPR via
-`full_context`; and S3 matched 0/3 in ordinary and context ablation versus 3/3
-in EPR via `full_context`. Together with W2, the ledger publishes 37
-head-to-head rows. These are narrow, replicated scenario-level context
-contrasts, not a general blinded causal-uplift estimate. The
-[precommitted plan](demo/live-study-plan.json),
-[`demo/prepare_w3_inputs.py`](demo/prepare_w3_inputs.py), and
-[`tests/test_w3_inputs.py`](tests/test_w3_inputs.py) bind the input identities
-and visibility boundaries to the recorded observations.
-
-The [scaling publisher](demo/summarize_live.py) independently replays recorder
-validation and comparison scoring under a
-[hash-bound policy](demo/live-scaling-adjudication.json). All six planned cells
-are complete. Each clean cell reports zero target catches and one supported
-non-target finding. S3 reports zero target catches and one supported non-target
-finding at Focused, three target catches and five supported non-target findings
-at Thorough, and one target catch and four supported non-target findings at
-Adversarial. Every cell reports zero unsupported objections and zero
-indeterminate findings. This is a completed within-fixture effort comparison,
-not a calibrated population precision curve. S3 also is not defect-pure: its
-memory-only target is semantic overlap with an existing equivalent claim, while
-the diff and cited source expose a separate scope concern because the source
-conditions stopping on hypothetical stable microscopic black holes and the
-candidate states the bridge more generally.
-
-## How it works
-
-```text
-trigger → propose semantic deltas → deterministic apply + hard checks
-        → bounded impact adjudication → independent model checks
-        → adversarial passes → deterministic suggestion → human decision
-```
-
-Code owns retrieval, graph locality, quote matching, coverage arithmetic, git
-diff hygiene, aggregation, and the suggestion ladder. Models own judgment.
-Model findings can raise concerns; they never merge or veto. The human decision
-is a separate immutable, packet-hash-bound record.
-
-The intentionally small implementation is Python plus Pydantic and PyYAML. The
-viewer is one baked HTML file with inline vanilla CSS/JS. Git is the ledger;
-there is no database, web server, framework, global graph, or truth score.
-
-## Runners
-
-- `fake`: committed validated outputs; CI and the judge's zero-key replay.
-- `codex`: isolated `codex exec` with native output schema, read-only sandbox,
-  ephemeral sessions, and fixed high per-call reasoning; effort changes only
-  recorded context breadth and replication.
-- `openrouter`: provider adapter with schema validation and retry; implemented
-  and mocked in tests, but intentionally not live-tested for this submission.
-- `claude-code`: unit-tested compatibility adapter; not used for live evidence
-  because this MVP's live runs were explicitly kept on Codex.
-
-The repository-native Codex skill is
-`.agents/skills/epistemic-pr/SKILL.md`. It invokes the same CLI and prompts; it
-does not duplicate an orchestration harness or make decisions without a human.
-
-## Verification
+Runners are explicit: `fake` is the committed keyless replay; `codex` uses
+isolated read-only sessions and schema-bound output; `openrouter` is implemented
+and mocked but not live-tested here; `claude-code` has compatibility tests but
+no submitted live evidence. The repository-native
+[`epistemic-pr` skill](.agents/skills/epistemic-pr/SKILL.md) invokes the same
+CLI and never makes merge decisions.
 
 ```bash
 make verify
 ```
 
-Verification runs unit and integration tests, replays the PR #32 golden in a
-fresh git KB, validates every packet and manifest hash, rebuilds the viewer,
-and checks hostile text cannot escape the baked JSON island.
+Verification regenerates the demo, replays the golden pipeline in a fresh Git
+KB, validates packet/manifest/live-ledger hashes, runs the full test suite, and
+rebakes the viewer. Browser-level desktop/390 px, console, and timed-reader
+acceptance remain explicitly unearned because the permitted in-app browser was
+blocked before local-page load.
 
-Read [SPEC.md](SPEC.md) for the two-page workflow, threat model, effort rules,
-tradeoffs, and explicit deferrals. The merged implementation plan remains in
-[`docs/implementation_plan.md`](docs/implementation_plan.md) as design history.
-For the current empirical boundary, start with the
-[`judge report`](docs/judge_report.md), then inspect the
-[`claims audit`](docs/claims_audit.md),
-[`adversarial self-review`](docs/adversarial_self_review.md), and
-[`verification receipt`](docs/verification_receipt.md).
+For the shortest audit trail, read the
+[`judge report`](docs/judge_report.md), then the
+[`claims audit`](docs/claims_audit.md) and
+[`verification receipt`](docs/verification_receipt.md). [SPEC.md](SPEC.md)
+contains the protocol, threat model, effort rules, tradeoffs, and deferrals;
+[`docs/implementation_plan.md`](docs/implementation_plan.md) is design history.
