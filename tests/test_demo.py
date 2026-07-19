@@ -252,64 +252,96 @@ def test_live_results_ledger_is_regenerated_at_the_current_evidence_boundary():
     assert ledger["study_plan_sha256"] == hashlib.sha256(
         (DEMO / "live-study-plan.json").read_bytes()
     ).hexdigest()
-    assert ledger["attempt_count"] == 64
+    assert ledger["attempt_count"] == 91
     assert ledger["status_counts"] == {
-        "failed": 24, "invalid": 2, "recorded": 38,
+        "failed": 26, "invalid": 2, "recorded": 63,
     }
-    assert len(ledger["eligible_rows"]) == 20
+    assert len(ledger["eligible_rows"]) == 45
     assert ledger["publication_excluded_attempt_count"] == 13
     assert len(ledger["publication_exclusions"]) == 13
     assert ledger["publication_quarantine_declared_entry_count"] == 13
     assert ledger["publication_quarantine_matched_entry_count"] == 13
     assert ledger["publication_quarantine_unmatched_final_paths"] == []
-    assert len(ledger["head_to_head_rows"]) == 6
+    assert len(ledger["head_to_head_rows"]) == 37
 
     matrix_status = {
         item["case_id"]: item for item in ledger["matrix_status"]
     }
-    complete_w2_cases = {
-        "pr32-clean", "pr32-qualifier-loss", "source-gaming-injection",
+    w2_cases = {
+        "eggs-estimand-split", "lhc-transport-gap", "pr32-clean",
+        "pr32-qualifier-loss", "source-gaming-injection",
     }
-    quarantined_w2_cases = {"eggs-estimand-split", "lhc-transport-gap"}
     w3_cases = {
         "s1-correlated-independence", "s2-omitted-undercutter",
         "s3-transport-bridge-memory",
     }
+    assert set(matrix_status) == w2_cases | w3_cases
+    assert all(item["complete"] is True for item in matrix_status.values())
     assert {
-        case_id for case_id, item in matrix_status.items()
-        if item["complete"] is True
-    } == complete_w2_cases
-    assert {
-        case_id for case_id, item in matrix_status.items()
-        if item["complete"] is False
-    } == quarantined_w2_cases | w3_cases
-    assert all(
-        matrix_status[case_id]["arm_counts"].get("context-ablation") == 0
-        for case_id in w3_cases
-    )
-    assert {
-        (row["case_id"], row["method"])
-        for row in ledger["head_to_head_rows"]
+        case_id: matrix_status[case_id]["arm_counts"]
+        for case_id in w2_cases
     } == {
-        (case_id, method)
-        for case_id in complete_w2_cases
-        for method in ("ordinary-live", "epr-live")
+        case_id: {"ordinary-live": 1, "epr-live": 1}
+        for case_id in w2_cases
     }
+    assert {
+        case_id: matrix_status[case_id]["arm_counts"]
+        for case_id in w3_cases
+    } == {
+        case_id: {
+            "ordinary-live": 3, "context-ablation": 3, "epr-live": 3,
+        }
+        for case_id in w3_cases
+    }
+    assert {
+        case_id: {
+            method: matrix_status[case_id]["interpretation"]
+            ["arm_observations"][method]["caught_count"]
+            for method in ("ordinary-live", "context-ablation", "epr-live")
+        }
+        for case_id in w3_cases
+    } == {
+        "s1-correlated-independence": {
+            "ordinary-live": 0, "context-ablation": 0, "epr-live": 0,
+        },
+        "s2-omitted-undercutter": {
+            "ordinary-live": 0, "context-ablation": 0, "epr-live": 1,
+        },
+        "s3-transport-bridge-memory": {
+            "ordinary-live": 0, "context-ablation": 0, "epr-live": 3,
+        },
+    }
+    expected_head_counts = {
+        **{
+            (case_id, method): 1
+            for case_id in w2_cases
+            for method in ("ordinary-live", "epr-live")
+        },
+        **{
+            (case_id, method): 3
+            for case_id in w3_cases
+            for method in ("ordinary-live", "context-ablation", "epr-live")
+        },
+    }
+    assert {
+        identity: sum(
+            row["case_id"] == identity[0] and row["method"] == identity[1]
+            for row in ledger["head_to_head_rows"]
+        )
+        for identity in expected_head_counts
+    } == expected_head_counts
 
     assert {
         (item["scenario"], item["effort_tier"])
         for item in ledger["scaling_status"]
-        if item["complete"] is True
     } == {
-        ("clean-control", tier)
+        (scenario, tier)
+        for scenario in ("clean-control", "transport-bridge-memory")
         for tier in ("focused", "thorough", "adversarial")
     }
+    assert all(item["complete"] is True for item in ledger["scaling_status"])
     assert len(ledger["scaling_rows"]) == 12
-    assert sum(row["complete"] is True for row in ledger["scaling_rows"]) == 6
-    assert all(
-        row["complete"] is (row["scenario"] == "clean-control")
-        for row in ledger["scaling_rows"]
-    )
+    assert all(row["complete"] is True for row in ledger["scaling_rows"])
     clean_scaling = [
         item for item in ledger["scaling_status"]
         if item["scenario"] == "clean-control"
@@ -324,32 +356,45 @@ def test_live_results_ledger_is_regenerated_at_the_current_evidence_boundary():
         and item["finding_adjudication_status"] == "complete"
         for item in clean_scaling
     )
-    incomplete_s3 = [
-        item for item in ledger["scaling_status"]
+    s3_scaling = {
+        item["effort_tier"]: item
+        for item in ledger["scaling_status"]
         if item["scenario"] == "transport-bridge-memory"
-    ]
+    }
     assert {
-        item["effort_tier"] for item in incomplete_s3
-    } == {"focused", "thorough", "adversarial"}
+        tier: (
+            item["supported_target_catch_count"],
+            item["supported_non_target_finding_count"],
+            item["unsupported_objection_count"],
+            item["indeterminate_finding_count"],
+        )
+        for tier, item in s3_scaling.items()
+    } == {
+        "focused": (0, 1, 0, 0),
+        "thorough": (3, 5, 0, 0),
+        "adversarial": (1, 4, 0, 0),
+    }
     assert all(
-        item["complete"] is False
-        and item["supported_non_target_finding_count"] is None
-        and item["unsupported_objection_count"] is None
-        and item["indeterminate_finding_count"] is None
-        and item["finding_adjudication_status"]
-        == "not-assessed-incomplete-matrix"
-        for item in incomplete_s3
+        item["complete"] is True
+        and item["finding_adjudication_status"] == "complete"
+        and item["adjudication_required_count"]
+        == item["supported_non_target_finding_count"]
+        for item in s3_scaling.values()
     )
 
     live_rows = [
         row for row in results["rows"]
         if row.get("provenance_kind") == "live_matrix_row"
     ]
-    assert len(live_rows) == 6
+    assert len(live_rows) == 37
     assert {
-        (row["case_id"], row["method"]) for row in live_rows
+        (
+            row["case_id"], row["method"],
+            row["provenance_artifact"].removeprefix("demo/live/v2/"),
+        )
+        for row in live_rows
     } == {
-        (row["case_id"], row["method"])
+        (row["case_id"], row["method"], row["final_path"])
         for row in ledger["head_to_head_rows"]
     }
 

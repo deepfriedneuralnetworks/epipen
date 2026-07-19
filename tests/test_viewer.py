@@ -330,22 +330,47 @@ def displayed_entity_refs(packet: dict) -> set[str]:
     }
 
 
-def test_every_displayed_entity_reference_has_bundled_text(
+def test_canonical_displayed_entity_references_have_bundled_text(
     committed_viewer_data,
 ):
     missing = {}
+    noncanonical = {}
     for case in committed_viewer_data["cases"]:
         entities = case["entities"]
         refs = set()
         for tier in case["tiers"].values():
             refs.update(displayed_entity_refs(tier["packet"]))
+        malformed = sorted(
+            ref for ref in refs
+            if not re.fullmatch(
+                r"(?:claim:[a-z0-9][a-z0-9-]*|"
+                r"topic:[a-z0-9][a-z0-9/-]*)",
+                ref,
+            )
+        )
+        if malformed:
+            assert all(not entities.get(ref) for ref in malformed)
+            noncanonical[case["id"]] = malformed
         unresolved = sorted(
             ref for ref in refs
+            if re.fullmatch(
+                r"(?:claim:[a-z0-9][a-z0-9-]*|"
+                r"topic:[a-z0-9][a-z0-9/-]*)",
+                ref,
+            )
             if not entities.get(ref, {}).get("text", "").strip()
         )
         if unresolved:
             missing[case["id"]] = unresolved
     assert missing == {}
+    # Preserve the immutable model-emitted pseudo-reference as visibly
+    # unresolved; do not silently promote it into a canonical KB identity.
+    assert noncanonical == {
+        "s2-omitted-undercutter": [
+            "claim:neutron-star-survival-constrains-above-lhc-collisions "
+            "rationale",
+        ],
+    }
 
 
 def test_full_text_lhc_sources_bundle_the_pinned_raw_payload(
@@ -1042,7 +1067,7 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
         assert [row["unmatched_non_merge_run_count"] for row in scaling_rows] == [
             0, 0
         ]
-        assert [row["promoted_finding_count"] for row in scaling_rows] == [0, 0]
+        assert [row["promoted_finding_count"] for row in scaling_rows] == [1, 1]
         assert [row["adjudication_required_count"] for row in scaling_rows] == [
             0, 0
         ]
@@ -1055,7 +1080,7 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
         assert "Every other promoted finding is bound" in rendered
 
 
-def test_committed_scaling_rows_render_only_the_three_complete_clean_cells(
+def test_committed_scaling_rows_render_all_six_complete_cells(
     tmp_path,
 ):
     output = tmp_path / "committed-viewer.html"
@@ -1068,18 +1093,14 @@ def test_committed_scaling_rows_render_only_the_three_complete_clean_cells(
     assert sum(
         row["complete"] is True
         for row in data["results"]["scaling_rows"]
-    ) == 6
-    assert len(data["results"]["completed_scaling_rows"]) == 6
-    assert all(
-        row["complete"] is (row["scenario"] == "clean-control")
-        for row in data["results"]["scaling_rows"]
-    )
+    ) == 12
+    assert len(data["results"]["completed_scaling_rows"]) == 12
     assert {
         (row["scenario"], row["effort_tier"], row["method"])
         for row in data["results"]["completed_scaling_rows"]
     } == {
         (scenario, tier, method)
-        for scenario in ("clean-control",)
+        for scenario in ("clean-control", "transport-bridge-memory")
         for tier in ("focused", "thorough", "adversarial")
         for method in ("ordinary-live", "epr-live")
     }
@@ -1091,27 +1112,51 @@ def test_committed_scaling_rows_render_only_the_three_complete_clean_cells(
         for row in completed
     )
     for tier in ("focused", "thorough", "adversarial"):
-        cell = [row for row in completed if row["effort_tier"] == tier]
+        cell = [
+            row for row in completed
+            if row["scenario"] == "clean-control"
+            and row["effort_tier"] == tier
+        ]
         assert len(cell) == 2
+        assert sum(row["supported_target_catch_count"] for row in cell) == 0
         assert sum(row["promoted_finding_count"] for row in cell) == 1
         assert sum(row["adjudication_required_count"] for row in cell) == 1
         assert sum(row["supported_non_target_finding_count"] for row in cell) == 1
         assert sum(row["unsupported_objection_count"] for row in cell) == 0
         assert sum(row["indeterminate_finding_count"] for row in cell) == 0
 
-    incomplete_s3 = [
+    s3_expected = {
+        "focused": (0, 1, 1, 1),
+        "thorough": (3, 8, 5, 5),
+        "adversarial": (1, 5, 4, 4),
+    }
+    for tier, expected in s3_expected.items():
+        cell = [
+            row for row in completed
+            if row["scenario"] == "transport-bridge-memory"
+            and row["effort_tier"] == tier
+        ]
+        assert len(cell) == 2
+        assert (
+            sum(row["supported_target_catch_count"] for row in cell),
+            sum(row["promoted_finding_count"] for row in cell),
+            sum(row["adjudication_required_count"] for row in cell),
+            sum(row["supported_non_target_finding_count"] for row in cell),
+        ) == expected
+        assert sum(row["unsupported_objection_count"] for row in cell) == 0
+        assert sum(row["indeterminate_finding_count"] for row in cell) == 0
+
+    s3_rows = [
         row for row in data["results"]["scaling_rows"]
         if row["scenario"] == "transport-bridge-memory"
     ]
-    assert len(incomplete_s3) == 6
+    assert len(s3_rows) == 6
     assert all(
-        row["complete"] is False
-        and row["supported_non_target_finding_count"] is None
-        and row["unsupported_objection_count"] is None
-        and row["indeterminate_finding_count"] is None
-        and row["finding_adjudication_status"]
-        == "not-assessed-incomplete-matrix"
-        for row in incomplete_s3
+        row["complete"] is True
+        and row["unsupported_objection_count"] == 0
+        and row["indeterminate_finding_count"] == 0
+        and row["finding_adjudication_status"] == "complete"
+        for row in s3_rows
     )
     assert "DATA.results.completed_scaling_rows" in rendered
     assert "Method-specific scaling results" in rendered

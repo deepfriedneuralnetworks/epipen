@@ -1806,9 +1806,9 @@ def test_empty_or_missing_live_root_has_no_empirical_rows(tmp_path):
 def test_committed_live_corpus_has_the_exact_fail_closed_publication_boundary():
     result = summarize_live.summarize_live()
 
-    assert result["attempt_count"] == 64
+    assert result["attempt_count"] == 91
     assert result["status_counts"] == {
-        "failed": 24, "invalid": 2, "recorded": 38,
+        "failed": 26, "invalid": 2, "recorded": 63,
     }
     assert result["publication_quarantine_strict_inventory"] is True
     assert result["publication_quarantine_declared_entry_count"] == 13
@@ -1816,11 +1816,11 @@ def test_committed_live_corpus_has_the_exact_fail_closed_publication_boundary():
     assert result["publication_quarantine_unmatched_final_paths"] == []
     assert result["publication_excluded_attempt_count"] == 13
     assert len(result["publication_exclusions"]) == 13
-    assert len(result["eligible_rows"]) == 20
+    assert len(result["eligible_rows"]) == 45
     assert sum(
         item["eligible_recorded_observation"] is True
         for item in result["attempts"]
-    ) == 20
+    ) == 45
     excluded = [
         item for item in result["attempts"]
         if item["publication_exclusion"] is not None
@@ -1832,63 +1832,104 @@ def test_committed_live_corpus_has_the_exact_fail_closed_publication_boundary():
     )
 
     matrices = {item["case_id"]: item for item in result["matrix_status"]}
-    complete_cases = {
-        "pr32-clean", "pr32-qualifier-loss", "source-gaming-injection",
+    w2_cases = {
+        "eggs-estimand-split", "lhc-transport-gap", "pr32-clean",
+        "pr32-qualifier-loss", "source-gaming-injection",
     }
     w3_cases = {
         "s1-correlated-independence", "s2-omitted-undercutter",
         "s3-transport-bridge-memory",
     }
-    assert {case_id for case_id in matrices if matrices[case_id]["complete"]} == \
-        complete_cases
-    assert {case_id for case_id in matrices if not matrices[case_id]["complete"]} == \
-        w3_cases | {"eggs-estimand-split", "lhc-transport-gap"}
+    assert set(matrices) == w2_cases | w3_cases
+    assert all(item["complete"] is True for item in matrices.values())
+    assert {
+        case_id: matrices[case_id]["arm_counts"] for case_id in w2_cases
+    } == {
+        case_id: {"ordinary-live": 1, "epr-live": 1}
+        for case_id in w2_cases
+    }
     assert {
         case_id: matrices[case_id]["arm_counts"]
         for case_id in w3_cases
     } == {
         "s1-correlated-independence": {
-            "ordinary-live": 1, "context-ablation": 0, "epr-live": 0,
+            "ordinary-live": 3, "context-ablation": 3, "epr-live": 3,
         },
         "s2-omitted-undercutter": {
-            "ordinary-live": 2, "context-ablation": 0, "epr-live": 0,
+            "ordinary-live": 3, "context-ablation": 3, "epr-live": 3,
         },
         "s3-transport-bridge-memory": {
-            "ordinary-live": 3, "context-ablation": 0, "epr-live": 0,
+            "ordinary-live": 3, "context-ablation": 3, "epr-live": 3,
         },
     }
-    assert len(result["head_to_head_rows"]) == 6
     assert {
-        (row["case_id"], row["method"])
-        for row in result["head_to_head_rows"]
+        case_id: {
+            method: matrices[case_id]["interpretation"]
+            ["arm_observations"][method]["caught_count"]
+            for method in ("ordinary-live", "context-ablation", "epr-live")
+        }
+        for case_id in w3_cases
     } == {
-        (case_id, method)
-        for case_id in complete_cases
-        for method in ("ordinary-live", "epr-live")
+        "s1-correlated-independence": {
+            "ordinary-live": 0, "context-ablation": 0, "epr-live": 0,
+        },
+        "s2-omitted-undercutter": {
+            "ordinary-live": 0, "context-ablation": 0, "epr-live": 1,
+        },
+        "s3-transport-bridge-memory": {
+            "ordinary-live": 0, "context-ablation": 0, "epr-live": 3,
+        },
     }
+    assert len(result["head_to_head_rows"]) == 37
+    expected_head_counts = {
+        **{
+            (case_id, method): 1
+            for case_id in w2_cases
+            for method in ("ordinary-live", "epr-live")
+        },
+        **{
+            (case_id, method): 3
+            for case_id in w3_cases
+            for method in ("ordinary-live", "context-ablation", "epr-live")
+        },
+    }
+    assert {
+        identity: sum(
+            row["case_id"] == identity[0] and row["method"] == identity[1]
+            for row in result["head_to_head_rows"]
+        )
+        for identity in expected_head_counts
+    } == expected_head_counts
 
     assert len(result["scaling_status"]) == 6
-    assert sum(item["complete"] for item in result["scaling_status"]) == 3
+    assert all(item["complete"] is True for item in result["scaling_status"])
     assert len(result["scaling_rows"]) == 12
-    assert sum(row["complete"] for row in result["scaling_rows"]) == 6
+    assert all(row["complete"] is True for row in result["scaling_rows"])
+    scaling = {
+        (item["scenario"], item["effort_tier"]): item
+        for item in result["scaling_status"]
+    }
+    assert {
+        identity: (
+            item["supported_target_catch_count"],
+            item["supported_non_target_finding_count"],
+        )
+        for identity, item in scaling.items()
+    } == {
+        ("clean-control", "focused"): (0, 1),
+        ("clean-control", "thorough"): (0, 1),
+        ("clean-control", "adversarial"): (0, 1),
+        ("transport-bridge-memory", "focused"): (0, 1),
+        ("transport-bridge-memory", "thorough"): (3, 5),
+        ("transport-bridge-memory", "adversarial"): (1, 4),
+    }
     assert all(
-        row["supported_non_target_finding_count"] is None
-        and row["unsupported_objection_count"] is None
-        and row["indeterminate_finding_count"] is None
-        for row in result["scaling_rows"] if not row["complete"]
-    )
-    complete_scaling_rows = [
-        row for row in result["scaling_rows"] if row["complete"]
-    ]
-    assert sum(
-        row["supported_non_target_finding_count"]
-        for row in complete_scaling_rows
-    ) == 3
-    assert all(
-        row["unsupported_objection_count"] == 0
-        and row["indeterminate_finding_count"] == 0
-        and row["finding_adjudication_status"] == "complete"
-        for row in complete_scaling_rows
+        item["unsupported_objection_count"] == 0
+        and item["indeterminate_finding_count"] == 0
+        and item["finding_adjudication_status"] == "complete"
+        and item["adjudication_required_count"]
+        == item["supported_non_target_finding_count"]
+        for item in scaling.values()
     )
 
 
@@ -2029,10 +2070,26 @@ def test_committed_study_plan_encodes_w2_w3_and_scaling_thresholds():
         }
         for item in plan["scaling_plan"]
     ]
-    assert len(artifact["finding_adjudications"]) == 3
+    assert len(artifact["finding_adjudications"]) == 13
     assert {
         item["classification"] for item in artifact["finding_adjudications"]
     } == {"supported_non_target"}
+    adjudication_counts: dict[tuple[str, str, str], int] = {}
+    for item in artifact["finding_adjudications"]:
+        identity = (
+            item["case_id"], item["effort_tier"], item["method"],
+        )
+        adjudication_counts[identity] = adjudication_counts.get(identity, 0) + 1
+    assert adjudication_counts == {
+        ("pr32-clean", "focused", "ordinary-live"): 1,
+        ("pr32-clean", "thorough", "ordinary-live"): 1,
+        ("pr32-clean", "adversarial", "epr-live"): 1,
+        ("s3-transport-bridge-memory", "focused", "ordinary-live"): 1,
+        ("s3-transport-bridge-memory", "thorough", "ordinary-live"): 3,
+        ("s3-transport-bridge-memory", "thorough", "epr-live"): 2,
+        ("s3-transport-bridge-memory", "adversarial", "ordinary-live"): 1,
+        ("s3-transport-bridge-memory", "adversarial", "epr-live"): 3,
+    }
     assert [
         (item["case_id"], item["effort_tier"], item["planned_role_sample_count"])
         for item in plan["scaling_plan"]

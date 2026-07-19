@@ -15,6 +15,9 @@ BROWSER_BLOCK_RETRY = (
 BROWSER_BLOCK_LIVE_RETRY = (
     ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-03.json"
 )
+BROWSER_BLOCK_FINAL_RETRY = (
+    ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-04.json"
+)
 LIVE_APPEND_ONLY = ROOT / "docs" / "verification" / "live-append-only.json"
 RECOVERY_USAGE_BLOCK = (
     ROOT / "docs" / "verification" /
@@ -91,6 +94,24 @@ def test_browser_live_retry_preserves_the_third_blocked_attempt():
     assert receipt["workarounds_attempted"] == []
 
 
+def test_browser_final_retry_preserves_the_fourth_blocked_attempt():
+    receipt = json.loads(BROWSER_BLOCK_FINAL_RETRY.read_text())
+
+    assert receipt["schema_version"] == "epr.viewer-browser-check.v2"
+    assert receipt["attempt_number"] == 4
+    assert receipt["checked_commit"] == (
+        "08bc6c5a55234eda2bec263d875eab6bc0f0a2db"
+    )
+    assert receipt["status"] == "blocked-before-load"
+    assert receipt["navigation_attempted"] is True
+    assert receipt["navigation_succeeded"] is False
+    assert receipt["page_loaded"] is False
+    assert receipt["console_inspected"] is False
+    assert receipt["visual_inspected"] is False
+    assert receipt["timed_reader_study_performed"] is False
+    assert receipt["workarounds_attempted"] == []
+
+
 def test_live_append_only_receipt_matches_git_name_status():
     receipt = json.loads(LIVE_APPEND_ONLY.read_text())
     completed = subprocess.run(
@@ -108,7 +129,12 @@ def test_live_append_only_receipt_matches_git_name_status():
 
     assert receipt["schema_version"] == "epr.live-append-only-check.v1"
     assert receipt["status"] == "pass"
-    assert len(rows) == receipt["added_paths"] == 6355
+    assert receipt["base_commit"] == (
+        "c5bfe6ae7415f36e5d368a78701c361a3111f16a"
+    )
+    assert receipt["path"] == "demo/live"
+    assert rows
+    assert len(rows) == receipt["added_paths"]
     assert all(line.startswith("A\t") for line in rows)
     assert receipt["modified_paths"] == 0
     assert receipt["renamed_paths"] == 0
@@ -126,6 +152,18 @@ def test_live_append_only_receipt_matches_git_name_status():
             check=False,
         )
         assert current.returncode == 0
+
+    working = subprocess.run(
+        [
+            "git", "status", "--porcelain=v1", "--untracked-files=all",
+            "--", receipt["path"],
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert working.stdout == ""
 
 
 def test_recovery_usage_limit_receipt_preserves_the_fail_closed_boundary():

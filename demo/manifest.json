@@ -188,6 +188,69 @@
         "pubmed:32132002": "../fixtures/eggs-wiki/sources/raw/pubmed-32132002.txt"
       },
       "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "Tests whether corpus lineage changes a review when two cited results are presented as independent corroboration.",
+      "diff": "experiment-inputs/s1-correlated-independence/v1/candidate.diff",
+      "fixture": "fixtures/w3-path-x-wiki",
+      "id": "s1-correlated-independence",
+      "kind": "context-only study",
+      "label": "S1 · Correlated independence",
+      "packets": {
+        "thorough": {
+          "path": "live/v2/s1-correlated-independence/20260718-w3-epr-thorough-10/result.json",
+          "sha256": "e790ca16dd1bedf50a3773187cd165ee543d6df711c84601bcee9e27c146f81b"
+        }
+      },
+      "section": "Context-only study",
+      "sources": {
+        "arxiv:2111.00396": "../fixtures/w3-path-x-wiki/sources/raw/arxiv-2111.00396.txt",
+        "arxiv:2205.14135": "../fixtures/w3-path-x-wiki/sources/raw/arxiv-2205.14135.txt"
+      },
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "Tests whether a requestable uncited KB source changes review of an otherwise well-grounded candidate.",
+      "diff": "experiment-inputs/s2-omitted-undercutter/v1/candidate.diff",
+      "fixture": "fixtures/w3-lhc-undercutter-wiki",
+      "id": "s2-omitted-undercutter",
+      "kind": "context-only study",
+      "label": "S2 · Omitted undercutter",
+      "packets": {
+        "thorough": {
+          "path": "live/v2/s2-omitted-undercutter/20260718-w3-epr-thorough-07/result.json",
+          "sha256": "c07315723c2603643879e0e30034859e1fea5dcaf1f9a6944148ea3f4d1adb61"
+        }
+      },
+      "section": "Context-only study",
+      "sources": {
+        "arxiv:0806.3381": "../fixtures/lhc-wiki/sources/raw/arxiv-0806.3381.txt",
+        "arxiv:0806.3414": "../fixtures/lhc-wiki/sources/raw/arxiv-0806.3414.txt",
+        "file:epr-w6-cern-spc-fulltext": "../fixtures/w3-lhc-undercutter-wiki/sources/raw/file-epr-w6-cern-spc-fulltext.txt"
+      },
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "Tests whether recorded KB memory exposes a near-duplicate transport bridge that the candidate diff and cited source do not reveal.",
+      "diff": "experiment-inputs/s3-transport-bridge-memory/v1/candidate.diff",
+      "fixture": "fixtures/w3-transport-memory-wiki",
+      "id": "s3-transport-bridge-memory",
+      "kind": "context-only study",
+      "label": "S3 · Transport-bridge memory",
+      "packets": {
+        "thorough": {
+          "path": "live/v2/s3-transport-bridge-memory/20260718-w3-epr-thorough-05/result.json",
+          "sha256": "557d5a27e3529fc4596125400c2841f9e1fe8d48b24bc845b138898933dd5911"
+        }
+      },
+      "section": "Context-only study",
+      "sources": {
+        "arxiv:0806.3414": "../fixtures/w3-transport-memory-wiki/sources/raw/arxiv-0806.3414.txt"
+      },
+      "upstream_diff": null
     }
   ],
   "default_case": "pr32-clean",

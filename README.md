@@ -128,8 +128,8 @@ all six hard checks passing. These are reliability observations for one worked
 input, not v2 head-to-head evidence, an uplift claim, or a human decision.
 
 The v2 recorder preserves failures as evidence too. The generated
-[live-study ledger](demo/live-results.json) replays 64 immutable final receipts:
-38 recorded, 24 failed, and two invalid. A post-run audit found that the EPR
+[live-study ledger](demo/live-results.json) replays 91 immutable final receipts:
+63 recorded, 26 failed, and two invalid. A post-run audit found that the EPR
 live harness copied pinned raw sources but failed to pass their directory into
 quote verification. That implementation defect manufactured a
 `quote-verbatim` hard failure in 13 recorded EPR packets and could force
@@ -141,42 +141,48 @@ and the runner regression lives in
 
 The fail-closed publisher retains those 13 packets but excludes them from
 eligible rows and arm counts. Five additional recorded ordinary runs remain
-quarantined because they do not identify a model, leaving 20 publishable
+ineligible because they do not identify a model, leaving 45 eligible
 observations. Every excluded, failed, and invalid attempt remains reachable
 under [`demo/live/v2/`](demo/live/v2/).
 
-Three W2 matrices remain complete: `pr32-clean`, `pr32-qualifier-loss`, and
-`source-gaming-injection`. In the two seeded-defect matrices, ordinary review
-matched 0/1 and EPR matched 1/1; both EPR matches are `diff_or_cited`, not
-`full_context`. The Eggs and LHC EPR packets are among the 13 quarantined runs,
-so their matrices are incomplete rather than silently reinterpreted. The exact
-rows and interpretation paragraphs are in
+All five W2 matrices are complete, yielding ten head-to-head rows. The clean
+case has no target defect. In Eggs, LHC, qualifier loss, and source gaming,
+ordinary review matched 0/1 and EPR matched 1/1; all four EPR matches are
+`diff_or_cited`, not `full_context`. The original Eggs and LHC EPR packets remain
+among the 13 quarantined runs; fixed-harness replacements, rather than those
+contaminated outcomes, complete their matrices. The exact rows and
+interpretation paragraphs are in
 [`demo/results.json`](demo/results.json) and
 [`demo/live-results.json`](demo/live-results.json).
 
-All nine W3 EPR Thorough packets are quarantined by the same exact incident.
-The publishable arm counts are therefore S1 ordinary 1 / context ablation 0 /
-EPR 0, S2 2 / 0 / 0, and S3 3 / 0 / 0. The ledger exposes no W3 head-to-head
-rows and makes no causal uplift claim. Thirteen fixed-harness EPR replacements
-were precommitted but have not run; no recovery outcome is imputed. The
+The original nine W3 EPR Thorough packets remain quarantined by the same exact
+incident, but the precommitted fixed-harness recovery and matched non-EPR arms
+ran. All three W3 matrices are complete at three observations per arm, yielding
+27 head-to-head rows: S1 matched 0/3 in ordinary, context-ablation, and EPR; S2
+matched 0/3 in ordinary and context ablation versus 1/3 in EPR via
+`full_context`; and S3 matched 0/3 in ordinary and context ablation versus 3/3
+in EPR via `full_context`. Together with W2, the ledger publishes 37
+head-to-head rows. These are narrow, replicated scenario-level context
+contrasts, not a general blinded causal-uplift estimate. The
 [precommitted plan](demo/live-study-plan.json),
 [`demo/prepare_w3_inputs.py`](demo/prepare_w3_inputs.py), and
 [`tests/test_w3_inputs.py`](tests/test_w3_inputs.py) bind the input identities
-and visibility boundaries; they are not substituted for the missing live
-observations.
+and visibility boundaries to the recorded observations.
 
 The [scaling publisher](demo/summarize_live.py) independently replays recorder
 validation and comparison scoring under a
-[hash-bound policy](demo/live-scaling-adjudication.json). Only the three clean
-control cells are complete. Every S3 EPR scaling packet is quarantined, so the
-Focused, Thorough, and Adversarial S3 cells are incomplete and every score is
-`null`. Hash-bound finding adjudication v2 classifies the exact promoted catch
-in each clean cell as one supported non-target finding: Focused ordinary,
-Thorough ordinary, and Adversarial EPR. Each clean cell therefore reports one
-supported non-target finding, zero unsupported objections, and zero
-indeterminate findings. These supported concerns on a clean input do not create
-a target-bearing scaling comparison, so there is still no publishable precision
-curve.
+[hash-bound policy](demo/live-scaling-adjudication.json). All six planned cells
+are complete. Each clean cell reports zero target catches and one supported
+non-target finding. S3 reports zero target catches and one supported non-target
+finding at Focused, three target catches and five supported non-target findings
+at Thorough, and one target catch and four supported non-target findings at
+Adversarial. Every cell reports zero unsupported objections and zero
+indeterminate findings. This is a completed within-fixture effort comparison,
+not a calibrated population precision curve. S3 also is not defect-pure: its
+memory-only target is semantic overlap with an existing equivalent claim, while
+the diff and cited source expose a separate scope concern because the source
+conditions stopping on hypothetical stable microscopic black holes and the
+candidate states the bridge more generally.
 
 ## How it works
 

@@ -61,14 +61,14 @@ disclosures.
 
 Relative to the pre-mission verified MVP commit
 `c5bfe6ae7415f36e5d368a78701c361a3111f16a`, the committed-evidence head
-`e4ae96b2e82809a0b06ced91415b78c16682b1a8` has 6,355 added paths under
+`08bc6c5a55234eda2bec263d875eab6bc0f0a2db` has 7,533 added paths under
 `demo/live/` and zero modifications, renames, or deletions. This was recomputed
 with:
 
 ```text
-$ git diff --name-status c5bfe6ae7415f36e5d368a78701c361a3111f16a..e4ae96b -- demo/live \
+$ git diff --name-status c5bfe6ae7415f36e5d368a78701c361a3111f16a..08bc6c5 -- demo/live \
   | awk '{c[$1]++} END {for(k in c) print k,c[k]}'
-A 6355
+A 7533
 ```
 
 The machine-readable receipt at
@@ -76,8 +76,8 @@ The machine-readable receipt at
 path count, and change-type result. Its test also rejects any later committed
 or working-tree change under `demo/live/` until the receipt is refreshed.
 
-The strict live publisher replays 64 terminal receipts under `demo/live/v2/`:
-38 recorded, 24 failed, and two invalid. Thirteen exact EPR finals are excluded
+The strict live publisher replays 91 terminal receipts under `demo/live/v2/`:
+63 recorded, 26 failed, and two invalid. Thirteen exact EPR finals are excluded
 from publication by
 [`demo/live-publication-quarantine.json`](../demo/live-publication-quarantine.json),
 which binds every final, result, and triggering quote-verbatim check hash. The
@@ -86,34 +86,33 @@ directory from the review invocation, so the deterministic check forced
 `Request changes`. Those finals remain immutable incident evidence but are not
 efficacy observations. Five otherwise recorded ordinary attempts are separately
 quarantined because they omit model identity. The resulting publishable set is
-20 observations. Every failed, invalid, missing-model, and publication-excluded
+45 eligible observations. Every failed, invalid, missing-model, and
+publication-excluded
 attempt remains reachable from `demo/live-results.json`; none was replaced with
 FakeRunner output.
 
-Three of five W2 Thorough matrices are complete at one publishable ordinary and
-one publishable EPR run per exact input fingerprint, yielding six rows: clean
-control, qualifier loss, and source gaming. In the two complete target cases,
-EPR matches 1/1 and ordinary matches 0/1; both EPR matches are classified
-`diff_or_cited`. The LHC and Eggs EPR finals are exact publication exclusions,
-so those matrices are incomplete. The available W2 rows do not isolate any
-benefit from KB memory.
+All five W2 Thorough matrices are complete at one eligible ordinary and one
+eligible EPR run per exact input fingerprint, yielding ten rows. The clean
+control has no target observation. In Eggs, LHC, qualifier loss, and source
+gaming, EPR matches 1/1 and ordinary matches 0/1; all four EPR matches are
+classified `diff_or_cited`. The original Eggs and LHC EPR finals remain exact
+publication exclusions, while separately committed fixed-harness replacements
+complete their matrices. These W2 rows do not isolate a benefit from KB memory.
 
-W3 exposes no complete matrix and no head-to-head row. After quarantine,
-S1/S2/S3 each have zero eligible EPR and zero context-ablation observations;
-their ordinary arms have one, two, and three observations respectively. All
-nine retained W3 EPR finals are incident evidence only. Finishing W3 requires
-nine clean replacement EPR observations under the fixed harness, three
-additional ordinary observations, and nine context-ablation observations. No
-result is imputed for any missing or excluded arm.
+All three W3 matrices are complete at three eligible ordinary, three
+matched-schedule context-ablation, and three EPR observations. S1 is an honest
+null: every arm matched 0/3. S2 matched 1/3 in EPR via `full_context` and 0/3
+in each control. S3 matched 3/3 in EPR via `full_context` and 0/3 in each
+control. Together with W2, publication exposes 37 head-to-head rows. This earns
+a replicated, scenario-level context contrast for S3 and weaker evidence for
+S2, not a general blinded causal-uplift estimate.
 
-Recovery stopped before execution because the protected Git commit required
-before replacement calls was rejected after the approval service reported a
-usage limit. No replacement model call was attempted, no replacement attempt
-directory was created, and no workaround was used. The structured receipt is
-[`recovery-usage-limit-blocked-20260718.json`](verification/recovery-usage-limit-blocked-20260718.json).
-Separate authority is still required for the three ordinary and nine
-context-ablation transmissions; the exact authorization boundary is recorded
-in `docs/judge_report.md`.
+The earlier recovery usage-limit receipt remains historical evidence of the
+first blocked attempt, not the current completion state. After the user
+authorized the disclosed payloads, all precommitted fixed-harness EPR
+replacements and matched ordinary/context-ablation arms ran and were committed
+as separate immutable observations. The 13 original contaminated finals remain
+quarantined and were neither rewritten nor scored.
 
 ## Offline W3 input boundary
 
@@ -164,27 +163,29 @@ target-linked catches are excluded from the non-target adjudication requirement,
 and duplicate promoted identities are rejected.
 
 [`demo/live-results.json`](../demo/live-results.json) retains twelve
-method-specific scaling rows. Only the six rows for the three complete
-clean-control cells at N=1/3/5 are publishable. The corresponding clean
-observations are:
+method-specific scaling rows, and all six two-method cells at N=1/3/5 pass the
+complete-matrix and finding-adjudication gates. Their exact counts are:
 
-| N | Ordinary target matches / unmatched non-Merge | EPR target matches / unmatched non-Merge | Exact adjudicated promoted catch |
-|---:|---:|---:|---|
-| 1 | 0 / 1 | 0 / 0 | Ordinary `wp-adversary-inference`: supported non-target |
-| 3 | 0 / 1 | 0 / 0 | Ordinary `rebuttal-adversary-scope`: supported non-target |
-| 5 | 0 / 0 | 0 / 1 | EPR `adversary:missed_impact:attention-weights-as-explanation-is-contested`: supported non-target |
+| Fixture | Tier | Target catches | Supported non-target | Unsupported | Indeterminate |
+|---|---|---:|---:|---:|---:|
+| clean | Focused | 0 | 1 | 0 | 0 |
+| clean | Thorough | 0 | 1 | 0 | 0 |
+| clean | Adversarial | 0 | 1 | 0 | 0 |
+| S3 | Focused | 0 | 1 | 0 | 0 |
+| S3 | Thorough | 3 | 5 | 0 | 0 |
+| S3 | Adversarial | 1 | 4 | 0 | 0 |
 
-Thus every complete clean cell reports one supported non-target finding, zero
-unsupported objections, and zero indeterminate findings. The full finding,
-final, and evidence SHA-256 values are retained in the v2 adjudication artifact;
-the publisher fails closed if any promoted catch is missing or mismatched.
+The full finding, final, and evidence SHA-256 values are retained in the v2
+adjudication artifact; the publisher fails closed if any promoted catch is
+missing or mismatched. The Focused one-role floor remains structural: one
+enabled check role cannot alone satisfy the unchanged two-role promotion rule.
 
-All three S3 cells are incomplete: their ordinary counts are present, but the
-required EPR finals are among the exact publication exclusions. No S3 target
-match, disposition result, or finding classification is published; supported
-non-target, unsupported, and indeterminate counts all remain `null`. The clean
-receipts establish supported non-target concerns and disposition behavior only,
-not a target-bearing monotone precision curve and not causal uplift.
+These are complete fixed-fixture effort observations, not a calibrated
+population precision curve. S3 is also not defect-pure: its context-only target
+is semantic overlap with an existing equivalent claim, while the diff and cited
+source expose a separate scope concern. One adversarial exact-key non-target
+finding semantically overlaps the duplicate target and is disclosed rather than
+treated as independent support.
 
 ## Implementation-size boundary
 
@@ -199,14 +200,16 @@ under `src/epr`, or 747 net. The machine-recomputed receipt is
 The viewer build and hardening tests pass, including JSON-island escaping,
 `textContent` construction, hash checks, source/entity allow-lists, and static
 responsive assertions. Three in-app browser attempts refused local `file:`
-navigation before page load. The first policy boundary forbade localhost,
+navigation before page load. A fourth retry against the fully regenerated
+91-attempt viewer was blocked at the same boundary. The first policy boundary forbade localhost,
 data-URL, alternate-browser, raw-command, and indirect-navigation workarounds;
 the current browser-control retry again explicitly forbade circumvention. The
 structured non-results are retained at
 `docs/verification/w1-browser-blocked.json` and
 `docs/verification/w1-browser-blocked-20260718-02.json`, with the current
-post-live-evidence retry in
-`docs/verification/w1-browser-blocked-20260718-03.json`. A real desktop or
+post-live-evidence retries in
+`docs/verification/w1-browser-blocked-20260718-03.json` and
+`docs/verification/w1-browser-blocked-20260718-04.json`. A real desktop or
 390 px rendering, zero-console browser pass, and timed first-reader study are
 therefore not claimed by this receipt.
 
@@ -306,18 +309,23 @@ current branch.
 
 ## Final current-head verification and fresh-clone proof
 
-**Blocked/pending.** After the ledger, prose, and skeptical review were
-integrated, `make verify` was invoked. Its first `uv run python demo/build.py`
-step could not read the existing uv cache under the workspace sandbox. The
-required approval request was then rejected because the account had reached its
-usage limit, with retry reported for 2026-07-24 23:26 ET and an explicit ban on
-workarounds. No `make verify` step completed in that invocation. The exact
-non-completion receipt is
-[`make-verify-usage-limit-blocked-20260718.json`](verification/make-verify-usage-limit-blocked-20260718.json).
+The final integrated working tree completed the repository target immediately
+before its integration commit:
 
-Before that rejection, direct repository-local runs of `demo/build.py` and
-`viewer/build.py` completed, `tests/test_live_results.py` passed 60 tests, and
-the focused documentation/viewer/demo selections passed. Those checks are
-partial evidence, not a successful `make verify` receipt. A clean checkout
-through `uv sync && make demo` also remains pending until the integration can be
-committed. No earlier command receipt is presented as current-head proof.
+```text
+$ make verify
+uv run python demo/build.py
+built 12 packets across 9 worked examples
+uv run --extra dev pytest -q
+353 passed in 156.09s (0:02:36)
+uv run python viewer/build.py
+/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/dist/index.html
+```
+
+The command exited 0 and regenerated the committed packet, live-ledger, result,
+and viewer inputs before running the full suite. It used approved read access to
+the existing external uv cache and made no model/provider call. The older
+[`make-verify-usage-limit-blocked-20260718.json`](verification/make-verify-usage-limit-blocked-20260718.json)
+remains an immutable receipt for an earlier failed invocation, not the final
+state. The exact integration commit and no-local fresh-clone replay are recorded
+below after that commit exists.
