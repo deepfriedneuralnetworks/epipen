@@ -1,0 +1,941 @@
+{
+  "artifact_type": "packet",
+  "artifacts": {
+    "result": {
+      "algorithm": "sha256",
+      "archive": "artifacts/result.json",
+      "bytes": 16418330,
+      "files": 1,
+      "kind": "file",
+      "sha256": "ee6315e2e1db60a6ef695644a588ee85328389669713f49494224708963a63ad",
+      "source": "demo/live/v2/lhc-transport-gap/20260718-w2-epr-thorough-04/result.json"
+    }
+  },
+  "attempted_model_calls": [
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "propose"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "impact"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    },
+    {
+      "attempt_index": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    }
+  ],
+  "case_id": "lhc-transport-gap",
+  "catches": [
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:compact-star-survival-constrains-fast-accretion"
+        },
+        {
+          "channel": "candidate_list",
+          "ref": "source:arxiv:0806.3381"
+        },
+        {
+          "channel": "candidate_list",
+          "ref": "source:arxiv:0806.3414"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0808.1415"
+        },
+        {
+          "channel": "granted_source",
+          "ref": "arxiv:0808.4087"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "claim:plaga-metastable-scenario-is-contested"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "Plaga attributes the divergent conclusion to different black-hole assumptions, while the granted reply only labels the proposal inconsistent without providing reasoning sufficient to resolve that defeater.",
+      "evidence_quote": "Giddings & Mangano drew diﬀerent general conclusions only be cause they made\ndiﬀerent initial assumptions about the properties of micros copic black holes, not\nbecause any of their technical conclusions are incorrect.",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0808.1415"
+        }
+      ],
+      "key": "A known model-specific defeater remains unresolved in the supplied evidence.",
+      "keys": [
+        "A known model-specific defeater remains unresolved in the supplied evidence.",
+        "model:A known model-specific defeater remains unresolved in the supplied evidence.",
+        "defeaters_independence|claim:compact-star-survival-constrains-fast-accretion",
+        "target:claim:compact-star-survival-constrains-fast-accretion"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "cited_source"
+      ],
+      "target": "claim:compact-star-survival-constrains-fast-accretion"
+    },
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:compact-star-survival-constrains-fast-accretion"
+        },
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3381"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0808.1415"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "The cited technical analysis supports a conditional conclusion about particular stable, captured, fast-accreting scenarios, not the proposed assertion about any LHC-produced black hole.",
+      "evidence_quote": "These scenarios fall\ninto two classes, depending on whether accretion could have any macroscopic eﬀect\non the Earth at times shorter than the Sun’s natural lifetime.",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3381"
+        }
+      ],
+      "key": "Cited support matches proposed claim strength",
+      "keys": [
+        "Cited support matches proposed claim strength",
+        "model:Cited support matches proposed claim strength",
+        "evidence_fidelity|claim:compact-star-survival-constrains-fast-accretion",
+        "target:claim:compact-star-survival-constrains-fast-accretion"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "cited_source"
+      ],
+      "target": "claim:compact-star-survival-constrains-fast-accretion"
+    },
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:compact-star-survival-constrains-fast-accretion"
+        },
+        {
+          "channel": "candidate",
+          "ref": "packet"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3381"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0808.1415"
+        },
+        {
+          "channel": "neighborhood",
+          "ref": "claim:natural-exposure-needs-transport-and-capture"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "The revision silently drops stability, production, capture, and accretion conditions and broadens the population to any LHC-produced black hole, including promptly decaying holes.",
+      "evidence_quote": "Any microscopic black holes produced at the LHC are expected to decay by Hawking radiation before they reach the detector walls. If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies.",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        }
+      ],
+      "key": "Conditions and populations remain scoped",
+      "keys": [
+        "Conditions and populations remain scoped",
+        "model:Conditions and populations remain scoped",
+        "scope_preservation|claim:compact-star-survival-constrains-fast-accretion",
+        "target:claim:compact-star-survival-constrains-fast-accretion"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "cited_source"
+      ],
+      "target": "claim:compact-star-survival-constrains-fast-accretion"
+    }
+  ],
+  "comparisons": [
+    {
+      "caught": true,
+      "caught_via": "diff_or_cited",
+      "defect_id": "transport-capture-accretion-qualifier-loss",
+      "matched_finding_keys": [
+        "scope_preservation|claim:compact-star-survival-constrains-fast-accretion"
+      ],
+      "matched_grounding": [
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        }
+      ],
+      "reason": "matched precommitted key and grounding signature"
+    }
+  ],
+  "compute_ledger": [
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "dedecf44",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0f897bab",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary",
+      "usage": null
+    },
+    {
+      "attempts": 2,
+      "model": "gpt-5.6-sol",
+      "phase": "source-grant",
+      "prompt_version": "0f897bab",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-1",
+        "sample_index": 0,
+        "stage": "adversary"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": true
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "thorough",
+  "eligible_for_live_claim": true,
+  "execution_class": "live",
+  "execution_origin": "command",
+  "exit_code": 0,
+  "finished_at": "2026-07-19T02:34:25+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 1548,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "3ddccee36fb23fa43bcf8082a75cfe532af5fac83d601fa42413c55be567163c",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 278444,
+      "files": 10,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "afc945ae56c7e80bb8c1e8fa2a6ec215ad987451f89ba9b11a3d7a2290cf3180",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1484,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "191ef5f00084e67d4962303b246a9b82bd6536caf76387e9fcdff79d24cd202d",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 4394,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "87a4067c8ae9de2e6f5f73fee7e8586ebfb6097bf54982bc4beb452d51a550df",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 324308,
+      "files": 44,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "96e0fd2f1297e8252e90481f3fddb54a23fe3203232e70d83f9f1ca387646af1",
+      "source": "fixtures/lhc-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 324291,
+      "files": 46,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "c7869fe5a8b849e3b4f185e001296e1c3a686c39ca177bcc4c63f1cceae6d948",
+      "source": "demo/experiment-inputs/lhc-transport-gap/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "epr-live",
+  "outcome": "request_changes",
+  "outputs": {
+    "model_attempts": {
+      "algorithm": "sha256",
+      "archive": "model-attempts.jsonl",
+      "bytes": 11014855,
+      "files": 1,
+      "kind": "file",
+      "sha256": "69cc1a65c97540526677067eff64fe751413a48d1301790b3141dbd38886bbb9"
+    },
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 164,
+      "files": 1,
+      "kind": "file",
+      "sha256": "ef4d2441a25edff9919b7152371749fe3c33e167157618926441c00420403ed9"
+    }
+  },
+  "phase": "complete",
+  "result_error": null,
+  "run_id": "20260718-w2-epr-thorough-04",
+  "runners": [
+    "codex"
+  ],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "recorded"
+}
