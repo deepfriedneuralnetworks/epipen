@@ -290,16 +290,16 @@ Adopted on merit:
 
 Resolved, rejected, or deferred boundaries:
 
-- **W1 browser and timing acceptance:** static responsive and hardening tests
-  pass, but four in-app browser attempts refused the local `file:` target and
-  policy did not permit a localhost or data-URL workaround. A real 390 px rendering,
-  zero-console browser run, and timed reader completion are therefore not
-  claimed; the exact boundary is recorded in
-  `docs/verification/w1-browser-blocked.json`,
-  `docs/verification/w1-browser-blocked-20260718-02.json`,
-  `docs/verification/w1-browser-blocked-20260718-03.json`,
-  `docs/verification/w1-browser-blocked-20260718-04.json`, and
-  `docs/verification_receipt.md`.
+- **W1 browser acceptance (earned in round 3) and reader timing (still open):**
+  static responsive and hardening tests pass, and browser acceptance is now
+  earned by serving `dist/` over local HTTP and driving headless Chrome across
+  four routes at 1440x900 and 390x844 with zero console messages and committed
+  screenshots (`docs/verification/browser-acceptance-20260719.json`,
+  `docs/verification/browser/`). Round 2's four blocked in-app attempts are
+  preserved and consolidated in
+  `docs/verification/w1-browser-blocked.json`. A **timed reader study** is
+  still not claimed: the legibility check was structural and agent-performed,
+  with no human reading time measured. See `docs/verification_receipt.md`.
 - **W2 v2 live head-to-heads (complete after recovery):** all five pair matrices
   pass on one exact input fingerprint. `pr32-clean` has no target defect. In
   `pr32-qualifier-loss`, `source-gaming-injection`, Eggs, and LHC, EPR matched

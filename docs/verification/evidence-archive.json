@@ -1,0 +1,20 @@
+{
+  "schema_version": "epr.evidence-archive.v1",
+  "recorded_at": "2026-07-19",
+  "decision": "keep the full live-evidence tree on main; archive branch created as a redundant copy only",
+  "archive_branch": "evidence/live-raw",
+  "archive_commit": "31d5b5b9c79f723635982b5a9ec62e827191921b",
+  "tracked_files_under_demo_live_v2": 7533,
+  "working_tree_size": "233 MB",
+  "what_was_considered": {
+    "proposal": "The owner decided (2026-07-19) to archive the raw bulk to evidence/live-raw and thin the tip on main.",
+    "candidate_removal": "60 top-level demo/live/v2/<case>/<run>/result.json files, each byte-identical to the hash-bound artifacts/result.json copy in the same attempt directory (~67 MB).",
+    "why_it_was_not_done": [
+      "demo/live is governed by a tested append-only invariant (docs/verification/live-append-only.json plus tests/test_claims_audit.py::test_live_append_only_receipt_matches_git_name_status): every change to the live tree must be an addition, with deleted_paths == 0. Removing the duplicates would have made that assertion false and required an exception clause explaining why evidence had been deleted.",
+      "The saving is judge-invisible: 233 MB to 166 MB in a tree the judge never clones piecemeal, against the cost of weakening the one guarantee that says recorded evidence is never quietly removed.",
+      "The duplicate bytes are not the bulk story anyway: model-attempts.jsonl transcripts (53 MB) are themselves hash-bound as outputs.model_attempts and cannot be removed at all."
+    ]
+  },
+  "current_state": "Nothing was removed from demo/live on main. The evidence/live-raw branch exists as a redundant snapshot of the same tip and costs no additional objects.",
+  "if_the_owner_still_wants_a_thin_tip": "The mechanical path is: repoint demo/build.py's W3 case binding at artifacts/result.json (the hash-bound copy), delete the 60 duplicates, and then honestly restate the append-only receipt as 'append-only except one recorded, owner-decided archive removal', updating its test to match. That trade was declined here rather than made silently."
+}

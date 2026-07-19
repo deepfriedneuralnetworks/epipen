@@ -3,6 +3,30 @@
   "browser": "Codex In-app Browser",
   "checked_commit": "c0a6f4eafaadd55111359d34f816a8d8f3073891",
   "console_inspected": false,
+  "consolidated_retries": [
+    {
+      "attempted_at_utc": null,
+      "browser": "Codex In-app Browser",
+      "checked_commit": "760d054b44bc61bf43bacbbcc89b3d1310164bc3",
+      "policy_boundary": "The in-app Browser rejected the local file URL under its URL policy and explicitly prohibited workaround, indirect execution, raw browser commands, alternate browser surfaces, or policy circumvention.",
+      "status": "blocked-before-load"
+    },
+    {
+      "attempted_at_utc": null,
+      "browser": "Codex In-app Browser",
+      "checked_commit": "e4ae96b2e82809a0b06ced91415b78c16682b1a8",
+      "policy_boundary": "Browser Use rejected the local file URL under its URL policy and explicitly prohibited workaround, indirect execution, raw CDP or browser commands, alternate browser surfaces, or policy circumvention.",
+      "status": "blocked-before-load"
+    },
+    {
+      "attempted_at_utc": null,
+      "browser": "Codex In-app Browser",
+      "checked_commit": "08bc6c5a55234eda2bec263d875eab6bc0f0a2db",
+      "policy_boundary": "Browser Use rejected the local file URL under its URL policy and explicitly prohibited workaround, indirect execution, raw CDP or browser commands, alternate browser surfaces, or policy circumvention.",
+      "status": "blocked-before-load"
+    }
+  ],
+  "consolidation_note": "Three further attempts on 2026-07-18 hit the same policy boundary and are folded in here rather than kept as separate near-identical receipts. Nothing was softened: every attempt still records a failure to load.",
   "navigation_attempted": true,
   "navigation_succeeded": false,
   "page_loaded": false,
@@ -13,6 +37,10 @@
   },
   "schema_version": "epr.viewer-browser-check.v1",
   "status": "blocked-before-load",
+  "superseded_by": {
+    "note": "Browser acceptance was earned on 2026-07-19 by serving dist/ over local HTTP and driving headless Chrome: four routes at two viewports, zero console messages, screenshots committed.",
+    "receipt": "docs/verification/browser-acceptance-20260719.json"
+  },
   "target": "dist/index.html",
   "timed_reader_study_performed": false,
   "visual_inspected": false

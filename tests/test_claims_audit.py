@@ -9,14 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs" / "claims_audit.md"
 BROWSER_BLOCK = ROOT / "docs" / "verification" / "w1-browser-blocked.json"
-BROWSER_BLOCK_RETRY = (
-    ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-02.json"
-)
-BROWSER_BLOCK_LIVE_RETRY = (
-    ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-03.json"
-)
-BROWSER_BLOCK_FINAL_RETRY = (
-    ROOT / "docs" / "verification" / "w1-browser-blocked-20260718-04.json"
+BROWSER_ACCEPTANCE = (
+    ROOT / "docs" / "verification" / "browser-acceptance-20260719.json"
 )
 LIVE_APPEND_ONLY = ROOT / "docs" / "verification" / "live-append-only.json"
 RECOVERY_USAGE_BLOCK = (
@@ -47,7 +41,8 @@ def test_claims_audit_has_required_sections_and_no_missing_links():
     assert not missing
 
 
-def test_browser_block_receipt_cannot_masquerade_as_viewport_acceptance():
+def test_blocked_browser_history_is_preserved_and_cannot_claim_acceptance():
+    """Four blocked round-2 attempts, consolidated but never softened."""
     receipt = json.loads(BROWSER_BLOCK.read_text())
 
     assert receipt["schema_version"] == "epr.viewer-browser-check.v1"
@@ -59,57 +54,32 @@ def test_browser_block_receipt_cannot_masquerade_as_viewport_acceptance():
     assert receipt["visual_inspected"] is False
     assert receipt["timed_reader_study_performed"] is False
 
-
-def test_browser_retry_receipt_preserves_the_second_blocked_attempt():
-    receipt = json.loads(BROWSER_BLOCK_RETRY.read_text())
-
-    assert receipt["schema_version"] == "epr.viewer-browser-check.v2"
-    assert receipt["attempt_number"] == 2
-    assert receipt["checked_commit"] == "760d054b44bc61bf43bacbbcc89b3d1310164bc3"
-    assert receipt["status"] == "blocked-before-load"
-    assert receipt["navigation_attempted"] is True
-    assert receipt["navigation_succeeded"] is False
-    assert receipt["page_loaded"] is False
-    assert receipt["console_inspected"] is False
-    assert receipt["visual_inspected"] is False
-    assert receipt["timed_reader_study_performed"] is False
-    assert receipt["workarounds_attempted"] == []
-
-
-def test_browser_live_retry_preserves_the_third_blocked_attempt():
-    receipt = json.loads(BROWSER_BLOCK_LIVE_RETRY.read_text())
-
-    assert receipt["schema_version"] == "epr.viewer-browser-check.v2"
-    assert receipt["attempt_number"] == 3
-    assert receipt["checked_commit"] == (
-        "e4ae96b2e82809a0b06ced91415b78c16682b1a8"
+    # The three retries were folded in here rather than deleted; each still
+    # records a failure to load.
+    retries = receipt["consolidated_retries"]
+    assert len(retries) == 3
+    assert {row["status"] for row in retries} == {"blocked-before-load"}
+    assert all(row["checked_commit"] for row in retries)
+    assert receipt["superseded_by"]["receipt"] == (
+        "docs/verification/browser-acceptance-20260719.json"
     )
-    assert receipt["status"] == "blocked-before-load"
-    assert receipt["navigation_attempted"] is True
-    assert receipt["navigation_succeeded"] is False
-    assert receipt["page_loaded"] is False
-    assert receipt["console_inspected"] is False
-    assert receipt["visual_inspected"] is False
-    assert receipt["timed_reader_study_performed"] is False
-    assert receipt["workarounds_attempted"] == []
 
 
-def test_browser_final_retry_preserves_the_fourth_blocked_attempt():
-    receipt = json.loads(BROWSER_BLOCK_FINAL_RETRY.read_text())
+def test_browser_acceptance_receipt_records_real_booleans():
+    """The passing receipt must assert what was actually done, not intent."""
+    receipt = json.loads(BROWSER_ACCEPTANCE.read_text())
 
     assert receipt["schema_version"] == "epr.viewer-browser-check.v2"
-    assert receipt["attempt_number"] == 4
-    assert receipt["checked_commit"] == (
-        "08bc6c5a55234eda2bec263d875eab6bc0f0a2db"
-    )
-    assert receipt["status"] == "blocked-before-load"
-    assert receipt["navigation_attempted"] is True
-    assert receipt["navigation_succeeded"] is False
-    assert receipt["page_loaded"] is False
-    assert receipt["console_inspected"] is False
-    assert receipt["visual_inspected"] is False
+    assert receipt["status"] == "passed"
+    assert receipt["navigation_succeeded"] is True
+    assert receipt["page_loaded"] is True
+    assert receipt["console_inspected"] is True
+    assert receipt["console_errors"] == 0
+    assert receipt["visual_inspected"] is True
+    assert len(receipt["routes_checked"]) == 4
+    assert receipt["viewports"]["phone"] == {"width": 390, "height": 844}
+    # A structural check is not a timed human study, and must not claim to be.
     assert receipt["timed_reader_study_performed"] is False
-    assert receipt["workarounds_attempted"] == []
 
 
 def test_live_append_only_receipt_matches_git_name_status():

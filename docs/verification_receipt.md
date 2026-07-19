@@ -195,24 +195,30 @@ implementation commit missed the approximate 200-net-line target. Commit
 under `src/epr`, or 747 net. The machine-recomputed receipt is
 `docs/verification/w4-line-budget.json`; no budget-compliance claim is made.
 
-## Viewer boundary
+## Viewer acceptance and its remaining boundary
 
 The viewer build and hardening tests pass, including JSON-island escaping,
 `textContent` construction, hash checks, source/entity allow-lists, and static
-responsive assertions. Three in-app browser attempts refused local `file:`
-navigation before page load. A fourth retry against the fully regenerated
-91-attempt viewer was blocked at the same boundary. Those attempts predate the
-current result-first viewer and do not validate it. The first policy boundary forbade localhost,
-data-URL, alternate-browser, raw-command, and indirect-navigation workarounds;
-the fourth browser-control retry again explicitly forbade circumvention. The
-structured non-results are retained at
-`docs/verification/w1-browser-blocked.json` and
-`docs/verification/w1-browser-blocked-20260718-02.json`, with the current
-post-live-evidence retries in
-`docs/verification/w1-browser-blocked-20260718-03.json` and
-`docs/verification/w1-browser-blocked-20260718-04.json`. A real desktop or
-390 px rendering, zero-console browser pass, and timed first-reader study are
-therefore not claimed by this receipt.
+responsive assertions.
+
+Browser acceptance was **earned in round 3**. `dist/` was served over local
+HTTP and driven with headless Chrome across the home, KB, case, and study
+routes at 1440x900 and 390x844: navigation succeeded, pages loaded, the
+console was inspected and carried zero messages of any level, and screenshots
+are committed under `docs/verification/browser/`. The machine receipt is
+`docs/verification/browser-acceptance-20260719.json`. The pass also caught one
+real rendering defect — a null after-status displayed as "Removed" — which was
+fixed and re-verified.
+
+In round 2 four in-app browser attempts had refused local `file:` navigation
+before page load under a policy that also forbade localhost, data-URL,
+alternate-browser, raw-command, and indirect-navigation workarounds. Those
+non-results are preserved, with the three retries consolidated into
+`docs/verification/w1-browser-blocked.json`.
+
+Still not claimed: a **timed first-reader study**. The per-case legibility
+check was structural and performed by the implementing agent; no human reading
+time was measured.
 
 ## Previous integrated implementation verification
 

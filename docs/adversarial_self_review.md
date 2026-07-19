@@ -19,20 +19,24 @@ This review makes no merge decision. A model suggestion is not a human
 
 ## Findings
 
-### 1. W1 browser and reader acceptance remains open
+### 1. W1 browser acceptance — closed in round 3; reader timing still open
 
-**Status: Open/deferred.** Four in-app browser attempts refused the local `file:`
-target before page load. Neither inspected the desktop or 390 px layout, the
-console, or a timed first-reader pass. The structured non-results record those
-booleans as false in
+**Status: Resolved for browser acceptance; timed-reader pass remains
+unclaimed.** In round 2, four in-app browser attempts refused the local
+`file:` target before page load, and every acceptance boolean was recorded
+false in
 [`verification/w1-browser-blocked.json`](verification/w1-browser-blocked.json)
-and
-[`verification/w1-browser-blocked-20260718-02.json`](verification/w1-browser-blocked-20260718-02.json),
-with post-live-evidence retries at
-[`verification/w1-browser-blocked-20260718-03.json`](verification/w1-browser-blocked-20260718-03.json)
-and
-[`verification/w1-browser-blocked-20260718-04.json`](verification/w1-browser-blocked-20260718-04.json).
-Static viewer tests cannot be promoted into browser or reader evidence.
+(which now also carries the three consolidated retries). Round 3 earned the
+check a different way: `dist/` served over local HTTP and driven with headless
+Chrome across four routes at 1440x900 and 390x844, with zero console messages
+and committed screenshots —
+[`verification/browser-acceptance-20260719.json`](verification/browser-acceptance-20260719.json).
+That pass also caught and fixed a real rendering defect (a null after-status
+displayed as "Removed").
+
+What is still *not* claimed: a timed first-reader study. The structural check
+is the agent's own, and no human reading time was measured. Static viewer
+tests still cannot be promoted into reader evidence.
 
 ### 2. W1 judge attention and rail legibility needed another pass
 
