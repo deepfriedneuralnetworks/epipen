@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/q2VjXjT11m0kTpeC50jFs5zTWys</id>
+  <title>arXiv Query: search_query=&amp;id_list=0806.3381&amp;start=0&amp;max_results=10</title>
+  <updated>2026-07-18T07:27:55Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=0806.3381" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/0806.3381v2</id>
+    <title>Astrophysical implications of hypothetical stable TeV-scale black holes</title>
+    <updated>2008-09-23T09:50:15Z</updated>
+    <link href="https://arxiv.org/abs/0806.3381v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0806.3381v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We analyze macroscopic effects of TeV-scale black holes, such as could possibly be produced at the LHC, in what is regarded as an extremely hypothetical scenario in which they are stable and, if trapped inside Earth, begin to accrete matter. We examine a wide variety of TeV-scale gravity scenarios, basing the resulting accretion models on first-principles, basic, and well-tested physical laws. These scenarios fall into two classes, depending on whether accretion could have any macroscopic effect on the Earth at times shorter than the Sun's natural lifetime. We argue that cases with such effect at shorter times than the solar lifetime are ruled out, since in these scenarios black holes produced by cosmic rays impinging on much denser white dwarfs and neutron stars would then catalyze their decay on timescales incompatible with their known lifetimes. We also comment on relevant lifetimes for astronomical objects that capture primordial black holes. In short, this study finds no basis for concerns that TeV-scale black holes from the LHC could pose a risk to Earth on time scales shorter than the Earth's natural lifetime. Indeed, conservative arguments based on detailed calculations and the best-available scientific knowledge, including solid astronomical data, conclude, from multiple perspectives, that there is no risk of any significance whatsoever from such black holes.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-06-20T12:57:24Z</published>
+    <arxiv:comment>Version2: Minor corrections/fixed typos; updated references</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <arxiv:journal_ref>Phys.Rev.D78:035009,2008</arxiv:journal_ref>
+    <author>
+      <name>Steven B. Giddings</name>
+    </author>
+    <author>
+      <name>Michelangelo M. Mangano</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevD.78.035009</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevD.78.035009" title="doi"/>
+  </entry>
+</feed>
