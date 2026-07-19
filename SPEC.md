@@ -216,6 +216,34 @@ schema for every future KB; and a live provider receives cited material.
 
 ## 7. Worked examples and baseline policy
 
+**Live, pre-registered worked examples take precedence over constructed ones.**
+Two exist, one per door. Door 1: a genuinely new source (Tegmark & Bostrom
+2005) entering the LHC safety KB via `epr new`, with the source choice and
+rationale committed *before* the review ran and no re-rolling permitted. Door
+2: a challenge to an `established` Eggs claim, likewise pre-registered. Both
+ran on standalone KB repositories that ship as git bundles, and both await the
+owner's `epr decide`; a pending decision is displayed as pending, never
+inferred. A clean merge and an unsubstantiated challenge are publishable
+outcomes — in fact the Eggs challenge was rejected on its own terms while the
+review surfaced a different, real source-independence defect.
+
+**Adoption policy.** epr attaches to a knowledge base as an installable CLI
+plus a documented convention (`docs/kb_contract.md`), never as a submodule or
+framework. `epr init` adopts in place and is forbidden from copying fixtures,
+re-initialising git, or overwriting an existing `coverage.yaml`. The demo
+scaffold lives behind an explicit `--demo` flag. Acceptance is the stranger
+test: a hand-authored KB outside this repository, an installed wheel, and a
+live end-to-end run.
+
+**Strong-baseline policy.** The judging bar is comparison against a
+top-of-range agent, so one reference arm replays the *exact recorded payload
+bytes* of an ordinary attempt through a second, stronger model with tool-less
+workers. Because it reuses one recorded payload rather than a freshly matched
+matrix, it is reported as a reference arm and is excluded from the
+head-to-head ledger and every matrix. Reference arms may never be promoted
+into matrix rows.
+
+
 The attention-wiki centerpiece is a semantic projection of upstream PR #32,
 not a byte replay. We adopted its opposed evidence and contested synthesis,
 added only claim/source deltas, and treated the topic-page rewrite as ripple.
@@ -287,6 +315,24 @@ Adopted on merit:
 - a one-screen, file-safe baked viewer and visible effort knob;
 - explicit threat model, kill criteria, honest negative outcomes, and a small
   primary-source LHC fixture with a committed discovery ledger.
+
+Adopted in round 3:
+
+- the submission leads with new knowledge entering a KB under governance; the
+  constructed S1/S2/S3 study is retained in full as the supporting mechanism
+  check, not the headline;
+- the viewer is two layers — a generic KB browser usable on any conforming KB,
+  with the Epistemic PR register mounted on top — and ships as `epr view`, so
+  the consumption layer is part of the product rather than competition
+  scaffolding;
+- submodules-per-KB were rejected in favour of adopt-mode plus git bundles,
+  because `--recursive` clones and hosting URLs tax the judge path;
+- MIT licence, so another team can pick the artefacts up;
+- the live evidence tree stays whole. An owner-approved plan to thin
+  `demo/live/v2` on the tip was **not executed**: `demo/live` carries a tested
+  append-only invariant (`deleted_paths == 0`), and preserving that guarantee
+  was judged worth more than the disk saving. The reasoning is recorded in
+  `docs/verification/evidence-archive.json` rather than left implicit.
 
 Resolved, rejected, or deferred boundaries:
 
