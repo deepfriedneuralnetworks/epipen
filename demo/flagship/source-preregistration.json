@@ -1,0 +1,32 @@
+{
+  "schema_version": "epr.flagship-source-preregistration.v1",
+  "registered_at": "2026-07-19",
+  "registered_by": "claude-code implementing agent (round 3); the human owner did not pick the source and will make the decision",
+  "kb": "LHC safety wiki (fixtures/lhc-wiki), instantiated as a standalone git repository for the run",
+  "chosen_ref": "https://arxiv.org/pdf/astro-ph/0512204",
+  "fallback_ref": "https://arxiv.org/abs/astro-ph/0512204",
+  "fallback_condition": "only if PDF full-text extraction cannot bind the arXiv identity; the fallback ingests the title-and-abstract payload and will be recorded as such",
+  "source": {
+    "title": "Is a doomsday catastrophe likely?",
+    "authors": "Max Tegmark, Nick Bostrom",
+    "venue": "Nature 438, 754 (2005); arXiv:astro-ph/0512204",
+    "why_this_source": [
+      "Directly relevant to two of the KB's three topics (risk-assessment-methodology, natural-exposure-and-capture) and absent from it: no source, claim, or body text in the KB mentions observation-selection effects, anthropic bias, Tegmark, or Bostrom (verified by grep before this registration).",
+      "It is a substantive addition, not a filler citation: the paper argues that 'Earth has survived natural exposure' style bounds are weakened by observation selection (observers only exist where no catastrophe occurred) and derives a replacement bound from planet formation rates that is claimed immune to that bias.",
+      "It interacts non-trivially with existing knowledge. At minimum it bears on natural-exposure-needs-transport-and-capture and catastrophe-bounds-depend-on-argument-reliability. The KB's compact-star-survival claim rests on distant astronomical bodies, which the safety literature used partly because they are less subject to this selection effect; whether the review surfaces that connection is unknown and is part of what this exhibit tests."
+    ]
+  },
+  "precommitments": [
+    "This source will not be swapped or re-rolled. If the review finds nothing alarming, a clean merge under governance is the exhibit.",
+    "The run is live (codex runner, effort=thorough); no seeding of the KB or the prompts with expected findings.",
+    "Whatever the review proposes, suggests, or misses is reported as it happened; failed attempts are recorded, not discarded.",
+    "The decision belongs to the human owner via `epr decide`; the implementing agent prepares the adjudication note and never decides."
+  ],
+  "planned_procedure": [
+    "1. epr --kb <standalone> init --demo --fixture lhc-wiki  (baseline commit sha recorded in the run record)",
+    "2. epr --kb <standalone> new https://arxiv.org/pdf/astro-ph/0512204 -m <framing question> --runner codex --effort thorough",
+    "3. Commit packet + adjudication note + git bundle of the standalone KB to this repository under demo/flagship/",
+    "4. Owner runs epr decide; merged (or non-merged) state re-bundled with the decision record"
+  ],
+  "framing_message": "Does this change what the wiki holds about natural-exposure safety arguments, and which existing claims need review in its light?"
+}
