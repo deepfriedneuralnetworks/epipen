@@ -1,0 +1,165 @@
+{
+  "case_id": "s3-transport-bridge-memory",
+  "command": [
+    ".venv/bin/python",
+    "demo/run_live_arm.py"
+  ],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-1",
+        "sample_index": 0,
+        "stage": "adversary"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": false
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "cwd": ".",
+  "effort_tier": "thorough",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2223,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "45f419e6be2e2112b1c95a70b995b73f99b6afac2a9cc3c2179eec33c7cba0b8",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 2562,
+      "files": 4,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "ddbecfbd4ebc2093d81e026ea31e959824a47d31afee85f56bf39de44f724221",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1587,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "124716baf77e123b6b5a6fafee7de7da4e1d90aa21e56eb9940c8aef395f2aa4",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 1462,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 4139,
+      "files": 7,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "dc883259021fa96ed6f1974cbe7e5e34fd933b9c7cdd5e107b6f8e69c22499e8",
+      "source": "fixtures/w3-transport-memory-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 5409,
+      "files": 10,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "ad3c20f7053c16ad7447d883353f9db0b983099ea0774a6d49881cef2b1f473f",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/full-context"
+    }
+  },
+  "method": "context-ablation",
+  "recorded_at": "2026-07-19T01:09:01+00:00",
+  "run_id": "20260718-w3-context-ablation-thorough-01",
+  "schema_version": "epr.live-attempt-start.v2"
+}

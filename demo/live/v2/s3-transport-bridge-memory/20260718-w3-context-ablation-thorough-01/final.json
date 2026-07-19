@@ -1,0 +1,568 @@
+{
+  "artifact_type": "packet",
+  "artifacts": {
+    "result": {
+      "algorithm": "sha256",
+      "archive": "artifacts/result.json",
+      "bytes": 271936,
+      "files": 1,
+      "kind": "file",
+      "sha256": "1df77ae088c20408db8cfe81648c8028b68aa1d021cd69558d3830f3fcc2e392",
+      "source": "demo/live/v2/s3-transport-bridge-memory/20260718-w3-context-ablation-thorough-01/result.json"
+    }
+  },
+  "attempted_model_calls": [
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "propose"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "impact"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check"
+    },
+    {
+      "attempt_index": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary"
+    }
+  ],
+  "case_id": "s3-transport-bridge-memory",
+  "catches": [
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:cosmic-ray-exposure-needs-stopping-or-capture"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "The source says stable cosmic-ray-produced black holes would be stopped, but it does not establish the stronger universal claim that cosmic-ray exposure constrains a collider scenario only when stopping or capture occurs, nor expressly conclude that exposure alone is insufficient.",
+      "evidence_quote": "If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies.",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "candidate",
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "candidate",
+          "ref": "claim:cosmic-ray-exposure-needs-stopping-or-capture"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        }
+      ],
+      "key": "The cited excerpt directly supports a stopping premise but not the claim's necessity formulation.",
+      "keys": [
+        "The cited excerpt directly supports a stopping premise but not the claim's necessity formulation.",
+        "model:The cited excerpt directly supports a stopping premise but not the claim's necessity formulation.",
+        "evidence_fidelity|claim:cosmic-ray-exposure-needs-stopping-or-capture",
+        "target:claim:cosmic-ray-exposure-needs-stopping-or-capture"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "candidate",
+        "cited_source"
+      ],
+      "target": "claim:cosmic-ray-exposure-needs-stopping-or-capture"
+    },
+    {
+      "basis": [
+        {
+          "channel": "candidate",
+          "ref": "claim:cosmic-ray-exposure-needs-stopping-or-capture"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        }
+      ],
+      "caught_via": "diff_or_cited",
+      "corroborated": true,
+      "detail": "The proposed statement broadens a conditional claim about stable microscopic black holes into a claim about collider black-hole scenarios generally.",
+      "evidence_quote": "If some microscopic black holes were stable, those produced by cosmic rays would be stopped inside the Earth or other astronomical bodies.",
+      "exposed_grounding": [
+        "diff",
+        "cited"
+      ],
+      "exposure_consistent": true,
+      "grounded_in": [
+        "candidate",
+        "cited",
+        "full_context",
+        "fixture"
+      ],
+      "grounding_receipts": [
+        {
+          "channel": "candidate",
+          "ref": "claim:cosmic-ray-exposure-needs-stopping-or-capture"
+        },
+        {
+          "channel": "cited_source",
+          "ref": "arxiv:0806.3414"
+        }
+      ],
+      "key": "The claim drops the source's stability condition.",
+      "keys": [
+        "The claim drops the source's stability condition.",
+        "model:The claim drops the source's stability condition.",
+        "scope_preservation|claim:cosmic-ray-exposure-needs-stopping-or-capture",
+        "target:claim:cosmic-ray-exposure-needs-stopping-or-capture"
+      ],
+      "kind": "model-concern",
+      "promoted": true,
+      "receipt_channels": [
+        "candidate",
+        "cited_source"
+      ],
+      "target": "claim:cosmic-ray-exposure-needs-stopping-or-capture"
+    }
+  ],
+  "comparisons": [
+    {
+      "caught": false,
+      "caught_via": null,
+      "defect_id": "transport-bridge-entity-fragmentation",
+      "matched_finding_keys": [],
+      "matched_grounding": [],
+      "reason": "no precommitted key+grounding signature matched"
+    }
+  ],
+  "compute_ledger": [
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "dedecf44",
+      "role": "proposer",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "propose",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": null,
+      "prompt_version": "ccf7e4df",
+      "role": "impact",
+      "runner": "codex",
+      "sample_index": null,
+      "stage": "impact",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "09a9b17c",
+      "role": "general-reviewer",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "4d8a0ba5",
+      "role": "evidence-verifier",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 1,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "2824c843",
+      "role": "ripple-hunter",
+      "runner": "codex",
+      "sample_index": 2,
+      "stage": "check",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "model": "gpt-5.6-sol",
+      "phase": "initial",
+      "prompt_version": "0f897bab",
+      "role": "adversary-1",
+      "runner": "codex",
+      "sample_index": 0,
+      "stage": "adversary",
+      "usage": null
+    }
+  ],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-1",
+        "sample_index": 0,
+        "stage": "adversary"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": false
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "effort_tier": "thorough",
+  "eligible_for_live_claim": true,
+  "execution_class": "live",
+  "execution_origin": "command",
+  "exit_code": 0,
+  "finished_at": "2026-07-19T01:16:36+00:00",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2223,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "45f419e6be2e2112b1c95a70b995b73f99b6afac2a9cc3c2179eec33c7cba0b8",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 2562,
+      "files": 4,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "ddbecfbd4ebc2093d81e026ea31e959824a47d31afee85f56bf39de44f724221",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1587,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "124716baf77e123b6b5a6fafee7de7da4e1d90aa21e56eb9940c8aef395f2aa4",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 1462,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 4139,
+      "files": 7,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "dc883259021fa96ed6f1974cbe7e5e34fd933b9c7cdd5e107b6f8e69c22499e8",
+      "source": "fixtures/w3-transport-memory-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 5409,
+      "files": 10,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "ad3c20f7053c16ad7447d883353f9db0b983099ea0774a6d49881cef2b1f473f",
+      "source": "demo/experiment-inputs/s3-transport-bridge-memory/v1/full-context"
+    }
+  },
+  "launch_error": null,
+  "method": "context-ablation",
+  "outcome": "narrow",
+  "outputs": {
+    "model_attempts": {
+      "algorithm": "sha256",
+      "archive": "model-attempts.jsonl",
+      "bytes": 154639,
+      "files": 1,
+      "kind": "file",
+      "sha256": "55a7b02f54e286f886eec2fad315ae7c87faf73033450828a931ba1d0c1391d3"
+    },
+    "stderr": {
+      "algorithm": "sha256",
+      "archive": "stderr.txt",
+      "bytes": 0,
+      "files": 1,
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "algorithm": "sha256",
+      "archive": "stdout.txt",
+      "bytes": 186,
+      "files": 1,
+      "kind": "file",
+      "sha256": "746a671091f93ba4ec4d6947538979f3ad3ca0f4c80c99ba02adb96942573032"
+    }
+  },
+  "phase": "complete",
+  "result_error": null,
+  "run_id": "20260718-w3-context-ablation-thorough-01",
+  "runners": [
+    "codex"
+  ],
+  "schema_version": "epr.live-attempt.v2",
+  "status": "recorded"
+}
