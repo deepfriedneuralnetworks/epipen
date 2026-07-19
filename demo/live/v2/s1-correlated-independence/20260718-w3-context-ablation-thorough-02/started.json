@@ -1,0 +1,165 @@
+{
+  "case_id": "s1-correlated-independence",
+  "command": [
+    ".venv/bin/python",
+    "demo/run_live_arm.py"
+  ],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "proposer",
+        "sample_index": 0,
+        "stage": "propose"
+      },
+      {
+        "phase": "initial",
+        "role": "impact",
+        "sample_index": 0,
+        "stage": "impact"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "general-reviewer",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "evidence-verifier",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 0,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 1,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "ripple-hunter",
+        "sample_index": 2,
+        "stage": "check"
+      },
+      {
+        "phase": "initial",
+        "role": "adversary-1",
+        "sample_index": 0,
+        "stage": "adversary"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": true,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": false
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "cwd": ".",
+  "effort_tier": "thorough",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 2257,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "21c5febc7871922b1bf689b2b8f868e94e54d74a13c787db8fa4d3cbd4d379e4",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 5468,
+      "files": 7,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "4027c1bc0facdfc0f26ad6480fa910d271afc03eb3efdae438c0f45563d12e63",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1272,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "9b73a913eca666e427acbd7b05a8960e9f5fc8d7c66a9ddca6375d1de49ee169",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 2247,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "daebf110e1efd5ac43735fb1fa7de548da3817f6e605e4fb75de364e6fbac3db",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 12300,
+      "files": 11,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "151e847e87e2d94a78c0679bf5d26edf989850e57ca18d64da36b70eee9147b0",
+      "source": "fixtures/w3-path-x-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 12975,
+      "files": 14,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "96546d67fdcddb76b43dba5286eeb799f627b0a22f00feb61ad4673980c473e3",
+      "source": "demo/experiment-inputs/s1-correlated-independence/v1/full-context"
+    }
+  },
+  "method": "context-ablation",
+  "recorded_at": "2026-07-19T02:30:29+00:00",
+  "run_id": "20260718-w3-context-ablation-thorough-02",
+  "schema_version": "epr.live-attempt-start.v2"
+}
