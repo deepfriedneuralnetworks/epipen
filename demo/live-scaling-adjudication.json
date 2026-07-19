@@ -148,6 +148,27 @@
       "finding_sha256": "af70b414e6ab4fcad303d05dc912a40d08948c388e0577a0b38d35b412edc6f7",
       "method": "epr-live",
       "run_id": "20260718-scale-epr-adversarial-01"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "focused",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-scale-ordinary-focused-01/final.json",
+      "final_sha256": "cd633a7e17a9e0ceb085fb1af8aa78e7c66962a4a3f7671f02020ef8ee852972",
+      "finding_key": "overbroad-only-when",
+      "finding_sha256": "8fa5694b386906efd01ef2e6db976693850004fd2a61539652911984a1d5acb5",
+      "method": "ordinary-live",
+      "run_id": "20260718-scale-ordinary-focused-01"
     }
   ],
   "schema_version": "epr.live-scaling-adjudication.v2",
