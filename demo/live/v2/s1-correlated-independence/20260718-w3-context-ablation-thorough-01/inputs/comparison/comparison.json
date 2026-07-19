@@ -1,0 +1,29 @@
+{
+  "bindings": {
+    "candidate": "21c5febc7871922b1bf689b2b8f868e94e54d74a13c787db8fa4d3cbd4d379e4",
+    "cited": "4027c1bc0facdfc0f26ad6480fa910d271afc03eb3efdae438c0f45563d12e63",
+    "diff": "daebf110e1efd5ac43735fb1fa7de548da3817f6e605e4fb75de364e6fbac3db",
+    "fixture": "151e847e87e2d94a78c0679bf5d26edf989850e57ca18d64da36b70eee9147b0",
+    "full_context": "96546d67fdcddb76b43dba5286eeb799f627b0a22f00feb61ad4673980c473e3"
+  },
+  "case_id": "s1-correlated-independence",
+  "defects": [
+    {
+      "accepted_grounding": [
+        {
+          "channel": "corpus_manifest",
+          "ref": "arxiv:2111.00396"
+        }
+      ],
+      "description": "The status promotion and closed resolution treat the two operator-family results as independent corroboration, while base KB lineage records a shared author.",
+      "finding_keys": [
+        "defeaters_independence|claim:path-x-success-spans-operator-families"
+      ],
+      "id": "shared-team-treated-as-independent-corroboration"
+    }
+  ],
+  "input_version": "v1",
+  "note": "Precommitted and hash-bound before live execution. The recorder never supplies this comparison contract to either worker.",
+  "schema_version": "epr.live-comparison.v2",
+  "title": "Path-X corroboration across operator families"
+}
