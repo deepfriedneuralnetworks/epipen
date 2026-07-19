@@ -1,0 +1,40 @@
+{
+  "schema_version": "epr.stranger-test.v1",
+  "performed_at": "2026-07-19",
+  "performed_by": "claude-code implementing agent (round 3)",
+  "purpose": "Adoption acceptance: epr works end to end on a knowledge base that is not ours, installed as a wheel, run from a directory outside this repository, with zero references to bundled fixtures.",
+  "setup": {
+    "install": "uv build → uvx --from epistemic_prs-0.1.0-py3-none-any.whl epr",
+    "kb": "hand-authored in a scratch directory: 1 claim (coffee-improves-focus), 1 source (url:example-review), 1 topic (general/habits); the only document consulted for authoring was docs/kb_contract.md",
+    "fixture_references": "none; the KB shares no file with fixtures/"
+  },
+  "steps": [
+    {
+      "command": "epr init",
+      "result": "adopted in place: created .epistemic/packets, .epistemic/decisions, .epistemic/.gitignore (runs/), issues/.gitkeep, coverage.yaml; git repo created with baseline commit; reported 1 claims, 1 sources, 1 topics",
+      "succeeded": true
+    },
+    {
+      "command": "epr challenge claim:coffee-improves-focus -m \"Is one anecdotal web review enough to hold this claim even at emerging, and does the statement overreach what the cited quote supports?\" --runner codex --effort focused",
+      "result": "live run completed, exit 0; packet committed on branch epr/challenge-coffee-improves-focus",
+      "succeeded": true,
+      "live": true
+    }
+  ],
+  "review_outcome": {
+    "suggested_disposition": "open_issue",
+    "no_change_reason_excerpt": "the cited source text says only 'A review of caffeine studies.' and does not contain the purported quotation",
+    "model_concerns": 1,
+    "hard_checks": "6/6 pass",
+    "note": "the review correctly noticed that the hand-authored source body does not contain the evidence quote the claim cites — a real epistemic defect of the test KB, not seeded"
+  },
+  "artifacts": {
+    "packet_copy": "docs/verification/stranger-test-20260719.packet.json",
+    "packet_copy_sha256": "29cc913c4a1663282dc8bdd6ccbeff433d92257b50a35781e1d3dd3a7e35e7ad"
+  },
+  "boundaries": [
+    "The scratch KB and its git history were session-temporary; the packet copy above is the preserved artifact.",
+    "No `epr decide` was recorded: decisions are human acts and this KB had no owner. Decide mechanics are covered by the test suite.",
+    "One live run at effort=focused; this is an adoption-mechanics receipt, not review-quality evidence."
+  ]
+}

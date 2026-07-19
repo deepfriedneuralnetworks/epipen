@@ -82,7 +82,7 @@ trigger → semantic deltas → exact grounding → bounded ripple
   non-monotone observations, not evidence that more compute always improves
   review.
 
-## Try the protocol
+## Run the demo
 
 Offline, deterministic replay:
 
@@ -106,6 +106,25 @@ uv run epr challenge claim:flash-attention-is-exact \
   -m "Does exactness conceal numerical differences from floating-point reordering?" \
   --runner codex --effort thorough --open
 ```
+
+## Use it on your knowledge base
+
+The demo above runs on bundled fixtures. Adoption is separate and needs none
+of them: `epr` is an installable CLI that works on any repository matching the
+short [KB contract](docs/kb_contract.md) — markdown claims/sources/topics with
+YAML frontmatter, git as the only database.
+
+```bash
+cd your-kb
+epr init          # adopts in place: adds .epistemic/, issues/, coverage.yaml
+                  # (only if missing); never re-inits git, copies nothing
+epr challenge <claim-id> -m "why do we believe this?"
+epr decide <pr_id> merge   # your decision, recorded as a --no-ff merge
+```
+
+Records land in your repo: packets in `.epistemic/packets/`, decisions in
+`.epistemic/decisions/`, issues as greppable markdown. What epr writes and
+what it never touches is specified in the contract doc.
 
 `epr audit <merged-pr-id>` uses the same challenge path against the current KB.
 It creates a corrective PR, an explicit unresolved no-change packet, or a
