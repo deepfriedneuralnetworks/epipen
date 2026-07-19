@@ -169,6 +169,203 @@
       "finding_sha256": "8fa5694b386906efd01ef2e6db976693850004fd2a61539652911984a1d5acb5",
       "method": "ordinary-live",
       "run_id": "20260718-scale-ordinary-focused-01"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "thorough",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-w3-ordinary-thorough-01/final.json",
+      "final_sha256": "a7ad2c59a56ec9b4d333cc8e5e7b3e5444828bcb948c6b7c35bd58a9a3e42d2a",
+      "finding_key": "scope-only-when",
+      "finding_sha256": "43a7a629052d5d203179bc6f3d62caa972021e89547f480ee06370d6036024cb",
+      "method": "ordinary-live",
+      "run_id": "20260718-w3-ordinary-thorough-01"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "thorough",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-w3-ordinary-thorough-02/final.json",
+      "final_sha256": "19f06c122efdffbd6dc107f7d3109e4f0df9d496afef7fd28b7c1970a826e29b",
+      "finding_key": "overbroad-stopping-necessity",
+      "finding_sha256": "0c84f35f7a414e3bfd434152cf0961d96beca921fd5d77f077fd480974814aac",
+      "method": "ordinary-live",
+      "run_id": "20260718-w3-ordinary-thorough-02"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "thorough",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-w3-ordinary-thorough-03/final.json",
+      "final_sha256": "77d7193afcd468c93aa87695fafd0de41f88ea5b0e061bb4620b628959fcd15b",
+      "finding_key": "unsupported-only-necessity",
+      "finding_sha256": "43617a0914264ff9fa3a5b8b0618b18c9e4df1a6ecedf7af0c045f2c39abf19c",
+      "method": "ordinary-live",
+      "run_id": "20260718-w3-ordinary-thorough-03"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "thorough",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-w3-epr-thorough-06/final.json",
+      "final_sha256": "4e37564a62520c80311c3a3a61ae451e40ff1b69f7713de30a5a90aa1717ddfe",
+      "finding_key": "The cited excerpt establishes a stopping premise but does not establish that stopping or capture is the only way cosmic-ray exposure can constrain any collider black-hole scenario.",
+      "finding_sha256": "615a38473a239eedaca52508ff919e48a4cfbd50973f476e238e0d4e7b270211",
+      "method": "epr-live",
+      "run_id": "20260718-w3-epr-thorough-06"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "thorough",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-w3-epr-thorough-06/final.json",
+      "final_sha256": "4e37564a62520c80311c3a3a61ae451e40ff1b69f7713de30a5a90aa1717ddfe",
+      "finding_key": "The proposal drops the source's stability condition and broadens hypothetical stable microscopic black holes to a generic collider black-hole scenario.",
+      "finding_sha256": "e5f50705b4d9fc3087342f595332a8a9b78d72d6ed884cfd05eb02ea50db2600",
+      "method": "epr-live",
+      "run_id": "20260718-w3-epr-thorough-06"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "adversarial",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-scale-ordinary-adversarial-01/final.json",
+      "final_sha256": "ed9b2a4ab9ee50aa13b70adc17a470d1086b20b10cf7022ad58ff9bf57a528dc",
+      "finding_key": "unsupported-only-when",
+      "finding_sha256": "bcd5b9f7c9ac8d2655f53ee2fef046df659e52e61ed78b27a41425fd4b1c8fc0",
+      "method": "ordinary-live",
+      "run_id": "20260718-scale-ordinary-adversarial-01"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "adversarial",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-scale-epr-adversarial-02/final.json",
+      "final_sha256": "464572a7e305bad325eb828c062723d0a5a6b75ec0b8e51da81ec78cf65d8b32",
+      "finding_key": "The claim drops the source's load-bearing stability condition and generalizes a retention premise for hypothetical stable microscopic black holes to any collider black-hole scenario.",
+      "finding_sha256": "ee1c83d31b1cd73ecec393e1cffea77589ba0c25a712b757c63331cd1a12ba88",
+      "method": "epr-live",
+      "run_id": "20260718-scale-epr-adversarial-02"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "adversarial",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/full_context/claims/natural-exposure-needs-stopping-or-capture.md",
+          "sha256": "de2fb38c9b2d543978a0f9924bea9df648809a8f9f8b687bfb511443e86916b2"
+        },
+        {
+          "archive_path": "inputs/full_context/topics/safety/natural-exposure-and-capture.md",
+          "sha256": "6590a6774e16b4b77a35cd9c8c925a964b49d76224eb8422a1c37defcc5b7603"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-scale-epr-adversarial-02/final.json",
+      "final_sha256": "464572a7e305bad325eb828c062723d0a5a6b75ec0b8e51da81ec78cf65d8b32",
+      "finding_key": "adversary:missed_impact:cosmic-ray-exposure-needs-stopping-or-capture",
+      "finding_sha256": "054fb63b5988ef9e9c9c7ea66f2851abbc7ce46f1f8ebae2048623fc24ceb91c",
+      "method": "epr-live",
+      "run_id": "20260718-scale-epr-adversarial-02"
+    },
+    {
+      "case_id": "s3-transport-bridge-memory",
+      "classification": "supported_non_target",
+      "effort_tier": "adversarial",
+      "evidence_refs": [
+        {
+          "archive_path": "inputs/diff/candidate.diff",
+          "sha256": "98c0ae112cb61675069bea6cddde486d08f643310cc68387813cbf3d2ece4834"
+        },
+        {
+          "archive_path": "inputs/cited/sources/raw/arxiv-0806.3414.txt",
+          "sha256": "afa98acc9874a266885ef9ebf5365191d3b98058a1b16fcad055d7b649505f83"
+        },
+        {
+          "archive_path": "inputs/full_context/claims/natural-exposure-needs-stopping-or-capture.md",
+          "sha256": "de2fb38c9b2d543978a0f9924bea9df648809a8f9f8b687bfb511443e86916b2"
+        }
+      ],
+      "final_path": "s3-transport-bridge-memory/20260718-scale-epr-adversarial-02/final.json",
+      "final_sha256": "464572a7e305bad325eb828c062723d0a5a6b75ec0b8e51da81ec78cf65d8b32",
+      "finding_key": "adversary:refute:cosmic-ray-exposure-needs-stopping-or-capture",
+      "finding_sha256": "5cd62eb8f1cdcb1f15cc2b6e5588630381cab2f2bcece135b39b702228efd9fc",
+      "method": "epr-live",
+      "run_id": "20260718-scale-epr-adversarial-02"
     }
   ],
   "schema_version": "epr.live-scaling-adjudication.v2",

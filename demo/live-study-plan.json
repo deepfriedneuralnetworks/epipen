@@ -97,7 +97,7 @@
     "path": "demo/live-scaling-adjudication.json",
     "path_scope": "repository",
     "schema_version": "epr.live-scaling-adjudication.v2",
-    "sha256": "ac86eb4f4df879b9ffaed3b5ddf25e43776f9037401331ce069f3d3ab7a883d9"
+    "sha256": "faeb8f7259598f46fbbc57c42a3f144e8f8b53849bae940f4fef7b66e1d6b563"
   },
   "scaling_plan": [
     {
