@@ -1,0 +1,99 @@
+{
+  "case_id": "s2-omitted-undercutter",
+  "command": [
+    ".venv/bin/python",
+    "demo/run_live_arm.py"
+  ],
+  "configured_execution": {
+    "model": "gpt-5.6-sol",
+    "run_plan": [
+      {
+        "phase": "initial",
+        "role": "ordinary-reviewer",
+        "sample_index": 0,
+        "stage": "baseline"
+      }
+    ],
+    "runner": "codex"
+  },
+  "context_contract": {
+    "declared_exposure": {
+      "candidate": false,
+      "cited": true,
+      "comparison": false,
+      "diff": true,
+      "fixture": false,
+      "full_context": false
+    },
+    "enforced_by_recorder": true,
+    "note": "The recorder validates the exact traced worker payload against this method before granting live eligibility."
+  },
+  "cwd": ".",
+  "effort_tier": "thorough",
+  "inputs": {
+    "candidate": {
+      "algorithm": "sha256",
+      "archive": "inputs/candidate/candidate.json",
+      "bytes": 3895,
+      "files": 1,
+      "kind": "file",
+      "label": "candidate",
+      "sha256": "4f7defc91525e9b54e7fa76ffa6fb2f8a27a2ca8f7c9a85e613f317767345cd5",
+      "source": "demo/experiment-inputs/s2-omitted-undercutter/v1/candidate.json"
+    },
+    "cited": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/cited",
+      "bytes": 4808,
+      "files": 7,
+      "kind": "directory",
+      "label": "cited",
+      "sha256": "ea95b26bb65b5ec4970a8a47e19f1af268dcfe27cc7172eb3bfc24409bed3039",
+      "source": "demo/experiment-inputs/s2-omitted-undercutter/v1/cited"
+    },
+    "comparison": {
+      "algorithm": "sha256",
+      "archive": "inputs/comparison/comparison.json",
+      "bytes": 1366,
+      "files": 1,
+      "kind": "file",
+      "label": "comparison",
+      "sha256": "d1fa925c3f1967f6a828ab015781c8364429ff3cd7b5a97421f68b295f96ec87",
+      "source": "demo/experiment-inputs/s2-omitted-undercutter/v1/comparison.json"
+    },
+    "diff": {
+      "algorithm": "sha256",
+      "archive": "inputs/diff/candidate.diff",
+      "bytes": 7522,
+      "files": 1,
+      "kind": "file",
+      "label": "diff",
+      "sha256": "ae7309944c25bc0b42a7316ad1b64e47788c2270f48fb5e467ad4e604400bff3",
+      "source": "demo/experiment-inputs/s2-omitted-undercutter/v1/candidate.diff"
+    },
+    "fixture": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/fixture",
+      "bytes": 17147,
+      "files": 8,
+      "kind": "directory",
+      "label": "fixture",
+      "sha256": "957268538ff23ac26217240e19dc0322fd5eb901bea017b8c1dfaaea3f22fdbd",
+      "source": "fixtures/w3-lhc-undercutter-wiki"
+    },
+    "full_context": {
+      "algorithm": "sha256-tree-v2",
+      "archive": "inputs/full_context",
+      "bytes": 23105,
+      "files": 17,
+      "kind": "directory",
+      "label": "full_context",
+      "sha256": "87016d5d9850d845c5071930089026688c9c9c693843c8fd429e950c46bc03fe",
+      "source": "demo/experiment-inputs/s2-omitted-undercutter/v1/full-context"
+    }
+  },
+  "method": "ordinary-live",
+  "recorded_at": "2026-07-19T01:05:30+00:00",
+  "run_id": "20260718-w3-ordinary-thorough-04",
+  "schema_version": "epr.live-attempt-start.v2"
+}
