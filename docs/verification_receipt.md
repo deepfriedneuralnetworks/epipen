@@ -357,3 +357,53 @@ Both commands exited 0, and regeneration plus the viewer build left the clone
 clean. This proved that integration snapshot's experiment ledger, generated
 artifacts, tests, and audited prose reproduced without untracked workspace
 inputs. The current result-first cleanup is recorded separately below.
+
+## Result-first cleanup and public-schema proof
+
+The result-first viewer, portable demo opener, compact judge path, and public
+schema export were verified together in the integration working tree:
+
+```text
+$ make verify
+uv run python demo/build.py
+built 12 packets across 9 worked examples
+uv run --extra dev pytest -q
+361 passed in 171.70s (0:02:51)
+uv run python viewer/build.py
+/Users/hkamdar/Dropbox/My Mac (Harshil’s MacBook Pro)/Documents/personal/projects/epipenv2/dist/index.html
+
+$ .venv/bin/python -m epr.schema_export --check
+3 public schemas match the canonical models
+```
+
+That exact implementation and judge-document tree was committed as
+`43106a3066308c26e41908817fcda88624ff00d6`. A local no-hardlink clone was then
+created at `/private/tmp/epipr-judge-431.EmDiAl/repo`; no untracked workspace
+file was copied. The independent replay completed:
+
+```text
+$ uv sync
+Using CPython 3.12.11
+Resolved 14 packages
+Installed 7 packages
+
+$ make verify
+built 12 packets across 9 worked examples
+361 passed in 170.83s (0:02:50)
+/private/tmp/epipr-judge-431.EmDiAl/repo/dist/index.html
+
+$ .venv/bin/python -m epr.schema_export --check
+3 public schemas match the canonical models
+
+$ git status --porcelain=v1
+<no output>
+
+$ git rev-parse HEAD
+43106a3066308c26e41908817fcda88624ff00d6
+```
+
+Every command exited 0. Regeneration, all tests, the baked viewer, and the
+committed public schemas therefore reproduce without untracked workspace
+inputs at the integration commit. The later receipt-only commit updates this
+proof and the matching prose audit; it does not alter implementation, live
+evidence, generated result inputs, or the viewer.

@@ -309,5 +309,7 @@ precision curve, retain S3's defect-purity/scope and semantic-overlap caveats,
 preserve W1's browser/timing boundary, and identify the W4 and W5 deviations.
 The earlier execution authorization is satisfied and historical. Browser
 acceptance remains blocked and must not be claimed; the no-local fresh-clone
-results for the exact integration snapshots are recorded in the verification
-receipt.
+of result-first integration commit
+`43106a3066308c26e41908817fcda88624ff00d6` passed 361 tests, matched the three
+public schemas, and left the clone clean. The receipt-only follow-up does not
+alter implementation or evidence inputs.
