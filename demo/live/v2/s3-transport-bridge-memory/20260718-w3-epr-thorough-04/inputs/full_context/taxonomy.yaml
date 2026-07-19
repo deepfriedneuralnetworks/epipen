@@ -1,0 +1,4 @@
+safety:
+  description: Conditional evidence in collider safety assessments.
+  nodes:
+    natural-exposure-and-capture: Cosmic-ray exposure, transport, and capture.

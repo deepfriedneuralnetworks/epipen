@@ -1,0 +1,5 @@
+scope: []
+rules:
+- applies_to: status=established
+  min_supporting: 2
+  min_reliability: peer-reviewed
