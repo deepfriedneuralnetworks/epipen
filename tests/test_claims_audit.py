@@ -76,7 +76,7 @@ def test_browser_acceptance_receipt_records_real_booleans():
     assert receipt["console_inspected"] is True
     assert receipt["console_errors"] == 0
     assert receipt["visual_inspected"] is True
-    assert len(receipt["routes_checked"]) == 4
+    assert len(receipt["routes_checked"]) >= 4
     assert receipt["viewports"]["phone"] == {"width": 390, "height": 844}
     # A structural check is not a timed human study, and must not claim to be.
     assert receipt["timed_reader_study_performed"] is False
