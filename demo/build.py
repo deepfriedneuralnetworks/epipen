@@ -130,10 +130,10 @@ KB_REGISTRY = [
         "path": "kbs/covid-origins",
         "title": "COVID origins",
         "description": (
-            "Living KB. The structure of the disagreement rather than a "
-            "verdict: competing hypotheses, the cruxes each side turns on, and "
-            "why six Bayesian analyses of shared evidence span 23 orders of "
-            "magnitude."
+            "The structure of the disagreement rather than a verdict: the "
+            "competing hypotheses, the cruxes each side turns on, and why six "
+            "published analyses of the same question land 23 orders of "
+            "magnitude apart."
         ),
         "origin": "kbs/covid-origins.origin.json",
     },
@@ -143,9 +143,9 @@ KB_REGISTRY = [
         "path": "kbs/lhc-safety",
         "title": "LHC safety",
         "description": (
-            "Living KB, grown from the pinned LHC fixture: production, "
-            "stopping, capture, and accretion premises made explicit so the "
-            "argument's load-bearing steps are separable."
+            "Whether collider black holes could be dangerous, with the "
+            "production, stopping, capture, and accretion premises kept "
+            "separate so the argument's load-bearing steps stay visible."
         ),
         "origin": "kbs/lhc-safety.origin.json",
     },
@@ -155,9 +155,10 @@ KB_REGISTRY = [
         "path": "kbs/attention",
         "title": "Attention wiki",
         "description": (
-            "Living KB, adopted unchanged from external prior art: a "
-            "knowledge base written by other people, pinned at an upstream "
-            "commit. Its inherited debt is measured rather than tidied away."
+            "Attention interpretability and efficient-attention methods: "
+            "does attention explain model behaviour, and how exact are the "
+            "efficient variants? Written by other people and adopted as it "
+            "stands, debt and all."
         ),
         "origin": "kbs/attention.origin.json",
     },
@@ -167,9 +168,9 @@ KB_REGISTRY = [
         "path": "kbs/eggs",
         "title": "Eggs & cholesterol",
         "description": (
-            "Living KB, grown from the pinned eggs fixture: lipid biomarkers, "
-            "incident events, and mortality kept as separate estimands, with "
-            "cohort disagreement preserved rather than averaged away."
+            "Do eggs harm cardiovascular health? Lipid biomarkers, incident "
+            "events, and mortality are kept as separate questions, and cohorts "
+            "that disagree are left disagreeing."
         ),
         "origin": "kbs/eggs.origin.json",
     },

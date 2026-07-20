@@ -9,115 +9,148 @@ record is git-native and hash-bound.
 > **Accepted means reviewed under the recorded protocol, not proven true.**
 
 **Where to start.** `uv sync && make demo` bakes one self-contained
-`dist/index.html` with no API key. It opens on [the flagship](#/case/flagship-tegmark-bostrom): a genuinely new
-source entering the [LHC safety wiki](#/kb/lhc-safety) through a live,
-pre-registered review. From there you can browse each knowledge base and its
-[review register](#/kb/lhc-safety/prs); [the controlled study](#/study) sits one
-quiet link away.
+`dist/index.html` with no API key. It opens on four knowledge bases. Open any
+one and its **Epistemic PRs** tab holds real reviews — twelve of them, each
+pre-registered before it ran, none of them decided.
+[The controlled study](#/study) sits one quiet link away.
 
 ---
 
-## 1. The exhibit: new knowledge entering a KB under governance
+## 1. Twelve live reviews
 
-On 2026-07-19 we chose a source, wrote down *why*, committed that record
-(`51e8fbb`), and only then ran the review. The source: Tegmark & Bostrom 2005,
-*Is a doomsday catastrophe likely?* (Nature 438, 754; arXiv:astro-ph/0512204) —
-relevant to the LHC safety KB's own topics and absent from it, verified by grep
-before registration.
+Twelve Epistemic PRs were run against the four knowledge bases — nine
+challenges, three new sources, `codex` runner at `--effort thorough`. Every
+target and rationale was committed before the run, every packet is committed
+exactly as the pipeline wrote it, and **none has been decided**.
 
-The pre-registration
-([`demo/flagship/source-preregistration.json`](../demo/flagship/source-preregistration.json))
-named the interaction we could not predict: the paper argues that
-"Earth has survived" style bounds are weakened by observation selection, while
-the KB's `compact-star-survival-constrains-fast-accretion` claim leans on
-astronomical survival evidence. The compact-star claim sits in that claim's
-`related:` list, so a 1-hop scan was always going to *surface* it; what was
-genuinely unknown was whether the review would judge it **affected**, and on
-what rationale.
+| | |
+|---|---|
+| Challenges | 9 — five substantiated, **four rebutted** |
+| New sources | 3 — ingested with pinned bytes; each qualified a claim, none overturned one |
+| Suggested | 6 merge, 4 request changes, 2 narrow |
+| Cost | 138 stage runs, 197 attempts |
 
-It did. `epr new` run live (codex runner, `--effort thorough`, 13 stage runs,
-~17 minutes) produced:
+### The failure everyone expects is caught mechanically
 
-- **one claim modified** — `natural-exposure-needs-transport-and-capture` gains
-  two qualifications: astronomical survival evidence must avoid
-  observer-selection dependence, and natural-to-accelerator extrapolation
-  requires equivalent events to occur more frequently in nature;
-- **one source added**, with pinned raw bytes and SHA-256 provenance;
-- **an impact scan that judged 3 of 9 candidates affected** — the compact-star
-  claim and two topics — while correctly rejecting the cosmic-ray, Plaga, and
-  RHIC claims and the three incumbent sources, with the open question of
-  whether those astronomical observations satisfy the observer-independence
-  requirement the new source imposes;
-- **6/6 hard checks passing and zero model concerns → suggested MERGE.**
+The standard objection to an LLM reviewer is that it will cite something that
+does not exist. In these runs it did — twice — and both times a deterministic
+check stopped it before it reached a disposition.
 
-Two things worth saying plainly. First, a clean merge is the honest product
-story: we did not fish for a catch, and the pre-registered source was not
-re-rolled. Second, **the model reviewers raised nothing here.** All five check
-families came back clean. On this change the work was done by the deterministic
-half — ingestion with pinned bytes, quote verification, and the bounded ripple
-scan and its adjudication. That is a real limit of the exhibit, and it is also
-the division of labour the protocol is designed around: models are one input,
-not the authority.
+In [lhc-2](#/case/kbrun-lhc-2) the reviewer argued a well-reasoned rebuttal and
+supported it with a quote that is not in the cited paper. In
+[attn-2](#/case/kbrun-attn-2) it fabricated a quote *and* labelled a claim with
+a status the contract does not define — a status that would have exempted the
+claim from the evidence floor every coverage rule is keyed to.
+[covid-1](#/case/kbrun-covid-1) and [eggs-3](#/case/kbrun-eggs-3) each proposed
+a duplicate evidence edge.
 
-**The decision is not ours.** The packet awaits the owner's `epr decide`
-sitting, and that pending state is itself the demonstration of where authority
-lives. See [`demo/flagship/adjudication.md`](../demo/flagship/adjudication.md).
+Four of twelve packets carry a hard-check failure caused by the reviewer's own
+output, and every one of those four is suggested `request_changes` rather than
+merge. None of this depends on the model behaving: quote verification is a byte
+comparison against pinned source text, and it runs whether or not anyone
+suspects a problem.
 
-```bash
-make demo                                            # the flagship leads
-git clone demo/flagship/lhc-kb.bundle /tmp/lhc-kb    # the KB's real history
-git -C /tmp/lhc-kb log --oneline --all               # baseline → branch → packet
-```
+The model layer also polices itself, but only on corroboration. In
+[eggs-2](#/case/kbrun-eggs-2) two independent reviewer roles caught the
+proposal's rationale calling a source an "independent synthesis" when it updates
+prior work; two roles agreeing is what promoted the concern and moved the
+suggestion to `narrow`. A single role's objection is recorded without
+escalating.
 
-### A second worked example, through the other door
+### The reviews refuse
 
-Door 2 is doubt rather than evidence. We pre-registered [a challenge](#/case/eggs-door2-independence)
-to the [Eggs KB](#/kb/eggs)'s `moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis`,
-arguing that `established` overstates what an observational null can carry given
-residual confounding.
+A reviewer that only ever confirms the person asking is worth nothing. Four of
+nine challenges came back `no_change` with grounded reasons.
 
-**The challenge was rejected — and the review found a different, real defect.**
-The claim is descriptive rather than causal and is already scoped, so residual
-confounding does not undercut it. But the checks noticed that the two syntheses
-supporting `established` are **not independent**: the 2020 meta-analysis
-subsumes the 2013 one. One reviewer raised this against the claim; two
-independently raised it against the no-change justification itself. The
-suggestion ladder landed on **NARROW**.
+The sharpest is [lhc-1](#/case/kbrun-lhc-1). The challenge argued that an
+`established` claim resting on one source was over-strong, citing other
+knowledge bases that demand two. The review quoted the source, showed the claim
+clears the contract it is actually governed by, and rejected the comparison:
+*"Standards used by unspecified comparable KBs do not override the contract
+provided for this KB."*
 
-A wrong question produced a right correction, and the packet records both. The
-protocol is not a yes-machine for the human's framing.
-([`demo/eggs-challenge/adjudication.md`](../demo/eggs-challenge/adjudication.md))
+[attn-3](#/case/kbrun-attn-3) refused more interestingly. It agreed the
+challenge was correct — a claim was filed `contested` while its evidence was
+uniformly supportive — then declined to act, because no defined status fits a
+narrowly scoped claim with one peer-reviewed source and no recorded
+contradiction, and promoting it would breach the coverage floor. It recorded the
+gap as an open question instead of inventing a status to fill it.
 
-### The knowledge itself: all three cases in the brief
+### What the reviews found
+
+The substantiated challenges are corrections a careful reader would want.
+
+[eggs-1](#/case/kbrun-eggs-1) is the cleanest: a claim asserting moderate egg
+intake *is associated with lower* cardiovascular risk, while its own evidence
+ledger held one supporting, two contradicting, and one qualifying item, and its
+identifier said the direction *varies*. The statement now matches its evidence.
+[eggs-2](#/case/kbrun-eggs-2) found a headline claim that eggs raise LDL-C "on
+average" states an incomplete estimand, because the trials estimate contrasts
+against specific comparators.
+
+[covid-1](#/case/kbrun-covid-1) is the one that cost us something. The COVID
+base claimed six analyses "of substantially the same dispute" span 23 orders of
+magnitude. The review found the source supports the range but records that the
+analyses used different categories, especially for priors — so the span partly
+measures analysts answering different questions. **This report described that
+claim the same overstated way, and has been corrected.**
+
+### Designed and live, on identical material
+
+Upstream PR #32 added the "attention is not explanation" debate to the attention
+wiki, and this repository ships a **designed** packet for it built with both
+Jain & Wallace and the Wiegreffe & Pinter rebuttal in hand.
+[attn-1](#/case/kbrun-attn-1) ran the same material **live**, with only the
+first paper.
+
+It scoped its claim to "the NLP experiments reported by Jain and Wallace", filed
+it `contested`, and opened the question of whether the finding survives *under
+alternative definitions of explanation* — which is the rebuttal's thesis, named
+without the paper. Two independent executions produced that behaviour, so it is
+not a sampling artifact. The designed examples in this repository are not doing
+work the live system cannot.
+
+---
+
+### The knowledge under review
 
 Governance is worth nothing over knowledge that is not worth reading, so the
-knowledge is a deliverable too. `kbs/` holds three living knowledge bases, one
-per case in the brief: [COVID origins](#/kb/covid-origins) (30 claims),
-[LHC safety](#/kb/lhc-safety) (21), and [eggs](#/kb/eggs) (21).
+knowledge is a deliverable too. There are four knowledge bases — one for each
+case in the brief, plus one written by other people:
 
-They are built crux-first. The COVID KB does not try to settle the question; it
-captures **the structure of the disagreement** — the competing hypotheses, the
-cruxes each side's conclusion actually turns on, which evidence is load-bearing
+- [COVID origins](#/kb/covid-origins), 30 claims
+- [LHC safety](#/kb/lhc-safety), 21 claims
+- [Eggs & cholesterol](#/kb/eggs), 21 claims
+- [Attention wiki](#/kb/attention), 21 claims — external prior art, adopted as
+  it stands
+
+They are built crux-first. The COVID base does not try to settle the question;
+it captures **the structure of the disagreement** — the competing hypotheses,
+the cruxes each side's conclusion turns on, which evidence is load-bearing
 rather than rhetorical, and why
-[six published analyses of COVID origins display estimates spanning 23 orders of magnitude](#/kb/covid-origins/claims/six-origin-estimates-span-twenty-three-orders).
+[six published analyses land 23 orders of magnitude apart](#/kb/covid-origins/claims/six-origin-estimates-span-twenty-three-orders).
 `status: contested` does real work there, and dissent is preserved rather than
 averaged away.
 
-Two boundaries, stated plainly. First, `kbs/` is separate from `fixtures/` on
-purpose: every fixture byte is hash-bound into the recorded 91-attempt study, so
-fixtures can never be edited again, and a result whose input has moved is not a
-result. Second — and this is the honest part — **this knowledge was not produced
-by the review protocol.** It was batch-authored from pinned, retrieved bytes,
-and every origin receipt records `through_epistemic_pr_protocol: false`. No
-human decision is claimed for any of it. What is enforced, by
-`tests/test_living_kbs.py` rather than by assertion: every link resolves, every
-evidence quote is byte-verbatim against the bytes actually retrieved, every raw
-file has a provenance sidecar whose SHA-256 matches, every declared DOI or PMID
-appears in its own retrieved document, and the counts in each origin receipt
-reconcile with what is on disk. Failed retrievals are recorded rather than
-hidden: publisher 403s, CERN anti-bot responses, and three video caption
-attempts that returned no bytes — no video is quoted as if its text had been
-read.
+**This knowledge was not produced by the review protocol,** and every origin
+receipt records `through_epistemic_pr_protocol: false`. Three of the four were
+built here by retrieving each source and pinning its bytes. What
+`tests/test_living_kbs.py` enforces on those, rather than asserts: every link
+resolves, every evidence quote is byte-verbatim against the bytes actually
+retrieved, every raw file carries a provenance sidecar whose SHA-256 matches,
+every declared DOI or PMID appears in its own document, and the counts in each
+receipt reconcile with disk. Failed retrievals are recorded rather than hidden —
+publisher 403s, anti-bot responses, and three video caption attempts that
+returned nothing. No video is quoted as if its text had been read.
+
+The attention wiki is the counter-case, and it is held to a weaker standard
+because it earns one: written by other people, pinned at an upstream commit, and
+shipping no retrieved bytes of its own. Its inherited debt is measured rather
+than tidied away — 26 dangling references, 26 of its 40 evidence quotes
+unverifiable against its own source records, and 18 of 21 `established` claims
+below the two-source floor `epr init` writes. Those figures are pinned in tests
+so the debt cannot quietly grow. That is what adopting a real knowledge base
+costs, and the checks surface all of it on contact.
 
 ---
 
@@ -126,7 +159,7 @@ read.
 | Property | What it means | Where to check |
 |---|---|---|
 | **Provenance binding** | Every quote is verified byte-verbatim against pinned source bytes. A quote that cannot be found is a hard-check failure, not a warning. | `uv run epr run pr32-clean --runner fake --effort thorough`, then read `checks.hard` |
-| **Human authority** | Models never merge or veto. `epr decide` is the only path to a `DecisionRecord`; merge is a `--no-ff` git merge bound to the packet hash. | `src/epr/gitops.py::decide`, and the flagship's pending state |
+| **Human authority** | Models never merge or veto. `epr decide` is the only path to a `DecisionRecord`; merge is a `--no-ff` git merge bound to the packet hash. | `src/epr/gitops.py::decide`, and twelve undecided packets |
 | **Memory in review** | Full-context review receives recorded KB context, not only the diff. This is the mechanism the study isolates. | [§4](#/study) and `demo/live-results.json` |
 | **Bounded ripple** | Impact scanning is deterministic and hop-limited; each packet records roots, hop limit, candidate limit, and exclusions. | any packet's `scan` block |
 | **Compounding records** | Packets, decisions, and issues are hash-bound files inside *your* repository, so a later challenge can reuse them without treating old conclusions as settled. | `epr audit <merged-pr-id>` |
@@ -339,15 +372,20 @@ listed in §7.
   scaling curve.
 - Cost and latency are reported only where recorded. The codex CLI returns no
   usage, so those fields stay `null` rather than being estimated.
-- One human decision is demonstrative, not a study.
+- Twelve reviews on four knowledge bases surfaced three defects in `epr`
+  itself, each now fixed with a regression test that fails without the fix. The
+  system had not previously been run hard enough to find them.
+- No human decision has been recorded for any of the twelve packets. The
+  mechanism is demonstrated; the decision study is not.
 
 **What would move this furthest, in order:**
 
 1. **A human-decision study.** Does an Epistemic PR change what a reviewer
-   decides, and how long it takes? We have the mechanism and one demonstrative
-   decision; we do not have n.
-2. **A blind, outside-authored holdout.** Every scenario here was constructed
-   by us. A case we did not write is the honest generalization test.
+   decides, and how long it takes? Twelve packets are waiting on a decision;
+   what is missing is n, and a comparison against reviewing the raw diff.
+2. **A blind, outside-authored holdout.** The constructed study scenarios were
+   written by us. The attention wiki was not, and the reviews run against it
+   hold up, but a case whose *defects* we did not choose is the honest test.
 3. **A motivated-human red team.** Adversarial robustness currently rests on a
    source-injection case and a fail-closed publisher, not on a human actively
    trying to get bad knowledge merged.
@@ -362,12 +400,14 @@ listed in §7.
 uv sync && make demo
 ```
 
-1. **Meet a real change** — the flagship leads the page: what changed, on what
-   evidence, what it touches, what is unresolved. (~60s)
-2. **Browse the knowledge** — open the [LHC safety wiki](#/kb/lhc-safety): claims with status,
-   sources with reliability, connections as links, and its PR register. (~60s)
-3. **Then the evidence** — ["Controlled study & evidence"](#/study) for S1/S2/S3 with the
-   boundary stated, and the audit trail beneath it. (~60s)
+1. **Open a knowledge base** — claims with status and evidence, sources with
+   reliability, connections as links. (~60s)
+2. **Read its Epistemic PRs** — real reviews, each pre-registered, each
+   undecided. [attn-2](#/case/kbrun-attn-2) is a good one: the reviewer
+   fabricated a quote and invented a claim status, and the checks caught both.
+   (~60s)
+3. **Then the evidence** — ["Controlled study & evidence"](#/study) for S1/S2/S3
+   with the boundary stated, and the audit trail beneath it. (~60s)
 
 To exercise it yourself:
 

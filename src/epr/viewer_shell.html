@@ -195,7 +195,7 @@
     .band-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 12px; }
     .band-head h2 { margin-bottom: 0; }
     .band-note { max-width: 62ch; margin: 0; color: var(--ink-faint); font-size: 11.5px; text-align: right; }
-    .kb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+    .kb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
     .kb-card { display: flex; flex-direction: column; min-width: 0; min-height: 210px; padding: 20px; text-align: left; background: var(--paper-raised); }
     .kb-card:hover { background: var(--paper-sunk); }
     .kb-card-kind { margin-bottom: 16px; color: var(--ink-faint); font: 650 9px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
@@ -1198,7 +1198,7 @@
           id: "living",
           railTitle: "Living knowledge",
           title: "Living knowledge bases",
-          note: "Three casebooks built to make cruxes, uncertainty, and load-bearing evidence navigable.",
+          note: "Casebooks built to make cruxes, uncertainty, and load-bearing evidence navigable — each with its own review register.",
           cardLabel: "Living KB",
           mark: "L"
         },
@@ -1225,10 +1225,11 @@
       })).filter(group => group.items.length);
     }
 
-    // The rail is hidden inside a knowledge base: there it held a single button
-    // on someone's own KB while taking 286px from the reading column.
+    // The rail is the table of contents, so it stays up inside a knowledge base
+    // too. It is hidden only in `epr view`, where there is exactly one KB and
+    // nothing to navigate between.
     function railIsVisible() {
-      return DATA.mode !== "kb" && state.view.page !== "kb";
+      return DATA.mode !== "kb";
     }
 
     function renderRail() {
@@ -1247,7 +1248,7 @@
       const nodes = [
         el("div", { className: "rail-section", text: "Overview" }),
         el("div", { className: "case-list" }, [
-          railButton("Overview", "The worked change, then the knowledge bases.",
+          railButton("Overview", "The knowledge bases and their reviews.",
             state.view.page === "home", openHome, "E")
         ])
       ];
@@ -1282,57 +1283,6 @@
     }
 
     // --- home ---------------------------------------------------------------------
-
-    function flagshipSummaryLine(packet) {
-      const concerns = (packet.checks && packet.checks.model || [])
-        .filter(item => item.status === "concern").length;
-      const hardFails = (packet.checks && packet.checks.hard || [])
-        .filter(item => item.status === "fail").length;
-      return [
-        "Suggested: " + labelFor(packet.suggested_disposition),
-        plural(hardFails, "hard-check failure"),
-        plural(concerns, "model concern")
-      ].join(" · ");
-    }
-
-    function renderFlagshipCard() {
-      const flagship = DATA.flagship;
-      if (!flagship) return null;
-      const demoCase = caseById(flagship.case_id);
-      if (!demoCase) return null;
-      const entry = demoCase.tiers[availableTiers(demoCase)[0]];
-      const packet = entry.packet;
-      const decision = decisionFor(packet.pr_id);
-      const kb = kbById(flagship.kb);
-      return el("article", { className: "flagship" }, [
-        el("div", { className: "flagship-copy" }, [
-          el("span", {
-            className: "flagship-state",
-            text: decision
-              ? "Decided · " + labelFor(decision.decision) + " · by " + decision.by
-              : "Awaiting the owner's decision"
-          }),
-          el("h3", { text: packet.title }),
-          el("p", {
-            className: "flagship-meta",
-            text: "A genuinely new source entered the " +
-              (kb ? kb.title : flagship.kb) +
-              " live through epr new. The source was pre-registered before the review ran; the outcome was not known in advance."
-          }),
-          el("p", { className: "flagship-meta", text: flagshipSummaryLine(packet) })
-        ]),
-        el("div", { className: "btn-row" }, [
-          el("button", {
-            className: "btn btn-primary", text: "Read the review",
-            attrs: { type: "button" }, on: { click: () => openCase(demoCase.id) }
-          }),
-          kb ? el("button", {
-            className: "btn", text: "Browse the knowledge base",
-            attrs: { type: "button" }, on: { click: () => openKb(kb.id) }
-          }) : null
-        ])
-      ]);
-    }
 
     function renderReviewPath() {
       const steps = [
@@ -1411,7 +1361,6 @@
             ])
           ]),
           renderReviewPath(),
-          renderFlagshipCard()
         ]),
         DATA.report ? el("section", { className: "strip" }, [
           el("div", {}, [
