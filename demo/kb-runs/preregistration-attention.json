@@ -1,0 +1,54 @@
+{
+  "schema_version": "epr.kb-runs-preregistration.v1",
+  "registered_on": "2026-07-20",
+  "registered_by": "repository owner's implementing agent",
+  "purpose": "Three live Epistemic PRs on kbs/attention, the fourth living knowledge base. Targets and rationales committed BEFORE any run.",
+  "why_this_kb_is_different": "The other three living KBs were built by this project, source by source, with raw bytes pinned per source. This one is external prior art: written by the upstream attention-wiki project, downloaded at a pinned commit, adopted unchanged. It is the generalizability case \u2014 a knowledge base written by strangers \u2014 and its provenance is an upstream pin rather than per-source retrieval, so quote verification here is weaker and is disclosed as such.",
+  "inherited_tension": "17 of its 21 claims carry `established` status on a single supporting source, several with multiple evidence edges pointing at that same source. `epr init` wrote the default contract (>=2 supporting at >=peer-reviewed). Those claims were inherited below that floor, not pushed below it, and the deterministic coverage check should say so the moment one is touched.",
+  "honesty_conditions": [
+    "No outcome is predicted. A rebutted challenge is a result and will be reported as one.",
+    "Nothing is re-rolled. A completed packet is committed whatever it says.",
+    "No human decision is claimed for any run unless a DecisionRecord is separately committed.",
+    "Runs operate on a working copy outside the repository. fixtures/attention-wiki is untouched and stays hash-bound to the recorded study."
+  ],
+  "runner": "codex",
+  "effort": "thorough",
+  "kbs": {
+    "attention": {
+      "work_copy_baseline": "33ad74d0c366",
+      "seeded_from": "kbs/attention"
+    }
+  },
+  "runs": [
+    {
+      "id": "attn-1",
+      "kb": "attention",
+      "door": "new",
+      "ref": "https://arxiv.org/abs/1902.10186",
+      "source_identity": "Jain & Wallace, 'Attention is not Explanation', NAACL 2019, arXiv:1902.10186.",
+      "verified_absent": "No source in kbs/attention carries this arXiv id; the KB has no claim about attention-as-explanation.",
+      "concern": "This is the material of upstream PR #32, for which this repository already ships a DESIGNED golden packet (demo/packets/pr32-*). Running the same material LIVE makes the designed and live outcomes directly comparable on one knowledge base. The designed clean case scopes the skeptical result to the recurrent-encoder settings actually studied and preserves the plausible-versus-faithful distinction from the rebuttal. Whether a live review reproduces that scoping discipline, over-generalizes the skeptical headline, or does something else is exactly what we cannot predict.",
+      "interaction_we_cannot_predict": "Whether the live review finds the Wiegreffe & Pinter rebuttal on its own, or proposes an unqualified 'attention is not explanation' claim that the designed golden was careful to avoid."
+    },
+    {
+      "id": "attn-2",
+      "kb": "attention",
+      "door": "challenge",
+      "target": "claim:self-attention-is-approximately-low-rank",
+      "target_status": "established",
+      "concern": "This claim is `established` while carrying one supporting and one qualifying source, and it is the premise Linformer's linear-complexity result rests on. The low-rank premise is actively disputed in the literature, and the KB's own `efficient-attention-trades-quality-for-speed` says there is no universal winner among sub-quadratic methods. An `established` status on a contested architectural premise, with a qualifier already attached, may be over-strong.",
+      "would_substantiate": "The status should drop, or the statement should be scoped to the settings where low-rank structure was actually measured.",
+      "would_rebut": "The qualifier already carries the scope and the supporting measurement is general enough to hold, in which case `established` stands."
+    },
+    {
+      "id": "attn-3",
+      "kb": "attention",
+      "door": "challenge",
+      "target": "claim:nope-decoder-only-length-generalization",
+      "target_status": "contested",
+      "concern": "The inverse of the usual failure. This claim is marked `contested`, but its evidence ledger contains only supporting items, all from a single source, and no contradicting evidence at all. Either the contested status records a disagreement the KB never wrote down \u2014 in which case the evidence is missing \u2014 or the status over-hedges a result the KB actually has no recorded dispute about.",
+      "would_substantiate": "The status is unsupported by the ledger: either contradicting evidence must be named, or the status should change.",
+      "would_rebut": "The body or resolution block already records the dispute in a form the checks do not read as evidence, in which case `contested` is honest and only the ledger looks thin."
+    }
+  ]
+}
