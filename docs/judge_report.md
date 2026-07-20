@@ -590,9 +590,10 @@ three items outside the provided lists, each naming a dependency chain, marked
 provisional. The prompt ends by forbidding any implication of completeness —
 a bounded neighbourhood was seen, and the packet records the bound.
 
-Since the fix described in A.9, the reviewer's reading context is no longer
-bounded by `candidate_limit` — that knob governs this scan and its record, not
-what a reviewer may read.
+Note what `candidate_limit` does and does not govern: it bounds this scan and
+the record it produces, not what a reviewer may read. A reviewer's own reading
+context is bounded separately, by a character budget, and the packet records it
+as `scan.context_entities`.
 
 ## A.5 Review — `roles × samples` model calls
 
@@ -703,19 +704,6 @@ is demonstrated, the decision study is not.
 Any per-axis override records `tier: "custom"` — an overridden run is never
 filed under a preset name whose settings it no longer has. `roles` is bounded by
 the five defined roles; the rest are bounded by patience.
-
-**A correction worth stating plainly.** `candidate_limit` originally bounded two
-different things: what the impact scan enumerates for the record, and what a
-reviewer was allowed to read. Those are different questions — a scan is bounded
-because its candidate list is an output, while a reviewer's context is bounded
-only by how much room there is. On a 71-entity knowledge base the conflation left
-reviewers reading sixteen truncated neighbours, and one run refused a warranted
-status change having concluded no valid status existed, while the KB was already
-using one. Reviewers now read scan-ranked neighbours first and then the rest of
-the KB up to a character budget, degrading to the old behaviour when a KB is too
-large to fit; packets record `scan.context_entities` so a reader sees what the
-reviewer could see. The twelve live runs in §3 predate this change and are
-reported as they ran.
 
 ## A.10 The prompts, verbatim
 
