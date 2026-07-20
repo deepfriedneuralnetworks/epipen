@@ -77,6 +77,26 @@ def _string_list(value: Any) -> list[str]:
     return []
 
 
+def _resolution_view(value: Any) -> dict[str, Any] | None:
+    """The state/summary/open-questions block every conforming claim may carry.
+
+    This is the most epistemically interesting field on a claim — what is still
+    unsettled and what would settle it — so the viewer surfaces it rather than
+    dropping it as the first projection did.
+    """
+    if not isinstance(value, dict):
+        return None
+    view = {
+        "state": str(value.get("state") or ""),
+        "summary": str(value.get("summary") or ""),
+        "open_questions": _string_list(value.get("open_questions")),
+        "would_resolve": str(value.get("would_resolve") or ""),
+    }
+    if not any(view.values()):
+        return None
+    return view
+
+
 def _claim_view(entity: kbmod.Entity) -> dict[str, Any]:
     front = entity.front
     evidence = []
@@ -86,6 +106,7 @@ def _claim_view(entity: kbmod.Entity) -> dict[str, Any]:
                 "source": str(item["source"]),
                 "stance": str(item.get("stance") or ""),
                 "quote": str(item.get("quote") or ""),
+                "note": str(item.get("note") or ""),
             })
     return {
         "id": entity.id,
@@ -95,11 +116,19 @@ def _claim_view(entity: kbmod.Entity) -> dict[str, Any]:
         "topic": str(front.get("topic") or "") or None,
         "tags": _string_list(front.get("tags")),
         "evidence": evidence,
+        "resolution": _resolution_view(front.get("resolution")),
+        "related": _string_list(front.get("related")),
         "body": entity.body,
     }
 
 
 def _source_view(entity: kbmod.Entity) -> dict[str, Any]:
+    """Carry the identifiers a reader needs to leave for the real document.
+
+    `url` is authoritative. The id namespace is only a fallback, because
+    `url:<slug>` slugs are a lossy derivative of the URL and can never be
+    reversed back into a link.
+    """
     front = entity.front
     return {
         "id": entity.id,
@@ -108,6 +137,14 @@ def _source_view(entity: kbmod.Entity) -> dict[str, Any]:
         "type": str(front.get("type") or ""),
         "reliability": str(front.get("reliability") or ""),
         "description": str(front.get("description") or ""),
+        "url": str(front.get("url") or ""),
+        "archive_url": str(front.get("archive_url") or ""),
+        "doi": str(front.get("doi") or ""),
+        "pmid": str(front.get("pmid") or ""),
+        "pmcid": str(front.get("pmcid") or ""),
+        "year": str(front.get("year") or ""),
+        "authors": _string_list(front.get("authors")),
+        "ingest_scope": str(front.get("ingest_scope") or ""),
         "body": entity.body,
     }
 
@@ -117,6 +154,8 @@ def _topic_view(entity: kbmod.Entity) -> dict[str, Any]:
     return {
         "id": entity.id,
         "path": entity.path,
+        "title": str(front.get("title") or ""),
+        "maturity": str(front.get("maturity") or ""),
         "key_claims": _string_list(front.get("key_claims")),
         "sources": _string_list(front.get("sources")),
         "body": entity.body,

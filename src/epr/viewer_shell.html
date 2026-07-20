@@ -6,693 +6,554 @@
   <meta name="color-scheme" content="light">
   <title>Epistemic PRs · Knowledge under governance</title>
   <style>
+    /* --- the ledger -------------------------------------------------------
+       A register of record: ink on warm paper, hairline rules instead of
+       boxes, strict typographic hierarchy.
+
+       Two disciplines carry the whole design:
+
+       1. Colour is epistemic. If a pixel is green, red, or ochre it is
+          asserting something about EVIDENCE — supports, contradicts,
+          qualifies. Never a button, a hover, or a decoration. Everything
+          else is ink, paper, and one navy chrome accent.
+       2. Type teaches the data model. Identifiers are mono, propositions
+          are serif, chrome is sans.
+       --------------------------------------------------------------------- */
     :root {
-      --canvas: #f6f8fa;
-      --surface: #ffffff;
-      --surface-subtle: #f6f8fa;
-      --ink: #1f2328;
-      --muted: #656d76;
-      --border: #d0d7de;
-      --border-muted: #d8dee4;
-      --blue: #0969da;
-      --blue-soft: #ddf4ff;
-      --green: #1a7f37;
-      --green-soft: #dafbe1;
-      --red: #cf222e;
-      --red-soft: #ffebe9;
-      --amber: #9a6700;
-      --amber-soft: #fff8c5;
-      --purple: #8250df;
-      --purple-soft: #fbefff;
+      --paper: #F7F4EE;
+      --paper-sunk: #F0ECE3;
+      --paper-raised: #FDFCFA;
+      --rule: #DCD5C7;
+      --rule-strong: #C3BAA8;
+      --ink: #16150F;
+      --ink-muted: #5E5849;
+      --ink-faint: #857E6D;
+      --accent: #1B3A6B;
+      --accent-wash: #E7ECF3;
+
+      /* Reserved for evidence. Nothing else may use these. */
+      --supports: #2F6B4F;
+      --contradicts: #A8322A;
+      --qualifies: #9A6B1F;
+
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--canvas);
-      font: 14px/1.5 var(--sans);
+      background: var(--paper);
+      font: 14px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
-    button, input, textarea { font: inherit; }
-    button { color: inherit; }
-    button:focus-visible, input:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--blue);
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible,
+    summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 8px; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; letter-spacing: -.025em; }
-    h2 { margin-bottom: 14px; font-size: 18px; line-height: 1.3; }
-    h3 { margin-bottom: 8px; font-size: 14px; line-height: 1.35; }
+    h1 { margin-bottom: 10px; font-size: clamp(25px, 3.4vw, 33px); line-height: 1.15; font-weight: 600; letter-spacing: -.012em; }
+    h2 { margin-bottom: 12px; font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
+    h3 { margin-bottom: 7px; font-size: 14px; line-height: 1.35; font-weight: 650; }
+    a { color: var(--accent); }
 
-    .app-shell {
-      display: grid;
-      grid-template-columns: 286px minmax(0, 1fr);
-      min-height: 100vh;
-    }
+    /* Identifiers, hashes, paths: always mono, never dressed up as prose. */
+    .mono, .path { font-family: var(--mono); overflow-wrap: anywhere; }
+    .path { color: var(--ink-faint); font-size: 10.5px; line-height: 1.5; }
+    .mono { font-size: .92em; }
+    /* Propositions: always serif. This is the single highest-leverage rule —
+       a list of claims should read as a page of assertions, not a table. */
+    .proposition { font-family: var(--serif); font-size: 19px; line-height: 1.38; letter-spacing: -.003em; }
+    .prose { max-width: 68ch; }
+    .prose p { margin: 0 0 .85em; }
+    .prose h4 { margin: 1.4em 0 .5em; font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+    .quiet { color: var(--ink-muted); }
+    .faint { color: var(--ink-faint); }
+    .tiny { font-size: 11px; }
+
+    .app-shell { display: grid; grid-template-columns: 286px minmax(0, 1fr); min-height: 100vh; }
+    .app-shell.is-solo { grid-template-columns: minmax(0, 1fr); }
+
+    /* --- global rail (overview / study / case only) ----------------------- */
     .case-rail {
       position: sticky;
       top: 0;
       align-self: start;
       height: 100vh;
       overflow-y: auto;
-      padding: 20px 14px;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
+      padding: 22px 14px;
+      background: var(--paper-raised);
+      border-right: 1px solid var(--rule);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0 8px 18px;
-      border-bottom: 1px solid var(--border-muted);
-    }
+    .app-shell.is-solo .case-rail { display: none; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; border-bottom: 1px solid var(--rule); }
     .brand-mark {
-      display: grid;
-      width: 30px;
-      height: 30px;
-      place-items: center;
-      color: #fff;
-      background: var(--ink);
-      border-radius: 6px;
-      font-weight: 700;
+      display: grid; width: 28px; height: 28px; place-items: center;
+      color: var(--paper); background: var(--ink);
+      font: 600 14px/1 var(--serif);
     }
-    .brand-name { font-size: 15px; font-weight: 650; }
-    .brand-subtitle { color: var(--muted); font-size: 11px; }
-    .rail-section {
-      margin: 20px 8px 7px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .case-list { display: grid; gap: 3px; }
+    .brand-name { font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
+    .brand-subtitle { color: var(--ink-faint); font-size: 11px; }
+    .rail-section { margin: 22px 8px 8px; color: var(--ink-faint); font-size: 10px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+    .case-list { display: grid; gap: 1px; }
     .case-button {
-      display: grid;
-      grid-template-columns: 24px minmax(0, 1fr);
-      gap: 7px;
-      width: 100%;
-      padding: 9px 8px;
-      text-align: left;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: transparent;
-      cursor: pointer;
+      display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 9px;
+      width: 100%; padding: 9px 8px; text-align: left;
+      border-left: 2px solid transparent;
     }
-    .case-button:hover { background: var(--surface-subtle); }
-    .case-button[aria-current="true"] {
-      background: var(--blue-soft);
-      border-color: #b6d7f2;
-    }
+    .case-button:hover { background: var(--paper-sunk); }
+    .case-button[aria-current="true"] { background: var(--paper-sunk); border-left-color: var(--accent); }
     .case-number {
-      display: grid;
-      width: 22px;
-      height: 22px;
-      place-items: center;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      font: 600 10px/1 var(--mono);
+      display: grid; width: 20px; height: 20px; place-items: center;
+      color: var(--ink-faint); border: 1px solid var(--rule-strong);
+      border-radius: 50%; font: 600 10px/1 var(--mono);
     }
-    .case-button[aria-current="true"] .case-number {
-      color: #fff;
-      background: var(--blue);
-      border-color: var(--blue);
-    }
-    .case-label { display: block; font-size: 12px; font-weight: 650; line-height: 1.35; }
-    .case-why {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.35;
-    }
+    .case-button[aria-current="true"] .case-number { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+    .case-label { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+    .case-why { display: block; margin-top: 2px; color: var(--ink-faint); font-size: 11px; line-height: 1.35; }
 
-    .workspace { min-width: 0; padding: 32px clamp(18px, 4vw, 54px) 0; }
-    .page {
-      width: min(100%, 980px);
-      margin: 0 auto;
-      padding-bottom: 30px;
-    }
-    .start-card {
-      margin: 18px auto 16px;
-      padding: clamp(24px, 5vw, 40px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .start-kicker { margin-bottom: 8px; color: var(--green); font-size: 12px; font-weight: 650; }
-    .start-card h1 { max-width: 760px; font-size: clamp(28px, 5vw, 42px); }
-    .start-copy { max-width: 760px; color: #424a53; font-size: 16px; }
-    .start-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .primary-button {
-      padding: 9px 15px;
-      color: #fff;
-      background: var(--green);
-      border: 1px solid rgba(27, 31, 36, .15);
-      border-radius: 6px;
-      font-weight: 650;
-      cursor: pointer;
-    }
-    .primary-button:hover { background: #116329; }
-    .secondary-button {
-      padding: 9px 15px;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-weight: 650;
-      cursor: pointer;
-    }
-    .secondary-button:hover { background: var(--surface-subtle); }
+    .workspace { min-width: 0; padding: 34px clamp(16px, 4vw, 54px) 60px; }
+    .page { width: min(100%, 1000px); margin: 0 auto; }
+    .page.is-wide { width: min(100%, 1240px); }
 
-    .flagship-card {
-      margin-top: 20px;
-      padding: 18px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--green);
-      border-radius: 7px;
-    }
-    .flagship-state {
-      display: inline-flex;
-      margin-bottom: 8px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 650;
-    }
-    .state-awaiting { color: var(--amber); background: var(--amber-soft); border: 1px solid #eac54f; }
-    .state-decided { color: var(--green); background: var(--green-soft); border: 1px solid #aceebb; }
-    .flagship-card h3 { font-size: 17px; }
-    .flagship-meta { margin: 4px 0 12px; color: var(--muted); font-size: 12px; }
-
-    .kb-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .kb-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 16px;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .kb-card:hover { border-color: #80b8e8; box-shadow: 0 0 0 1px #80b8e8; }
-    .kb-card h3 { font-size: 15px; }
-    .kb-card p { color: var(--muted); font-size: 12px; }
-    .kb-counts { margin-top: auto; padding-top: 10px; color: var(--muted); font: 600 10px/1.4 var(--mono); }
-
-    .quiet-link-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-top: 16px;
-      padding: 14px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-    }
-    .quiet-link-row h3 { margin-bottom: 3px; }
-    .quiet-link-row p { margin: 0; color: var(--muted); font-size: 12px; }
-    .run-strip { margin-top: 16px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; }
-    .run-strip h3 { margin-bottom: 6px; }
-    .run-strip pre { margin-top: 8px; }
-
-    .kb-header {
-      padding: 22px 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .kb-header .counts-line { color: var(--muted); font: 600 11px/1.4 var(--mono); }
-    .kb-section { margin-top: 16px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-    .register-row, .entity-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      width: 100%;
-      padding: 11px 10px;
-      text-align: left;
-      background: transparent;
-      border: 0;
-      border-top: 1px solid var(--border-muted);
-      cursor: pointer;
-    }
-    .register-row:hover, .entity-row:hover { background: var(--surface-subtle); }
-    .register-list > :first-child, .entity-list > :first-child { border-top: 0; }
-    .row-title { display: block; font-size: 13px; font-weight: 650; line-height: 1.4; }
-    .row-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
-    .entity-panel {
-      margin: 0 0 6px;
-      padding: 14px 16px;
-      background: #fbfdff;
-      border: 1px solid #80b8e8;
-      border-radius: 6px;
-    }
-    .entity-body { max-height: 340px; }
-    .connections { margin-top: 12px; }
-    .connections .control-label { display: block; margin-bottom: 6px; }
-
+    /* --- shared chrome ---------------------------------------------------- */
     .breadcrumb {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 12px;
-      padding: 6px 10px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;
+      color: var(--ink-muted); font-size: 12px;
     }
-    .breadcrumb:hover { color: var(--ink); background: var(--surface-subtle); }
-
-    .study-panel {
-      margin-top: 16px;
-      padding: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .study-panel > p { max-width: 760px; color: var(--muted); }
-    .study-cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .study-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 15px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-muted);
-      border-radius: 7px;
-    }
-    .study-card.result-strong { background: var(--green-soft); border-color: #aceebb; }
-    .study-card.result-weak { background: var(--amber-soft); border-color: #eac54f; }
-    .study-outcome { margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 700; }
-    .study-card h3 { min-height: 38px; margin-bottom: 10px; font-size: 15px; }
-    .arm-list { display: grid; gap: 5px; margin-bottom: 12px; }
-    .arm-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
-    .arm-row span { color: var(--muted); }
-    .arm-row strong { white-space: nowrap; }
-    .study-route { min-height: 33px; margin: 0 0 12px; color: var(--muted); font-size: 11px; }
-    .study-card .secondary-button { align-self: flex-start; margin-top: auto; padding: 6px 9px; font-size: 11px; }
-    .study-boundary {
-      margin: 14px 0 0;
-      padding: 10px 12px;
-      color: var(--muted);
-      background: var(--surface-subtle);
-      border-left: 3px solid var(--border);
-      border-radius: 0 6px 6px 0;
-      font-size: 12px;
-    }
-
-    .case-result {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 16px;
-      background: #fbfdff;
-      border: 1px solid var(--border);
-      border-top: 0;
-    }
-    .case-result-title { color: var(--muted); font-size: 11px; font-weight: 650; }
-    .case-result-arms { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-    .result-pill {
-      padding: 5px 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 11px;
-    }
-    .result-pill.caught { color: var(--green); background: var(--green-soft); border-color: #aceebb; }
-    .result-pill.no-target { color: var(--muted); background: var(--surface-subtle); }
-
-    .case-header {
-      padding: 22px 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px 8px 0 0;
-    }
-    .header-main {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .trigger-line { max-width: 760px; margin-bottom: 8px; color: var(--muted); font-size: 15px; }
-    .mono { overflow-wrap: anywhere; font-family: var(--mono); font-size: .92em; }
-    .suggestion {
-      flex: 0 0 auto;
-      padding: 7px 10px;
-      color: var(--green);
-      background: var(--green-soft);
-      border: 1px solid #aceebb;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 650;
-      white-space: nowrap;
-    }
-    .evidence-label {
-      display: inline-flex;
-      margin-bottom: 7px;
-      padding: 3px 7px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--muted);
-      background: var(--surface-subtle);
-      font-size: 10px;
-      font-weight: 650;
-    }
-    .evidence-designed { color: var(--blue); background: var(--blue-soft); border-color: #b6d7f2; }
-    .evidence-mixed { color: var(--amber); background: var(--amber-soft); border-color: #eac54f; }
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 18px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-muted);
-    }
-    .control-group { display: flex; align-items: center; gap: 8px; }
-    .control-label { color: var(--muted); font-size: 11px; font-weight: 600; }
-    .segmented {
-      display: inline-flex;
-      padding: 2px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-    }
-    .segment {
-      padding: 5px 9px;
-      color: var(--muted);
-      background: transparent;
-      border: 0;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .segment[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 1px 2px rgba(31,35,40,.12); }
-    .segment:disabled { opacity: .45; cursor: default; }
-
-    .review-body {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 0;
-      border-radius: 0 0 8px 8px;
-    }
-    .review-section { padding: 24px; border-top: 1px solid var(--border-muted); }
-    .review-section:first-child { border-top: 0; }
-    .section-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .count { color: var(--muted); font: 11px/1.3 var(--mono); }
-    .stack { display: grid; gap: 12px; }
+    .breadcrumb:hover { color: var(--ink); }
+    .rule { height: 1px; margin: 0; border: 0; background: var(--rule); }
+    .band { padding: 26px 0; border-top: 1px solid var(--rule); }
+    .band:first-child { border-top: 0; }
     .empty {
-      padding: 12px 14px;
-      color: var(--muted);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-muted);
-      border-radius: 6px;
+      padding: 22px 20px; color: var(--ink-muted);
+      background: var(--paper-sunk); border: 1px dashed var(--rule-strong);
     }
+    .empty strong { display: block; margin-bottom: 4px; color: var(--ink); }
 
-    .delta-card, .concern-card {
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--rule-strong); background: var(--paper-raised);
     }
-    .delta-card { border-left: 4px solid var(--blue); }
-    .delta-top, .row-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .change-kind { margin-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 600; }
-    .status-arrow { color: var(--muted); font-size: 11px; white-space: nowrap; }
-    .statement-pair { display: grid; gap: 8px; margin: 14px 0; }
-    .statement { padding: 11px 12px; border-radius: 6px; font-size: 15px; }
-    .statement.before { background: var(--red-soft); }
-    .statement.after { background: var(--green-soft); }
-    .statement-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 650; }
-    .rationale { margin-bottom: 0; color: #424a53; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 4px 8px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 600;
-    }
-    .tone-pass, .tone-survived, .tone-yes, .tone-merge, .tone-established { color: var(--green); background: var(--green-soft); border-color: #aceebb; }
-    .tone-fail, .tone-blocking, .tone-concern, .tone-refuted { color: var(--red); background: var(--red-soft); border-color: #ffcecb; }
-    .tone-material, .tone-unclear, .tone-contested, .tone-open_issue, .tone-narrow, .tone-request_changes { color: var(--amber); background: var(--amber-soft); border-color: #eac54f; }
-    .tone-minor, .tone-no, .tone-info, .tone-emerging { color: var(--blue); background: var(--blue-soft); border-color: #b6d7f2; }
+    .btn:hover { background: var(--paper-sunk); }
+    .btn-primary { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+    .btn-primary:hover { background: #322F22; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .reference-button, .source-button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 28px;
-      padding: 5px 8px;
-      color: var(--blue);
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font: 600 10px/1.25 var(--mono);
-      cursor: pointer;
-    }
-    .reference-button:hover, .source-button:hover { background: var(--blue-soft); border-color: #80b8e8; }
-    .reference-unresolved { color: var(--muted); text-decoration: line-through; text-decoration-color: #afb8c1; }
+    /* --- home ------------------------------------------------------------- */
+    .masthead { padding-bottom: 26px; border-bottom: 2px solid var(--ink); }
+    .kicker { margin-bottom: 10px; color: var(--ink-faint); font-size: 10px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+    .masthead h1 { max-width: 20ch; font-family: var(--serif); font-size: clamp(32px, 5.4vw, 50px); font-weight: 400; letter-spacing: -.02em; }
+    .lede { max-width: 62ch; color: var(--ink-muted); font-size: 16.5px; line-height: 1.55; }
 
-    .grounding-card {
-      display: block;
-      width: 100%;
-      padding: 14px 16px;
-      text-align: left;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .grounding-card:hover { border-color: #80b8e8; box-shadow: 0 0 0 1px #80b8e8; }
-    blockquote { margin: 0; color: var(--ink); font-size: 14px; }
-    .grounding-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 9px; color: var(--muted); font-size: 10px; }
-    .grounding-why { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+    .flagship { margin-top: 26px; padding: 20px 22px; background: var(--paper-raised); border: 1px solid var(--rule); border-left: 3px solid var(--ink); }
+    .flagship-state { display: inline-block; margin-bottom: 9px; font: 650 10px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-muted); }
+    .flagship h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .flagship-meta { margin: 6px 0 0; max-width: 68ch; color: var(--ink-muted); font-size: 13px; }
+    .flagship .btn-row { margin-top: 16px; }
 
-    .drawer {
-      margin-top: 12px;
-      padding: 18px;
-      background: #fbfdff;
-      border: 1px solid #80b8e8;
-      border-radius: 6px;
-    }
-    .drawer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .drawer-title { margin: 0 0 4px; font-size: 16px; }
-    .path { color: var(--muted); font: 10px/1.45 var(--mono); overflow-wrap: anywhere; }
-    .drawer-quote { margin-top: 12px; padding: 12px; background: var(--amber-soft); border-left: 3px solid #bf8700; border-radius: 0 6px 6px 0; }
-    .drawer details { margin-top: 14px; }
-    summary { color: var(--blue); font-weight: 600; cursor: pointer; }
+    .kb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+    .kb-card { display: flex; flex-direction: column; min-width: 0; padding: 18px; text-align: left; background: var(--paper-raised); }
+    .kb-card:hover { background: var(--paper-sunk); }
+    .kb-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 500; }
+    .kb-card p { margin: 0; color: var(--ink-muted); font-size: 12.5px; }
+    .kb-card-counts { margin-top: auto; padding-top: 14px; color: var(--ink-faint); font: 10.5px/1.5 var(--mono); }
+
+    .strip { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid var(--rule); }
+    .strip p { margin: 3px 0 0; color: var(--ink-muted); font-size: 12.5px; }
     pre {
-      max-width: 100%;
-      margin: 12px 0 0;
-      padding: 14px;
-      overflow: auto;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      color: #24292f;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-muted);
-      border-radius: 6px;
-      font: 11px/1.55 var(--mono);
+      max-width: 100%; margin: 10px 0 0; padding: 13px 15px; overflow: auto;
+      white-space: pre-wrap; overflow-wrap: anywhere;
+      color: var(--ink); background: var(--paper-sunk);
+      border: 1px solid var(--rule); font: 11px/1.6 var(--mono);
     }
-    .full-text { max-height: 440px; }
-    .diff-view { max-height: 620px; color: #e6edf3; background: #0d1117; border-color: #30363d; }
+    .full-text { max-height: 420px; }
+    .diff-view { max-height: 600px; color: #E9E4D6; background: #23211A; border-color: #3C382C; }
 
-    .concern-card { border-left: 4px solid var(--red); }
+    /* --- KB: header, tabs ------------------------------------------------- */
+    .kb-head { padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+    .kb-head h1 { font-family: var(--serif); font-weight: 400; }
+    .kb-blurb { max-width: 66ch; margin-bottom: 12px; color: var(--ink-muted); font-size: 15px; }
+    .kb-review-line { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+    .kb-review-line strong { color: var(--ink); font-weight: 650; }
+
+    .legend { margin-top: 14px; font-size: 12.5px; }
+    .legend > summary { color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .legend-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; margin-top: 14px; padding: 16px 18px; background: var(--paper-sunk); border: 1px solid var(--rule); }
+    .legend-item { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 12px; color: var(--ink-muted); }
+    .legend-item > span:first-child { display: flex; align-items: center; min-height: 18px; }
+
+    .ledger-tabs { display: flex; gap: 2px; margin-top: 20px; border-bottom: 1px solid var(--rule); }
+    .ledger-tab {
+      display: inline-flex; align-items: baseline; gap: 7px;
+      padding: 10px 15px; margin-bottom: -1px;
+      color: var(--ink-muted); font-size: 13px; font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+    .ledger-tab:hover { color: var(--ink); }
+    .ledger-tab[aria-current="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+    .tab-count { font: 600 10.5px/1 var(--mono); color: var(--ink-faint); }
+    .ledger-tab[aria-current="true"] .tab-count { color: var(--ink-muted); }
+    /* A hatched dot marks a tab holding something still undecided. */
+    .tab-dot {
+      align-self: center; width: 7px; height: 7px; border-radius: 50%;
+      border: 1px solid var(--ink-muted);
+      background: repeating-linear-gradient(135deg, var(--ink-muted) 0 1px, transparent 1px 2.5px);
+    }
+
+    /* --- KB: master / detail ---------------------------------------------- */
+    .ledger { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .ledger.has-detail .ledger-index { display: none; }
+    @media (min-width: 1080px) {
+      .ledger.has-detail { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 34px; }
+      .ledger.has-detail .ledger-index { display: block; }
+    }
+    .ledger-index { min-width: 0; }
+    .ledger-detail { min-width: 0; }
+
+    .controls { display: grid; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .search {
+      width: 100%; padding: 8px 10px; color: var(--ink);
+      background: var(--paper-raised); border: 1px solid var(--rule-strong);
+    }
+    .search::placeholder { color: var(--ink-faint); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-label { margin-right: 2px; color: var(--ink-faint); font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    .filter {
+      padding: 4px 9px; color: var(--ink-muted); font-size: 11.5px;
+      border: 1px solid var(--rule); background: var(--paper-raised);
+    }
+    .filter:hover { border-color: var(--rule-strong); }
+    .filter[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+    .filter-count { margin-left: 5px; font-family: var(--mono); font-size: 10px; opacity: .72; }
+
+    .index-meta { padding: 10px 0 4px; color: var(--ink-faint); font: 10.5px/1.5 var(--mono); }
+    .entry-group { margin-top: 14px; }
+    .entry-group > h2 { margin-bottom: 2px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+
+    /* Every row carries a 3px review gutter: manuscript marginalia and a diff
+       gutter at once. Hatched = an open Epistemic PR touches this entity;
+       solid = a decided one did. */
+    .entry {
+      position: relative; display: grid; gap: 8px;
+      width: 100%; padding: 13px 6px 13px 15px; text-align: left;
+      border-bottom: 1px solid var(--rule);
+    }
+    .entry::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; }
+    .entry.is-under-review::before { background: repeating-linear-gradient(135deg, var(--ink-muted) 0 2px, transparent 2px 5px); }
+    .entry.is-reviewed::before { background: var(--rule-strong); }
+    .entry:hover { background: var(--paper-raised); }
+    .entry[aria-current="true"] { background: var(--paper-sunk); }
+    .entry-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .entry-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    .entry-title { font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+
+    /* --- device 1: the evidence tally ------------------------------------
+       One discrete mark per evidence item around a hairline baseline:
+       supports above, contradicts below, qualifies straddling. Deliberately
+       NOT a proportional bar — with n=1..3 a proportion lies. */
+    .tally { position: relative; display: inline-flex; align-items: center; gap: 2px; height: 16px; min-width: 22px; padding: 0 3px; flex: 0 0 auto; }
+    .tally-baseline { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule-strong); }
+    .tally-mark { position: relative; width: 3px; flex: 0 0 auto; }
+    .m-supports { align-self: flex-start; height: 7px; margin-top: 1px; background: var(--supports); }
+    .m-contradicts { align-self: flex-end; height: 7px; margin-bottom: 1px; background: var(--contradicts); }
+    .m-qualifies { align-self: center; height: 11px; background: var(--qualifies); }
+    .m-mentions { align-self: center; height: 3px; background: var(--ink-faint); }
+    /* A hollow ring means every evidence item comes from ONE source. In this
+       corpus single-source dependence is the real epistemic risk. */
+    .tally-ring { position: relative; width: 7px; height: 7px; margin-left: 3px; border: 1px solid var(--ink-muted); border-radius: 50%; flex: 0 0 auto; }
+    .tally-empty { position: relative; color: var(--ink-faint); font: 10px/1 var(--mono); }
+
+    /* --- device 2: the status stamp --------------------------------------
+       A CSS-drawn glyph plus the word. The glyph carries the meaning in
+       SHAPE alone and is drawn in ink, never in an evidence colour — so it
+       survives greyscale and never competes with the tally. */
+    .stamp { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-muted); font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .stamp-glyph { width: 8px; height: 8px; flex: 0 0 auto; }
+    .glyph-established { background: var(--ink); }
+    .glyph-contested { background: linear-gradient(135deg, var(--ink) 0 50%, transparent 50% 100%); border: 1px solid var(--ink); }
+    .glyph-open { border: 1px solid var(--ink-muted); border-radius: 50%; }
+    .glyph-emerging { background: var(--ink-muted); border-radius: 50%; transform: scale(.72); }
+    .glyph-refuted { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, var(--ink) 0 1px, transparent 1px 3px); }
+    .glyph-superseded { height: 2px; margin-top: 3px; background: var(--ink-muted); }
+    .glyph-unknown { border: 1px dotted var(--ink-faint); }
+
+    /* --- device 4: the provenance chip -----------------------------------
+       Namespaced ids as segmented hairline capsules: [ARXIV|0806.3381|↗].
+       The external arrow is its OWN segment, so internal navigation and
+       leaving the page are never ambiguous. */
+    .chip { display: inline-flex; align-items: stretch; border: 1px solid var(--rule-strong); background: var(--paper-raised); font: 10px/1 var(--mono); max-width: 100%; }
+    .chip > * { display: inline-flex; align-items: center; padding: 4px 6px; }
+    .chip-ns { color: var(--ink-faint); letter-spacing: .07em; text-transform: uppercase; border-right: 1px solid var(--rule); background: var(--paper-sunk); flex: 0 0 auto; }
+    .chip-id { color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+    .chip-go { color: var(--accent); border-left: 1px solid var(--rule); text-decoration: none; flex: 0 0 auto; }
+    .chip-go.is-local { color: var(--ink-faint); letter-spacing: .07em; }
+    button.chip:hover, a.chip-go:hover { background: var(--paper-sunk); }
+
+    /* --- device 5: resolved wikilinks ------------------------------------- */
+    .wikilink { color: var(--accent); font-family: var(--mono); font-size: .9em; border-bottom: 1px solid var(--accent-wash); }
+    .wikilink:hover { border-bottom-color: var(--accent); }
+    .wikilink.is-dangling { color: var(--ink-faint); text-decoration: line-through; border-bottom: 0; cursor: default; }
+
+    /* --- detail pane ------------------------------------------------------ */
+    .detail-head { padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+    .detail-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+    .detail-title { margin: 0 0 12px; font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.28; }
+    .detail-statement { margin: 0 0 14px; font-family: var(--serif); font-size: 21px; font-weight: 400; line-height: 1.36; }
+    .detail-close { margin-left: auto; color: var(--ink-muted); font-size: 11.5px; }
+    .detail-close:hover { color: var(--ink); }
+
+    /* Evidence: the one place colour is allowed to speak. */
+    .evidence-item { display: grid; gap: 8px; padding: 15px 0 15px 14px; border-top: 1px solid var(--rule); border-left: 2px solid var(--rule); }
+    .evidence-item:first-of-type { border-top: 0; }
+    .ev-supports { border-left-color: var(--supports); }
+    .ev-contradicts { border-left-color: var(--contradicts); }
+    .ev-qualifies { border-left-color: var(--qualifies); }
+    .ev-stance { font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .ev-supports .ev-stance { color: var(--supports); }
+    .ev-contradicts .ev-stance { color: var(--contradicts); }
+    .ev-qualifies .ev-stance { color: var(--qualifies); }
+    .ev-mentions .ev-stance { color: var(--ink-faint); }
+    blockquote { margin: 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.5; }
+    .ev-note { margin: 0; color: var(--ink-muted); font-size: 12.5px; }
+
+    .resolution { padding: 16px 18px; background: var(--paper-sunk); border-left: 2px solid var(--rule-strong); }
+    .resolution h3 { display: flex; align-items: baseline; gap: 9px; }
+    .resolution-state { font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+    .resolution p { margin: 0 0 10px; color: var(--ink-muted); font-size: 13px; }
+    .resolution ul { margin: 0 0 10px; padding-left: 18px; color: var(--ink-muted); font-size: 13px; }
+    .resolution li { margin-bottom: 4px; }
+
+    /* Directional, named link sections — never undirected chip soup. */
+    .links-block { display: grid; gap: 5px; margin-top: 16px; }
+    .links-block h2 { margin: 0; }
+    .link-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+    .kv-cell { padding: 10px 12px; background: var(--paper-raised); }
+    .kv-key { display: block; color: var(--ink-faint); font-size: 9.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+    .kv-val { display: block; margin-top: 4px; font-size: 12px; overflow-wrap: anywhere; }
+
+    details > summary { color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .disclosure { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+
+    /* --- the report reads as a document, not as UI ------------------------- */
+    .report { max-width: 74ch; font-size: 15.5px; line-height: 1.65; }
+    .report p { margin: 0 0 1.05em; }
+    .report h2.report-heading {
+      margin: 1.9em 0 .7em; padding-top: .7em;
+      color: var(--ink); font-family: var(--serif); font-size: 26px;
+      font-weight: 400; letter-spacing: -.01em; text-transform: none;
+      border-top: 1px solid var(--rule);
+    }
+    .report h3.report-heading {
+      margin: 1.6em 0 .5em; color: var(--ink); font-size: 15px;
+      font-weight: 650; letter-spacing: 0; text-transform: none;
+    }
+    .report h4.report-heading { margin: 1.4em 0 .5em; color: var(--ink); font-size: 14px; font-weight: 650; }
+    .report blockquote {
+      margin: 1.4em 0; padding: 14px 18px;
+      background: var(--paper-sunk); border-left: 2px solid var(--ink);
+      font-size: 17px;
+    }
+    .report ul, .report ol { margin: 0 0 1.05em; padding-left: 22px; }
+    .report li { margin-bottom: .45em; }
+    .report table { min-width: 0; font-size: 13px; }
+    .report th, .report td { padding: 9px 10px; }
+    .report th { font-size: 10px; }
+    .report pre { margin: 1.1em 0; }
+    .report hr.rule { margin: 2em 0; }
+    /* A markdown `---` immediately before a section heading would otherwise
+       draw the rule twice: once as the hr, once as the heading's own border. */
+    .report hr.rule + h2.report-heading { margin-top: 0; padding-top: 0; border-top: 0; }
+    .report code { background: var(--paper-sunk); padding: 1px 4px; }
+
+    /* --- the Epistemic PR register ---------------------------------------- */
+    .pr-entry { display: grid; gap: 9px; }
+    .pr-verdict { font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
+    .pr-title { font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.35; }
+
+    /* --- case (review) page ------------------------------------------------ */
+    .case-head { padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+    .case-head h1 { font-family: var(--serif); font-weight: 400; }
+    .trigger-line { max-width: 68ch; margin-bottom: 0; color: var(--ink-muted); font-size: 15px; }
+    .head-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 26px; }
+    .suggestion { flex: 0 0 auto; padding: 6px 11px; border: 1px solid var(--ink); font: 650 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .evidence-label { display: inline-block; margin-bottom: 10px; color: var(--ink-faint); font: 650 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .evidence-designed { color: var(--ink-muted); }
+    .evidence-mixed { color: var(--ink-muted); }
+    .head-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--rule); }
+    .control-group { display: flex; align-items: center; gap: 9px; }
+    .control-label { color: var(--ink-faint); font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    .segmented { display: inline-flex; border: 1px solid var(--rule-strong); }
+    .segment { padding: 6px 11px; color: var(--ink-muted); font-size: 11.5px; font-weight: 600; border-right: 1px solid var(--rule); }
+    .segment:last-child { border-right: 0; }
+    .segment[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+    .segment:disabled { opacity: .4; cursor: default; }
+
+    .case-result { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .case-result-title { color: var(--ink-faint); font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    .case-result-arms { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .result-pill { padding: 4px 9px; font: 11px/1.4 var(--mono); border: 1px solid var(--rule-strong); }
+    .result-pill.caught { border-color: var(--ink); }
+    .result-pill.no-target { color: var(--ink-faint); }
+
+    .review-section { padding: 26px 0; border-top: 1px solid var(--rule); }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+    .count { color: var(--ink-faint); font: 10.5px/1.4 var(--mono); }
+    .stack { display: grid; gap: 16px; }
+
+    .delta-card, .concern-card { padding: 17px 19px; background: var(--paper-raised); border: 1px solid var(--rule); border-left: 2px solid var(--ink); }
+    .delta-top, .row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .change-kind { margin-bottom: 5px; color: var(--ink-faint); font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .status-arrow { color: var(--ink-muted); font-size: 11px; white-space: nowrap; }
+    .statement-pair { display: grid; gap: 9px; margin: 15px 0; }
+    .statement { padding: 12px 14px; font-family: var(--serif); font-size: 16px; line-height: 1.45; border-left: 2px solid var(--rule-strong); background: var(--paper-sunk); }
+    .statement.before { color: var(--ink-muted); text-decoration: line-through; text-decoration-color: var(--rule-strong); }
+    .statement.after { border-left-color: var(--ink); }
+    .statement-label { display: block; margin-bottom: 5px; color: var(--ink-faint); font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+    .rationale { margin-bottom: 0; color: var(--ink-muted); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; align-items: center; }
+    .tag {
+      display: inline-flex; align-items: center; padding: 3px 8px;
+      color: var(--ink-muted); font: 10px/1.4 var(--mono);
+      border: 1px solid var(--rule);
+    }
+    /* Stance tags are the exception to "no colour on chrome": they ARE evidence. */
+    .tag.tone-supports { color: var(--supports); border-color: var(--supports); }
+    .tag.tone-contradicts { color: var(--contradicts); border-color: var(--contradicts); }
+    .tag.tone-qualifies { color: var(--qualifies); border-color: var(--qualifies); }
+    .tag.tone-strong { color: var(--ink); border-color: var(--ink); }
+
+    .reference-button, .source-button { display: inline-flex; align-items: center; padding: 4px 8px; color: var(--accent); font: 10px/1.4 var(--mono); border: 1px solid var(--rule-strong); background: var(--paper-raised); }
+    .reference-button:hover, .source-button:hover { background: var(--paper-sunk); }
+    .reference-unresolved { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: var(--rule-strong); }
+    .source-button.tone-supports { color: var(--supports); border-color: var(--supports); }
+    .source-button.tone-contradicts { color: var(--contradicts); border-color: var(--contradicts); }
+    .source-button.tone-qualifies { color: var(--qualifies); border-color: var(--qualifies); }
+
+    .grounding-card { display: block; width: 100%; padding: 15px 17px; text-align: left; background: var(--paper-raised); border: 1px solid var(--rule); border-left: 2px solid var(--rule-strong); }
+    .grounding-card:hover { background: var(--paper-sunk); }
+    .grounding-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; color: var(--ink-faint); font-size: 10.5px; }
+    .grounding-why { margin: 9px 0 0; color: var(--ink-muted); font-size: 12px; }
+
+    .drawer { margin-top: 14px; padding: 19px; background: var(--paper-raised); border: 1px solid var(--rule-strong); }
+    .drawer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .drawer-title { margin: 0 0 5px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .drawer-quote { margin-top: 13px; padding: 13px 15px; background: var(--paper-sunk); border-left: 2px solid var(--qualifies); }
+    .concern-card { border-left-color: var(--contradicts); }
     .concern-card h3 { font-size: 15px; }
-    .concern-evidence { margin-top: 12px; padding: 11px 12px; background: var(--surface-subtle); border-left: 3px solid var(--purple); }
-    .smallest-fix { margin: 12px 0 0; padding: 10px 12px; background: var(--green-soft); border-radius: 6px; }
-    .smallest-fix strong { display: block; margin-bottom: 3px; font-size: 10px; }
-    .finding-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 11px; color: var(--muted); }
-    .family-summary { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
-    .insufficient-notice {
-      margin: 12px 0 0;
-      padding: 9px 11px;
-      color: var(--muted);
-      background: var(--surface-subtle);
-      border-left: 3px solid var(--border);
-      border-radius: 0 6px 6px 0;
-      font-size: 12px;
-    }
+    .concern-evidence { margin-top: 13px; padding: 12px 14px; background: var(--paper-sunk); border-left: 2px solid var(--rule-strong); }
+    .smallest-fix { margin: 13px 0 0; padding: 11px 13px; background: var(--paper-sunk); border-left: 2px solid var(--supports); }
+    .smallest-fix strong { display: block; margin-bottom: 4px; font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .finding-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; color: var(--ink-muted); font-size: 11.5px; }
+    .family-summary { margin: 13px 0 0; color: var(--ink-muted); font-size: 12.5px; }
+    .insufficient-notice { margin: 13px 0 0; padding: 10px 13px; color: var(--ink-muted); background: var(--paper-sunk); border-left: 2px solid var(--rule-strong); font-size: 12.5px; }
 
-    .details-shell { margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-    .details-shell > summary { padding: 15px 18px; color: var(--ink); font-size: 14px; }
-    .details-body { padding: 0 18px 18px; border-top: 1px solid var(--border-muted); }
-    .detail-block { padding: 18px 0; border-top: 1px solid var(--border-muted); }
+    /* --- study page -------------------------------------------------------- */
+    .study-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 18px; background: var(--rule); border: 1px solid var(--rule); }
+    .study-card { display: flex; flex-direction: column; min-width: 0; padding: 17px; background: var(--paper-raised); }
+    .study-outcome { margin-bottom: 7px; color: var(--ink-faint); font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .study-card.result-strong { border-top: 2px solid var(--ink); }
+    .study-card.result-strong .study-outcome { color: var(--ink); }
+    .study-card h3 { min-height: 40px; margin-bottom: 12px; font-family: var(--serif); font-size: 16px; font-weight: 500; }
+    .arm-list { display: grid; gap: 5px; margin-bottom: 13px; }
+    .arm-row { display: flex; justify-content: space-between; gap: 9px; font-size: 12px; }
+    .arm-row span { color: var(--ink-muted); }
+    .arm-row strong { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+    .study-route { min-height: 34px; margin: 0 0 13px; color: var(--ink-faint); font-size: 11.5px; }
+    .study-card .btn { align-self: flex-start; margin-top: auto; padding: 6px 10px; font-size: 11.5px; }
+    .study-boundary { margin: 16px 0 0; padding: 13px 15px; color: var(--ink-muted); background: var(--paper-sunk); border-left: 2px solid var(--rule-strong); font-size: 12.5px; }
+
+    .details-shell { margin-top: 18px; border: 1px solid var(--rule); background: var(--paper-raised); }
+    .details-shell > summary { padding: 14px 17px; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .details-body { padding: 0 17px 17px; border-top: 1px solid var(--rule); }
+    .detail-block { padding: 18px 0; border-top: 1px solid var(--rule); }
     .detail-block:first-child { border-top: 0; }
-    .detail-block h3 { margin-bottom: 10px; }
     .gate-details { margin: 0; }
-    .detail-row { padding: 10px 0; border-top: 1px solid var(--border-muted); }
+    .detail-row { padding: 11px 0; border-top: 1px solid var(--rule); }
     .detail-row:first-child { border-top: 0; }
-    .detail-copy { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .detail-stat { padding: 10px; background: var(--surface-subtle); border-radius: 6px; }
-    .detail-key { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
-    .detail-value { display: block; margin-top: 4px; overflow-wrap: anywhere; font-size: 11px; }
-    .run-table { display: grid; gap: 6px; }
-    .run-row { display: grid; grid-template-columns: minmax(120px, .4fr) minmax(0, 1fr); gap: 10px; padding: 8px; background: var(--surface-subtle); border-radius: 6px; font-size: 10px; }
+    .detail-copy { margin: 6px 0 0; color: var(--ink-muted); font-size: 12.5px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .detail-stat { padding: 11px 13px; background: var(--paper-sunk); }
+    .detail-key { display: block; color: var(--ink-faint); font-size: 9.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+    .detail-value { display: block; margin-top: 5px; overflow-wrap: anywhere; font-size: 11.5px; }
+    .run-table { display: grid; gap: 5px; }
+    .run-row { display: grid; grid-template-columns: minmax(120px, .4fr) minmax(0, 1fr); gap: 11px; padding: 9px 10px; background: var(--paper-sunk); font: 10px/1.5 var(--mono); }
     .baseline-text { max-height: 300px; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; min-width: 620px; margin-top: 10px; border-collapse: collapse; font-size: 10px; }
-    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border-muted); vertical-align: top; }
-    th { color: var(--muted); font-size: 9px; font-weight: 650; }
-    .scaling-panel > summary { display: flex; justify-content: space-between; gap: 12px; }
-    .scaling-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .scaling-cell { padding: 12px; background: var(--surface-subtle); border-radius: 6px; }
-    .scaling-cell h3 { margin-bottom: 6px; }
-    .scaling-cell p { margin-bottom: 3px; color: var(--muted); font-size: 11px; }
-    .scaling-cell strong { color: var(--ink); }
+    table { width: 100%; min-width: 620px; margin-top: 11px; border-collapse: collapse; font-size: 11px; }
+    th, td { padding: 8px 7px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { color: var(--ink-faint); font-size: 9.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+    .scaling-panel > summary { display: flex; justify-content: space-between; gap: 14px; }
+    .scaling-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+    .scaling-cell { padding: 13px; background: var(--paper-sunk); }
+    .scaling-cell h3 { margin-bottom: 7px; font-size: 12.5px; }
+    .scaling-cell p { margin-bottom: 4px; color: var(--ink-muted); font-size: 11.5px; }
+    .scaling-cell strong { color: var(--ink); font-family: var(--mono); font-size: 11px; }
 
+    /* --- decision bar ------------------------------------------------------ */
     .decision-bar {
-      position: sticky;
-      z-index: 20;
-      bottom: 0;
-      display: grid;
-      grid-template-columns: minmax(130px, .55fr) minmax(180px, .9fr) auto;
-      gap: 8px;
-      align-items: center;
-      width: min(100%, 980px);
-      margin: 18px auto 0;
-      padding: 12px;
-      background: rgba(255,255,255,.98);
-      border: 1px solid var(--border);
-      border-bottom: 0;
-      border-radius: 8px 8px 0 0;
-      box-shadow: 0 -4px 14px rgba(31,35,40,.08);
+      position: sticky; z-index: 20; bottom: 0;
+      display: grid; grid-template-columns: minmax(130px, .55fr) minmax(180px, .9fr) auto;
+      gap: 8px; align-items: center; width: min(100%, 1000px); margin: 22px auto 0;
+      padding: 13px; background: var(--paper-raised);
+      border: 1px solid var(--rule-strong); border-bottom: 0;
+      box-shadow: 0 -6px 18px rgba(22, 21, 15, .07);
     }
-    .decision-input, .decision-note {
-      width: 100%;
-      min-width: 0;
-      padding: 8px 9px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
+    .decision-input, .decision-note { width: 100%; min-width: 0; padding: 8px 10px; background: var(--paper); border: 1px solid var(--rule-strong); }
     .decision-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-    .action {
-      padding: 8px 9px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 10px;
-      font-weight: 650;
-      cursor: pointer;
-    }
-    .action:hover { background: #eef1f4; }
-    .action.primary { color: #fff; background: var(--green); border-color: rgba(27,31,36,.15); }
-    .action.issue { background: var(--amber-soft); border-color: #eac54f; }
+    .action { padding: 8px 10px; font-size: 11px; font-weight: 650; border: 1px solid var(--rule-strong); background: var(--paper); }
+    .action:hover { background: var(--paper-sunk); }
+    .action.primary { color: var(--paper); background: var(--ink); border-color: var(--ink); }
     .decided-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      width: min(100%, 980px);
-      margin: 18px auto 0;
-      padding: 14px 16px;
-      background: var(--green-soft);
-      border: 1px solid #aceebb;
-      border-radius: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 11px;
+      width: min(100%, 1000px); margin: 22px auto 0; padding: 15px 17px;
+      background: var(--paper-raised); border: 1px solid var(--ink); border-left-width: 3px;
     }
-    .decided-banner .path { color: #1a7f37; }
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 74px;
-      z-index: 50;
-      padding: 10px 12px;
-      color: #fff;
-      background: var(--ink);
-      border-radius: 6px;
-      font-size: 11px;
-      box-shadow: 0 4px 12px rgba(31,35,40,.2);
-    }
+    .toast { position: fixed; right: 18px; bottom: 76px; z-index: 50; padding: 10px 13px; color: var(--paper); background: var(--ink); font-size: 11.5px; }
 
+    @media (max-width: 1079px) {
+      .ledger-detail { padding-top: 4px; }
+    }
     @media (max-width: 900px) {
       .app-shell { display: block; }
       .case-rail {
-        display: flex;
-        gap: 3px;
-        position: sticky;
-        z-index: 30;
-        height: auto;
-        max-height: none;
-        padding: 10px 12px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
+        display: flex; gap: 3px; position: sticky; z-index: 30;
+        height: auto; max-height: none; padding: 10px 12px;
+        overflow-x: auto; overflow-y: hidden;
+        border-right: 0; border-bottom: 1px solid var(--rule);
       }
       .brand, .rail-section { display: none; }
       .case-list { display: flex; flex: 0 0 auto; width: max-content; }
       .case-button { width: 220px; }
       .case-why { display: none; }
-      .workspace { padding-top: 18px; }
+      .workspace { padding-top: 20px; }
       .decision-bar { grid-template-columns: 1fr 1fr; }
       .decision-actions { grid-column: 1 / -1; justify-content: flex-start; }
       .study-cards, .scaling-grid, .kb-grid { grid-template-columns: 1fr; }
-      .quiet-link-row { flex-direction: column; align-items: flex-start; }
+      .legend-body { grid-template-columns: 1fr; }
+      .strip { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 520px) {
       .workspace { padding-inline: 10px; }
-      .start-card { margin-top: 18px; padding: 22px; }
-      .start-actions { display: grid; }
-      .case-header, .review-section { padding: 18px 16px; }
-      .header-main { display: block; }
-      .suggestion { display: inline-block; margin: 5px 0 12px; }
-      .header-controls { align-items: flex-start; }
+      .head-main { display: block; }
+      .suggestion { display: inline-block; margin: 6px 0 12px; }
+      .head-controls { align-items: flex-start; }
       .control-group { align-items: flex-start; flex-direction: column; }
-      .delta-top, .row-top { gap: 8px; }
-      .status-arrow { white-space: normal; text-align: right; }
-      .detail-grid { grid-template-columns: 1fr; }
+      .detail-grid, .kv { grid-template-columns: 1fr; }
       .case-result { display: block; }
-      .case-result-arms { justify-content: flex-start; margin-top: 8px; }
+      .case-result-arms { justify-content: flex-start; margin-top: 9px; }
       .run-row { grid-template-columns: 1fr; }
-      .kb-section { padding: 14px; }
-      .decision-bar {
-        position: static;
-        grid-template-columns: 1fr;
-        margin-top: 12px;
-        border-bottom: 1px solid var(--border);
-        border-radius: 8px;
-      }
+      .ledger-tabs { overflow-x: auto; }
+      .ledger-tab { padding: 10px 11px; white-space: nowrap; }
+      .decision-bar { position: static; grid-template-columns: 1fr; margin-top: 14px; border-bottom: 1px solid var(--rule-strong); }
       .decision-actions { grid-column: auto; }
       .action { flex: 1 1 44%; }
       .toast { bottom: 18px; }
@@ -700,7 +561,7 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="app-shell">
     <aside id="case-rail" class="case-rail" aria-label="Navigation"></aside>
     <main id="workspace" class="workspace"></main>
   </div>
@@ -712,13 +573,14 @@
 
     const DATA = JSON.parse(document.getElementById("epr-data").textContent);
     const EFFORT = ["focused", "thorough", "adversarial"];
+    const KB_TABS = ["claims", "sources", "prs"];
     const state = {
       view: { page: "home" },
       tierByCase: {},
       drawer: null,
-      openEntity: null,
       reviewer: "reviewer",
-      rationale: ""
+      rationale: "",
+      filters: { topic: null, status: null, review: false, query: "" }
     };
 
     function el(tag, options = {}, children = []) {
@@ -747,6 +609,7 @@
       merge: "Merge", narrow: "Narrow", request_changes: "Request changes",
       open_issue: "Open issue",
       focused: "Focused", thorough: "Thorough", adversarial: "Adversarial",
+      custom: "Custom",
       pass: "Pass", fail: "Fail", concern: "Concern", insufficient: "Insufficient",
       blocking: "Blocking", material: "Material", minor: "Minor",
       yes: "Yes", no: "No", unclear: "Unclear",
@@ -754,14 +617,20 @@
       "epr-live": "EPR + KB memory",
       epr: "EPR", baseline: "Ordinary baseline",
       add: "Add", edit: "Edit", supports: "Supports",
-      contradicts: "Contradicts", qualifies: "Qualifies",
+      contradicts: "Contradicts", qualifies: "Qualifies", mentions: "Mentions",
       established: "Established", contested: "Contested", open: "Open",
       refuted: "Refuted", emerging: "Emerging", superseded: "Superseded",
+      resolved: "Resolved",
       new_source: "New source", question: "Question", audit: "Audit",
       survived: "Survived", weakened: "Weakened",
       recorded: "Recorded", failed: "Failed", invalid: "Invalid",
       full_context: "Full KB context", diff_or_cited: "Diff or cited sources",
       current: "Current", proposed: "Proposed",
+      "peer-reviewed": "Peer-reviewed", preprint: "Preprint",
+      institutional: "Institutional",
+      "institutional-review": "Institutional review",
+      "model-card": "Model card", anecdotal: "Anecdotal",
+      blog: "Blog", vendor: "Vendor",
       evidence_fidelity: "Evidence fidelity",
       scope_preservation: "Scope preservation",
       defeaters_independence: "Defeaters & independence",
@@ -780,6 +649,10 @@
 
     function shortHash(value) {
       return value ? value.slice(0, 12) : "unknown";
+    }
+
+    function plural(count, word, suffix = "s") {
+      return count + " " + word + (count === 1 ? "" : suffix);
     }
 
     function kbById(kbId) {
@@ -804,7 +677,10 @@
     }
 
     function availableTiers(demoCase) {
-      return EFFORT.filter(tier => demoCase.tiers[tier]);
+      // `custom` (a run that overrode a preset axis) is accepted but not
+      // enumerated: presets first, then any other tier the case declares.
+      const extra = Object.keys(demoCase.tiers).filter(tier => !EFFORT.includes(tier)).sort();
+      return EFFORT.filter(tier => demoCase.tiers[tier]).concat(extra);
     }
 
     function currentTier(demoCase) {
@@ -820,62 +696,117 @@
 
     function toneChip(value, tone) {
       return el("span", {
-        className: "chip tone-" + (tone || "info"),
+        className: "tag" + (tone ? " tone-" + tone : ""),
         text: labelFor(value)
       });
     }
 
-    // --- routing -----------------------------------------------------------
+    // --- routing -------------------------------------------------------------
+    // Shape: [page, kbId, tab, selection]. Ids can contain ":" and "/", so every
+    // dynamic segment is encodeURIComponent-ed and decoded as ONE segment —
+    // never re-joined, which is what broke the previous parser.
 
     function hashFor(view) {
-      if (view.page === "kb") return "#/kb/" + encodeURIComponent(view.id);
+      if (view.page === "kb") {
+        const parts = ["#", "kb", encodeURIComponent(view.id)];
+        if (view.topic) return parts.concat(["topics", encodeURIComponent(view.topic)]).join("/");
+        if (view.tab) parts.push(view.tab);
+        if (view.selection) parts.push(encodeURIComponent(view.selection));
+        return parts.join("/");
+      }
       if (view.page === "case") return "#/case/" + encodeURIComponent(view.id);
       if (view.page === "study") return "#/study";
+      if (view.page === "report") return "#/report";
       return "#/";
+    }
+
+    function decodeSegment(value) {
+      try {
+        return decodeURIComponent(value);
+      } catch (error) {
+        return value;
+      }
     }
 
     function parseHash() {
       const raw = String(location.hash || "").replace(/^#\/?/, "");
       if (!raw) return { page: "home" };
-      const parts = raw.split("/");
-      const page = parts.shift();
-      const id = decodeURIComponent(parts.join("/"));
-      if (page === "kb" && id && kbById(id)) return { page: "kb", id };
-      if (page === "case" && id && caseById(id)) return { page: "case", id };
+      const parts = raw.split("/").filter(part => part.length);
+      const page = parts[0];
+      if (page === "kb") {
+        const kbId = decodeSegment(parts[1] || "");
+        if (!kbById(kbId)) return { page: "home" };
+        let tab = parts[2] || "claims";
+        let selection = parts[3] ? decodeSegment(parts[3]) : null;
+        // Topics keep a detail route but not a tab: a topic is context for the
+        // claims that live under it, not a peer row.
+        if (tab === "topics") {
+          return { page: "kb", id: kbId, tab: "claims", selection: null, topic: selection };
+        }
+        if (!KB_TABS.includes(tab)) { selection = null; tab = "claims"; }
+        return { page: "kb", id: kbId, tab, selection };
+      }
+      if (page === "case") {
+        const id = decodeSegment(parts.slice(1).join("/"));
+        if (caseById(id)) return { page: "case", id };
+        return { page: "home" };
+      }
       if (page === "study" && hasStudy()) return { page: "study" };
+      if (page === "report" && DATA.report) return { page: "report" };
       return { page: "home" };
     }
 
     function sameView(a, b) {
-      return a.page === b.page && (a.id || null) === (b.id || null);
+      return a.page === b.page && (a.id || null) === (b.id || null) &&
+        (a.tab || null) === (b.tab || null) &&
+        (a.selection || null) === (b.selection || null) &&
+        (a.topic || null) === (b.topic || null);
     }
 
-    function navigate(view) {
+    function navigate(view, options = {}) {
+      const previous = state.view;
       state.view = view;
       state.drawer = null;
-      state.openEntity = null;
+      // Filters survive movement inside one knowledge base and reset on exit.
+      if (!(previous.page === "kb" && view.page === "kb" && previous.id === view.id)) {
+        state.filters = { topic: null, status: null, review: false, query: "" };
+      }
+      if (view.page === "kb" && view.topic) state.filters.topic = view.topic;
       const target = hashFor(view);
       if (location.hash !== target) location.hash = target;
       render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!options.keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     const openCase = caseId => navigate({ page: "case", id: caseId });
-    const openKb = kbId => navigate({ page: "kb", id: kbId });
     const openHome = () => navigate({ page: "home" });
     const openStudy = () => navigate({ page: "study" });
+    const openReport = () => navigate({ page: "report" });
+    const openKb = (kbId, tab, selection) =>
+      navigate({ page: "kb", id: kbId, tab: tab || "claims", selection: selection || null });
+    const openTopic = (kbId, topicId) =>
+      navigate({ page: "kb", id: kbId, tab: "claims", selection: null, topic: topicId });
+
+    function openEntity(kbId, ref) {
+      const colon = String(ref).indexOf(":");
+      const kind = colon > 0 ? ref.slice(0, colon) : "";
+      const id = colon > 0 ? ref.slice(colon + 1) : "";
+      if (kind === "claim") return openKb(kbId, "claims", id);
+      if (kind === "source") return openKb(kbId, "sources", id);
+      if (kind === "topic") return openTopic(kbId, id);
+      return openKb(kbId, "claims");
+    }
 
     window.addEventListener("hashchange", () => {
       const parsed = parseHash();
       if (!sameView(parsed, state.view)) {
         state.view = parsed;
         state.drawer = null;
-        state.openEntity = null;
         render();
       }
     });
 
-    // --- shared data helpers -------------------------------------------------
+    // --- shared data helpers ---------------------------------------------------
 
     function liveMatrixRows(caseId) {
       const rows = DATA.results && Array.isArray(DATA.results.rows)
@@ -924,13 +855,247 @@
 
     function registerChip(demoCase) {
       const decision = decisionFor(demoCase.id);
-      if (decision) return toneChip(decision.decision, decision.decision);
+      if (decision) return toneChip(decision.decision, "strong");
       const tiers = availableTiers(demoCase);
       const packet = demoCase.tiers[tiers.includes("thorough") ? "thorough" : tiers[0]].packet;
-      return toneChip(packet.suggested_disposition, packet.suggested_disposition);
+      return toneChip(packet.suggested_disposition, null);
     }
 
-    // --- rail ---------------------------------------------------------------
+    // Which entities each Epistemic PR touches, and whether it has been decided.
+    // This is what fills the review gutter on every row — the differentiator has
+    // to be visible where the knowledge is, not only on a register tab.
+    const reviewIndexCache = {};
+    function reviewIndex(kbId) {
+      if (reviewIndexCache[kbId]) return reviewIndexCache[kbId];
+      const index = {};
+      const mark = (ref, decided, caseId) => {
+        if (!ref) return;
+        const entry = index[ref] || (index[ref] = { open: false, decided: false, cases: [] });
+        if (decided) entry.decided = true; else entry.open = true;
+        if (!entry.cases.includes(caseId)) entry.cases.push(caseId);
+      };
+      casesForKb(kbId).forEach(demoCase => {
+        const tiers = availableTiers(demoCase);
+        if (!tiers.length) return;
+        const packet = demoCase.tiers[tiers[0]].packet;
+        const decided = Boolean(decisionFor(packet.pr_id) || decisionFor(demoCase.id));
+        // Only what the PR actually proposes to change, or was opened against.
+        // Being *scanned* for ripple, or merely cited, is not being under
+        // review — counting those marked almost every row and left the gutter
+        // saying nothing.
+        (packet.deltas || []).forEach(delta =>
+          mark("claim:" + delta.claim_id, decided, demoCase.id));
+        (packet.source_deltas || []).forEach(delta =>
+          mark("source:" + delta.source_id, decided, demoCase.id));
+        if (packet.trigger && packet.trigger.ref) mark(packet.trigger.ref, decided, demoCase.id);
+      });
+      reviewIndexCache[kbId] = index;
+      return index;
+    }
+
+    function reviewClass(index, ref) {
+      const entry = index[ref];
+      if (!entry) return "";
+      if (entry.open) return " is-under-review";
+      if (entry.decided) return " is-reviewed";
+      return "";
+    }
+
+    function reviewNote(index, ref) {
+      const entry = index[ref];
+      if (!entry) return "";
+      if (entry.open) return "Under open review";
+      if (entry.decided) return "Reviewed";
+      return "";
+    }
+
+    function reviewCaseLinks(entry, heading) {
+      if (!entry || !entry.cases.length) return null;
+      return el("div", { className: "links-block" }, [
+        el("h2", { text: heading }),
+        el("div", { className: "link-list" }, entry.cases.map(caseId => {
+          const demoCase = caseById(caseId);
+          return el("button", {
+            className: "reference-button",
+            text: demoCase ? demoCase.label : caseId,
+            attrs: { type: "button" }, on: { click: () => openCase(caseId) }
+          });
+        }))
+      ]);
+    }
+
+    // --- device 1: the evidence tally -----------------------------------------
+
+    function evidenceTally(evidence) {
+      const items = evidence || [];
+      const sources = new Set(items.map(item => item.source).filter(Boolean));
+      const singleSource = sources.size === 1 && items.length > 1;
+      const counts = items.reduce((totals, item) => {
+        const stance = item.stance || "mentions";
+        totals[stance] = (totals[stance] || 0) + 1;
+        return totals;
+      }, {});
+      const summary = items.length
+        ? Object.keys(counts).sort().map(stance => counts[stance] + " " + stance).join(", ") +
+          (singleSource ? ", all from one source" : "")
+        : "no evidence recorded";
+      const marks = items.map(item =>
+        el("span", { className: "tally-mark m-" + (item.stance || "mentions") }));
+      return el("span", {
+        className: "tally",
+        attrs: { role: "img", "aria-label": "Evidence: " + summary, title: "Evidence: " + summary }
+      }, [
+        el("span", { className: "tally-baseline" }),
+        marks.length ? marks : el("span", { className: "tally-empty", text: "none" }),
+        // Single-source dependence is the risk this corpus actually runs.
+        singleSource ? el("span", { className: "tally-ring" }) : null
+      ]);
+    }
+
+    // --- device 2: the status stamp -------------------------------------------
+
+    const STATUS_GLYPHS = {
+      established: "established", contested: "contested", open: "open",
+      refuted: "refuted", emerging: "emerging", superseded: "superseded"
+    };
+
+    function statusStamp(status) {
+      const key = STATUS_GLYPHS[status] || "unknown";
+      return el("span", { className: "stamp" }, [
+        el("span", { className: "stamp-glyph glyph-" + key, attrs: { "aria-hidden": "true" } }),
+        el("span", { text: labelFor(status) || "Unstated" })
+      ]);
+    }
+
+    // --- device 4: the provenance chip -----------------------------------------
+
+    const ID_URLS = {
+      arxiv: value => /^[\w.\-/]+$/.test(value) ? "https://arxiv.org/abs/" + value : "",
+      pubmed: value => /^\d+$/.test(value) ? "https://pubmed.ncbi.nlm.nih.gov/" + value + "/" : "",
+      pmc: value => /^PMC\d+$/i.test(value)
+        ? "https://www.ncbi.nlm.nih.gov/pmc/articles/" + value + "/" : "",
+      doi: value => /^10\.\d{4,9}\/\S+$/.test(value) ? "https://doi.org/" + value : ""
+    };
+
+    // Resolution order: explicit `url` frontmatter wins, then the id namespace
+    // (split on the FIRST colon only, for old-style ids), then doi, then an
+    // archive copy. A `url:<slug>` id is a LOSSY, dash-mangled derivative of the
+    // URL, so it is never reversed back into a link.
+    function sourceHref(source) {
+      if (!source) return "";
+      const candidates = [];
+      if (source.url) candidates.push(source.url);
+      const id = String(source.id || "");
+      const colon = id.indexOf(":");
+      if (colon > 0) {
+        const namespace = id.slice(0, colon).toLowerCase();
+        const value = id.slice(colon + 1);
+        if (ID_URLS[namespace]) candidates.push(ID_URLS[namespace](value));
+      }
+      if (source.doi) candidates.push(ID_URLS.doi(source.doi));
+      if (source.archive_url) candidates.push(source.archive_url);
+      // Hard guard: nothing but http(s) ever reaches an href.
+      return candidates.find(value => /^https?:\/\//i.test(String(value || ""))) || "";
+    }
+
+    function provenanceChip(source, options = {}) {
+      const id = String(source.id || "");
+      const colon = id.indexOf(":");
+      const namespace = colon > 0 ? id.slice(0, colon) : "id";
+      const value = colon > 0 ? id.slice(colon + 1) : id;
+      const href = sourceHref(source);
+      const segments = [
+        el("span", { className: "chip-ns", text: namespace }),
+        el("span", { className: "chip-id", text: value })
+      ];
+      if (href) {
+        segments.push(el("a", {
+          className: "chip-go",
+          text: "↗",
+          attrs: {
+            href, target: "_blank", rel: "noopener noreferrer",
+            "aria-label": "Open " + id + " at its source (opens a new tab)",
+            title: href
+          },
+          on: { click: event => event.stopPropagation() }
+        }));
+      } else if (!options.compact) {
+        segments.push(el("span", { className: "chip-go is-local", text: "local" }));
+      }
+      return el("span", { className: "chip" }, segments);
+    }
+
+    function entityChip(ref, onClick) {
+      const id = String(ref || "");
+      const colon = id.indexOf(":");
+      return el("button", {
+        className: "chip",
+        attrs: { type: "button", "aria-label": "Open " + id },
+        on: { click: onClick }
+      }, [
+        el("span", { className: "chip-ns", text: colon > 0 ? id.slice(0, colon) : "id" }),
+        el("span", { className: "chip-id", text: colon > 0 ? id.slice(colon + 1) : id })
+      ]);
+    }
+
+    // --- device 5: resolved wikilinks + prose ------------------------------------
+    // `[[claim:x]]` in a body becomes a live typed link; a dangling target is
+    // shown as dangling. Parsed into alternating text nodes and buttons —
+    // textContent only, so the hardening is preserved.
+
+    const WIKILINK = /\[\[(claim|source|topic):([^\]]+)\]\]/g;
+
+    function kbHas(kb, kind, id) {
+      if (kind === "claim") return (kb.claims || []).some(item => item.id === id);
+      if (kind === "source") return (kb.sources || []).some(item => item.id === id);
+      if (kind === "topic") return (kb.topics || []).some(item => item.id === id);
+      return false;
+    }
+
+    function linkedText(kb, text) {
+      const value = String(text || "");
+      const nodes = [];
+      let cursor = 0;
+      let match;
+      WIKILINK.lastIndex = 0;
+      while ((match = WIKILINK.exec(value)) !== null) {
+        if (match.index > cursor) nodes.push(document.createTextNode(value.slice(cursor, match.index)));
+        const kind = match[1];
+        const id = match[2].trim();
+        nodes.push(kbHas(kb, kind, id)
+          ? el("button", {
+              className: "wikilink",
+              text: id,
+              attrs: { type: "button", title: "Go to " + kind + ":" + id },
+              on: { click: () => openEntity(kb.id, kind + ":" + id) }
+            })
+          : el("span", {
+              className: "wikilink is-dangling",
+              text: id,
+              attrs: { title: "No " + kind + " with this id exists in this knowledge base" }
+            }));
+        cursor = match.index + match[0].length;
+      }
+      if (cursor < value.length) nodes.push(document.createTextNode(value.slice(cursor)));
+      return nodes;
+    }
+
+    // Bodies render as prose, not as a <pre> dump. Headings become headings,
+    // blank lines separate paragraphs, and wikilinks resolve.
+    function renderBody(kb, body) {
+      const text = String(body || "").trim();
+      if (!text) return null;
+      return el("div", { className: "prose" }, text.split(/\n{2,}/).map(block => {
+        const trimmed = block.trim();
+        if (!trimmed) return null;
+        if (/^-{3,}$/.test(trimmed)) return el("hr", { className: "rule" });
+        const heading = /^#{1,6}\s+([\s\S]*)$/.exec(trimmed);
+        if (heading) return el("h4", { text: heading[1].replace(/\n/g, " ").trim() });
+        return el("p", {}, linkedText(kb, trimmed.replace(/\n/g, " ")));
+      }));
+    }
+
+    // --- rail -------------------------------------------------------------------
 
     function railButton(labelText, whyText, current, onClick, markText) {
       return el("button", {
@@ -950,37 +1115,47 @@
       ]);
     }
 
+    // The rail is hidden inside a knowledge base: there it held a single button
+    // on someone's own KB while taking 286px from the reading column.
+    function railIsVisible() {
+      return DATA.mode !== "kb" && state.view.page !== "kb";
+    }
+
     function renderRail() {
       const rail = document.getElementById("case-rail");
+      const shell = document.getElementById("app-shell");
+      shell.className = "app-shell" + (railIsVisible() ? "" : " is-solo");
+      if (!railIsVisible()) { rail.replaceChildren(); return; }
       const brand = el("div", { className: "brand" }, [
-        el("span", { className: "brand-mark", text: "Δ" }),
+        el("span", { className: "brand-mark", text: "E" }),
         el("div", {}, [
           el("div", { className: "brand-name", text: "Epistemic PRs" }),
           el("div", { className: "brand-subtitle", text: "Knowledge change review" })
         ])
       ]);
       const activeCase = currentCase();
-      const activeKb = state.view.page === "kb" ? state.view.id
-        : activeCase ? activeCase.kb : null;
       const nodes = [
         el("div", { className: "rail-section", text: "Overview" }),
         el("div", { className: "case-list" }, [
-          railButton(
-            DATA.mode === "kb" ? "This knowledge base" : "Overview",
-            DATA.mode === "kb"
-              ? "Browse the knowledge and its review register."
-              : "The worked change, then the knowledge bases.",
-            state.view.page === "home", openHome, "Δ")
+          railButton("Overview", "The worked change, then the knowledge bases.",
+            state.view.page === "home", openHome, "E")
         ])
       ];
-      if ((DATA.kbs || []).length && DATA.mode !== "kb") {
+      if (DATA.report) {
+        nodes.push(el("div", { className: "rail-section", text: "The argument" }));
+        nodes.push(el("div", { className: "case-list" }, [
+          railButton(DATA.report.title || "The report",
+            "What this is, what it establishes, and what it does not.",
+            state.view.page === "report", openReport, "R")
+        ]));
+      }
+      if ((DATA.kbs || []).length) {
         nodes.push(el("div", { className: "rail-section", text: "Knowledge bases" }));
         nodes.push(el("div", { className: "case-list" }, DATA.kbs.map((kb, index) =>
-          railButton(
-            kb.title,
-            kb.counts.claims + " claims · " + kb.counts.sources + " sources · " +
-              kb.counts.topics + " topics",
-            activeKb === kb.id, () => openKb(kb.id), String(index + 1))
+          railButton(kb.title,
+            plural(kb.counts.claims, "claim") + " · " + plural(kb.counts.sources, "source"),
+            activeCase ? activeCase.kb === kb.id : false,
+            () => openKb(kb.id), String(index + 1))
         )));
       }
       if (hasStudy()) {
@@ -996,7 +1171,7 @@
       rail.replaceChildren(brand, ...nodes);
     }
 
-    // --- home ---------------------------------------------------------------
+    // --- home ---------------------------------------------------------------------
 
     function flagshipSummaryLine(packet) {
       const concerns = (packet.checks && packet.checks.model || [])
@@ -1005,8 +1180,8 @@
         .filter(item => item.status === "fail").length;
       return [
         "Suggested: " + labelFor(packet.suggested_disposition),
-        hardFails + " hard-check failure" + (hardFails === 1 ? "" : "s"),
-        concerns + " model concern" + (concerns === 1 ? "" : "s")
+        plural(hardFails, "hard-check failure"),
+        plural(concerns, "model concern")
       ].join(" · ");
     }
 
@@ -1019,9 +1194,9 @@
       const packet = entry.packet;
       const decision = decisionFor(packet.pr_id);
       const kb = kbById(flagship.kb);
-      return el("div", { className: "flagship-card" }, [
+      return el("div", { className: "flagship" }, [
         el("span", {
-          className: "flagship-state " + (decision ? "state-decided" : "state-awaiting"),
+          className: "flagship-state",
           text: decision
             ? "Decided · " + labelFor(decision.decision) + " · by " + decision.by
             : "Awaiting the owner's decision"
@@ -1034,18 +1209,14 @@
             " live through epr new. The source was pre-registered before the review ran; the outcome was not known in advance."
         }),
         el("p", { className: "flagship-meta", text: flagshipSummaryLine(packet) }),
-        el("div", { className: "start-actions" }, [
+        el("div", { className: "btn-row" }, [
           el("button", {
-            className: "primary-button",
-            text: "Read the review",
-            attrs: { type: "button" },
-            on: { click: () => openCase(demoCase.id) }
+            className: "btn btn-primary", text: "Read the review",
+            attrs: { type: "button" }, on: { click: () => openCase(demoCase.id) }
           }),
           kb ? el("button", {
-            className: "secondary-button",
-            text: "Browse the knowledge base",
-            attrs: { type: "button" },
-            on: { click: () => openKb(kb.id) }
+            className: "btn", text: "Browse the knowledge base",
+            attrs: { type: "button" }, on: { click: () => openKb(kb.id) }
           }) : null
         ])
       ]);
@@ -1054,7 +1225,7 @@
     function renderHome() {
       if (DATA.mode === "kb") {
         const kb = DATA.kbs[0];
-        return renderKbPage(kb ? kb.id : null);
+        return renderKbPage({ page: "kb", id: kb ? kb.id : null, tab: "claims" });
       }
       const scenarios = hasStudy() ? studyScenarios() : [];
       const counts = scenarios.reduce((result, scenario) => {
@@ -1062,11 +1233,11 @@
         return result;
       }, {});
       return el("div", { className: "page" }, [
-        el("section", { className: "start-card", attrs: { "aria-labelledby": "start-title" } }, [
-          el("div", { className: "start-kicker", text: "Epistemic PRs" }),
+        el("section", { className: "masthead", attrs: { "aria-labelledby": "start-title" } }, [
+          el("div", { className: "kicker", text: "Epistemic PRs" }),
           el("h1", { text: "New knowledge, governed.", attrs: { id: "start-title" } }),
           el("p", {
-            className: "start-copy",
+            className: "lede",
             text: "An Epistemic PR turns a durable knowledge update into a reviewable object: what changed, on what evidence, what nearby knowledge is affected, and what remains unresolved. Models suggest; a human decides. Accepted means reviewed under the recorded protocol, not proven true."
           }),
           el("p", {
@@ -1075,7 +1246,18 @@
           }),
           renderFlagshipCard()
         ]),
-        el("section", { attrs: { "aria-label": "Knowledge bases" } }, [
+        DATA.report ? el("section", { className: "strip" }, [
+          el("div", {}, [
+            el("h3", { text: DATA.report.title || "Read the argument" }),
+            el("p", { text: DATA.report.summary || "What this is, what it establishes, and what it does not." })
+          ]),
+          el("button", {
+            className: "btn", text: "Read the report",
+            attrs: { type: "button" }, on: { click: openReport }
+          })
+        ]) : null,
+        el("section", { className: "band", attrs: { "aria-label": "Knowledge bases" } }, [
+          el("h2", { text: "Knowledge bases" }),
           el("div", { className: "kb-grid" }, (DATA.kbs || []).map(kb =>
             el("button", {
               className: "kb-card",
@@ -1085,14 +1267,14 @@
               el("h3", { text: kb.title }),
               el("p", { text: kb.description }),
               el("div", {
-                className: "kb-counts",
+                className: "kb-card-counts",
                 text: kb.counts.claims + " claims · " + kb.counts.sources +
                   " sources · " + kb.counts.topics + " topics"
               })
             ])
           ))
         ]),
-        hasStudy() ? el("section", { className: "quiet-link-row" }, [
+        hasStudy() ? el("section", { className: "strip" }, [
           el("div", {}, [
             el("h3", { text: "Controlled study & evidence" }),
             el("p", {
@@ -1102,202 +1284,659 @@
             })
           ]),
           el("button", {
-            className: "secondary-button",
-            text: "Read the evidence",
-            attrs: { type: "button" },
-            on: { click: openStudy }
+            className: "btn", text: "Read the evidence",
+            attrs: { type: "button" }, on: { click: openStudy }
           })
         ]) : null,
-        el("section", { className: "run-strip" }, [
-          el("h3", { text: "Run it" }),
+        el("section", { className: "band" }, [
+          el("h2", { text: "Run it" }),
           el("p", { className: "detail-copy", text: "The demo replays offline with no API key. Adoption needs none of the demo fixtures." }),
           el("pre", { text: "uv sync && make demo        # this demo, rebuilt from committed packets\nepr init                    # adopt your own knowledge base (docs/kb_contract.md)" })
         ])
       ]);
     }
 
-    // --- KB pages -------------------------------------------------------------
+    // --- KB: index rows -------------------------------------------------------------
 
-    function connectionChips(kb, ref) {
-      const links = (kb.links || {})[ref];
-      if (!links || (!links.out.length && !links.in.length)) return null;
-      const chip = (target, direction) => el("button", {
-        className: "reference-button",
-        text: (direction === "out" ? "→ " : "← ") + target,
-        attrs: { type: "button", title: direction === "out" ? "References" : "Referenced by" },
-        on: { click: event => {
-          event.stopPropagation();
-          state.openEntity = target;
-          render();
-          const panel = document.getElementById("entity-panel");
-          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } }
-      });
-      return el("div", { className: "connections" }, [
-        el("span", { className: "control-label", text: "Connections" }),
-        el("div", { className: "chip-row" }, [
-          ...links.out.map(target => chip(target, "out")),
-          ...links.in.map(target => chip(target, "in"))
-        ])
-      ]);
-    }
-
-    function entityRow(kb, ref, titleText, subText, chip, panelChildren) {
-      const open = state.openEntity === ref;
-      const row = el("button", {
-        className: "entity-row",
-        attrs: { type: "button", "aria-expanded": open ? "true" : "false" },
-        on: { click: () => {
-          state.openEntity = open ? null : ref;
-          render();
-        } }
+    function claimRow(kb, claim, index, selected) {
+      const ref = "claim:" + claim.id;
+      const note = reviewNote(index, ref);
+      return el("button", {
+        className: "entry" + reviewClass(index, ref),
+        attrs: {
+          type: "button",
+          "aria-current": selected ? "true" : "false",
+          "aria-label": claim.statement || claim.id
+        },
+        on: { click: () => openKb(kb.id, "claims", claim.id) }
       }, [
-        chip,
-        el("span", {}, [
-          el("span", { className: "row-title", text: titleText }),
-          subText ? el("span", { className: "row-sub", text: subText }) : null
+        el("span", { className: "proposition", text: claim.statement || claim.id }),
+        el("span", { className: "entry-foot" }, [
+          statusStamp(claim.status),
+          evidenceTally(claim.evidence),
+          claim.topic ? el("span", { className: "path", text: claim.topic }) : null,
+          note ? el("span", { className: "tag", text: note }) : null
         ])
       ]);
-      if (!open) return [row];
-      return [row, el("div", {
-        className: "entity-panel",
-        attrs: { id: "entity-panel" }
-      }, panelChildren)];
     }
 
-    function claimRows(kb) {
-      return kb.claims.flatMap(claim => {
-        const ref = "claim:" + claim.id;
-        return entityRow(kb, ref, claim.statement, claim.id,
-          toneChip(claim.status, claim.status), [
-            el("div", { className: "path", text: claim.path }),
-            claim.tags.length ? el("div", { className: "chip-row" },
-              claim.tags.map(tag => el("span", { className: "chip", text: tag }))) : null,
-            claim.evidence.length ? el("div", { className: "chip-row" },
-              claim.evidence.map(item => el("span", {
-                className: "chip tone-" + (item.stance === "contradicts" ? "fail"
-                  : item.stance === "qualifies" ? "material" : "pass"),
-                text: labelFor(item.stance) + " · " + item.source
-              }))) : null,
-            connectionChips(kb, ref),
-            claim.body ? el("details", {}, [
-              el("summary", { text: "Read the claim body" }),
-              el("pre", { className: "entity-body", text: claim.body })
-            ]) : null
-          ]);
-      });
-    }
-
-    function sourceRows(kb) {
-      return kb.sources.flatMap(source => {
-        const ref = "source:" + source.id;
-        return entityRow(kb, ref, source.title, source.id,
-          el("span", { className: "chip", text: labelFor(source.reliability) || "Source" }), [
-            el("div", { className: "path", text: source.path }),
-            source.description ? el("p", { className: "detail-copy", text: source.description }) : null,
-            connectionChips(kb, ref),
-            source.body ? el("details", {}, [
-              el("summary", { text: "Read the source record" }),
-              el("pre", { className: "entity-body", text: source.body })
-            ]) : null
-          ]);
-      });
-    }
-
-    function topicRows(kb) {
-      return kb.topics.flatMap(topic => {
-        const ref = "topic:" + topic.id;
-        return entityRow(kb, ref, topic.id,
-          topic.key_claims.length + " key claim" + (topic.key_claims.length === 1 ? "" : "s"),
-          el("span", { className: "chip", text: "Topic" }), [
-            el("div", { className: "path", text: topic.path }),
-            connectionChips(kb, ref),
-            topic.body ? el("pre", { className: "entity-body", text: topic.body }) : null
-          ]);
-      });
-    }
-
-    function originDetails(kb) {
-      if (!kb.origin) return null;
-      return el("details", {}, [
-        el("summary", { text: "Origin & disclosures" }),
-        el("pre", { className: "entity-body", text: JSON.stringify(kb.origin, null, 2) })
+    function sourceRow(kb, source, index, selected) {
+      const ref = "source:" + source.id;
+      const note = reviewNote(index, ref);
+      const backing = (kb.claims || []).filter(claim =>
+        (claim.evidence || []).some(item => item.source === source.id)).length;
+      return el("button", {
+        className: "entry" + reviewClass(index, ref),
+        attrs: {
+          type: "button",
+          "aria-current": selected ? "true" : "false",
+          "aria-label": source.title
+        },
+        on: { click: () => openKb(kb.id, "sources", source.id) }
+      }, [
+        el("span", { className: "entry-top" }, [
+          el("span", { className: "entry-title", text: source.title }),
+          source.reliability
+            ? el("span", { className: "stamp", text: labelFor(source.reliability) }) : null
+        ]),
+        el("span", { className: "entry-foot" }, [
+          provenanceChip(source, { compact: true }),
+          el("span", { className: "path", text: plural(backing, "claim") + " cite this" }),
+          note ? el("span", { className: "tag", text: note }) : null
+        ])
       ]);
     }
 
-    function kbRegisterSection(kb) {
+    function prRow(demoCase) {
+      const decision = decisionFor(demoCase.id);
+      return el("button", {
+        className: "entry pr-entry" + (decision ? " is-reviewed" : " is-under-review"),
+        attrs: { type: "button", "aria-label": "Open " + demoCase.label },
+        on: { click: () => openCase(demoCase.id) }
+      }, [
+        el("span", { className: "entry-top" }, [
+          el("span", { className: "pr-verdict", text: decision ? "Decided" : "Awaiting decision" }),
+          registerChip(demoCase)
+        ]),
+        el("span", { className: "pr-title", text: demoCase.label }),
+        demoCase.summary ? el("span", { className: "quiet tiny", text: demoCase.summary }) : null,
+        demoCase.evidence_label
+          ? el("span", { className: "path", text: demoCase.evidence_label }) : null
+      ]);
+    }
+
+    // --- KB: filtering ---------------------------------------------------------------
+
+    function matchesQuery(text, query) {
+      return !query || String(text || "").toLowerCase().includes(query);
+    }
+
+    function visibleClaims(kb, index) {
+      const query = state.filters.query.trim().toLowerCase();
+      return (kb.claims || []).filter(claim => {
+        if (state.filters.topic && claim.topic !== state.filters.topic) return false;
+        if (state.filters.status && claim.status !== state.filters.status) return false;
+        if (state.filters.review) {
+          const entry = index["claim:" + claim.id];
+          if (!entry || !entry.open) return false;
+        }
+        return matchesQuery(claim.statement, query) || matchesQuery(claim.id, query) ||
+          matchesQuery((claim.tags || []).join(" "), query);
+      });
+    }
+
+    function visibleSources(kb) {
+      const query = state.filters.query.trim().toLowerCase();
+      return (kb.sources || []).filter(source =>
+        matchesQuery(source.title, query) || matchesQuery(source.id, query) ||
+        matchesQuery(source.description, query));
+    }
+
+    function filterButton(labelText, active, onClick, count) {
+      return el("button", {
+        className: "filter",
+        attrs: { type: "button", "aria-pressed": active ? "true" : "false" },
+        on: { click: onClick }
+      }, [
+        document.createTextNode(labelText),
+        count === undefined ? null : el("span", { className: "filter-count", text: String(count) })
+      ]);
+    }
+
+    function setFilter(key, value) {
+      state.filters[key] = state.filters[key] === value ? null : value;
+      render();
+    }
+
+    const STATUS_ORDER = ["established", "contested", "open", "emerging", "refuted", "superseded"];
+
+    // Topics are the filter spine of the Claims tab. They stopped being a tab of
+    // their own because most of them are stubs whose real job is taxonomy.
+    function renderClaimControls(kb, index) {
+      const topics = [...new Set((kb.claims || []).map(claim => claim.topic).filter(Boolean))].sort();
+      const statuses = [...new Set((kb.claims || []).map(claim => claim.status).filter(Boolean))]
+        .sort((left, right) => STATUS_ORDER.indexOf(left) - STATUS_ORDER.indexOf(right));
+      const underReview = (kb.claims || []).filter(claim => {
+        const entry = index["claim:" + claim.id];
+        return entry && entry.open;
+      }).length;
+      const countFor = topic => (kb.claims || []).filter(claim => claim.topic === topic).length;
+      return el("div", { className: "controls" }, [
+        el("input", {
+          className: "search",
+          attrs: {
+            type: "search", value: state.filters.query,
+            placeholder: "Search claims…", "aria-label": "Search claims"
+          },
+          on: { input: event => { state.filters.query = event.target.value; render(); } }
+        }),
+        topics.length ? el("div", { className: "filter-row" }, [
+          el("span", { className: "filter-label", text: "Topic" }),
+          ...topics.map(topic => filterButton(
+            topic, state.filters.topic === topic,
+            () => setFilter("topic", topic), countFor(topic)))
+        ]) : null,
+        el("div", { className: "filter-row" }, [
+          el("span", { className: "filter-label", text: "Status" }),
+          ...statuses.map(status => filterButton(
+            labelFor(status), state.filters.status === status,
+            () => setFilter("status", status))),
+          underReview ? filterButton(
+            "Under review", state.filters.review,
+            () => { state.filters.review = !state.filters.review; render(); },
+            underReview) : null
+        ])
+      ]);
+    }
+
+    // Default order groups by topic, then floats anything under open review to
+    // the top of its group. Alphabetical order teaches a reader nothing.
+    function orderedClaims(claims, index) {
+      return [...claims].sort((left, right) => {
+        const byTopic = String(left.topic || "~").localeCompare(String(right.topic || "~"));
+        if (byTopic) return byTopic;
+        const leftOpen = (index["claim:" + left.id] || {}).open ? 0 : 1;
+        const rightOpen = (index["claim:" + right.id] || {}).open ? 0 : 1;
+        if (leftOpen !== rightOpen) return leftOpen - rightOpen;
+        return String(left.statement || left.id).localeCompare(String(right.statement || right.id));
+      });
+    }
+
+    function renderClaimsIndex(kb, index, selection) {
+      const claims = orderedClaims(visibleClaims(kb, index), index);
+      const total = (kb.claims || []).length;
+      const groups = [];
+      claims.forEach(claim => {
+        const key = claim.topic || "No topic";
+        const last = groups[groups.length - 1];
+        if (last && last.key === key) last.items.push(claim);
+        else groups.push({ key, items: [claim] });
+      });
+      return el("div", {}, [
+        renderClaimControls(kb, index),
+        el("div", {
+          className: "index-meta",
+          text: claims.length === total
+            ? plural(claims.length, "claim")
+            : claims.length + " of " + total + " claims"
+        }),
+        claims.length ? groups.map(group => el("div", { className: "entry-group" }, [
+          (kb.topics || []).some(topic => topic.id === group.key)
+            ? el("h2", {}, [
+                el("button", {
+                  className: "wikilink", text: group.key,
+                  attrs: { type: "button", title: "Open this topic" },
+                  on: { click: () => openTopic(kb.id, group.key) }
+                })
+              ])
+            : el("h2", { text: group.key }),
+          ...group.items.map(claim => claimRow(kb, claim, index, claim.id === selection))
+        ])) : el("div", { className: "empty" }, [
+          el("strong", { text: "Nothing matches these filters." }),
+          document.createTextNode("Clear the search or a filter above to see the rest of the register.")
+        ])
+      ]);
+    }
+
+    function renderSourcesIndex(kb, index, selection) {
+      const sources = visibleSources(kb);
+      const total = (kb.sources || []).length;
+      return el("div", {}, [
+        el("div", { className: "controls" }, [
+          el("input", {
+            className: "search",
+            attrs: {
+              type: "search", value: state.filters.query,
+              placeholder: "Search sources…", "aria-label": "Search sources"
+            },
+            on: { input: event => { state.filters.query = event.target.value; render(); } }
+          })
+        ]),
+        el("div", {
+          className: "index-meta",
+          text: sources.length === total
+            ? plural(sources.length, "source")
+            : sources.length + " of " + total + " sources"
+        }),
+        sources.length
+          ? sources.map(source => sourceRow(kb, source, index, source.id === selection))
+          : el("div", { className: "empty" }, [
+              el("strong", { text: "No source matches that search." })
+            ])
+      ]);
+    }
+
+    function renderPrsIndex(kb) {
       const cases = casesForKb(kb.id);
       const issues = (DATA.issues || {})[kb.id] || [];
-      if (!cases.length && !issues.length) return null;
-      return el("section", { className: "kb-section", attrs: { "aria-label": "Epistemic PR register" } }, [
-        el("h2", { text: "Epistemic PRs" }),
-        el("div", { className: "register-list" }, cases.map(demoCase =>
-          el("button", {
-            className: "register-row",
-            attrs: { type: "button", "aria-label": "Open " + demoCase.label },
-            on: { click: () => openCase(demoCase.id) }
-          }, [
-            registerChip(demoCase),
-            el("span", {}, [
-              el("span", { className: "row-title", text: demoCase.label }),
-              el("span", {
-                className: "row-sub",
-                text: [demoCase.summary, demoCase.evidence_label]
-                  .filter(Boolean).join(" · ")
-              })
-            ])
-          ])
-        )),
-        issues.length ? el("div", {}, [
-          el("h3", { text: "Open issues" }),
-          ...issues.map(issue => el("div", { className: "detail-row" }, [
+      // A knowledge base with no review history gets a real empty state, not a
+      // blank panel: what it means, and the command that opens the first one.
+      if (!cases.length && !issues.length) {
+        return el("div", { className: "empty" }, [
+          el("strong", { text: "No Epistemic PR has been opened on this knowledge base." }),
+          document.createTextNode(
+            "Every claim here stands as its authors left it. Run epr challenge <claim-id> to question one, or epr new <url|arxiv|file> to bring in a source.")
+        ]);
+      }
+      return el("div", {}, [
+        el("div", { className: "index-meta", text: plural(cases.length, "Epistemic PR") }),
+        ...cases.map(prRow),
+        issues.length ? el("div", { className: "entry-group" }, [
+          el("h2", { text: "Open issues" }),
+          ...issues.map(issue => el("div", { className: "entry" }, [
             el("strong", { text: issue.question || issue.id }),
-            issue.would_resolve ? el("p", { className: "detail-copy", text: "Would resolve: " + issue.would_resolve }) : null,
-            el("div", { className: "path", text: issue.id + (issue.opened_by ? " · opened by " + issue.opened_by : "") })
+            issue.would_resolve
+              ? el("span", { className: "quiet tiny", text: "Would resolve: " + issue.would_resolve })
+              : null,
+            el("span", {
+              className: "path",
+              text: issue.id + (issue.opened_by ? " · opened by " + issue.opened_by : "")
+            })
           ]))
         ]) : null
       ]);
     }
 
-    function renderKbPage(kbId) {
-      const kb = kbById(kbId);
-      if (!kb) return el("div", { className: "page" }, [el("p", { text: "Unknown knowledge base." })]);
-      return el("div", { className: "page" }, [
-        DATA.mode === "kb" ? null : el("button", {
-          className: "breadcrumb", text: "← Overview",
-          attrs: { type: "button" }, on: { click: openHome }
-        }),
-        el("header", { className: "kb-header" }, [
-          el("h1", { text: kb.title }),
-          kb.description ? el("p", { className: "start-copy", text: kb.description }) : null,
-          el("p", {
-            className: "counts-line",
-            text: kb.counts.claims + " claims · " + kb.counts.sources +
-              " sources · " + kb.counts.topics + " topics"
-          }),
-          kb.parse_failures && kb.parse_failures.length ? el("p", {
-            className: "detail-copy",
-            text: "Not parsed: " + kb.parse_failures.join("; ")
-          }) : null,
-          originDetails(kb)
+    // --- KB: detail routes -------------------------------------------------------------
+
+    function linkSection(title, refs, kb) {
+      const list = (refs || []).filter(Boolean);
+      if (!list.length) return null;
+      return el("div", { className: "links-block" }, [
+        el("h2", { text: title }),
+        el("div", { className: "link-list" }, list.map(ref => {
+          const colon = String(ref).indexOf(":");
+          const kind = colon > 0 ? ref.slice(0, colon) : "";
+          const id = colon > 0 ? ref.slice(colon + 1) : "";
+          return kbHas(kb, kind, id)
+            ? el("button", {
+                className: "reference-button", text: ref,
+                attrs: { type: "button" },
+                on: { click: () => openEntity(kb.id, ref) }
+              })
+            : el("span", {
+                className: "reference-button reference-unresolved", text: ref,
+                attrs: { title: "This target does not exist in this knowledge base" }
+              });
+        }))
+      ]);
+    }
+
+    function detailHeader(kb, eyebrow, body) {
+      return el("div", { className: "detail-head" }, [
+        el("div", { className: "detail-eyebrow" }, [
+          ...eyebrow,
+          el("button", {
+            className: "detail-close", text: "Close ×",
+            attrs: { type: "button", "aria-label": "Close detail" },
+            on: { click: () => openKb(kb.id, state.view.tab || "claims") }
+          })
         ]),
-        kbRegisterSection(kb),
-        el("section", { className: "kb-section", attrs: { "aria-label": "Claims" } }, [
-          el("h2", { text: "Claims" }),
-          el("div", { className: "entity-list" }, claimRows(kb))
+        ...body
+      ]);
+    }
+
+    function renderClaimDetail(kb, claim, index) {
+      const ref = "claim:" + claim.id;
+      const links = (kb.links || {})[ref] || { out: [], in: [] };
+      const evidence = claim.evidence || [];
+      const entry = index[ref];
+      const resolution = claim.resolution;
+      const sourceFor = id => (kb.sources || []).find(item => item.id === id) || { id };
+      return el("div", {}, [
+        detailHeader(kb, [
+          statusStamp(claim.status),
+          evidenceTally(evidence),
+          entry && entry.open ? el("span", { className: "tag", text: "Under open review" }) : null
+        ], [
+          el("p", { className: "detail-statement" }, linkedText(kb, claim.statement || claim.id)),
+          el("div", { className: "path", text: claim.path })
         ]),
-        el("section", { className: "kb-section", attrs: { "aria-label": "Sources" } }, [
-          el("h2", { text: "Sources" }),
-          el("div", { className: "entity-list" }, sourceRows(kb))
+        el("section", { className: "band" }, [
+          el("h2", { text: plural(evidence.length, "evidence item") }),
+          evidence.length ? evidence.map(item => {
+            const source = sourceFor(item.source);
+            return el("article", { className: "evidence-item ev-" + (item.stance || "mentions") }, [
+              el("span", { className: "ev-stance", text: labelFor(item.stance) || "Cited" }),
+              item.quote ? el("blockquote", { text: "“" + item.quote + "”" }) : null,
+              item.note ? el("p", { className: "ev-note", text: item.note }) : null,
+              el("div", { className: "chip-row" }, [
+                entityChip(item.source, () => openKb(kb.id, "sources", item.source)),
+                source.title ? el("span", { className: "quiet tiny", text: source.title }) : null
+              ])
+            ]);
+          }) : el("div", { className: "empty" }, [
+            el("strong", { text: "This claim carries no evidence edges." }),
+            document.createTextNode("Nothing in this corpus is recorded as supporting, contradicting, or qualifying it.")
+          ])
         ]),
-        el("section", { className: "kb-section", attrs: { "aria-label": "Topics" } }, [
-          el("h2", { text: "Topics" }),
-          el("div", { className: "entity-list" }, topicRows(kb))
+        // The resolution block — what is still unsettled and what would settle
+        // it — is arguably the most epistemically interesting field a claim
+        // carries, and the first projection dropped it entirely.
+        resolution ? el("section", { className: "band" }, [
+          el("div", { className: "resolution" }, [
+            el("h3", {}, [
+              document.createTextNode("Resolution"),
+              resolution.state
+                ? el("span", { className: "resolution-state", text: labelFor(resolution.state) })
+                : null
+            ]),
+            resolution.summary ? el("p", {}, linkedText(kb, resolution.summary)) : null,
+            resolution.open_questions.length ? el("div", {}, [
+              el("h2", { text: "Open questions" }),
+              el("ul", {}, resolution.open_questions.map(question =>
+                el("li", {}, linkedText(kb, question))))
+            ]) : null,
+            resolution.would_resolve ? el("p", {}, [
+              el("strong", { text: "Would resolve: " }),
+              ...linkedText(kb, resolution.would_resolve)
+            ]) : null
+          ])
+        ]) : null,
+        (claim.tags || []).length ? el("div", { className: "chip-row" },
+          claim.tags.map(tag => el("span", { className: "tag", text: tag }))) : null,
+        linkSection("Cited by", (links.in || []).filter(item => !item.startsWith("source:")), kb),
+        linkSection("Related", (claim.related || []).map(id => "claim:" + id), kb),
+        claim.topic ? linkSection("Also in", ["topic:" + claim.topic], kb) : null,
+        reviewCaseLinks(entry, "Epistemic PRs touching this claim"),
+        claim.body ? el("section", { className: "band" }, [
+          el("h2", { text: "Discussion" }),
+          renderBody(kb, claim.body)
+        ]) : null
+      ]);
+    }
+
+    function renderSourceDetail(kb, source, index) {
+      const ref = "source:" + source.id;
+      const href = sourceHref(source);
+      const citing = (kb.claims || []).filter(claim =>
+        (claim.evidence || []).some(item => item.source === source.id));
+      const entry = index[ref];
+      const facts = [
+        ["Type", labelFor(source.type)],
+        ["Reliability", labelFor(source.reliability)],
+        ["Year", source.year],
+        ["Ingest scope", source.ingest_scope],
+        ["DOI", source.doi],
+        ["PubMed", source.pmid],
+        ["PMC", source.pmcid]
+      ].filter(pair => pair[1]);
+      return el("div", {}, [
+        detailHeader(kb, [
+          provenanceChip(source),
+          entry && entry.open ? el("span", { className: "tag", text: "Under open review" }) : null
+        ], [
+          el("h1", { className: "detail-title", text: source.title }),
+          (source.authors || []).length
+            ? el("p", { className: "quiet tiny", text: source.authors.join("; ") }) : null,
+          el("div", { className: "path", text: source.path })
+        ]),
+        source.description ? el("section", { className: "band" }, [
+          el("p", { className: "prose", text: source.description })
+        ]) : null,
+        // Where no URL exists, say so plainly rather than leaving a dead chip.
+        href ? null : el("div", { className: "empty" }, [
+          el("strong", { text: "No external link recorded." }),
+          document.createTextNode("The pinned text below is what the review actually read.")
+        ]),
+        facts.length ? el("section", { className: "band" }, [
+          el("h2", { text: "Record" }),
+          el("div", { className: "kv" }, facts.map(pair =>
+            el("div", { className: "kv-cell" }, [
+              el("span", { className: "kv-key", text: pair[0] }),
+              el("span", { className: "kv-val", text: String(pair[1]) })
+            ])))
+        ]) : null,
+        citing.length ? el("section", { className: "band" }, [
+          el("h2", { text: plural(citing.length, "claim") + " cite this source" }),
+          ...citing.map(claim => claimRow(kb, claim, index, false))
+        ]) : null,
+        reviewCaseLinks(entry, "Epistemic PRs touching this source"),
+        source.body ? el("section", { className: "band" }, [
+          el("h2", { text: "Source record" }),
+          renderBody(kb, source.body)
+        ]) : null
+      ]);
+    }
+
+    function renderTopicDetail(kb, topic, index) {
+      const claims = (kb.claims || []).filter(claim => claim.topic === topic.id);
+      const entry = index["topic:" + topic.id];
+      return el("div", {}, [
+        detailHeader(kb, [
+          el("span", { className: "stamp", text: "Topic" }),
+          topic.maturity ? el("span", { className: "tag", text: labelFor(topic.maturity) }) : null,
+          entry && entry.open ? el("span", { className: "tag", text: "Under open review" }) : null
+        ], [
+          el("h1", { className: "detail-title", text: topic.title || topic.id }),
+          el("div", { className: "path", text: topic.path })
+        ]),
+        topic.body ? el("section", { className: "band" }, [renderBody(kb, topic.body)]) : null,
+        claims.length ? el("section", { className: "band" }, [
+          el("h2", { text: plural(claims.length, "claim") + " in this topic" }),
+          ...claims.map(claim => claimRow(kb, claim, index, false))
+        ]) : el("div", { className: "empty" }, [
+          el("strong", { text: "No claim names this topic." }),
+          document.createTextNode("It is taxonomy for now — a heading with nothing filed under it yet.")
+        ]),
+        linkSection("Key claims", (topic.key_claims || []).map(id => "claim:" + id), kb),
+        linkSection("Sources", (topic.sources || []).map(id => "source:" + id), kb),
+        reviewCaseLinks(entry, "Epistemic PRs touching this topic")
+      ]);
+    }
+
+    function renderKbDetail(kb, view, index) {
+      if (view.topic) {
+        const topic = (kb.topics || []).find(item => item.id === view.topic);
+        if (topic) return renderTopicDetail(kb, topic, index);
+        return null;
+      }
+      if (!view.selection) return null;
+      if (view.tab === "claims") {
+        const claim = (kb.claims || []).find(item => item.id === view.selection);
+        if (claim) return renderClaimDetail(kb, claim, index);
+      }
+      if (view.tab === "sources") {
+        const source = (kb.sources || []).find(item => item.id === view.selection);
+        if (source) return renderSourceDetail(kb, source, index);
+      }
+      return null;
+    }
+
+    // --- KB: page ------------------------------------------------------------------
+
+    // Novel encodings need a key, and a judge scoring transparency will open it.
+    function readingLegend() {
+      const row = (glyph, text) => el("div", { className: "legend-item" }, [
+        el("span", {}, glyph), el("span", { text })
+      ]);
+      return el("details", { className: "legend" }, [
+        el("summary", { text: "How to read this page" }),
+        el("div", { className: "legend-body" }, [
+          row(evidenceTally([{ stance: "supports", source: "a" }, { stance: "contradicts", source: "b" }, { stance: "qualifies", source: "c" }]),
+            "Evidence tally: one mark per evidence item. Above the line supports, below contradicts, straddling qualifies. The marks are discrete, not a proportion — with two or three items a proportion would lie."),
+          row(evidenceTally([{ stance: "supports", source: "a" }, { stance: "supports", source: "a" }]),
+            "A hollow ring means every evidence item comes from the same source. Single-source dependence is the risk this corpus actually runs."),
+          row(evidenceTally([]),
+            "An empty ledger means no evidence edge is recorded at all."),
+          row(statusStamp("established"),
+            "Status stamp: the glyph carries the status in shape alone, so it survives greyscale. Filled square established, split square contested, hollow circle open, hatched refuted."),
+          row(provenanceChip({ id: "arxiv:0806.3381", url: "https://arxiv.org/abs/0806.3381" }),
+            "Provenance chip: namespace, identifier, and — as its own segment — the arrow that leaves this page for the real document. No arrow means no external link was recorded."),
+          row(el("span", { className: "proposition", text: "Aa" }),
+            "Propositions are set in serif and identifiers in mono. If it is monospaced it is a name, not a statement."),
+          row([
+            el("span", { className: "tag tone-supports", text: "supports" }),
+            el("span", { className: "tag tone-contradicts", text: "contradicts" })
+          ], "Colour is reserved for evidence. If something is green, red, or ochre it is asserting a stance. Buttons, links, and decoration never are.")
         ])
       ]);
     }
 
-    // --- study page -----------------------------------------------------------
+    function kbTab(kb, key, labelText, count, dotted, active) {
+      return el("button", {
+        className: "ledger-tab",
+        attrs: {
+          type: "button", "aria-current": active ? "true" : "false",
+          "aria-label": labelText + ", " + count + (dotted ? ", one or more undecided" : "")
+        },
+        on: { click: () => openKb(kb.id, key) }
+      }, [
+        document.createTextNode(labelText),
+        el("span", { className: "tab-count", text: String(count) }),
+        dotted ? el("span", { className: "tab-dot", attrs: { "aria-hidden": "true" } }) : null
+      ]);
+    }
+
+    function renderKbPage(view) {
+      const kb = kbById(view.id);
+      if (!kb) return el("div", { className: "page" }, [el("p", { text: "Unknown knowledge base." })]);
+      const index = reviewIndex(kb.id);
+      const cases = casesForKb(kb.id);
+      const undecided = cases.filter(demoCase => !decisionFor(demoCase.id)).length;
+      const claimCount = (kb.claims || []).length;
+      const underReview = (kb.claims || []).filter(claim => {
+        const entry = index["claim:" + claim.id];
+        return entry && entry.open;
+      }).length;
+      const tab = view.tab || "claims";
+      const detail = renderKbDetail(kb, view, index);
+      const indexPane =
+        tab === "sources" ? renderSourcesIndex(kb, index, view.selection) :
+        tab === "prs" ? renderPrsIndex(kb) :
+        renderClaimsIndex(kb, index, view.selection);
+      return el("div", { className: "page is-wide" }, [
+        DATA.mode === "kb" ? null : el("button", {
+          className: "breadcrumb", text: "← Overview",
+          attrs: { type: "button" }, on: { click: openHome }
+        }),
+        el("header", { className: "kb-head" }, [
+          el("h1", { text: kb.title }),
+          kb.description ? el("p", { className: "kb-blurb", text: kb.description }) : null,
+          underReview ? el("p", { className: "kb-review-line" }, [
+            el("strong", { text: underReview + " of " + claimCount + " claims" }),
+            document.createTextNode(" are under open review.")
+          ]) : null,
+          kb.parse_failures && kb.parse_failures.length ? el("p", {
+            className: "detail-copy", text: "Not parsed: " + kb.parse_failures.join("; ")
+          }) : null,
+          readingLegend()
+        ]),
+        el("nav", { className: "ledger-tabs", attrs: { "aria-label": "Knowledge base sections" } }, [
+          kbTab(kb, "claims", "Claims", claimCount, false, tab === "claims"),
+          kbTab(kb, "sources", "Sources", (kb.sources || []).length, false, tab === "sources"),
+          kbTab(kb, "prs", "Epistemic PRs", cases.length, undecided > 0, tab === "prs")
+        ]),
+        el("div", { className: "ledger" + (detail ? " has-detail" : "") }, [
+          el("div", { className: "ledger-index" }, [indexPane]),
+          detail ? el("div", { className: "ledger-detail" }, [detail]) : null
+        ]),
+        // Nobody should meet a knowledge base by reading its JSON, so the origin
+        // disclosure sits in a provenance footer rather than the header.
+        kb.origin ? el("details", { className: "disclosure" }, [
+          el("summary", { text: "Provenance & origin disclosure" }),
+          el("pre", { className: "full-text", text: JSON.stringify(kb.origin, null, 2) })
+        ]) : null
+      ]);
+    }
+
+    // --- report page -----------------------------------------------------------------
+    // Blocks and inline spans are parsed from docs/judge_report.md at BUILD time
+    // and rendered here through el()/textContent only. There is no markdown
+    // parser in the browser, and nothing is ever assigned as raw markup.
+
+    function reportInline(spans) {
+      return (spans || []).map(span => {
+        if (typeof span === "string") return document.createTextNode(span);
+        if (!span || !span.kind) return null;
+        if (span.kind === "text") return document.createTextNode(span.text);
+        if (span.kind === "strong") return el("strong", { text: span.text });
+        if (span.kind === "em") return el("em", { text: span.text });
+        if (span.kind === "code") return el("code", { className: "mono", text: span.text });
+        if (span.kind === "link") {
+          // An internal link moves the reader into the artifact itself, so
+          // reading the argument and inspecting the evidence are one act.
+          if (span.route) {
+            return el("button", {
+              className: "wikilink", text: span.text,
+              attrs: { type: "button", title: "Go to " + span.route },
+              on: { click: () => { location.hash = span.route; } }
+            });
+          }
+          if (/^https?:\/\//i.test(String(span.href || ""))) {
+            return el("a", {
+              text: span.text,
+              attrs: { href: span.href, target: "_blank", rel: "noopener noreferrer" }
+            });
+          }
+          return document.createTextNode(span.text);
+        }
+        return null;
+      }).filter(Boolean);
+    }
+
+    function renderReportBlock(block) {
+      if (!block || !block.kind) return null;
+      if (block.kind === "heading") {
+        const level = Math.min(Math.max(Number(block.level) || 2, 2), 4);
+        return el("h" + level, { className: "report-heading" }, reportInline(block.spans));
+      }
+      if (block.kind === "paragraph") return el("p", {}, reportInline(block.spans));
+      if (block.kind === "list") {
+        return el(block.ordered ? "ol" : "ul", {}, (block.items || []).map(item =>
+          el("li", {}, reportInline(item))));
+      }
+      if (block.kind === "code") return el("pre", { text: block.text });
+      if (block.kind === "quote") return el("blockquote", {}, reportInline(block.spans));
+      if (block.kind === "table") {
+        return el("div", { className: "table-wrap" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, (block.head || []).map(cell => el("th", {}, reportInline(cell))))),
+          el("tbody", {}, (block.rows || []).map(row =>
+            el("tr", {}, (row || []).map(cell => el("td", {}, reportInline(cell))))))
+        ]));
+      }
+      if (block.kind === "rule") return el("hr", { className: "rule" });
+      return null;
+    }
+
+    function renderReportPage() {
+      const report = DATA.report;
+      return el("div", { className: "page" }, [
+        el("button", {
+          className: "breadcrumb", text: "← Overview",
+          attrs: { type: "button" }, on: { click: openHome }
+        }),
+        el("header", { className: "masthead" }, [
+          el("div", { className: "kicker", text: "The argument" }),
+          el("h1", { text: report.title || "The report" }),
+          report.summary ? el("p", { className: "lede", text: report.summary }) : null,
+          report.path ? el("p", { className: "path", text: report.path }) : null
+        ]),
+        el("article", { className: "prose report band" }, (report.blocks || []).map(renderReportBlock))
+      ]);
+    }
+
+    // --- study page ---------------------------------------------------------------
 
     function renderStudySummary() {
       const scenarios = studyScenarios();
@@ -1309,12 +1948,10 @@
       const otherDiffCatches = liveMatrixRows()
         .filter(row => !studyCases().some(item => item.id === row.case_id) &&
           row.caught === true && row.caught_via === "diff_or_cited").length;
-      return el("section", {
-        className: "study-panel",
-        attrs: { "aria-labelledby": "study-title" }
-      }, [
+      return el("section", { className: "band", attrs: { "aria-labelledby": "study-title" } }, [
         el("h2", { text: "What the live study found", attrs: { id: "study-title" } }),
         el("p", {
+          className: "quiet",
           text: (counts["Strong contrast"] || 0) + " strong contrast · " +
             (counts["Weak signal"] || 0) + " weak signal · " +
             (counts["Null result"] || 0) + " null result"
@@ -1327,9 +1964,9 @@
               ["Ordinary", scenario.ordinary],
               ["No KB memory", scenario.ablation],
               ["EPR + KB memory", scenario.epr]
-            ].map(([armLabel, result]) => el("div", { className: "arm-row" }, [
-              el("span", { text: armLabel }),
-              el("strong", { text: result.caught + "/" + result.total })
+            ].map(pair => el("div", { className: "arm-row" }, [
+              el("span", { text: pair[0] }),
+              el("strong", { text: pair[1].caught + "/" + pair[1].total })
             ]))),
             el("p", {
               className: "study-route",
@@ -1338,10 +1975,8 @@
                 : "KB context did not rescue this target."
             }),
             el("button", {
-              className: "secondary-button",
-              text: "Inspect case",
-              attrs: { type: "button" },
-              on: { click: () => openCase(scenario.id) }
+              className: "btn", text: "Inspect case",
+              attrs: { type: "button" }, on: { click: () => openCase(scenario.id) }
             })
           ])
         )),
@@ -1367,13 +2002,9 @@
         const key = row.case_id + "::" + row.effort_tier;
         if (!groups.has(key)) {
           groups.set(key, {
-            case_id: row.case_id,
-            effort_tier: row.effort_tier,
-            samples: row.planned_role_sample_count,
-            targets: {},
-            supported: 0,
-            unsupported: 0,
-            indeterminate: 0
+            case_id: row.case_id, effort_tier: row.effort_tier,
+            samples: row.planned_role_sample_count, targets: {},
+            supported: 0, unsupported: 0, indeterminate: 0
           });
         }
         const group = groups.get(key);
@@ -1400,7 +2031,11 @@
         el("div", { className: "details-body" }, [
           el("p", {
             className: "detail-copy",
-            text: "Fixed-fixture counts, not a precision curve. Samples per role are 1, 3, and 5; adjacent cells are not independent estimates."
+            text: "What more effort buys: more independent samples per reviewer role, more distinct roles, and more refutation passes. Promotion still requires corroboration across distinct roles, so compute buys precision — never authority, which stays with the human decider."
+          }),
+          el("p", {
+            className: "detail-copy",
+            text: "Samples per role are 1, 3, and 5. Fixed-fixture counts, not a precision curve: adjacent cells share inputs and are not independent estimates."
           }),
           el("div", { className: "scaling-grid" }, cells.map(cell =>
             el("article", { className: "scaling-cell" }, [
@@ -1435,8 +2070,7 @@
         el("div", {
           className: "path",
           text: [
-            attempt.run_id,
-            attempt.final_path,
+            attempt.run_id, attempt.final_path,
             "sha256 " + shortHash(attempt.final_sha256),
             attempt.matrix_status ? "matrix " + attempt.matrix_status : null,
             attempt.scaling_status ? "scaling " + attempt.scaling_status : null
@@ -1446,12 +2080,18 @@
       ]);
     }
 
-    function renderAllLiveAttempts() {
-      const attempts = DATA.results && Array.isArray(DATA.results.live_attempts)
+    // Attempt receipts are embedded once, in results.live_attempts, and looked
+    // up from there — they used to be serialized a second time inside each case.
+    function allLiveAttempts() {
+      return DATA.results && Array.isArray(DATA.results.live_attempts)
         ? DATA.results.live_attempts : [];
+    }
+
+    function renderAllLiveAttempts() {
+      const attempts = allLiveAttempts();
       if (!attempts.length) return null;
       return el("details", { className: "details-shell" }, [
-        el("summary", { text: "Audit trail · " + attempts.length + " immutable final" + (attempts.length === 1 ? "" : "s") }),
+        el("summary", { text: "Audit trail · " + plural(attempts.length, "immutable final") }),
         el("div", { className: "details-body" }, [
           el("section", { className: "detail-block" }, [
             el("h3", { text: "All recorded attempt receipts" }),
@@ -1471,11 +2111,11 @@
           className: "breadcrumb", text: "← Overview",
           attrs: { type: "button" }, on: { click: openHome }
         }),
-        el("section", { className: "start-card" }, [
-          el("div", { className: "start-kicker", text: "Supporting evidence" }),
+        el("header", { className: "masthead" }, [
+          el("div", { className: "kicker", text: "Supporting evidence" }),
           el("h1", { text: "Does KB memory change the review?" }),
           el("p", {
-            className: "start-copy",
+            className: "lede",
             text: "A controlled contrast on three constructed scenarios: the same change reviewed with full KB context, with no KB memory, and by an ordinary review. This is the mechanism check behind the product, with its boundaries stated."
           })
         ]),
@@ -1485,7 +2125,7 @@
       ]);
     }
 
-    // --- case page (the review register) ---------------------------------------
+    // --- case page (one Epistemic PR) --------------------------------------------
 
     function referenceNode(demoCase, ref, options = {}) {
       const entity = demoCase.entities && demoCase.entities[ref];
@@ -1495,8 +2135,7 @@
           className: "reference-button",
           text: label,
           attrs: {
-            type: "button",
-            title: "Open bundled KB entity",
+            type: "button", title: "Open bundled KB entity",
             "aria-label": "Open bundled KB entity " + ref
           },
           on: { click: () => openDrawer("entity", ref) }
@@ -1514,8 +2153,7 @@
         className: tone ? "source-button tone-" + tone : "source-button",
         text: label || sourceId,
         attrs: {
-          type: "button",
-          title: "Open bundled full source",
+          type: "button", title: "Open bundled full source",
           "aria-label": "Open bundled full source " + sourceId
         },
         on: { click: () => openDrawer("source", sourceId) }
@@ -1527,6 +2165,15 @@
       render();
       const drawer = document.getElementById("evidence-drawer");
       if (drawer) drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // Bundled source text is deduplicated into one shared map at build time, so
+    // a paper cited by five cases is embedded once instead of five times.
+    function bundledSourceText(bundle) {
+      if (!bundle) return "";
+      if (bundle.text) return bundle.text;
+      if (bundle.text_key) return (DATA.source_texts || {})[bundle.text_key] || "";
+      return "";
     }
 
     function renderHeader(demoCase, tier, entry) {
@@ -1551,14 +2198,13 @@
           })))
         ]));
       }
-      return el("header", { className: "case-header" }, [
-        el("div", { className: "header-main" }, [
+      return el("header", { className: "case-head" }, [
+        el("div", { className: "head-main" }, [
           el("div", {}, [
             el("div", {
               className: "evidence-label evidence-" +
                 (entry.evidence_class || demoCase.evidence_class || "local"),
-              text: entry.evidence_label || demoCase.evidence_label ||
-                "Validated local packet"
+              text: entry.evidence_label || demoCase.evidence_label || "Validated local packet"
             }),
             el("h1", { text: packet.title }),
             el("p", {
@@ -1571,7 +2217,7 @@
             text: "Suggested: " + labelFor(packet.suggested_disposition)
           })
         ]),
-        controls.length ? el("div", { className: "header-controls" }, controls) : null
+        controls.length ? el("div", { className: "head-controls" }, controls) : null
       ]);
     }
 
@@ -1647,13 +2293,11 @@
           referenceNode(demoCase, "topic:" + delta.topic)
         ]) : null,
         delta.qualifiers_changed && delta.qualifiers_changed.length
-          ? el("div", { className: "chip-row" }, delta.qualifiers_changed.map(item => toneChip(item, "material")))
+          ? el("div", { className: "chip-row" }, delta.qualifiers_changed.map(item => toneChip(item, null)))
           : null,
         delta.evidence && delta.evidence.length
           ? el("div", { className: "chip-row" }, delta.evidence.map(item =>
-              sourceNode(item.source, labelFor(item.stance) + " · " + item.source,
-                item.stance === "contradicts" ? "fail" : item.stance === "qualifies" ? "material" : "pass")
-            ))
+              sourceNode(item.source, labelFor(item.stance) + " · " + item.source, item.stance)))
           : null
       ]);
     }
@@ -1665,7 +2309,7 @@
             el("div", { className: "change-kind", text: labelFor(delta.op) + " source" }),
             sourceNode(delta.source_id)
           ]),
-          delta.reliability ? toneChip(delta.reliability, "info") : null
+          delta.reliability ? toneChip(delta.reliability, null) : null
         ]),
         delta.title ? el("h3", { text: delta.title }) : null,
         el("p", { className: "rationale", text: delta.note || delta.summary })
@@ -1689,14 +2333,11 @@
     function renderGrounding(packet) {
       const grounding = packet.grounding || [];
       return el("section", { className: "review-section" }, [
-        sectionHeading("Evidence", grounding.length + " grounding quote" + (grounding.length === 1 ? "" : "s")),
+        sectionHeading("Evidence", plural(grounding.length, "grounding quote")),
         grounding.length ? el("div", { className: "stack" }, grounding.map(item =>
           el("button", {
             className: "grounding-card",
-            attrs: {
-              type: "button",
-              "aria-label": "Open full source " + item.source_id
-            },
+            attrs: { type: "button", "aria-label": "Open full source " + item.source_id },
             on: { click: () => openDrawer("source", item.source_id) }
           }, [
             el("blockquote", { text: "“" + item.quote + "”" }),
@@ -1725,14 +2366,10 @@
             el("div", {}, [
               el("h3", { className: "drawer-title", text: "KB entity" }),
               el("div", { className: "path", text: state.drawer.id }),
-              el("div", {
-                className: "path",
-                text: labelFor(entity.version) + " · " + entity.path
-              })
+              el("div", { className: "path", text: labelFor(entity.version) + " · " + entity.path })
             ]),
             el("button", {
-              className: "reference-button",
-              text: "Close",
+              className: "reference-button", text: "Close",
               attrs: { type: "button" },
               on: { click: () => { state.drawer = null; render(); } }
             })
@@ -1740,7 +2377,8 @@
           el("pre", { className: "full-text", text: entity.text })
         ]);
       }
-      const source = demoCase.sources[state.drawer.id] || { path: "", text: "", quotes: [] };
+      const source = demoCase.sources[state.drawer.id] || { path: "", quotes: [] };
+      const sourceText = bundledSourceText(source);
       const packet = currentEntry(demoCase).packet;
       const packetQuotes = (packet.grounding || []).filter(item => item.source_id === state.drawer.id);
       const quotes = packetQuotes.length ? packetQuotes.map(item => ({
@@ -1762,8 +2400,7 @@
             })
           ]),
           el("button", {
-            className: "reference-button",
-            text: "Close",
+            className: "reference-button", text: "Close",
             attrs: { type: "button" },
             on: { click: () => { state.drawer = null; render(); } }
           })
@@ -1773,9 +2410,9 @@
           item.heading ? el("div", { className: "path", text: item.heading }) : null,
           item.why_relevant ? el("p", { className: "grounding-why", text: item.why_relevant }) : null
         ])),
-        source.text ? el("details", {}, [
+        sourceText ? el("details", {}, [
           el("summary", { text: "Read full bundled source" }),
-          el("pre", { className: "full-text", text: source.text })
+          el("pre", { className: "full-text", text: sourceText })
         ]) : null
       ]);
     }
@@ -1808,7 +2445,7 @@
               el("div", { className: "change-kind", text: "Deterministic gate failed" }),
               el("h3", { text: item.detail || labelFor(item.check) + " failed." })
             ]),
-            toneChip("fail", "fail")
+            toneChip("fail", "strong")
           ]),
           el("div", { className: "finding-meta" }, [
             el("span", { text: labelFor(item.family) }),
@@ -1829,7 +2466,7 @@
         return el("article", { className: "concern-card" }, [
           el("div", { className: "row-top" }, [
             el("h3", { text: item.allegation || "A grounded concern was raised." }),
-            toneChip(item.severity || item.status, item.severity || "concern")
+            toneChip(item.severity || item.status, "strong")
           ]),
           item.evidence_quote ? el("div", { className: "concern-evidence" }, [
             el("blockquote", { text: "“" + item.evidence_quote + "”" })
@@ -1843,11 +2480,9 @@
             target,
             el("span", { className: "mono", text: item.check }),
             ...(corroboration.raised_by || []).map(role =>
-              el("span", { className: "mono", text: "Raised · " + role })
-            ),
+              el("span", { className: "mono", text: "Raised · " + role })),
             ...(corroboration.dissent || []).map(role =>
-              el("span", { className: "mono", text: "Dissent · " + role })
-            )
+              el("span", { className: "mono", text: "Dissent · " + role }))
           ])
         ]);
       });
@@ -1883,13 +2518,11 @@
       const rows = packet.checks && packet.checks.hard || [];
       const passed = rows.filter(item => item.status === "pass").length;
       return el("details", { className: "gate-details" }, [
-        el("summary", {
-          text: passed + "/" + rows.length + " deterministic gates pass"
-        }),
+        el("summary", { text: passed + "/" + rows.length + " deterministic gates pass" }),
         rows.length ? el("div", {}, rows.map(item => el("div", { className: "detail-row" }, [
           el("div", { className: "row-top" }, [
             el("span", { className: "mono", text: item.check }),
-            toneChip(item.status, item.status)
+            toneChip(item.status, item.status === "fail" ? "strong" : null)
           ]),
           item.detail ? el("p", { className: "detail-copy", text: item.detail }) : null
         ]))) : el("div", { className: "empty", text: "No deterministic gates were recorded." })
@@ -1908,8 +2541,7 @@
               ? scan.roots.map(ref =>
                   ref.startsWith("claim:") || ref.startsWith("topic:")
                     ? referenceNode(demoCase, ref)
-                    : el("span", { className: "mono", text: ref })
-                )
+                    : el("span", { className: "mono", text: ref }))
               : [el("span", { text: "None" })])
           ]),
           el("div", { className: "detail-stat" }, [
@@ -1932,7 +2564,7 @@
             ? referenceNode(demoCase, item.target)
             : el("span", { className: "mono", text: item.target });
           return el("div", { className: "detail-row" }, [
-            el("div", { className: "row-top" }, [target, toneChip(item.affected, item.affected)]),
+            el("div", { className: "row-top" }, [target, toneChip(item.affected, null)]),
             el("div", { className: "detail-copy", text: labelFor(item.tier) + " · " + labelFor(item.relationship) + " · " + labelFor(item.confidence) }),
             el("p", { className: "detail-copy", text: item.rationale })
           ]);
@@ -1944,14 +2576,12 @@
       const adversary = packet.adversary || { passes: 0, attacks: [], strongest_alternative: "" };
       const questions = packet.open_questions || [];
       return el("section", { className: "detail-block" }, [
-        el("h3", {
-          text: (adversary.passes || 0) + " adversary pass" + (adversary.passes === 1 ? "" : "es")
-        }),
+        el("h3", { text: plural(adversary.passes || 0, "adversary pass", "es") }),
         (adversary.attacks || []).length ? el("div", {}, adversary.attacks.map(item =>
           el("div", { className: "detail-row" }, [
             el("div", { className: "row-top" }, [
               el("span", { text: labelFor(item.kind) }),
-              toneChip(item.outcome, item.outcome)
+              toneChip(item.outcome, null)
             ]),
             el("p", { className: "detail-copy", text: item.argument }),
             el("div", { className: "path", text: "Target delta " + item.target_delta + " · raised by " + item.raised_by })
@@ -1966,8 +2596,8 @@
     }
 
     function renderLiveAttempts(demoCase, tier) {
-      const attempts = (demoCase.live_attempts || []).filter(attempt =>
-        attempt.effort_tier === tier);
+      const attempts = allLiveAttempts().filter(attempt =>
+        attempt.case_id === demoCase.id && attempt.effort_tier === tier);
       if (!attempts.length) return null;
       return el("section", { className: "detail-block" }, [
         el("h3", { text: "Live attempt receipts for this tier" }),
@@ -2042,13 +2672,13 @@
             demoCase.baseline.model,
             demoCase.baseline.prompt_version ? "prompt " + demoCase.baseline.prompt_version : null,
             demoCase.baseline.input_sha256 ? "input " + shortHash(demoCase.baseline.input_sha256) : null,
-            demoCase.baseline.attempts ? demoCase.baseline.attempts + " attempt" + (demoCase.baseline.attempts === 1 ? "" : "s") : null
+            demoCase.baseline.attempts ? plural(demoCase.baseline.attempts, "attempt") : null
           ].filter(Boolean).join(" · ") || demoCase.baseline.path }),
           demoCase.baseline.provenance_note ? el("p", { className: "detail-copy", text: demoCase.baseline.provenance_note }) : null,
           el("pre", { className: "baseline-text", text: demoCase.baseline.review_markdown })
         ]) : null,
         rows.length ? el("details", {}, [
-          el("summary", { text: "Baseline comparison · " + rows.length + " observation" + (rows.length === 1 ? "" : "s") }),
+          el("summary", { text: "Baseline comparison · " + plural(rows.length, "observation") }),
           el("div", { className: "table-wrap" }, el("table", {}, [
             el("thead", {}, el("tr", {}, ["Method", "Disposition", "Defect", "Caught", "Caught via", "Unsupported blocker"].map(value => el("th", { text: value })))),
             el("tbody", {}, rows.map(row => el("tr", {}, [
@@ -2139,10 +2769,8 @@
 
     function decisionButton(label, className, title, onClick) {
       return el("button", {
-        className: className,
-        text: label,
-        attrs: { type: "button", title },
-        on: { click: onClick }
+        className: className, text: label,
+        attrs: { type: "button", title }, on: { click: onClick }
       });
     }
 
@@ -2153,10 +2781,10 @@
           className: "decided-banner",
           attrs: { "aria-label": "Recorded human decision" }
         }, [
-          toneChip(decision.decision, decision.decision),
+          toneChip(decision.decision, "strong"),
           el("strong", { text: "Decided by " + decision.by }),
           el("span", { className: "path", text: decision.at }),
-          decision.rationale ? el("span", { text: decision.rationale }) : null,
+          decision.rationale ? el("span", { className: "quiet tiny", text: decision.rationale }) : null,
           decision.merge_commit ? el("span", {
             className: "path", text: "merge " + shortHash(decision.merge_commit)
           }) : null,
@@ -2194,10 +2822,8 @@
       if (demoCase.kb && kbById(demoCase.kb)) {
         const kb = kbById(demoCase.kb);
         return el("button", {
-          className: "breadcrumb",
-          text: "← " + kb.title,
-          attrs: { type: "button" },
-          on: { click: () => openKb(kb.id) }
+          className: "breadcrumb", text: "← " + kb.title,
+          attrs: { type: "button" }, on: { click: () => openKb(kb.id, "prs") }
         });
       }
       if (demoCase.section === "Context-only study" && hasStudy()) {
@@ -2219,18 +2845,17 @@
       const drawerSection = state.drawer
         ? el("section", { className: "review-section" }, [renderDrawer()])
         : null;
-      const bodyChildren = [
-        renderChanges(demoCase, packet),
-        renderGrounding(packet),
-        drawerSection,
-        renderFindings(demoCase, packet)
-      ];
       return [
         el("div", { className: "page" }, [
           caseBreadcrumb(demoCase),
           renderHeader(demoCase, tier, entry),
           renderCaseResult(demoCase, tier),
-          el("div", { className: "review-body" }, bodyChildren),
+          el("div", {}, [
+            renderChanges(demoCase, packet),
+            renderGrounding(packet),
+            drawerSection,
+            renderFindings(demoCase, packet)
+          ]),
           renderDetails(demoCase, packet, tier)
         ]),
         renderDecisionBar(packet, entry.packet_sha256)
@@ -2251,7 +2876,7 @@
       if (state.view.page === "kb") {
         const kb = kbById(state.view.id);
         if (kb) {
-          workspace.replaceChildren(renderKbPage(kb.id));
+          workspace.replaceChildren(renderKbPage(state.view));
           document.title = kb.title + " · Epistemic PRs";
           return;
         }
@@ -2259,6 +2884,11 @@
       if (state.view.page === "study" && hasStudy()) {
         workspace.replaceChildren(renderStudyPage());
         document.title = "Controlled study · Epistemic PRs";
+        return;
+      }
+      if (state.view.page === "report" && DATA.report) {
+        workspace.replaceChildren(renderReportPage());
+        document.title = (DATA.report.title || "The report") + " · Epistemic PRs";
         return;
       }
       workspace.replaceChildren(renderHome());

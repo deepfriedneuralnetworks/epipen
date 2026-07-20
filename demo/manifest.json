@@ -298,21 +298,42 @@
   },
   "kbs": [
     {
-      "description": "A curated-debate KB about attention interpretability: does attention explain model behavior, and how exact are efficient variants?",
+      "description": "Living KB. The structure of the disagreement rather than a verdict: competing hypotheses, the cruxes each side turns on, and why six Bayesian analyses of shared evidence span 23 orders of magnitude.",
+      "id": "covid-origins",
+      "origin": "kbs/covid-origins.origin.json",
+      "path": "kbs/covid-origins",
+      "title": "COVID origins"
+    },
+    {
+      "description": "Living KB, grown from the pinned LHC fixture: production, stopping, capture, and accretion premises made explicit so the argument's load-bearing steps are separable.",
+      "id": "lhc-safety",
+      "origin": "kbs/lhc-safety.origin.json",
+      "path": "kbs/lhc-safety",
+      "title": "LHC safety"
+    },
+    {
+      "description": "Living KB, grown from the pinned eggs fixture: lipid biomarkers, incident events, and mortality kept as separate estimands, with cohort disagreement preserved rather than averaged away.",
+      "id": "eggs",
+      "origin": "kbs/eggs.origin.json",
+      "path": "kbs/eggs",
+      "title": "Eggs & cholesterol"
+    },
+    {
+      "description": "Pinned study fixture. A curated-debate KB about attention interpretability: does attention explain model behavior, and how exact are efficient variants?",
       "id": "attention-wiki",
       "origin": "fixtures/attention-wiki.origin.json",
       "path": "fixtures/attention-wiki",
       "title": "Attention wiki"
     },
     {
-      "description": "A confident-answer-with-complex-evidence KB: how natural-exposure, transport, and capture premises bound collider black-hole scenarios.",
+      "description": "Pinned study fixture, and the flagship review's target. How natural-exposure, transport, and capture premises bound collider black-hole scenarios.",
       "id": "lhc-wiki",
       "origin": "fixtures/lhc-wiki.origin.json",
       "path": "fixtures/lhc-wiki",
       "title": "LHC safety wiki"
     },
     {
-      "description": "A mundane-but-contested nutrition KB: eggs, dietary cholesterol, biomarkers, and event outcomes kept as distinct estimands.",
+      "description": "Pinned study fixture, and the door-2 challenge's target. Eggs, dietary cholesterol, biomarkers, and event outcomes kept as distinct estimands.",
       "id": "eggs-wiki",
       "origin": "fixtures/eggs-wiki.origin.json",
       "path": "fixtures/eggs-wiki",
@@ -320,6 +341,11 @@
     }
   ],
   "live_results": "live-results.json",
+  "report": {
+    "path": "docs/judge_report.md",
+    "summary": "What this is, what the worked examples establish, what the study does and does not show, and where the boundaries are.",
+    "title": "Change control for living knowledge bases"
+  },
   "results": "results.json",
   "schema_version": "epr.demo.v1"
 }

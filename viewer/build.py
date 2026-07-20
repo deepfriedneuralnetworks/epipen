@@ -18,6 +18,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import quote
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,9 @@ DATA_MARKER = viewer_mod.DATA_MARKER
 DEMO_SCHEMA = "epr.demo.v1"
 VIEWER_SCHEMA = viewer_mod.VIEWER_SCHEMA
 EFFORT_ORDER = ("focused", "thorough", "adversarial")
+# Overridden runs record `custom`. Accepted and rendered last; never a preset
+# the demo enumerates.
+ACCEPTED_TIERS = EFFORT_ORDER + ("custom",)
 
 
 class BuildError(ValueError):
@@ -523,7 +527,7 @@ def _build_case(
 
     tier_data: dict[str, Any] = {}
     packet_entries: list[tuple[Packet, Path]] = []
-    for tier in EFFORT_ORDER:
+    for tier in ACCEPTED_TIERS:
         if tier not in packets:
             continue
         path_value, expected = _packet_spec(manifest, raw_case, tier, packets[tier])
@@ -544,7 +548,7 @@ def _build_case(
             "evidence_label": evidence_label,
         }
         packet_entries.append((packet, packet_path))
-    unknown_tiers = sorted(set(packets) - set(EFFORT_ORDER))
+    unknown_tiers = sorted(set(packets) - set(ACCEPTED_TIERS))
     if unknown_tiers:
         raise BuildError(f"case {case_id}: unknown effort tier(s): {unknown_tiers}")
 
@@ -1327,11 +1331,11 @@ def _load_results(
         expected_live_rows = set(expected_hashes)
         if len(expected_live_rows) != len(expected_hashes):
             raise BuildError("live-results ledger duplicates a head-to-head row")
+        # Attempt receipts are embedded ONCE, here. They used to be appended to
+        # their case as well, which serialized every full final.json twice — the
+        # single largest duplication in the baked payload. The viewer filters
+        # this one list by case and tier instead.
         live_attempts = _project_live_attempts(root, ledger, live_root)
-        for attempt in live_attempts:
-            case = case_by_id.get(attempt["case_id"])
-            if case is not None:
-                case.setdefault("live_attempts", []).append(attempt)
     for index, value in enumerate(raw["rows"]):
         if not isinstance(value, dict):
             raise BuildError(f"results row {index} must be an object")
@@ -1406,11 +1410,6 @@ def _load_results(
             "results rows do not exactly cover the complete live-results ledger "
             f"(missing={missing}, extra={extra})"
         )
-    for case in cases:
-        if "live_attempts" in case:
-            case["live_attempts"].sort(key=lambda item: (
-                item["effort_tier"], item["method"], item["run_id"]
-            ))
     return {
         **raw,
         "rows": rows,
@@ -1528,6 +1527,245 @@ def _load_flagship(
     return flagship, decisions
 
 
+# --- the judge report ---------------------------------------------------------
+#
+# The writeup is parsed HERE, at build time, into structured blocks. The viewer
+# renders those blocks through its existing el()/textContent path, so the page
+# gains a document without gaining a runtime markdown dependency or a single
+# byte of raw markup assignment. `docs/judge_report.md` stays the one source of
+# truth — it is still a normal markdown file a judge can read on GitHub.
+
+_INLINE = re.compile(
+    r"(?P<code>`[^`]+`)"
+    r"|(?P<link>\[[^\]]+\]\([^)\s]+\))"
+    r"|(?P<strong>\*\*[^*]+\*\*)"
+    r"|(?P<em>(?<![\w*])\*[^*\n]+\*(?![\w*]))"
+)
+
+
+def _inline_spans(text: str, routes: set[str] | None = None) -> list[dict[str, Any]]:
+    """Emphasis, code, and links. Everything else stays literal text."""
+    spans: list[dict[str, Any]] = []
+    cursor = 0
+    for match in _INLINE.finditer(text):
+        if match.start() > cursor:
+            spans.append({"kind": "text", "text": text[cursor:match.start()]})
+        cursor = match.end()
+        raw = match.group()
+        if match.lastgroup == "code":
+            spans.append({"kind": "code", "text": raw[1:-1]})
+        elif match.lastgroup == "strong":
+            spans.append({"kind": "strong", "text": raw[2:-2]})
+        elif match.lastgroup == "em":
+            spans.append({"kind": "em", "text": raw[1:-1]})
+        else:
+            label, _, target = raw[1:-1].partition("](")
+            if target.startswith("#/"):
+                # An internal route: reading the argument and inspecting the
+                # artifact become the same act.
+                if routes is not None:
+                    routes.add(target)
+                spans.append({"kind": "link", "text": label, "route": target})
+            elif re.match(r"^https?://", target):
+                spans.append({"kind": "link", "text": label, "href": target})
+            else:
+                # A repo-relative path cannot resolve inside a single baked
+                # file, so it renders as the path it names rather than as a
+                # link that goes nowhere. Most labels in the report already ARE
+                # the path; appending it again reads as a stutter, so the path
+                # is only added when the label does not already carry it.
+                inner = label.strip("`")
+                spans.append(
+                    {"kind": "code", "text": inner}
+                    if label.startswith("`") and label.endswith("`")
+                    else {"kind": "text", "text": label}
+                )
+                if target.rsplit("/", 1)[-1] not in inner:
+                    spans.append({"kind": "text", "text": " ("})
+                    spans.append({"kind": "code", "text": target})
+                    spans.append({"kind": "text", "text": ")"})
+    if cursor < len(text):
+        spans.append({"kind": "text", "text": text[cursor:]})
+    return spans
+
+
+def _table_cells(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def _parse_report_markdown(text: str, routes: set[str]) -> tuple[str, list[dict[str, Any]]]:
+    lines = text.splitlines()
+    blocks: list[dict[str, Any]] = []
+    title = ""
+    index = 0
+    paragraph: list[str] = []
+
+    def flush() -> None:
+        nonlocal paragraph
+        if paragraph:
+            blocks.append({
+                "kind": "paragraph",
+                "spans": _inline_spans(" ".join(paragraph), routes),
+            })
+            paragraph = []
+
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            flush()
+            index += 1
+            body: list[str] = []
+            while index < len(lines) and not lines[index].strip().startswith("```"):
+                body.append(lines[index])
+                index += 1
+            index += 1
+            blocks.append({"kind": "code", "text": "\n".join(body)})
+            continue
+        if not stripped:
+            flush()
+            index += 1
+            continue
+        if re.fullmatch(r"-{3,}", stripped):
+            flush()
+            blocks.append({"kind": "rule"})
+            index += 1
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.*)$", stripped)
+        if heading:
+            flush()
+            level = len(heading.group(1))
+            if level == 1 and not title:
+                title = heading.group(2).strip()
+            else:
+                blocks.append({
+                    "kind": "heading", "level": level,
+                    "spans": _inline_spans(heading.group(2).strip(), routes),
+                })
+            index += 1
+            continue
+        if stripped.startswith(">"):
+            flush()
+            quote: list[str] = []
+            while index < len(lines) and lines[index].strip().startswith(">"):
+                quote.append(lines[index].strip().lstrip(">").strip())
+                index += 1
+            blocks.append({"kind": "quote", "spans": _inline_spans(" ".join(quote), routes)})
+            continue
+        # A table needs its header separator on the very next line.
+        if stripped.startswith("|") and index + 1 < len(lines) and re.fullmatch(
+            r"\|[\s:|-]+\|", lines[index + 1].strip()
+        ):
+            flush()
+            head = _table_cells(stripped)
+            index += 2
+            rows: list[list[str]] = []
+            while index < len(lines) and lines[index].strip().startswith("|"):
+                rows.append(_table_cells(lines[index].strip()))
+                index += 1
+            blocks.append({
+                "kind": "table",
+                "head": [_inline_spans(cell, routes) for cell in head],
+                "rows": [[_inline_spans(cell, routes) for cell in row] for row in rows],
+            })
+            continue
+        bullet = re.match(r"^([-*]|\d+\.)\s+(.*)$", stripped)
+        if bullet:
+            flush()
+            ordered = not bullet.group(1) in {"-", "*"}
+            items: list[str] = []
+            while index < len(lines):
+                current = lines[index].strip()
+                match_item = re.match(r"^([-*]|\d+\.)\s+(.*)$", current)
+                if match_item:
+                    items.append(match_item.group(2))
+                    index += 1
+                elif current and lines[index].startswith((" ", "\t")) and items:
+                    items[-1] += " " + current      # a wrapped continuation line
+                    index += 1
+                else:
+                    break
+            blocks.append({
+                "kind": "list", "ordered": ordered,
+                "items": [_inline_spans(item, routes) for item in items],
+            })
+            continue
+        paragraph.append(stripped)
+        index += 1
+    flush()
+    return title, blocks
+
+
+def _load_report(root: Path, manifest: dict[str, Any], data: dict[str, Any]) -> None:
+    block = manifest.get("report")
+    if block is None:
+        return
+    if not isinstance(block, dict) or not isinstance(block.get("path"), str):
+        raise BuildError("manifest report must be an object with a path")
+    path = _confined_file_value(root, block["path"], "judge report")
+    routes: set[str] = set()
+    title, blocks = _parse_report_markdown(path.read_text(), routes)
+    if not blocks:
+        raise BuildError(f"judge report parsed to nothing: {path}")
+
+    # A link into the artifact must actually land somewhere. Validating here
+    # means a renamed case or KB fails the build instead of shipping a button
+    # that silently does nothing.
+    known = {"#/", "#/study"}
+    known |= {f"#/case/{case['id']}" for case in data["cases"]}
+    for kb in data["kbs"]:
+        known.add(f"#/kb/{kb['id']}")
+        known |= {f"#/kb/{kb['id']}/{tab}" for tab in ("claims", "sources", "prs")}
+        # Deep links are validated against the actual entity, so a link to a
+        # claim that has been renamed or removed fails the build too.
+        known |= {
+            f"#/kb/{kb['id']}/claims/{quote(claim['id'], safe='')}"
+            for claim in kb["claims"]
+        }
+        known |= {
+            f"#/kb/{kb['id']}/sources/{quote(source['id'], safe='')}"
+            for source in kb["sources"]
+        }
+        known |= {
+            f"#/kb/{kb['id']}/topics/{quote(topic['id'], safe='')}"
+            for topic in kb["topics"]
+        }
+    unknown = sorted(route for route in routes if route not in known)
+    if unknown:
+        raise BuildError(f"judge report links to unknown viewer routes: {unknown}")
+
+    data["report"] = {
+        "title": str(block.get("title") or title or "The report"),
+        "summary": str(block.get("summary") or ""),
+        "path": _relative(path, root),
+        "blocks": blocks,
+    }
+
+
+def _dedupe_source_texts(data: dict[str, Any]) -> None:
+    """Embed each distinct source text once, keyed by its own content hash.
+
+    Cases legitimately resolve the same source id to different bytes (a fixture
+    versus a slice head), so the key is the content — not the id. One arXiv
+    paper was previously embedded twice at 219 KB a copy purely because two
+    cases cited it. Nothing becomes unreachable: the viewer resolves
+    `text_key` against this shared map.
+    """
+    texts: dict[str, str] = {}
+    for case in data["cases"]:
+        for bundle in case.get("sources", {}).values():
+            text = bundle.pop("text", "")
+            if not text:
+                bundle["text_key"] = ""
+                continue
+            key = hashlib.sha256(text.encode()).hexdigest()[:16]
+            existing = texts.setdefault(key, text)
+            if existing != text:
+                raise BuildError(f"source text hash collision on {key}")
+            bundle["text_key"] = key
+    data["source_texts"] = texts
+
+
 def build(
     manifest_path: str | Path = PROJECT_ROOT / "demo" / "manifest.json",
     *,
@@ -1568,6 +1806,8 @@ def build(
         "results": _load_results(root, manifest, cases),
     }
     _add_extra_packets(data, root, extra_packets)
+    _load_report(root, manifest, data)
+    _dedupe_source_texts(data)
 
     template = viewer_mod.template_text()
     if template.count(DATA_MARKER) != 1:

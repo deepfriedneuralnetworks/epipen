@@ -65,10 +65,10 @@ def audited_review_run(
     )
 
 
-def packet_for(tier="thorough", pr_id="viewer-fixture", *,
+def packet_for(tier="thorough", pr_id="viewer-fixture", *, effort=None,
                finding_status="concern", hard_failure=False,
                trigger_ref="claim:old", hard_location="") -> Packet:
-    effort = pipeline.EFFORT[tier]
+    effort = effort or pipeline.EFFORT[tier]
     trigger = {
         "kind": "correction", "ref": trigger_ref, "note": "Check the scope.",
     }
@@ -395,8 +395,34 @@ def test_full_text_lhc_sources_bundle_the_pinned_raw_payload(
         )
         bundled = case["sources"][source_id]
         assert bundled["path"] == raw_path.relative_to(ROOT).as_posix()
-        assert bundled["text"] == raw_path.read_text()
-        assert len(bundled["text"]) > 40_000
+        # Source text is deduplicated into one shared map keyed by content hash;
+        # the case holds the key. The pinned bytes must still resolve exactly.
+        text = committed_viewer_data["source_texts"][bundled["text_key"]]
+        assert text == raw_path.read_text()
+        assert len(text) > 40_000
+
+
+def test_identical_source_text_is_embedded_exactly_once(committed_viewer_data):
+    """The payload diet must not cost reachability: every key resolves."""
+    texts = committed_viewer_data["source_texts"]
+    keys = [
+        bundle["text_key"]
+        for case in committed_viewer_data["cases"]
+        for bundle in case["sources"].values()
+        if bundle.get("text_key")
+    ]
+    assert keys
+    assert all(key in texts for key in keys)
+    # The same paper cited by several cases is stored once, not once per case.
+    assert len(set(keys)) < len(keys)
+    assert len(texts) == len(set(keys))
+    assert len(set(texts.values())) == len(texts)
+
+
+def test_live_attempt_receipts_are_embedded_once(committed_viewer_data):
+    """Receipts used to be serialized twice: globally and inside each case."""
+    assert committed_viewer_data["results"]["live_attempts"]
+    assert all("live_attempts" not in case for case in committed_viewer_data["cases"])
 
 
 def add_complete_live_matrix(manifest: Path) -> tuple[Path, Path]:
@@ -560,6 +586,40 @@ def test_build_is_deterministic_and_emits_only_index(tmp_path):
     assert "The bounded topic body." in entities["topic:foundations/test"]["text"]
 
 
+def test_viewer_renders_a_custom_effort_tier(tmp_path):
+    """An overridden run is a first-class packet, not a build error."""
+    effort = pipeline.resolve_effort("thorough", samples=5, roles=5)
+    assert effort.tier == "custom"
+    packet = packet_for(effort=effort)
+    manifest_path, _ = write_demo(tmp_path, packet)
+
+    data = viewer_data(
+        build(manifest_path, output_path=tmp_path / "index.html").read_text())
+    case = data["cases"][0]
+    assert set(case["tiers"]) == {"custom"}
+    assert case["tiers"]["custom"]["packet"]["effort"]["check_samples"] == 5
+
+
+def test_tier_picker_lists_presets_first_then_any_custom_tier():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is optional; browser execution remains a separate gate")
+    shell = (ROOT / "src" / "epr" / "viewer_shell.html").read_text()
+    function = re.search(
+        r"function availableTiers\(demoCase\) \{[\s\S]*?\n    \}", shell)
+    assert function, "the tier picker must stay a named function"
+
+    program = (
+        'const EFFORT = ["focused", "thorough", "adversarial"];\n'
+        + function.group(0)
+        + "\nconsole.log(JSON.stringify(availableTiers({tiers: "
+          '{custom: 1, thorough: 1, focused: 1}})));'
+    )
+    completed = subprocess.run(
+        [node, "-"], input=program, text=True, check=True, capture_output=True)
+    assert json.loads(completed.stdout) == ["focused", "thorough", "custom"]
+
+
 def test_inline_viewer_javascript_parses_when_node_is_available():
     node = shutil.which("node")
     if node is None:
@@ -663,7 +723,9 @@ def test_source_text_cannot_escape_json_and_core_controls_are_baked(tmp_path):
     assert "Provenance matters" not in html
     assert "Bounded locality" not in html
     data = viewer_data(html)
-    assert MALICIOUS in data["cases"][0]["sources"]["source:a"]["text"]
+    assert MALICIOUS in data["source_texts"][
+        data["cases"][0]["sources"]["source:a"]["text_key"]
+    ]
     assert 'makeDecision("open_issue"' in html
     assert '"Disposition"' in html
     assert "row.caught == null" in html
@@ -690,8 +752,8 @@ def test_header_uses_trigger_note_and_register_uses_manifest_labels(tmp_path):
     header_source = html.split("function renderHeader", 1)[1].split(
         "function renderCaseResult", 1
     )[0]
-    register_source = html.split("function kbRegisterSection", 1)[1].split(
-        "function renderKbPage", 1
+    register_source = html.split("function prRow", 1)[1].split(
+        "function matchesQuery", 1
     )[0]
     assert 'text: packet.trigger.note || demoCase.summary ||' in header_source
     assert 'text: demoCase.summary || packet.trigger.note ||' not in header_source
@@ -821,8 +883,10 @@ def test_untrusted_source_locator_cannot_read_outside_source_roots(tmp_path, loc
         "repo_file": "secret.txt",
     }
     set_untrusted_packet_locator(manifest, packet_path, locators[locator_kind])
-    data = viewer_data(build(manifest).read_text())
-    assert "DO NOT BAKE THIS SECRET" not in data["cases"][0]["sources"]["source:a"]["text"]
+    html = build(manifest).read_text()
+    # Assert against the whole baked file, not one field: the allow-list must
+    # keep the secret out of the artifact entirely, wherever text is embedded.
+    assert "DO NOT BAKE THIS SECRET" not in html
 
 
 def test_source_symlink_cannot_escape_allowlisted_root(tmp_path):
@@ -832,8 +896,7 @@ def test_source_symlink_cannot_escape_allowlisted_root(tmp_path):
     link = tmp_path / "demo" / "sources" / "escape.md"
     link.symlink_to(secret)
     set_untrusted_packet_locator(manifest, packet_path, "sources/escape.md")
-    data = viewer_data(build(manifest).read_text())
-    assert "DO NOT FOLLOW THIS LINK" not in data["cases"][0]["sources"]["source:a"]["text"]
+    assert "DO NOT FOLLOW THIS LINK" not in build(manifest).read_text()
 
 
 def test_kb_entity_symlink_cannot_escape_allowlisted_root(tmp_path):
@@ -1013,7 +1076,10 @@ def test_complete_live_matrix_is_receipt_bound_and_reachable(tmp_path):
         "Recorded live ordinary review", "Recorded live Epistemic PR",
     }
     assert all("Forged" not in row["note"] for row in live_rows)
-    attempts = data["cases"][0]["live_attempts"]
+    attempts = [
+        item for item in data["results"]["live_attempts"]
+        if item["case_id"] == "case"
+    ]
     assert len(attempts) == 2
     assert {attempt["method"] for attempt in attempts} == {
         "ordinary-live", "epr-live",
@@ -1177,7 +1243,7 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
         assert "Other supported" in rendered
         assert "unsupported / " in rendered
         assert "indeterminate" in rendered
-        assert "Fixed-fixture counts, not a precision curve." in rendered
+        assert "not a precision curve" in rendered
 
 
 def test_committed_scaling_rows_render_all_six_complete_cells(
@@ -1261,7 +1327,7 @@ def test_committed_scaling_rows_render_all_six_complete_cells(
     assert "DATA.results.completed_scaling_rows" in rendered
     assert "Effort observations" in rendered
     assert "Other supported" in rendered
-    assert "Fixed-fixture counts, not a precision curve." in rendered
+    assert "not a precision curve" in rendered
     assert "scaling-track" not in rendered
 
 
@@ -1415,3 +1481,153 @@ def test_manifest_cannot_label_unbound_packet_live(tmp_path, field, value):
 
     with pytest.raises(BuildError, match="cannot label an unbound packet live"):
         build(manifest)
+
+
+# --- the judge report, parsed at build time ------------------------------------
+
+parse_report = BUILDER["_parse_report_markdown"]
+inline_spans = BUILDER["_inline_spans"]
+
+
+def test_report_markdown_parses_the_restricted_subset():
+    routes = set()
+    title, blocks = parse_report(
+        "# The title\n"
+        "\n"
+        "A paragraph with **strong**, *em*, `code`, and\n"
+        "a wrapped continuation line.\n"
+        "\n"
+        "> A pull quote.\n"
+        "\n"
+        "## A heading\n"
+        "\n"
+        "- first item\n"
+        "- second item\n"
+        "\n"
+        "1. ordered one\n"
+        "\n"
+        "| Axis | Knob |\n"
+        "|---|---|\n"
+        "| Roles | `--roles` |\n"
+        "\n"
+        "```bash\n"
+        "make demo\n"
+        "```\n"
+        "\n"
+        "---\n",
+        routes,
+    )
+
+    assert title == "The title"
+    kinds = [block["kind"] for block in blocks]
+    assert kinds == [
+        "paragraph", "quote", "heading", "list", "list", "table", "code", "rule",
+    ]
+    paragraph = blocks[0]["spans"]
+    assert {"kind": "strong", "text": "strong"} in paragraph
+    assert {"kind": "em", "text": "em"} in paragraph
+    assert {"kind": "code", "text": "code"} in paragraph
+    # A wrapped source line is one paragraph, not two.
+    assert "".join(
+        span["text"] for span in paragraph
+    ).endswith("a wrapped continuation line.")
+    assert blocks[3]["ordered"] is False
+    assert len(blocks[3]["items"]) == 2
+    assert blocks[4]["ordered"] is True
+    assert blocks[5]["head"][0][0]["text"] == "Axis"
+    assert blocks[5]["rows"][0][1][0] == {"kind": "code", "text": "--roles"}
+    assert blocks[6]["text"] == "make demo"
+
+
+def test_report_links_are_typed_by_target():
+    routes = set()
+    spans = inline_spans(
+        "[a case](#/case/x) [the web](https://example.com/p) [a file](../demo/x.json)",
+        routes,
+    )
+
+    assert {"kind": "link", "text": "a case", "route": "#/case/x"} in spans
+    assert {"kind": "link", "text": "the web", "href": "https://example.com/p"} in spans
+    assert routes == {"#/case/x"}
+    # A repo-relative path cannot resolve inside one baked file, so it renders
+    # as the path it names rather than as a link that goes nowhere.
+    assert {"kind": "code", "text": "../demo/x.json"} in spans
+    # A label that already IS the path does not get the path appended twice.
+    only_label = inline_spans("[`docs/kb_contract.md`](kb_contract.md)", set())
+    assert only_label == [{"kind": "code", "text": "docs/kb_contract.md"}]
+    assert not any(
+        span.get("route") == "../demo/x.json" or span.get("href") == "../demo/x.json"
+        for span in spans
+    )
+
+
+def test_committed_report_is_reachable_and_links_into_the_artifact(
+    committed_viewer_data,
+):
+    report = committed_viewer_data["report"]
+    assert report["path"] == "docs/judge_report.md"
+    assert report["title"] and report["summary"]
+    assert len(report["blocks"]) > 40
+
+    case_ids = {case["id"] for case in committed_viewer_data["cases"]}
+    kb_ids = {kb["id"] for kb in committed_viewer_data["kbs"]}
+    routes = set()
+
+    def walk(spans):
+        for span in spans or []:
+            if isinstance(span, dict) and span.get("route"):
+                routes.add(span["route"])
+
+    for block in report["blocks"]:
+        walk(block.get("spans"))
+        for item in block.get("items") or []:
+            walk(item)
+        for cell in block.get("head") or []:
+            walk(cell)
+        for row in block.get("rows") or []:
+            for cell in row:
+                walk(cell)
+
+    assert routes
+    for route in routes:
+        parts = route.split("/")
+        if parts[1] == "case":
+            assert parts[2] in case_ids
+        elif parts[1] == "kb":
+            assert parts[2] in kb_ids
+        else:
+            assert route in {"#/", "#/study"}
+
+
+def test_report_route_to_a_missing_case_fails_the_build(tmp_path):
+    manifest, _ = write_demo(tmp_path)
+    report = tmp_path / "docs" / "judge_report.md"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text("# R\n\nSee [the ghost](#/case/no-such-case).\n")
+    raw = json.loads(manifest.read_text())
+    raw["report"] = {"path": "docs/judge_report.md"}
+    manifest.write_text(json.dumps(raw))
+
+    with pytest.raises(BuildError, match="unknown viewer routes"):
+        build(manifest)
+
+
+def test_report_deep_link_to_a_missing_claim_fails_the_build(tmp_path):
+    """A renamed claim must break the build, not ship a dead button."""
+    manifest, _ = write_demo(tmp_path)
+    report = tmp_path / "docs" / "judge_report.md"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text("# R\n\nSee [it](#/kb/test-wiki/claims/no-such-claim).\n")
+    raw = json.loads(manifest.read_text())
+    raw["report"] = {"path": "docs/judge_report.md"}
+    raw["kbs"] = [{
+        "id": "test-wiki", "path": "fixtures/test-wiki", "title": "Test wiki",
+    }]
+    manifest.write_text(json.dumps(raw))
+
+    with pytest.raises(BuildError, match="unknown viewer routes"):
+        build(manifest)
+
+    # The same link to a claim that does exist builds cleanly.
+    report.write_text("# R\n\nSee [it](#/kb/test-wiki/claims/old).\n")
+    assert build(manifest).is_file()
