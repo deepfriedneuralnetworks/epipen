@@ -5,21 +5,23 @@
 The tools we use to change a knowledge base — a wiki edit, a file diff, an
 agent writing markdown — record which bytes moved and nothing else: not what
 was claimed, on what evidence, what nearby knowledge the change puts in doubt,
-or who decided. We provide two contributions in this project: 
+or who decided. This project makes two contributions.
 
-**Epistemic Version Control makes a knowledge change reviewable and completely traceable.** 
-A user-created trigger — new evidence/source, or a doubt — produces an *Epistemic PR*: 
-a packet carrying the semantic delta, quote-level grounding in pinned sources, a bounded scan of what
+**A traceable review layer for machine-written knowledge bases.** A trigger —
+new evidence, or a doubt — produces an *Epistemic PR*: a packet carrying the
+semantic delta, quote-level grounding in pinned sources, a bounded scan of what
 else is affected, deterministic checks, and independent model reviewers whose
 number and depth scale with inference-time compute. Code aggregates them into a
-suggested disposition. A human decides. The record is git-native and hash-bound. Detailed information about how this works is in Section 2 and Appendix A.
+suggested disposition. A human decides. The record is git-native and
+hash-bound. Section 2 and Appendix A describe how it works.
 
-**MVP for Epistemic Version Control on Karpathy-style LLM wikis.** Twelve live, pre-registered reviews across four knowledge
-bases surfaced real defects — a claim whose statement contradicted its own
-evidence, a headline number that overstated its source — and refused four of
-nine challenges with grounded reasons. In four of the twelve the *reviewer
-itself* erred, twice by citing text absent from the paper it named. A deterministic
-quote check caught every one, and none reached a merge suggestion.
+**A working implementation, exercised on real knowledge bases.** Twelve live,
+pre-registered reviews across four knowledge bases surfaced real defects — a
+claim whose statement contradicted its own evidence, a headline number that
+overstated its source — and refused four of nine challenges with grounded
+reasons. In four of the twelve the *reviewer itself* erred, twice by citing
+text absent from the paper it named. A deterministic quote check caught every
+one, and none reached a merge suggestion.
 
 ---
 
@@ -44,7 +46,7 @@ uv sync && make demo
    source and told the challenger that the standard they invoked does not
    govern this knowledge base.
 4. [LHC safety](#/kb/lhc-safety) — the knowledge itself, which the reviews
-   are only worth as much as. 
+   are only worth as much as.
 
 Two commands worth running. The first replays a committed scenario through the
 real pipeline with no API key, and works in a fresh clone — it initialises its
@@ -76,7 +78,7 @@ Where each judging dimension is earned:
 | Adversarial robustness | §4 — reviewer errors caught deterministically; a [designed source-gaming case](#/case/source-gaming-injection); fail-closed publication (§5) |
 | Insight contribution | the unit of change is an argument, not a file (§1); the uplift was recorded context, not model capability (§5); a reviewer that can refuse (§4) |
 
-The core report below is about 4,800 words — roughly the reading budget.
+The core report below is about 4,400 words — inside the reading budget.
 **Appendix A is reference material** — every stage in detail plus all seven
 prompts verbatim — and is deliberately outside it.
 
@@ -97,8 +99,8 @@ All three get worse as more knowledge is machine-written, because a wrong
 claim, once written, is indistinguishable from a right one. So the unit of
 change should not be a file. It should instead be an argument about the knowledge,
 reviewable on its merits, with the evidence attached, the consequences
-enumerated, and a human holding the pen at the end. Moreover, these should be 
-traceable and reversible transactions, which is what we build below. 
+enumerated, and a human holding the pen at the end. Moreover, these should be traceable and reversible
+transactions, which is what we build below.
 
 ---
 
@@ -260,12 +262,13 @@ markdown issues rather than dying in a review thread. `epr audit <merged-pr-id>`
 re-reviews an accepted change against today's knowledge base, which is what
 makes an old conclusion revisitable instead of settled.
 
-Three properties make this useful to someone who is not us and makes the knowledge base
-inherently more extensible. The records are plain files in git, so no service has to survive 
-for them to be readable. Versioned Packet, Decision, and Issue [JSON Schemas](../schemas/README.md) 
-are generated from the canonical models and drift-checked, so an independent
-consumer can parse a packet without reading our code. And `epr init` adopts a
-conforming knowledge base in place, so the artifacts are yours from the start.
+Three properties make this useful to someone who is not us, and make the
+knowledge base inherently more extensible. The records are plain files in git,
+so no service has to survive for them to be readable. Versioned Packet,
+Decision, and Issue [JSON Schemas](../schemas/README.md) are generated from the
+canonical models and drift-checked, so an independent consumer can parse a
+packet without reading our code. And `epr init` adopts a conforming knowledge
+base in place, so the artifacts are yours from the start.
 
 **The boundary.** Packet generation is demonstrated live, twelve times.
 The decide → merge → audit cycle is implemented and covered by tests, but these
@@ -474,12 +477,14 @@ evidence, [Eggs & cholesterol](#/kb/eggs) (21) the mundane-but-contested
 question — and the [Attention wiki](#/kb/attention) (21) was written by other
 people and adopted as it stands. It is external prior art: the upstream
 [attention-wiki knowledge base](https://huggingface.co/datasets/attention-wiki/knowledge-base), CC-BY-4.0, pinned at commit
-`f7539cee` and downloaded 2026-07-16. We did not write a line of it. They are built crux-first: the COVID base does
-not try to settle the question; it captures the structure of the disagreement —
-the competing hypotheses, the cruxes each side turns on, and which evidence is
+`f7539cee` and downloaded 2026-07-16. We did not write a line of it.
+
+The three we did build are built crux-first: the COVID base does not try to
+settle the question; it captures the structure of the disagreement — the
+competing hypotheses, the cruxes each side turns on, and which evidence is
 load-bearing rather than rhetorical.
 
-To run on a new knowledge base: 
+To run on a new knowledge base:
 
 ```bash
 cd your-kb
@@ -543,6 +548,7 @@ roles caught it independently, which is what promoted the concern and moved the
 suggestion from merge to `narrow`. At `focused`, with one role, the objection
 could have been recorded but never promoted. The second role did not make the
 reviewer smarter; it made one reviewer's suspicion count.
+
 ---
 
 ## 8. The brief's four layers

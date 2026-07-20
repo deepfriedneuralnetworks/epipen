@@ -538,14 +538,6 @@
   "kbs": [
     {
       "category": "living",
-      "description": "The structure of the disagreement rather than a verdict: the competing hypotheses, the cruxes each side turns on, and why six published analyses of the same question land 23 orders of magnitude apart.",
-      "id": "covid-origins",
-      "origin": "kbs/covid-origins.origin.json",
-      "path": "kbs/covid-origins",
-      "title": "COVID origins"
-    },
-    {
-      "category": "living",
       "description": "Whether collider black holes could be dangerous, with the production, stopping, capture, and accretion premises kept separate so the argument's load-bearing steps stay visible.",
       "id": "lhc-safety",
       "origin": "kbs/lhc-safety.origin.json",
@@ -554,25 +546,33 @@
     },
     {
       "category": "living",
-      "description": "Attention interpretability and efficient-attention methods: does attention explain model behaviour, and how exact are the efficient variants? Written by other people and adopted as it stands, debt and all.",
-      "id": "attention",
-      "origin": "kbs/attention.origin.json",
-      "path": "kbs/attention",
-      "title": "Attention wiki"
-    },
-    {
-      "category": "living",
       "description": "Do eggs harm cardiovascular health? Lipid biomarkers, incident events, and mortality are kept as separate questions, and cohorts that disagree are left disagreeing.",
       "id": "eggs",
       "origin": "kbs/eggs.origin.json",
       "path": "kbs/eggs",
       "title": "Eggs & cholesterol"
+    },
+    {
+      "category": "living",
+      "description": "The structure of the disagreement rather than a verdict: the competing hypotheses, the cruxes each side turns on, and why six published analyses of the same question land 23 orders of magnitude apart.",
+      "id": "covid-origins",
+      "origin": "kbs/covid-origins.origin.json",
+      "path": "kbs/covid-origins",
+      "title": "COVID origins"
+    },
+    {
+      "category": "living",
+      "description": "Attention interpretability and efficient-attention methods: does attention explain model behaviour, and how exact are the efficient variants? Written by other people and adopted as it stands, debt and all.",
+      "id": "attention",
+      "origin": "kbs/attention.origin.json",
+      "path": "kbs/attention",
+      "title": "Attention wiki"
     }
   ],
   "live_results": "live-results.json",
   "report": {
     "path": "docs/judge_report.md",
-    "summary": "What this is, what the worked examples establish, what the study does and does not show, and where the boundaries are.",
+    "summary": "What this is, what the worked examples establish, how the evidence is bounded, and where the system stops.",
     "title": "Change control for living knowledge bases"
   },
   "results": "results.json",
