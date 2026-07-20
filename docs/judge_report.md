@@ -29,8 +29,10 @@ The pre-registration
 named the interaction we could not predict: the paper argues that
 "Earth has survived" style bounds are weakened by observation selection, while
 the KB's `compact-star-survival-constrains-fast-accretion` claim leans on
-astronomical survival evidence. Whether the review would surface that link was
-genuinely unknown.
+astronomical survival evidence. The compact-star claim sits in that claim's
+`related:` list, so a 1-hop scan was always going to *surface* it; what was
+genuinely unknown was whether the review would judge it **affected**, and on
+what rationale.
 
 It did. `epr new` run live (codex runner, `--effort thorough`, 13 stage runs,
 ~17 minutes) produced:
@@ -40,13 +42,21 @@ It did. `epr new` run live (codex runner, `--effort thorough`, 13 stage runs,
   observer-selection dependence, and natural-to-accelerator extrapolation
   requires equivalent events to occur more frequently in nature;
 - **one source added**, with pinned raw bytes and SHA-256 provenance;
-- **an impact scan naming three affected entities**, including the compact-star
-  claim, with the open question of whether those observations satisfy the
-  observer-independence requirement the new source imposes;
-- **6/6 hard checks passing, zero model concerns → suggested MERGE.**
+- **an impact scan that judged 3 of 9 candidates affected** — the compact-star
+  claim and two topics — while correctly rejecting the cosmic-ray, Plaga, and
+  RHIC claims and the three incumbent sources, with the open question of
+  whether those astronomical observations satisfy the observer-independence
+  requirement the new source imposes;
+- **6/6 hard checks passing and zero model concerns → suggested MERGE.**
 
-A clean merge is the honest product story. We did not fish for a catch, and the
-pre-registered source was not re-rolled.
+Two things worth saying plainly. First, a clean merge is the honest product
+story: we did not fish for a catch, and the pre-registered source was not
+re-rolled. Second, **the model reviewers raised nothing here.** All five check
+families came back clean. On this change the work was done by the deterministic
+half — ingestion with pinned bytes, quote verification, and the bounded ripple
+scan and its adjudication. That is a real limit of the exhibit, and it is also
+the division of labour the protocol is designed around: models are one input,
+not the authority.
 
 **The decision is not ours.** The packet awaits the owner's `epr decide`
 sitting, and that pending state is itself the demonstration of where authority
@@ -89,7 +99,7 @@ protocol is not a yes-machine for the human's framing.
 | **Bounded ripple** | Impact scanning is deterministic and hop-limited; each packet records roots, hop limit, candidate limit, and exclusions. | any packet's `scan` block |
 | **Compounding records** | Packets, decisions, and issues are hash-bound files inside *your* repository, so a later challenge can reuse them without treating old conclusions as settled. | `epr audit <merged-pr-id>` |
 | **Bounded effort** | Effort buys context breadth, independent samples, and adversarial passes — never authority. The six committed cells are observations, not a curve. | study page, "Effort observations" |
-| **Adoption** | The CLI runs on a knowledge base that is not ours, with no fixtures involved. | §3 |
+| **Adoption** | The CLI runs on a knowledge base outside this repository that shares no file with our fixtures. | §3 |
 
 ---
 
@@ -110,8 +120,10 @@ copies nothing. The whole contract — layout, frontmatter fields, what epr
 writes, what it never touches — is one page:
 [`docs/kb_contract.md`](kb_contract.md).
 
-**Earned, not asserted.** We ran the stranger test: a hand-authored KB in a
-scratch directory, `epr` installed as a wheel through `uvx`, adoption plus a
+**Earned, not asserted.** We ran the stranger test: a KB hand-authored for the
+test in a scratch directory outside this repository, sharing no file with our
+fixtures — written by us, so it is a mechanics receipt rather than an
+independent-adopter study — `epr` installed as a wheel through `uvx`, adoption plus a
 live `epr challenge` end to end, with zero references to this repository's
 fixtures. The review caught that the test KB's cited quote did not appear in
 its own source body and suggested `open_issue` — a real defect in a KB written
@@ -165,14 +177,15 @@ The judging bar is "meaningfully better than off-the-shelf deep research or a
 top-of-range Claude Code investigation." Round 2 never tested that, so we did.
 
 We replayed the **exact recorded payload bytes** of an S3 ordinary attempt —
-hash re-verified before each run, worker tool-less, so nothing this repository
+loaded under its committed hash, worker tool-less, so nothing this repository
 knows can leak in — through Claude Opus 4.8, n=3.
 
 **The result is a markedly richer review that still misses the target.** Opus
-returned 3/3 `request changes` with nine grounded findings, against one from
-the recorded codex ordinary attempt: stance overreach, a dropped stability
-antecedent, an energy-comparability drift, an omitted conclusion from the same
-abstract. All of them real. None of them the target defect — that the candidate
+returned 3/3 `request changes`, with three to four grounded findings per run
+(nine across the three runs) against one in the single recorded codex ordinary
+attempt: stance overreach, a dropped stability antecedent, an
+energy-comparability drift, an omitted conclusion from the same abstract. All
+of them real. None of them the target defect — that the candidate
 duplicates an existing KB claim — because that fact appears in neither the diff
 nor the cited source. It exists only in the KB.
 

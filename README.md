@@ -32,9 +32,11 @@ pages).
 
 **Flagship — new evidence arrives (door 1).** A genuinely new source enters the
 LHC safety KB live. The review proposes qualifying an existing claim with
-observer-selection and reference-class requirements, flags three affected
-entities, passes 6/6 hard checks with zero concerns, and suggests merge. The
-decision belongs to the owner and is still pending — which is the point.
+observer-selection and reference-class requirements, judges 3 of 9 scanned
+candidates affected, passes 6/6 hard checks, and suggests merge. The model
+reviewers raised nothing — on this change the deterministic ripple scan carried
+the review. The decision belongs to the owner and is still pending, which is
+the point.
 ([`demo/flagship/`](demo/flagship/))
 
 **Eggs — doubt arrives (door 2).** A pre-registered challenge to an
@@ -72,8 +74,10 @@ Records land in your repository: packets in `.epistemic/packets/`, decisions in
 `.epistemic/decisions/`, issues as greppable markdown. `epr audit <merged-pr>`
 re-reviews an earlier merge against today's KB.
 
-This path is tested end to end on a KB that is not ours — see the stranger-test
-receipt in [`docs/verification/`](docs/verification/).
+This path is tested end to end on a KB outside this repository that shares no
+file with our fixtures (hand-authored for the test, so it is a mechanics
+receipt, not an independent-adopter study) — see the stranger-test receipt in
+[`docs/verification/`](docs/verification/).
 
 ## What the evidence shows
 
@@ -94,9 +98,11 @@ cases EPR caught 4/4 against ordinary's 0/4, but every catch was visible in the
 diff or cited sources, so W2 is review-structure evidence, not memory evidence.
 
 **Against a strong baseline:** replaying the exact recorded payload of an S3
-ordinary attempt through Claude Opus 4.8 (n=3, tool-less) produced a
-*richer* review — 3/3 request-changes, nine grounded findings versus one — that
-still never surfaced the target, because that fact lives only in the KB. On
+ordinary attempt, under its committed hash, through Claude Opus 4.8 (n=3,
+tool-less) produced a
+*richer* review — 3/3 request-changes, three to four grounded findings per run
+against one in the single recorded codex attempt — that still never surfaced
+the target, because that fact lives only in the KB. On
 this scenario the missing signal was recorded context, not model capability.
 
 For the ledger:
@@ -137,7 +143,7 @@ The keyless viewer mixes artifact types deliberately and labels every packet:
 
 | Exhibit | What is actually established |
 |---|---|
-| Flagship & Eggs challenge | Live, pre-registered reviews on real KBs; the decisions are the owner's and are pending. |
+| Flagship & Eggs challenge | Live, pre-registered reviews on real source-grounded KBs — small committed fixtures with disclosed origins, not production wikis. Decisions are the owner's and are pending. |
 | PR #32 designed cases | FakeRunner behaviors demonstrating the protocol (qualifier loss, coverage gaps, source gaming, honest no-change) — not live catches. |
 | Live study (S1–S3) | Receipt-bound live results with complete matched matrices; boundaries stated above. |
 | Historical receipts | Archived baselines and an older full-pipeline packet — reliability history, not v2 uplift evidence. |

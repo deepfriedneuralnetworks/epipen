@@ -19,6 +19,18 @@ This review makes no merge decision. A model suggestion is not a human
 
 ## Findings
 
+### 0. Known cosmetic discrepancy in a frozen fixture
+
+**Status: Open by design.** `fixtures/lhc-wiki/README.md` says "nine source
+records" and "nine pinned payloads"; the directory holds ten. The origin
+receipt `fixtures/lhc-wiki.origin.json` is correct (10 ingested sources, 11 raw
+payloads with provenance). We deliberately did **not** correct the fixture
+prose: those bytes are hash-bound into committed live experiment inputs, and
+editing them invalidates recorded evidence (`tests/test_live_inputs.py` catches
+exactly this). A cosmetic count in a frozen fixture is not worth breaking the
+byte-stability guarantee that makes the live results checkable.
+
+
 ### 1. W1 browser acceptance — closed in round 3; reader timing still open
 
 **Status: Resolved for browser acceptance; timed-reader pass remains

@@ -99,12 +99,17 @@ def run_arm(case_id: str, attempt_id: str, runs: int, runner_kind: str,
     prompt = prompt_text("baseline_review")
     observations = []
     for index in range(1, runs + 1):
+        # Re-verify before every run so the receipt is per-run, not per-arm.
+        replayed, replayed_sha, _ = recorded_payload(case_id, attempt_id)
+        if replayed_sha != payload_sha or replayed != payload:
+            raise SystemExit("recorded payload changed between runs")
         runner = resolve_runner(runner_kind, model=model)
         result = runner.run("baseline", "ordinary-reviewer", prompt, payload,
                             BaselineReview, pass_index=index - 1)
         review = BaselineReview.model_validate(result.output)
         observations.append({
             "run": index,
+            "payload_sha256_verified": replayed_sha,
             "runner": runner.kind,
             "model": result.model,
             "attempts": result.attempts,

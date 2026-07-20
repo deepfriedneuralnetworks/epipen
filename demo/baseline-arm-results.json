@@ -4,7 +4,7 @@
       "arm": "strongest-agent-ordinary-reference",
       "boundaries": [
         "Reference arm, not a head-to-head result: it reuses one recorded ordinary payload rather than a freshly matched matrix, so it does not enter demo/live-results.json or any matrix.",
-        "Workers are tool-less and see only the recorded payload bytes (hash re-verified before each run), so the implementing agent's repository knowledge cannot reach the reviewer.",
+        "Workers are tool-less and see only the recorded payload bytes, so the implementing agent's repository knowledge cannot reach the reviewer. For these three runs the payload hash was verified once when the arm loaded it (payload_sha256 above), not separately per run; the harness now re-verifies and records the hash on every run, and later arms will carry a per-run payload_sha256_verified field.",
         "Target-catch adjudication below is a mechanical check on the returned finding text against the recorded defect; it is reported with the full reviews so a reader can disagree."
       ],
       "cost_and_latency": {
