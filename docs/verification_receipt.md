@@ -4,6 +4,32 @@ This receipt records the checks actually run through 2026-07-19 UTC. It is not a
 substitute for a missing experiment: failed or policy-blocked gates remain
 failed or blocked below.
 
+
+## Round 3 integrated verification (2026-07-19)
+
+Run on a **fresh clone** of `codex/continue-impl` at `3ca6b3e`, from
+`uv sync` through `make verify`:
+
+- **367 tests pass** (up from 361; new coverage for adoption, model
+  attribution, and the browser receipt).
+- The demo regenerated 12 packets across nine designed exhibits plus the two
+  live worked examples, revalidated every packet/manifest/ledger hash, replayed
+  the golden pipeline in a fresh git KB, and rebaked the viewer.
+- The live-results ledger recomputes byte-identically from the immutable
+  finals; the append-only receipt still shows zero modified, renamed, or
+  deleted paths under `demo/live`.
+- Browser acceptance re-verified against the committed bake
+  (`dist/index.html`, sha `d45464c8`): nine loads across five routes at
+  1440x900 and 390x844, zero console messages of any level.
+- Adoption verified outside the repository: a wheel built from this tree,
+  installed through `uvx`, adopting and reviewing a KB in a scratch directory
+  with no fixture references.
+
+Two live reviews were run this round and both are recorded in full: the LHC
+flagship (`epr new`, suggested merge) and the Eggs door-2 challenge
+(`epr challenge`, no-change with two material concerns, suggested narrow).
+Neither has a human decision yet, and every surface says so.
+
 ## Prior offline repository verification
 
 The repository target was run from the working checkout:
