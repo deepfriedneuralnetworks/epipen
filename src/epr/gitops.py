@@ -183,6 +183,11 @@ def unified_diff(root: Path, base: str) -> str:
 def write_packet(root: Path, packet: Packet) -> Path:
     validate_pr_id(packet.pr_id)
     path = root / ".epistemic" / "packets" / f"{packet.pr_id}.json"
+    # `epr init` creates this directory, but git cannot track an empty one, so
+    # it exists only on branches that already hold a packet. Returning the KB to
+    # main removes it again — and without this the next review would run to
+    # completion and then die on the final write, losing the whole run.
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(packet.artifact_dict(), indent=2,
                                ensure_ascii=False, sort_keys=True))
     return path
@@ -216,6 +221,7 @@ def decide(root: Path, packet: Packet, record: DecisionRecord) -> DecisionRecord
     if _git(root, "status", "--porcelain"):
         raise ValueError("working KB must be clean before recording a decision")
     dec_dir = root / ".epistemic" / "decisions"
+    dec_dir.mkdir(parents=True, exist_ok=True)   # empty dirs do not survive git
     if record.decision == "merge":
         _git(root, "checkout", "-q", "main")
         _git(root, "-c", "user.name=epr", "-c", "user.email=epr@local",

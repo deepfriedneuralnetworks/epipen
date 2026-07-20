@@ -124,3 +124,22 @@ def test_branch_packet_verifier_rejects_a_downgraded_current_packet(tmp_path):
 def test_pr_ids_are_safe_path_components(pr_id):
     with pytest.raises(ValueError, match="PR id"):
         gitops.validate_pr_id(pr_id)
+
+
+def test_a_second_pr_survives_returning_the_kb_to_main(tmp_path):
+    """git cannot track an empty directory, so `.epistemic/packets/` exists only
+    on branches that already hold one. Returning to main removes it again, and
+    the next review used to run to completion and then die on its final write —
+    losing the whole run's work at the last step.
+    """
+    root = tmp_path / "kb"
+    gitops.init_kb(FIXTURE, root)
+    _packet(root, "first")
+
+    gitops._git(root, "checkout", "-q", "main")
+    assert not (root / ".epistemic" / "packets").exists()
+
+    second = _packet(root, "second")
+
+    assert (root / ".epistemic" / "packets" / "second.json").is_file()
+    assert gitops.load_branch_packet(root, "second")[0].pr_id == second.pr_id
