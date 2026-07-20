@@ -1,4 +1,4 @@
-# Epistemic PRs — protocol and reference MVP
+# Epistemic Version Control — protocol and reference MVP
 
 ## 1. Claim
 
@@ -6,7 +6,8 @@ The scarce layer in AI knowledge work is not first-pass synthesis. It is
 governing how a living knowledge base changes without losing scope, nuance, or
 accountability.
 
-An Epistemic PR is an immutable, inspectable projection of a real git change.
+Epistemic Version Control is the protocol below; an *Epistemic PR* is its unit
+of work — an immutable, inspectable projection of a real git change.
 It records the proposed semantic delta, exact grounding, bounded local impact,
 review protocol, disagreement, and open debt. It makes no claim to prove truth.
 The durable decision is separate and hash-bound.

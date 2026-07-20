@@ -29,7 +29,7 @@ quoted the source and told the challenger the standard they invoked does not
 govern this knowledge base.
 
 The full walkthrough is [`docs/judge_report.md`](docs/judge_report.md); the
-core is ~4,800 words and Appendix A is reference material outside it.
+core is ~4,400 words and Appendix A is reference material outside it.
 
 ## The worked examples
 
@@ -96,9 +96,10 @@ what review finds?
 
 One strong contrast, one weak signal, one null, on three constructed scenarios
 with one configured model. This does **not** establish general causal uplift,
-better human decisions, or a precision curve. In the four target-bearing W2
-cases EPR caught 4/4 against ordinary's 0/4, but every catch was visible in the
-diff or cited sources, so W2 is review-structure evidence, not memory evidence.
+better human decisions, or a precision curve. In a separate set of four
+target-bearing cases EPR caught 4/4 against ordinary's 0/4, but every catch was
+already visible in the diff or the cited sources, so those are evidence about
+review structure rather than about KB memory.
 
 **Against a strong baseline:** replaying the exact recorded payload of an S3
 ordinary attempt, under its committed hash, through Claude Opus 4.8 (n=3,

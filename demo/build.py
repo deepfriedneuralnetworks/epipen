@@ -115,15 +115,39 @@ W3_VIEWER_CASES = {
 # hash is pinned here so a regenerated manifest cannot drift from it.
 # Two kinds of knowledge base, deliberately kept apart.
 #
-# `kbs/` holds the LIVING knowledge bases — one per case in the brief (COVID
-# origins, LHC safety, eggs). They are grown, and they are what a reader should
-# browse.
+# `kbs/` holds the four LIVING knowledge bases: LHC safety, eggs, COVID origins,
+# and the independently authored attention wiki. They are grown, and they are
+# what a reader should browse.
 #
 # `fixtures/` holds the PINNED experiment inputs. Every byte is hash-bound into
-# the recorded 91-attempt study, so they can never be edited again. They stay in
-# the viewer because the worked examples and the controlled study are bound to
-# them, and a result whose input has moved is not a result.
+# the recorded 91-attempt study, so they can never be edited again. They remain
+# audit inputs rather than browsable knowledge: a result whose input has moved
+# is not a result.
 KB_REGISTRY = [
+    {
+        "category": "living",
+        "id": "lhc-safety",
+        "path": "kbs/lhc-safety",
+        "title": "LHC safety",
+        "description": (
+            "Whether collider black holes could be dangerous, with the "
+            "production, stopping, capture, and accretion premises kept "
+            "separate so the argument's load-bearing steps stay visible."
+        ),
+        "origin": "kbs/lhc-safety.origin.json",
+    },
+    {
+        "category": "living",
+        "id": "eggs",
+        "path": "kbs/eggs",
+        "title": "Eggs & cholesterol",
+        "description": (
+            "Do eggs harm cardiovascular health? Lipid biomarkers, incident "
+            "events, and mortality are kept as separate questions, and cohorts "
+            "that disagree are left disagreeing."
+        ),
+        "origin": "kbs/eggs.origin.json",
+    },
     {
         "category": "living",
         "id": "covid-origins",
@@ -139,18 +163,6 @@ KB_REGISTRY = [
     },
     {
         "category": "living",
-        "id": "lhc-safety",
-        "path": "kbs/lhc-safety",
-        "title": "LHC safety",
-        "description": (
-            "Whether collider black holes could be dangerous, with the "
-            "production, stopping, capture, and accretion premises kept "
-            "separate so the argument's load-bearing steps stay visible."
-        ),
-        "origin": "kbs/lhc-safety.origin.json",
-    },
-    {
-        "category": "living",
         "id": "attention",
         "path": "kbs/attention",
         "title": "Attention wiki",
@@ -161,18 +173,6 @@ KB_REGISTRY = [
             "stands, debt and all."
         ),
         "origin": "kbs/attention.origin.json",
-    },
-    {
-        "category": "living",
-        "id": "eggs",
-        "path": "kbs/eggs",
-        "title": "Eggs & cholesterol",
-        "description": (
-            "Do eggs harm cardiovascular health? Lipid biomarkers, incident "
-            "events, and mortality are kept as separate questions, and cohorts "
-            "that disagree are left disagreeing."
-        ),
-        "origin": "kbs/eggs.origin.json",
     },
 ]
 
@@ -233,8 +233,8 @@ REPORT = {
     "path": "docs/judge_report.md",
     "title": "Change control for living knowledge bases",
     "summary": (
-        "What this is, what the worked examples establish, what the study does "
-        "and does not show, and where the boundaries are."
+        "What this is, what the worked examples establish, how the evidence is "
+        "bounded, and where the system stops."
     ),
 }
 

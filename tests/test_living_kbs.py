@@ -8,7 +8,8 @@ Two provenance models, held to different standards on purpose:
 
 * **Built** (`covid-origins`, `eggs`, `lhc-safety`) — this project retrieved each
   source and pinned its raw bytes. These get the strict treatment: every link
-  resolves, every quote is byte-verbatim against the bytes actually retrieved,
+  resolves, every quote matches the bytes actually retrieved under the same
+  normalization the hard check uses,
   every raw file has a sidecar whose hash matches, every declared identifier
   appears in its own document.
 * **Adopted** (`attention`) — external prior art, written by other people and
