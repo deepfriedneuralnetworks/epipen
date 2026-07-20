@@ -406,6 +406,9 @@ def test_only_living_knowledge_bases_are_browsable(committed_viewer_data):
         "attention": "living",
         "eggs": "living",
     }
+    assert [kb["id"] for kb in committed_viewer_data["kbs"]] == [
+        "lhc-safety", "eggs", "covid-origins", "attention",
+    ]
 
 
 def test_a_review_filed_under_a_successor_names_the_snapshot_it_read(
@@ -423,8 +426,8 @@ def test_a_review_filed_under_a_successor_names_the_snapshot_it_read(
     for case in read_a_fixture:
         if case["kb"] is None:
             # The constructed study scenarios ran against synthetic w3 fixtures
-            # that have no living successor. They belong to the study page, not
-            # to a knowledge base, and are reachable there.
+            # that have no living successor. They remain audit data rather than
+            # being filed under a living knowledge base.
             assert case["section"] == "Context-only study"
             assert "w3-" in case["reviewed_against"]
         else:
@@ -802,7 +805,7 @@ def test_source_text_cannot_escape_json_and_core_controls_are_baked(tmp_path):
     assert "innerHTML" not in html
     for label in (
         "case-rail", "effort-switch", "Raw file diff",
-        "New knowledge, governed.", "Knowledge bases", "Controlled study",
+        "Epistemic Version Control", "Knowledge bases",
         "What changed", "Evidence", "Concerns", "Details",
         "Request changes", "Download request changes decision record",
         "Read full bundled source", "found no concerns.",
@@ -855,7 +858,12 @@ def test_header_uses_trigger_note_and_register_uses_manifest_labels(tmp_path):
     assert "function casePurpose" not in html
     # Navigation is KB-centric: rail groups, not a case list.
     assert '"Knowledge bases"' in html
-    assert '"Controlled study"' in html
+    rail_source = html.split("function renderRail", 1)[1].split(
+        "function renderKbCard", 1
+    )[0]
+    assert 'text: "Evidence"' not in rail_source
+    assert '"Controlled study"' not in rail_source
+    assert 'dispositionChip("Suggested", packet.suggested_disposition)' in html
     case_why_css = html.split(".case-why {", 1)[1].split("}", 1)[0]
     assert "text-overflow" not in case_why_css
     assert "white-space" not in case_why_css
@@ -878,7 +886,7 @@ def test_mobile_breakpoints_and_full_rail_purposes_are_static_invariants(tmp_pat
     assert "grid-template-columns: 1fr" in phone
 
 
-def test_landing_context_contrast_uses_only_complete_live_matrix_rows(tmp_path):
+def test_case_comparisons_use_only_complete_live_matrix_rows(tmp_path):
     output = tmp_path / "committed-viewer.html"
     rendered = build(
         ROOT / "demo" / "manifest.json", output_path=output
@@ -924,13 +932,12 @@ def test_landing_context_contrast_uses_only_complete_live_matrix_rows(tmp_path):
             "epr-live": (3, 3),
         },
     }
-    study_source = rendered.split("function liveMatrixRows", 1)[1].split(
-        "function referenceNode", 1
+    comparison_source = rendered.split("function liveMatrixRows", 1)[1].split(
+        "function renderChanges", 1
     )[0]
-    assert 'row.provenance_kind === "live_matrix_row"' in study_source
-    assert "What the live study found" in study_source
-    assert "not a population uplift estimate" in study_source
-    assert "not KB-memory evidence" in study_source
+    assert 'row.provenance_kind === "live_matrix_row"' in comparison_source
+    assert "Live comparison · matched" in comparison_source
+    assert "full KB context" in comparison_source
 
 
 def test_raw_file_diff_is_reachable_in_details_not_a_primary_mode():
@@ -1115,9 +1122,9 @@ def test_manifest_fake_packets_have_primary_designed_labels(tmp_path):
 
     assert data["cases"][0]["evidence_class"] == "designed"
     assert data["cases"][0]["evidence_label"] == "Designed FakeRunner example"
-    assert "Every packet is labeled by provenance" in html
     assert "row.evidence_label || row.evidence" in html
     assert "evidence-label evidence-" in html
+    assert "entry.evidence_label || demoCase.evidence_label" in html
 
 
 def test_results_cannot_self_assert_live_provenance(tmp_path):
@@ -1176,7 +1183,6 @@ def test_complete_live_matrix_is_receipt_bound_and_reachable(tmp_path):
     }
     assert all('"eligible_for_live_claim": true' in attempt["receipt_text"]
                for attempt in attempts)
-    assert "Audit trail" in html
     assert "Live attempt receipts for this tier" in html
     assert "attempt.effort_tier === tier" in html
 
@@ -1328,12 +1334,8 @@ def test_nonpublished_recorded_attempts_remain_reachable(tmp_path, mode):
             0, 0
         ]
         assert data["results"]["completed_scaling_rows"] == scaling_rows
-        assert "Effort observations" in rendered
-        assert "Target catches" in rendered
-        assert "Other supported" in rendered
-        assert "unsupported / " in rendered
-        assert "indeterminate" in rendered
-        assert "not a precision curve" in rendered
+        assert "Live attempt receipts for this tier" in rendered
+        assert "renderStudyPage" not in rendered
 
 
 def test_committed_scaling_rows_render_all_six_complete_cells(
@@ -1414,10 +1416,7 @@ def test_committed_scaling_rows_render_all_six_complete_cells(
         and row["finding_adjudication_status"] == "complete"
         for row in s3_rows
     )
-    assert "DATA.results.completed_scaling_rows" in rendered
-    assert "Effort observations" in rendered
-    assert "Other supported" in rendered
-    assert "not a precision curve" in rendered
+    assert "renderStudyPage" not in rendered
     assert "scaling-track" not in rendered
 
 
@@ -1577,6 +1576,7 @@ def test_manifest_cannot_label_unbound_packet_live(tmp_path, field, value):
 
 parse_report = BUILDER["_parse_report_markdown"]
 inline_spans = BUILDER["_inline_spans"]
+REPO_BLOB = BUILDER["REPO_BLOB"]
 
 
 def test_report_markdown_parses_the_restricted_subset():
@@ -1639,12 +1639,20 @@ def test_report_links_are_typed_by_target():
     assert {"kind": "link", "text": "a case", "route": "#/case/x"} in spans
     assert {"kind": "link", "text": "the web", "href": "https://example.com/p"} in spans
     assert routes == {"#/case/x"}
-    # A repo-relative path cannot resolve inside one baked file, so it renders
-    # as the path it names rather than as a link that goes nowhere.
-    assert {"kind": "code", "text": "../demo/x.json"} in spans
-    # A label that already IS the path does not get the path appended twice.
+    # A repo-relative path cannot resolve inside one baked file, but it does
+    # resolve on the public repository, so it becomes a link there. Targets are
+    # written relative to the report, which lives in docs/.
+    assert {
+        "kind": "link", "text": "a file", "code": False,
+        "href": f"{REPO_BLOB}demo/x.json",
+    } in spans
+    # A path label keeps its monospace once it becomes clickable.
     only_label = inline_spans("[`docs/kb_contract.md`](kb_contract.md)", set())
-    assert only_label == [{"kind": "code", "text": "docs/kb_contract.md"}]
+    assert only_label == [{
+        "kind": "link", "text": "docs/kb_contract.md", "code": True,
+        "href": f"{REPO_BLOB}docs/kb_contract.md",
+    }]
+    # The raw, unresolved target never survives into a span.
     assert not any(
         span.get("route") == "../demo/x.json" or span.get("href") == "../demo/x.json"
         for span in spans
@@ -1686,7 +1694,7 @@ def test_committed_report_is_reachable_and_links_into_the_artifact(
         elif parts[1] == "kb":
             assert parts[2] in kb_ids
         else:
-            assert route in {"#/", "#/study"}
+            assert route == "#/"
 
 
 def test_report_route_to_a_missing_case_fails_the_build(tmp_path):

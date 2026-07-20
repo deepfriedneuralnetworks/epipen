@@ -629,6 +629,10 @@
     "use strict";
 
     const DATA = JSON.parse(document.getElementById("epr-data").textContent);
+    // Every path this page names is a real file in one public repository, so a
+    // reader can go read it rather than take the page's word for it.
+    const REPO_URL = "https://github.com/deepfriedneuralnetworks/epipen";
+    const REPO_BLOB = REPO_URL + "/blob/main/";
     const EFFORT = ["focused", "thorough", "adversarial"];
     const KB_TABS = ["claims", "sources", "prs"];
     const state = {
@@ -1177,8 +1181,8 @@
       const definitions = [
         {
           id: "living",
-          railTitle: "Living knowledge",
-          title: "Living knowledge bases",
+          railTitle: "Knowledge bases",
+          title: "Knowledge bases",
           note: "Casebooks built to make cruxes, uncertainty, and load-bearing evidence navigable — each with its own review register.",
           cardLabel: "Living KB",
           mark: "L"
@@ -1234,7 +1238,7 @@
         ])
       ];
       if (DATA.report) {
-        nodes.push(el("div", { className: "rail-section", text: "The argument" }));
+        nodes.push(el("div", { className: "rail-section", text: "Report" }));
         nodes.push(el("div", { className: "case-list" }, [
           railButton(DATA.report.title || "The report",
             "What this is, what it establishes, and what it does not.",
@@ -1319,7 +1323,12 @@
         el("section", { className: "band" }, [
           el("h2", { text: "Run it" }),
           el("p", { className: "detail-copy", text: "The demo replays offline with no API key. Adoption needs none of the demo fixtures." }),
-          el("pre", { text: "uv sync && make demo        # this demo, rebuilt from committed packets\nepr init                    # adopt your own knowledge base (docs/kb_contract.md)" })
+          el("pre", { text: "git clone " + REPO_URL + ".git\nuv sync && make demo        # this demo, rebuilt from committed packets\nepr init                    # adopt your own knowledge base (docs/kb_contract.md)" }),
+          el("p", { className: "detail-copy" }, [
+            "Source, packets, and every committed receipt: ",
+            el("a", { className: "repo-link", text: REPO_URL.replace("https://", ""),
+                      attrs: { href: REPO_URL, target: "_blank", rel: "noopener noreferrer" } })
+          ])
         ])
       ]);
     }
@@ -1936,10 +1945,12 @@
             });
           }
           if (/^https?:\/\//i.test(String(span.href || ""))) {
-            return el("a", {
-              text: span.text,
-              attrs: { href: span.href, target: "_blank", rel: "noopener noreferrer" }
-            });
+            const attrs = { href: span.href, target: "_blank", rel: "noopener noreferrer" };
+            // A link that names a file keeps its monospace, so a path still
+            // reads as a path once it becomes clickable.
+            return span.code
+              ? el("a", { attrs }, el("code", { className: "mono", text: span.text }))
+              : el("a", { text: span.text, attrs });
           }
           return document.createTextNode(span.text);
         }
@@ -2005,13 +2016,17 @@
       const blocks = report.blocks || [];
       // Heading ids are positional, so they stay stable while the prose around
       // them changes and never collide on repeated wording.
-      // Top-level sections only. Listing subsections too produced a
-      // thirty-seven-line index that was harder to scan than the document.
-      // Level 1 is included so the appendix banner keeps its own entry and
-      // A.1–A.10 do not read as core sections.
+      // Core sections, plus the appendix banner as a single entry. The
+      // appendix's own subsections are reference material — listing them made
+      // the index longer than the argument it was supposed to index. A level-1
+      // heading starts the appendix, so nothing below it is listed.
       const ids = new Map();
+      let inAppendix = false;
       blocks.forEach((block, index) => {
-        if (block && block.kind === "heading" && (Number(block.level) || 2) <= 2) {
+        if (!block || block.kind !== "heading") return;
+        const level = Number(block.level) || 2;
+        if (level === 1) inAppendix = true;
+        if (level === 1 || (level === 2 && !inAppendix)) {
           ids.set(index, "report-section-" + (ids.size + 1));
         }
       });
@@ -2021,7 +2036,7 @@
           attrs: { type: "button" }, on: { click: openHome }
         }),
         el("header", { className: "masthead" }, [
-          el("div", { className: "kicker", text: "The argument" }),
+          el("div", { className: "kicker", text: "Report" }),
           el("h1", { text: report.title || "The report" }),
           report.summary ? el("p", { className: "lede", text: report.summary }) : null,
           report.path ? el("p", { className: "path", text: report.path }) : null

@@ -28,9 +28,13 @@ KB context caught it 3 of 3. Given those same bytes, Claude Opus 4.8 returned a
 richer review that still missed that defect. The missing signal was recorded
 context, not model capability.
 
-**What this is not.** Three constructed scenarios and one model are not a
-general uplift claim; no human has yet decided any of the twelve packets. §9
-collects every boundary in one place.
+**What this is not.** Three constructed scenarios and one configured model are
+not a general uplift claim, and not evidence about human decisions. None of the
+twelve packets has been decided, so the decide → merge → audit cycle is shown
+as a mechanism rather than an outcome. The effort cells are non-monotone
+observations on fixed fixtures, not a scaling curve. Cost and latency are
+reported only where recorded — the codex CLI returns no usage, so those fields
+stay `null` rather than being estimated.
 
 > **Accepted means reviewed under the recorded protocol, not proven true.**
 
@@ -38,22 +42,31 @@ collects every boundary in one place.
 
 ## Start here
 
+Everything named in this report — source, packets, prompts, and every
+committed receipt — is in one public repository:
+[github.com/deepfriedneuralnetworks/epipen](https://github.com/deepfriedneuralnetworks/epipen).
+
 ```bash
+git clone https://github.com/deepfriedneuralnetworks/epipen.git
 uv sync && make demo
 ```
 
-**Three minutes, in this order.** Open [attn-2](#/case/kbrun-attn-2) first: the
-reviewer fabricated a quote *and* labelled a claim with a status the contract
-does not define, and deterministic checks caught both before either reached a
-merge suggestion (~60s). Then §5 below for the 0/3 → 3/3 context result and the
-boundary stated beside it (~60s). Then one grounded refusal —
-[lhc-1](#/case/kbrun-lhc-1), where the review quoted the source and told the
-challenger the standard they invoked does not govern this KB (~60s).
+**A guided path through the viewer.**
 
-If a fourth minute is going: [LHC safety](#/kb/lhc-safety) is the knowledge
-itself, which the reviews are only worth as much as.
+1. **[attn-2](#/case/kbrun-attn-2)** — the reviewer fabricated a quote *and*
+   labelled a claim with a status the contract does not define. Deterministic
+   checks caught both, and neither reached a merge suggestion.
+2. **§5 below** — the 0/3 → 3/3 context result, with its boundary beside it.
+3. **[lhc-1](#/case/kbrun-lhc-1)** — a grounded refusal. The review quoted the
+   source and told the challenger that the standard they invoked does not
+   govern this knowledge base.
+4. **[LHC safety](#/kb/lhc-safety)** — the knowledge itself, which the reviews
+   are only worth as much as.
 
-To exercise it on something you care about:
+Two commands worth running. The first replays a committed scenario through the
+real pipeline with no API key, and works in a fresh clone — it initialises its
+own working knowledge base from the pinned fixture on first run. The second
+adopts a knowledge base you already have.
 
 ```bash
 uv run epr run pr32-clean --runner fake --effort thorough   # offline, keyless
@@ -389,16 +402,51 @@ have escaped its own evidence floor. None of this depends on the model
 behaving. Quote verification is deterministic and runs on every grounding
 quote, whether or not anyone suspects a problem.
 
-### Designed and live, on the same material
+### PR #32: the same change at three tiers, and what it taught us
 
-This repository ships a designed packet for upstream PR #32 — the "attention
-is not explanation" debate — built with both Jain & Wallace and the Wiegreffe &
-Pinter rebuttal in hand. [attn-1](#/case/kbrun-attn-1) ran the same material
-live with only the first paper: it scoped the claim to the NLP experiments
-actually reported, filed it `contested`, and opened the question of whether the
-finding survives under alternative definitions of explanation — the rebuttal's
-thesis, named without the paper in hand. The designed examples are not doing
-work the live system cannot.
+Before any live run, the protocol was exercised on one real upstream change:
+[PR #32](https://huggingface.co/datasets/attention-wiki/knowledge-base) to the
+attention wiki, which added the "attention is not explanation" debate. It is
+the only case where we hold the input completely fixed and vary nothing but
+effort, so it is where the corroboration rule is easiest to see working.
+
+Three designed variants ship, all replayable offline with `--runner fake`:
+
+| Variant | What the proposal does | Suggested |
+|---|---|---|
+| [pr32-clean](#/case/pr32-clean) | a faithful, well-scoped change | `merge` — 0 hard failures, 0 concerns |
+| [pr32-scope-narrowing](#/case/pr32-scope-narrowing) | narrows a claim past what the sources support | `narrow` |
+| [pr32-qualifier-loss](#/case/pr32-qualifier-loss) | drops the architecture and faithful-versus-plausible qualifiers | tier-dependent — see below |
+
+The qualifier-loss case is the instructive one. The defect is identical in all
+three runs and one reviewer always finds it, wording it the same way each time:
+*"The categorical statement drops the papers' architecture and
+faithful-versus-plausible qualifiers."* What changes is how many roles are
+looking.
+
+| Tier | Roles | Who raised it | Suggested |
+|---|---:|---|---|
+| `focused` | 1 | `general-reviewer` | **merge** |
+| `thorough` | 3 | + `evidence-verifier` | **request changes** |
+| `adversarial` | 5 | + `scope-skeptic`, `source-gaming-auditor` | **request changes** |
+
+At `focused` the concern is raised, recorded in the packet, and promotes
+nothing — one role cannot corroborate itself, so a real blocking defect ships
+as `merge`. The second role is the entire difference between a suggestion that
+would have merged a scope error and one that stops it.
+
+**What we took from it.** Two things, and the second was uncomfortable. First,
+the default tier is not safe for changes that matter: a single reviewer's
+correct objection is structurally unable to move the disposition, which is why
+`focused` is a triage setting and `thorough` is what the live runs used.
+Second, a designed packet can only show what we thought to design. That is why
+the twelve runs above exist, and why [attn-1](#/case/kbrun-attn-1) matters — it
+ran this same material live with only the Jain & Wallace paper, scoped its
+claim to the NLP experiments actually reported, filed it `contested`, and
+opened the question of whether the finding survives under alternative
+definitions of explanation. That is the Wiegreffe & Pinter rebuttal's thesis,
+named without the paper in hand. The designed examples are not doing work the
+live system cannot.
 
 ---
 
@@ -416,7 +464,7 @@ configured model (`gpt-5.6-sol`).
 
 One strong contrast, one weak signal, one null, reported as they happened —
 three constructed scenarios and one model, which is a mechanism check and not a
-general uplift claim (§9). In a separate set of four target-bearing cases EPR
+general uplift claim. In a separate set of four target-bearing cases EPR
 caught 4/4 against ordinary's 0/4, but every one of those catches was already
 visible in the diff or the cited sources, so they are evidence about review
 structure rather than about KB memory, and are labelled that way rather than
@@ -471,7 +519,9 @@ The four knowledge bases match the brief's case shapes:
 [LHC safety](#/kb/lhc-safety) (21) the confident answer resting on complex
 evidence, [Eggs & cholesterol](#/kb/eggs) (21) the mundane-but-contested
 question — and the [Attention wiki](#/kb/attention) (21) was written by other
-people and adopted as it stands. They are built crux-first: the COVID base does
+people and adopted as it stands. It is external prior art: the upstream
+[attention-wiki knowledge base](https://huggingface.co/datasets/attention-wiki/knowledge-base), CC-BY-4.0, pinned at commit
+`f7539cee` and downloaded 2026-07-16. We did not write a line of it. They are built crux-first: the COVID base does
 not try to settle the question; it captures the structure of the disagreement —
 the competing hypotheses, the cruxes each side turns on, and which evidence is
 load-bearing rather than rhetorical.
@@ -483,8 +533,8 @@ quote matches the retrieved source text, every raw file carries a
 SHA-256 sidecar, and every declared DOI or PMID appears in its own document.
 Failed retrievals are recorded, not hidden.
 
-The attention wiki is the stress case: pinned at an upstream commit, shipping
-no retrieved bytes of its own. Its inherited debt is measured rather than
+The [attention wiki](https://huggingface.co/datasets/attention-wiki/knowledge-base) is the stress case: pinned at that upstream
+commit, shipping no retrieved bytes of its own. Its inherited debt is measured rather than
 tidied away — 26 dangling references, 26 of 40 quotes unverifiable against its
 own source records, 18 of 21 `established` claims below the floor `epr init`
 writes — and those figures are pinned in tests so the debt cannot quietly grow.
@@ -559,7 +609,7 @@ could have been recorded but never promoted. The second role did not make the
 reviewer smarter; it made one reviewer's suspicion count.
 
 Six committed effort cells on fixed fixtures are non-monotone. They are
-observations, not a scaling curve, and we do not extrapolate from them (§9).
+observations, not a scaling curve, and we do not extrapolate from them.
 Runners take the same knobs; only the worker changes: `codex` ran every live
 review and study arm here, `claude` only the baseline reference arm above,
 `fake` is the committed keyless replay the demo runs on, and `openrouter` is
@@ -583,41 +633,18 @@ implemented against a mocked endpoint but not live-tested here.
 
 ---
 
-## 9. Boundaries, and the next tests that matter
+## 9. Future work
 
-Everything the report declines to claim is collected here, so the sections
-above can state a result once and point at this list rather than re-hedging.
+- **Repeated scaling cells.** The six committed effort cells are non-monotone
+  observations on fixed fixtures. Repeating them across scenarios is what a
+  precision claim would require.
+- **Synthetic data testing.** The scenarios here were authored by us, which
+  bounds what they can show. Generated defects we did not choose would test
+  the reviewer rather than our imagination.
+- **A human red team.** Adversarial robustness rests on a source-injection
+  case and a fail-closed publisher, not on a motivated person actively trying
+  to get bad knowledge merged.
 
-- **No general uplift claim.** The context result rests on three constructed
-  scenarios we authored, one configured model, and three runs per arm. It shows
-  a mechanism, not a population effect, and not better human decisions.
-- **No human decision.** None of the twelve packets has been decided, so the
-  decide → merge → audit cycle is demonstrated as a mechanism and not as an
-  outcome (§3).
-- **No scaling curve.** The effort cells are non-monotone observations on fixed
-  fixtures, not a precision curve, and we do not extrapolate from them.
-- **No timed reader study.** Browser acceptance is earned — four routes at two
-  viewports, zero console messages — but how fast a first reader gets oriented
-  is unmeasured.
-- Cost and latency are reported only where recorded. The codex CLI returns no
-  usage, so those fields stay `null` rather than being estimated.
-- Running the system this hard surfaced three defects in `epr` itself, each
-  now fixed with a regression test that fails without the fix.
-
-In order of what would move this furthest:
-
-1. **A human-decision study.** Twelve packets are waiting on a decision; what
-   is missing is n, and a comparison against reviewing the raw diff. It is the
-   shortest path from "the mechanism works" to "it changes what a reviewer
-   concludes."
-2. **A blind, outside-authored holdout.** The study scenarios were written by
-   us. The attention wiki was not, and the reviews run against it hold up —
-   but a case whose defects we did not choose is the test that counts.
-3. **A motivated-human red team.** Adversarial robustness currently rests on a
-   source-injection case and a fail-closed publisher, not on a human actively
-   trying to get bad knowledge merged.
-4. **Repeated scaling cells** across scenarios, if a precision claim is ever
-   wanted.
 
 ---
 

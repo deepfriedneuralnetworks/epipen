@@ -1558,6 +1558,41 @@ def _load_flagship(
 # byte of raw markup assignment. `docs/judge_report.md` stays the one source of
 # truth — it is still a normal markdown file a judge can read on GitHub.
 
+# Every repo-relative path the report names is a real file in one public
+# repository. Rendering those as links means "read the code" is one click
+# rather than an instruction to go clone something.
+REPO_URL = "https://github.com/deepfriedneuralnetworks/epipen"
+REPO_BLOB = REPO_URL + "/blob/main/"
+REPO_TREE = REPO_URL + "/tree/main/"
+REPORT_DIR = "docs"
+
+
+def _repo_path(target: str) -> str:
+    """Resolve a report-relative link target to a repository-root path."""
+    parts: list[str] = []
+    for part in f"{REPORT_DIR}/{target}".split("/"):
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if parts:
+                parts.pop()
+            continue
+        parts.append(part)
+    return "/".join(parts)
+
+
+def _repo_href(target: str) -> str:
+    """A GitHub URL for a repo path, using tree/ for directories.
+
+    GitHub serves directories under tree/ and 404s them under blob/, so the
+    distinction is checked against the working tree rather than guessed from
+    whether the path happens to end in a slash.
+    """
+    path = _repo_path(target)
+    base = REPO_TREE if (PROJECT_ROOT / path).is_dir() else REPO_BLOB
+    return base + path
+
+
 _INLINE = re.compile(
     r"(?P<code>`[^`]+`)"
     r"|(?P<link>\[[^\]]+\]\([^)\s]+\))"
@@ -1593,20 +1628,16 @@ def _inline_spans(text: str, routes: set[str] | None = None) -> list[dict[str, A
                 spans.append({"kind": "link", "text": label, "href": target})
             else:
                 # A repo-relative path cannot resolve inside a single baked
-                # file, so it renders as the path it names rather than as a
-                # link that goes nowhere. Most labels in the report already ARE
-                # the path; appending it again reads as a stutter, so the path
-                # is only added when the label does not already carry it.
-                inner = label.strip("`")
-                spans.append(
-                    {"kind": "code", "text": inner}
-                    if label.startswith("`") and label.endswith("`")
-                    else {"kind": "text", "text": label}
-                )
-                if target.rsplit("/", 1)[-1] not in inner:
-                    spans.append({"kind": "text", "text": " ("})
-                    spans.append({"kind": "code", "text": target})
-                    spans.append({"kind": "text", "text": ")"})
+                # file, but it does resolve on the public repository — so it
+                # becomes a link there instead of inert text a reader has to
+                # go find by hand. Targets are written relative to the report,
+                # which lives in docs/.
+                spans.append({
+                    "kind": "link",
+                    "text": label.strip("`"),
+                    "href": _repo_href(target),
+                    "code": label.startswith("`") and label.endswith("`"),
+                })
     if cursor < len(text):
         spans.append({"kind": "text", "text": text[cursor:]})
     return spans
@@ -1734,7 +1765,7 @@ def _load_report(root: Path, manifest: dict[str, Any], data: dict[str, Any]) -> 
     # A link into the artifact must actually land somewhere. Validating here
     # means a renamed case or KB fails the build instead of shipping a button
     # that silently does nothing.
-    known = {"#/", "#/study"}
+    known = {"#/"}
     known |= {f"#/case/{case['id']}" for case in data["cases"]}
     for kb in data["kbs"]:
         known.add(f"#/kb/{kb['id']}")
