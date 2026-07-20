@@ -1,0 +1,122 @@
+{
+  "schema_version": "epr.kb-runs-preregistration.v1",
+  "registered_on": "2026-07-20",
+  "registered_by": "repository owner's implementing agent",
+  "purpose": "Nine live Epistemic PRs — three per living knowledge base — chosen by reading the knowledge bases themselves for genuine cruxes, self-inconsistencies, and load-bearing single-source claims. Targets and rationales are committed BEFORE any run so the outcomes cannot be selected after the fact.",
+  "honesty_conditions": [
+    "No outcome is predicted. A challenge that is rebutted is a result and will be reported as one, exactly as the round-3 eggs door-2 challenge was.",
+    "Nothing here is re-rolled. If a run fails on mechanics it is re-run against the same target; if it completes, its packet is committed whatever it says.",
+    "The suggested disposition in a packet is a model suggestion. No human decision is claimed for any of these runs unless a DecisionRecord is separately committed.",
+    "These runs operate on working copies outside the repository, seeded from kbs/. The tracked kbs/ trees are not modified by the runs themselves; fixtures/ is untouched throughout."
+  ],
+  "runner": "codex",
+  "effort": "thorough",
+  "why_this_mix": "Seven challenges and two new-source ingests. Door 2 (doubt) dominates because the interesting question for an already-built knowledge base is whether its own claims survive scrutiny, and because reading the three KBs surfaced concrete, checkable weaknesses. Door 1 (new evidence) is exercised on the two KBs where a genuinely post-dating source exists and could not be assumed inert. The LHC safety literature is small and substantially already ingested, so that KB gets three challenges rather than a synthetic ingest.",
+  "kbs": {
+    "covid-origins": {
+      "work_copy_baseline": "70c0c7251471",
+      "seeded_from": "kbs/covid-origins"
+    },
+    "lhc-safety": {
+      "work_copy_baseline": "93f0900c37f5",
+      "seeded_from": "kbs/lhc-safety"
+    },
+    "eggs": {
+      "work_copy_baseline": "820502de6ff9",
+      "seeded_from": "kbs/eggs"
+    }
+  },
+  "runs": [
+    {
+      "id": "covid-1",
+      "kb": "covid-origins",
+      "door": "challenge",
+      "target": "claim:six-origin-estimates-span-twenty-three-orders",
+      "target_status": "emerging",
+      "concern": "This is the knowledge base's headline number and one of its three designated entry points, yet it rests on a single source and a single evidence item. The KB separately holds that priors encode a reference class and hypothesis scope, and that changing scope changes what is being estimated. If the six analyses do not share a hypothesis scope, then '23 orders of magnitude on substantially the same dispute' overstates the disagreement: part of the span would be analysts answering different questions rather than disagreeing about one.",
+      "would_substantiate": "The cited source does not establish a common estimand across all six analyses, or the '23 orders' figure aggregates central estimates whose hypothesis scopes differ materially.",
+      "would_rebut": "The source explicitly fixes one dispute and one hypothesis scope across the six analyses, in which case the claim stands and the single-source dependence is the only remaining weakness."
+    },
+    {
+      "id": "covid-2",
+      "kb": "covid-origins",
+      "door": "challenge",
+      "target": "claim:early-known-cases-center-on-huanan-market",
+      "target_status": "established",
+      "concern": "This claim is marked established, but the same knowledge base holds early-case-ascertainment-bias-remains-live as contested with a directly contradicting source. A geographic-centering claim whose principal undercutter is explicitly unresolved inside the same KB may not have earned established status.",
+      "would_substantiate": "The status should be narrowed, or the claim restated so that what is established is the observed case map rather than an unbiased spatial centre.",
+      "would_rebut": "The claim is already scoped to 'earliest known cases' — that is, to ascertainment as it happened — in which case ascertainment bias does not undercut it and established is correct."
+    },
+    {
+      "id": "covid-3",
+      "kb": "covid-origins",
+      "door": "new",
+      "ref": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11876613/",
+      "source_identity": "A WHO global framework to guide investigations into origins of potentially epidemic and pandemic pathogens. Nature Communications, 2025-03-03, doi 10.1038/s41467-025-57218-6, PMC11876613.",
+      "verified_absent": "No source in kbs/covid-origins carries this PMCID or DOI. The KB's most recent institutional source is the 2025 SAGO assessment.",
+      "concern": "A framework for what an adequate origin investigation requires bears on the KB's claim that no public evidence documents a specific laboratory incident while audit and sequence data remain withheld. Whether it changes what the KB holds, or merely adds procedure, is not known in advance.",
+      "interaction_we_cannot_predict": "Whether the review judges the framework to bear on direct-evidence-of-a-specific-wuhan-lab-incident-is-absent, or treats it as governance context with no claim-level consequence."
+    },
+    {
+      "id": "lhc-1",
+      "kb": "lhc-safety",
+      "door": "challenge",
+      "target": "claim:crossover-scale-partitions-earth-and-star-arguments",
+      "target_status": "established",
+      "concern": "A quantitative, load-bearing technical claim about where the Earth argument fails and the compact-star argument takes over, marked established on a single supporting source. This KB's coverage contract sets min_supporting to 1 at preprint reliability, while the other two living KBs require 2 at peer-reviewed. A contract that is looser exactly where the claims are thinnest is worth testing: either the weaker floor is justified for this literature, or the status is over-strong.",
+      "would_substantiate": "The claim needs a second independent source, or its status should drop, or the coverage contract's weaker floor is not defensible for a quantitative partition claim.",
+      "would_rebut": "The cited analysis is the primary source for this partition and independent corroboration does not exist because the literature is small, in which case single-source established is the honest state and the contract is calibrated, not weakened."
+    },
+    {
+      "id": "lhc-2",
+      "kb": "lhc-safety",
+      "door": "challenge",
+      "target": "claim:plaga-eddington-hazard-is-a-radius-mass-crux",
+      "target_status": "contested",
+      "concern": "The KB frames the Plaga dispute as turning on a radius-mass crux, with one supporting and one contradicting source. If the actual disagreement is about a different step — for instance whether the metastable regime is reachable at all rather than what it would emit — then the KB has recorded the wrong crux, which is a worse failure than recording an unresolved one.",
+      "would_substantiate": "The load-bearing disagreement is located somewhere other than where the claim puts it.",
+      "would_rebut": "The radius-mass transition is where the two analyses actually diverge, and contested is the right status."
+    },
+    {
+      "id": "lhc-3",
+      "kb": "lhc-safety",
+      "door": "challenge",
+      "target": "claim:white-dwarf-stopping-does-not-cover-every-parameter-region",
+      "target_status": "established",
+      "concern": "The KB states that white-dwarf stopping covers D=5-6 and part of D=7 but not the heaviest D>=8 cases. The KB's overall reassurance rests on a chain of natural-exposure arguments whose own coverage this claim says is incomplete. Either something else closes the uncovered region and the KB does not say what, or the KB's safety picture has a gap it states but does not carry through to the claims that depend on it.",
+      "would_substantiate": "The uncovered region is not closed elsewhere in the KB, and dependent claims should carry that qualification.",
+      "would_rebut": "Another recorded argument closes the D>=8 region and the KB already links it, in which case no change is needed."
+    },
+    {
+      "id": "eggs-1",
+      "kb": "eggs",
+      "door": "challenge",
+      "target": "claim:moderate-egg-cvd-association-direction-varies-by-setting",
+      "target_status": "contested",
+      "concern": "The statement asserts that moderate egg intake is associated with LOWER cardiovascular risk across prospective-cohort settings, while the claim's own evidence ledger carries one supporting, two contradicting, and one qualifying item, and the claim's identifier says the direction VARIES by setting. The statement, the identifier, and the evidence majority do not agree with each other.",
+      "would_substantiate": "The statement should be restated to what the evidence supports — that the direction varies by setting — matching the identifier.",
+      "would_rebut": "The claim is deliberately modelled as a proposition under test, with contested status carrying the disagreement, in which case the convention is defensible and the fix is documentation rather than a delta."
+    },
+    {
+      "id": "eggs-2",
+      "kb": "eggs",
+      "door": "challenge",
+      "target": "claim:egg-rcts-raise-ldl-c-on-average",
+      "target_status": "established",
+      "concern": "The KB separately holds that randomized egg trials estimate substitution effects and that the comparator defines the effect. A headline established claim that eggs raise LDL-C 'on average', stated without naming what they were substituted for, is by the KB's own methodology an incomplete estimand.",
+      "would_substantiate": "The claim should name its comparator set, or be scoped to the substitutions actually trialled.",
+      "would_rebut": "The averaging is already explicitly over the trialled comparators and the body carries that scope, in which case the statement is adequate."
+    },
+    {
+      "id": "eggs-3",
+      "kb": "eggs",
+      "door": "new",
+      "ref": "https://pubmed.ncbi.nlm.nih.gov/39934049/",
+      "source_identity": "Effect of egg consumption on health outcomes: an updated umbrella review of systematic reviews and meta-analyses of observational and intervention studies. Nutrition, Metabolism and Cardiovascular Diseases, 2025 May, doi 10.1016/j.numecd.2025.103849, PMID 39934049.",
+      "verified_absent": "No source in kbs/eggs carries this PMID or DOI. The KB's evidence is substantially pre-2023.",
+      "concern": "An umbrella review post-dating most of this KB's evidence sits one level above the syntheses the KB already cites. It could confirm the KB's estimand separation, or it could pool across estimands the KB deliberately keeps apart — which would put it in tension with the KB's own methods claims rather than simply extending them.",
+      "interaction_we_cannot_predict": "Whether the review treats the umbrella review as corroborating the KB's estimand discipline or as a source whose pooling the KB must explicitly decline to adopt.",
+      "known_retrieval_risk": "This record is not open access. If only the abstract is retrievable the source will be ingested at abstract scope and recorded as such, not silently upgraded."
+    }
+  ]
+}
