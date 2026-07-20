@@ -9,10 +9,11 @@ record is git-native and hash-bound.
 > **Accepted means reviewed under the recorded protocol, not proven true.**
 
 **Where to start.** `uv sync && make demo` bakes one self-contained
-`dist/index.html` with no API key. It opens on the flagship: a genuinely new
-source entering the LHC safety wiki through a live, pre-registered review. From
-there you can browse each knowledge base and its review register; the
-controlled study sits one quiet link away.
+`dist/index.html` with no API key. It opens on [the flagship](#/case/flagship-tegmark-bostrom): a genuinely new
+source entering the [LHC safety wiki](#/kb/lhc-wiki) through a live,
+pre-registered review. From there you can browse each knowledge base and its
+[review register](#/kb/lhc-wiki/prs); [the controlled study](#/study) sits one
+quiet link away.
 
 ---
 
@@ -70,8 +71,8 @@ git -C /tmp/lhc-kb log --oneline --all               # baseline → branch → p
 
 ### A second worked example, through the other door
 
-Door 2 is doubt rather than evidence. We pre-registered a challenge to the Eggs
-KB's `moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis`,
+Door 2 is doubt rather than evidence. We pre-registered [a challenge](#/case/eggs-door2-independence)
+to the [Eggs KB](#/kb/eggs-wiki)'s `moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis`,
 arguing that `established` overstates what an observational null can carry given
 residual confounding.
 
@@ -87,6 +88,37 @@ A wrong question produced a right correction, and the packet records both. The
 protocol is not a yes-machine for the human's framing.
 ([`demo/eggs-challenge/adjudication.md`](../demo/eggs-challenge/adjudication.md))
 
+### The knowledge itself: all three cases in the brief
+
+Governance is worth nothing over knowledge that is not worth reading, so the
+knowledge is a deliverable too. `kbs/` holds three living knowledge bases, one
+per case in the brief: [COVID origins](#/kb/covid-origins) (30 claims),
+[LHC safety](#/kb/lhc-safety) (21), and [eggs](#/kb/eggs) (21).
+
+They are built crux-first. The COVID KB does not try to settle the question; it
+captures **the structure of the disagreement** — the competing hypotheses, the
+cruxes each side's conclusion actually turns on, which evidence is load-bearing
+rather than rhetorical, and why
+[six Bayesian analyses of shared evidence span 23 orders of magnitude](#/kb/covid-origins/claims/six-origin-estimates-span-twenty-three-orders).
+`status: contested` does real work there, and dissent is preserved rather than
+averaged away.
+
+Two boundaries, stated plainly. First, `kbs/` is separate from `fixtures/` on
+purpose: every fixture byte is hash-bound into the recorded 91-attempt study, so
+fixtures can never be edited again, and a result whose input has moved is not a
+result. Second — and this is the honest part — **this knowledge was not produced
+by the review protocol.** It was batch-authored from pinned, retrieved bytes,
+and every origin receipt records `through_epistemic_pr_protocol: false`. No
+human decision is claimed for any of it. What is enforced, by
+`tests/test_living_kbs.py` rather than by assertion: every link resolves, every
+evidence quote is byte-verbatim against the bytes actually retrieved, every raw
+file has a provenance sidecar whose SHA-256 matches, every declared DOI or PMID
+appears in its own retrieved document, and the counts in each origin receipt
+reconcile with what is on disk. Failed retrievals are recorded rather than
+hidden: publisher 403s, CERN anti-bot responses, and three video caption
+attempts that returned no bytes — no video is quoted as if its text had been
+read.
+
 ---
 
 ## 2. Properties a judge can check by running the code
@@ -95,10 +127,10 @@ protocol is not a yes-machine for the human's framing.
 |---|---|---|
 | **Provenance binding** | Every quote is verified byte-verbatim against pinned source bytes. A quote that cannot be found is a hard-check failure, not a warning. | `uv run epr run pr32-clean --runner fake --effort thorough`, then read `checks.hard` |
 | **Human authority** | Models never merge or veto. `epr decide` is the only path to a `DecisionRecord`; merge is a `--no-ff` git merge bound to the packet hash. | `src/epr/gitops.py::decide`, and the flagship's pending state |
-| **Memory in review** | Full-context review receives recorded KB context, not only the diff. This is the mechanism the study isolates. | §4 and `demo/live-results.json` |
+| **Memory in review** | Full-context review receives recorded KB context, not only the diff. This is the mechanism the study isolates. | [§4](#/study) and `demo/live-results.json` |
 | **Bounded ripple** | Impact scanning is deterministic and hop-limited; each packet records roots, hop limit, candidate limit, and exclusions. | any packet's `scan` block |
 | **Compounding records** | Packets, decisions, and issues are hash-bound files inside *your* repository, so a later challenge can reuse them without treating old conclusions as settled. | `epr audit <merged-pr-id>` |
-| **Bounded effort** | Effort buys context breadth, independent samples, and adversarial passes — never authority. The six committed cells are observations, not a curve. | study page, "Effort observations" |
+| **Bounded effort** | Four independent scaling axes, each an exposed CLI knob. More compute buys noise reduction and independent corroboration; promotion still requires two distinct roles, and authority still requires a human. | §6 |
 | **Adoption** | The CLI runs on a knowledge base outside this repository that shares no file with our fixtures. | §3 |
 
 ---
@@ -229,7 +261,70 @@ jq '{attempts: .attempt_count, statuses: .status_counts,
 
 ---
 
-## 6. Boundaries and the next tests that matter
+## 6. Inference-time scaling: knobs, ceilings, runners
+
+Effort is four independent axes, not one dial. Presets set all four; a flag
+overrides one axis and leaves the rest.
+
+```bash
+epr challenge claim:x --effort thorough                  # a named preset
+epr challenge claim:x --effort thorough --samples 7      # one axis overridden
+epr new paper.pdf --roles 5 --samples 5 --adversary 3 --hops 2 --candidates 64
+epr new paper.pdf --reasoning-effort medium              # per-call, codex only
+```
+
+| Axis | Knob | What the compute buys | Ceiling |
+|---|---|---|---|
+| Reviewer roles | `--roles` | independent perspectives — the only thing that can promote a finding | **5**, the defined roles |
+| Samples per role | `--samples` | variance reduction inside a role | unbounded |
+| Adversary passes | `--adversary` | independent attempts to refute the change | unbounded |
+| Scan breadth | `--hops`, `--candidates` | more of the KB considered for ripple | unbounded |
+
+A fifth setting, `source_request_cap` — pinned raw texts one sample may pull
+in — still scales with the preset and has no separate flag.
+
+**The mechanism.** Samples inside a role vote against noise: fresh samples that
+disagree yield no raise, and the dissent stays in the packet. Roles vote
+against blind spots: a concern reaches the disposition ladder only when two
+*distinct* roles raise the same keyed concern independently. So a single role
+cannot escalate itself by sampling harder. That is the whole trade — compute
+buys lower variance and independent corroboration, and nothing else.
+
+**The ceiling is real.** `--roles` stops at the five defined reviewer roles.
+It is a ceiling, not a slider: past five, additional budget goes into samples,
+adversaries, and breadth, which have no such bound. A sixth role is a genuine
+extension point — `stages.CHECK_ROLES` plus a role brief — and it is a code
+change, not a larger number.
+
+**An overridden run is `custom`.** Change any axis and the packet records
+`tier: "custom"`, never the preset it started from, alongside all four values.
+A reader can always reconstruct what was actually bought.
+
+**What compute cannot buy.** Authority: corroboration moves the deterministic
+*suggestion*, and the DecisionRecord remains the human's. Truth: five roles
+agreeing is five model opinions that agreed, which is why every promoted
+finding carries its grounding and every dissent survives into the record.
+Reasoning depth: that is `--reasoning-effort` (codex, `high` by default), a
+separate knob that no effort tier touches.
+
+**What we measured, and did not.** Six committed effort cells on fixed
+fixtures, non-monotone. Those are observations on those fixtures, not a
+precision curve, and we do not extrapolate from them. The argument above is a
+design argument about the mechanism; the empirical scaling question is open and
+listed in §7.
+
+**Runners take the same knobs.** Only the worker changes.
+
+| Runner | What is established here |
+|---|---|
+| `codex` | extensively live-tested — the flagship, the eggs challenge, and every live study arm |
+| `claude` / `claude-code` | live-tested on the baseline reference arm (one recorded payload, tool-less, n=3), not on a full pipeline run |
+| `fake` | the committed keyless replay the demo and `make verify` run on |
+| `openrouter` | implemented and unit-tested against a mocked endpoint; **not live-tested here** |
+
+---
+
+## 7. Boundaries and the next tests that matter
 
 **Named and bounded, not hidden:**
 
@@ -265,9 +360,9 @@ uv sync && make demo
 
 1. **Meet a real change** — the flagship leads the page: what changed, on what
    evidence, what it touches, what is unresolved. (~60s)
-2. **Browse the knowledge** — open the LHC safety wiki: claims with status,
+2. **Browse the knowledge** — open the [LHC safety wiki](#/kb/lhc-wiki): claims with status,
    sources with reliability, connections as links, and its PR register. (~60s)
-3. **Then the evidence** — "Controlled study & evidence" for S1/S2/S3 with the
+3. **Then the evidence** — ["Controlled study & evidence"](#/study) for S1/S2/S3 with the
    boundary stated, and the audit trail beneath it. (~60s)
 
 To exercise it yourself:

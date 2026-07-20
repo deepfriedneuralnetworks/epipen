@@ -39,7 +39,7 @@
   "status": "blocked-before-load",
   "superseded_by": {
     "note": "Browser acceptance was earned on 2026-07-19 by serving dist/ over local HTTP and driving headless Chrome: four routes at two viewports, zero console messages, screenshots committed.",
-    "receipt": "docs/verification/browser-acceptance-20260719.json"
+    "receipt": "docs/verification/browser-acceptance-20260720.json"
   },
   "target": "dist/index.html",
   "timed_reader_study_performed": false,

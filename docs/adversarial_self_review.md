@@ -42,7 +42,7 @@ false in
 check a different way: `dist/` served over local HTTP and driven with headless
 Chrome across four routes at 1440x900 and 390x844, with zero console messages
 and committed screenshots —
-[`verification/browser-acceptance-20260719.json`](verification/browser-acceptance-20260719.json).
+[`verification/browser-acceptance-20260720.json`](verification/browser-acceptance-20260720.json).
 That pass also caught and fixed a real rendering defect (a null after-status
 displayed as "Removed").
 

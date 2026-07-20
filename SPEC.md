@@ -144,7 +144,15 @@ The `source_request_cap` values 0/2/4 bound pinned raw texts granted to each
 sample, not manifest entries. Samples use fixed provider settings (OpenRouter
 temperature is `0.2`) rather than a temperature ramp.
 
-Every Codex arm uses the same high per-call reasoning setting. Effort expands
+The tiers are presets over four independent axes, each also exposed directly:
+`--roles`, `--samples`, `--adversary`, and `--hops`/`--candidates`. A run that
+overrides any axis records `tier: "custom"` and never the preset it started
+from. `--roles` is bounded by the five defined reviewer roles — a ceiling, not
+a slider; a sixth role means editing `stages.CHECK_ROLES` and writing its
+brief. Samples, adversary passes, and scan breadth have no such bound.
+
+Every recorded Codex arm used the same high per-call reasoning setting, now
+exposed as `--reasoning-effort` with `high` as the default. Effort expands
 bounded context breadth and increases replication sampling. The final v2 cells
 provide a bounded within-fixture observation rather than only a prediction, but
 they do not estimate general precision across blinded changes. Tier selection
@@ -340,7 +348,7 @@ Resolved, rejected, or deferred boundaries:
   static responsive and hardening tests pass, and browser acceptance is now
   earned by serving `dist/` over local HTTP and driving headless Chrome across
   four routes at 1440x900 and 390x844 with zero console messages and committed
-  screenshots (`docs/verification/browser-acceptance-20260719.json`,
+  screenshots (`docs/verification/browser-acceptance-20260720.json`,
   `docs/verification/browser/`). Round 2's four blocked in-app attempts are
   preserved and consolidated in
   `docs/verification/w1-browser-blocked.json`. A **timed reader study** is

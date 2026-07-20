@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs" / "claims_audit.md"
 BROWSER_BLOCK = ROOT / "docs" / "verification" / "w1-browser-blocked.json"
 BROWSER_ACCEPTANCE = (
-    ROOT / "docs" / "verification" / "browser-acceptance-20260719.json"
+    ROOT / "docs" / "verification" / "browser-acceptance-20260720.json"
 )
 LIVE_APPEND_ONLY = ROOT / "docs" / "verification" / "live-append-only.json"
 RECOVERY_USAGE_BLOCK = (
@@ -61,7 +61,7 @@ def test_blocked_browser_history_is_preserved_and_cannot_claim_acceptance():
     assert {row["status"] for row in retries} == {"blocked-before-load"}
     assert all(row["checked_commit"] for row in retries)
     assert receipt["superseded_by"]["receipt"] == (
-        "docs/verification/browser-acceptance-20260719.json"
+        "docs/verification/browser-acceptance-20260720.json"
     )
 
 

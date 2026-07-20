@@ -232,7 +232,7 @@ HTTP and driven with headless Chrome across the home, KB, case, and study
 routes at 1440x900 and 390x844: navigation succeeded, pages loaded, the
 console was inspected and carried zero messages of any level, and screenshots
 are committed under `docs/verification/browser/`. The machine receipt is
-`docs/verification/browser-acceptance-20260719.json`. The pass also caught one
+`docs/verification/browser-acceptance-20260720.json`. The pass also caught one
 real rendering defect — a null after-status displayed as "Removed" — which was
 fixed and re-verified.
 

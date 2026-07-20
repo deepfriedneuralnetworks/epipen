@@ -1,0 +1,55 @@
+{
+  "boundaries": [
+    "Headless Chrome loads each hash route directly. Interactive flows (drawers, tier switch, filter toggles, decision-record downloads) are exercised by the test suite's static invariants, not clicked in a browser.",
+    "The console-clean and CSP-clean claims cover the recorded loads of the dist/index.html at the sha above.",
+    "A timed first-reader study is still not claimed."
+  ],
+  "console_errors": 0,
+  "console_inspected": true,
+  "content_security_policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "csp_violations": 0,
+  "defects_found_and_fixed_during_this_pass": [
+    "The review gutter marked any entity a packet had merely scanned or cited, so 5 of 6 LHC claims read as 'under open review' and the device carried no signal. Narrowed to what a PR actually proposes to change or was opened against: now 2 of 6.",
+    "Report headings inherited the compact uppercase section-label style, so document headings rendered as UI chrome; the report now has its own document typography.",
+    "A markdown link whose label already was the path rendered the path twice (the label, then the same path again in parentheses).",
+    "A markdown thematic-break rule immediately before a section heading drew the rule twice: once as the break, once as the heading's own top border.",
+    "The byte-stability check for W3 fixtures compared raw directory trees, so a macOS .DS_Store dropped into a frozen fixture made it look unstable; it now ignores the same housekeeping names the receipt tree hasher already ignored."
+  ],
+  "dist_sha256": "9fc87b489e9f5ba3d449f0a820a596388ba300efd2a09e61c2ef139fd63a38d5",
+  "horizontal_body_scroll_on_any_route": false,
+  "method": "dist/ served over local HTTP with the exact response headers vercel.json declares, including its Content-Security-Policy, so the deployed configuration is exercised rather than assumed. Headless Chrome (--headless=new, --virtual-time-budget) loaded every route directly by its hash URL. Chrome's headless viewport clamps to a 500px minimum, so the 390px checks load the page inside a 390px-wide same-origin iframe, which gets its own layout viewport; an injected probe then reports clientWidth, scrollWidth, and every element whose box extends past the viewport without sitting inside a deliberate overflow-x scroller.",
+  "navigation_succeeded": true,
+  "page_loaded": true,
+  "performed_at": "2026-07-20",
+  "performed_by": "claude-code implementing agent (round 4), on the redesigned viewer",
+  "routes_checked": [
+    "#/ (home: masthead, flagship in awaiting-decision state, report strip, six KB cards, study strip)",
+    "#/report (the judge writeup rendered from docs/judge_report.md, parsed at build time)",
+    "#/study (S1/S2/S3 cards 0-0-0 / 0-0-1 / 0-0-3, earned-boundary prose, effort cells, audit trail)",
+    "#/case/flagship-tegmark-bostrom (change -> evidence -> concerns -> details -> decision bar)",
+    "#/kb/covid-origins/claims (30 claims, topic spine, status filters, evidence tallies)",
+    "#/kb/covid-origins/claims/<id> (master-detail: evidence stances, resolution block, links)",
+    "#/kb/covid-origins/prs (the zero-packet case: a real empty state, not a blank panel)",
+    "#/kb/lhc-safety/sources (provenance chips with external-link segments)",
+    "#/kb/eggs/claims",
+    "#/kb/lhc-wiki/prs (register with disposition chips on a pinned study fixture)"
+  ],
+  "schema_version": "epr.viewer-browser-check.v2",
+  "status": "passed",
+  "timed_reader_study_performed": false,
+  "viewport_checks": {
+    "desktop": "1440x1100, screenshots committed",
+    "narrow": "390px true layout viewport on every route above: clientWidth == scrollWidth on all of them, so the page body never scrolls horizontally, and zero elements leak outside the viewport except inside the rail's deliberate overflow-x scroller."
+  },
+  "viewports": {
+    "desktop": {
+      "height": 1100,
+      "width": 1440
+    },
+    "phone": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  "visual_inspected": true
+}

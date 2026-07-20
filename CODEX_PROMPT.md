@@ -1,192 +1,250 @@
-# Mission: the exhibit is new knowledge, governed well
+# Mission: complete the case set, and make the knowledge worth reading
 
 You are working on **Epistemic PRs** (this repository, branch `codex/continue-impl`).
 
-Round 2 earned a real result: on the controlled study, full-context EPR caught S3 3/3
-and S2 1/3 while both reduced-context arms caught nothing, and S1 stayed null. That
-evidence is honest and it stays. But the submission now reads as an experiment report
-about constructed fixtures. A judge who opens it meets matrices, ledgers, and
-quarantines before they ever meet the thing itself: **a living knowledge base changing
-under governance**. The constructed scenarios were the mechanism check, not the product.
+The tool works. Two live, pre-registered reviews have run end to end, adoption
+works on a stranger's knowledge base, and the evidence ledger is honest. What
+is thin now is **the knowledge itself**.
 
-This round re-centers the whole submission on the product. The judge experience to
-build, in order:
+The competition is built on three cases: **COVID origins, black holes (LHC),
+and eggs**. We have knowledge bases for two of them, and both are small — six
+and seven claims. We have nothing at all for COVID, which is the case the brief
+describes at greatest length and treats as the richest available record of a
+real epistemic dispute.
 
-1. **Meet the tool** — README says what an Epistemic PR is in one screen.
-2. **Meet a real change** — a genuinely new source enters the LHC wiki live through
-   `epr new`, reviewed with the KB's memory, decided by the human owner, merged.
-   Not seeded, not scripted, outcome unknown in advance.
-3. **Browse the knowledge** — the viewer is organized around the KBs themselves.
-4. **Try it** — the demo runs in one command, and there is a real "use it on your
-   own knowledge base" path that works outside this repo.
-5. **Then the evidence** — the controlled study appears as supporting material with
-   its existing honest boundaries, not as the headline.
+Your job this round is knowledge, not plumbing. Build the COVID knowledge base
+and grow the other two, to a standard where a judge who opens one learns
+something they could not have got faster by reading the sources themselves.
 
-Read `SPEC.md` and `README.md` first; they remain the contract for tone and honesty.
-Kill criteria in SPEC §9 stay in force.
+## Read these before you design anything
 
-## Ground rules — unchanged in spirit, trimmed to essentials
+1. **The competition brief**, in full:
+   `https://www.lesswrong.com/posts/frizRHnA6AZpJSDqw/lab-leaks-black-holes-and-eggs-epistemic-case-study`
+   — especially the COVID section and its list of starting material.
+2. **The judging criteria** (linked from the brief). Seven dimensions; the ones
+   your work moves most are epistemic uplift, generalizability, adversarial
+   robustness, and insight contribution. Read what they actually reward.
+3. `docs/kb_contract.md` — the on-disk contract you must satisfy.
+4. `README.md` and `docs/judge_report.md` — what we claim and how we talk.
+5. `SPEC.md` §9 kill criteria — still in force.
 
-1. **No prose without an artifact.** Every empirical sentence in README/SPEC/report
-   binds to a committed file. Regenerate `docs/claims_audit.md` before you finish.
-2. **Live means live.** Nothing labeled live contains `"runner": "fake"`. Goldens
-   stay for the zero-key replay, labeled as designed examples.
-3. **No precommitted results.** Report whatever happens; a tie, a null, or a clean
-   merge is a publishable outcome. No run is discarded.
-4. **No fabricated grounding.** Byte-verbatim quotes against pinned bytes, real
-   retrieval or a logged skip with a reason. Never substitute memory for retrieval.
-5. **No fabricated decisions.** The owner will run `epr decide` themselves. You
-   prepare; you never decide.
-6. **Evidence moves, it never vanishes.** This round relocates bulk evidence to an
-   archive branch by explicit owner decision (below). Ledgers and quarantines stay
-   on main. Nothing is rewritten to look cleaner than it was.
-7. **Workers stay tool-less.** The payload is the record.
+Do not skim the brief. The quality bar for this round is set by it, and a
+knowledge base that merely summarises sources will not clear it.
 
-## Decisions already made by the owner — do not relitigate
+## The hard constraint: `fixtures/` is frozen
 
-- The highlight is new knowledge entering a KB; S1/S2/S3 are demoted to supporting
-  evidence and retained honestly.
-- The answer to "how does epr attach to my KB": an installable CLI + a documented
-  KB convention + git-native records inside the user's own repo. Not a submodule.
-- `demo/live/v2` raw bulk moves to an `evidence/live-raw` archive branch; finals,
-  summaries, clean-control, ledger, and quarantine stay on main.
-- License is MIT.
-- The owner will do the decide sitting for the flagship example.
+Every directory under `fixtures/` is hash-bound into recorded live evidence. A
+`sha256-tree-v2` hash over **every file** in each fixture is committed into
+`demo/experiment-inputs/*/v1/comparison.json` and replicated across dozens of
+receipts in `demo/live/v2/`. `tests/test_live_inputs.py` recomputes those
+hashes and byte-compares a full rebuild.
 
-## Outcome 1 — The hook: epr works on a KB that isn't ours
+**Editing anything under `fixtures/` — including adding a file, including
+fixing a typo — invalidates the recorded 91-attempt study.** This is not a
+style preference. It is the guarantee that makes our published results
+checkable.
 
-Today `epr init` copies a bundled fixture into a hardcoded `./work/kb`, overwrites
-`coverage.yaml`, and the CLI only functions from this repo's root. Fix the adoption
-story:
+So knowledge lives somewhere new:
 
-- `epr init` run inside an existing KB repo adopts it: validate the
-  `claims/ sources/ topics/` layout, create `.epistemic/`, write `coverage.yaml`
-  only if missing, never re-init git on an existing repo, copy nothing. The
-  demo-fixture scaffold moves behind an explicit demo path (flag or `make seed`).
-- Remove the cwd assumptions: stage prompts ship as package data; fixture and
-  golden paths are demo-only concerns. The declared console script should work
-  installed (`uvx` / `pipx`) from any directory.
-- Write one short KB-contract doc: the directory layout, the frontmatter fields,
-  what epr writes (`.epistemic/`, `issues/`, `sources/raw/`), what it never touches.
-- Split the README: "Run the demo" and "Use it on your knowledge base" are two
-  clearly separate paths.
+- `fixtures/` — frozen experiment inputs. Read them. Never write them.
+- **`kbs/`** — new top level, the **living** knowledge bases. `kbs/covid-origins/`,
+  `kbs/lhc-safety/`, `kbs/eggs/`. Seed the latter two by *copying* the
+  corresponding fixture (copying does not alter the original), then grow them
+  there.
 
-**Acceptance:** a stranger test. In a scratch directory, hand-author a minimal KB
-(a few claims/sources/topics), run `epr init` then `epr challenge <claim>` end to
-end, with zero references to this repo's fixtures. The contract doc is the only
-thing the stranger needed to read. You own the CLI ergonomics — keep the diff small
-and the interface obvious.
+Each `kbs/<name>/` conforms to `docs/kb_contract.md`: `claims/`, `sources/`,
+`topics/`, `coverage.yaml`, plus the construction records described below.
 
-## Outcome 2 — The flagship: a real addition to the LHC wiki
+## Ground rules — unchanged, and they bind knowledge work too
 
-Choose a genuinely new source that is relevant to the LHC safety KB and not in it.
-You pick it — record the choice and your rationale **before** running the review.
-Then run `epr new` live (codex runner, thorough) and let the review find whatever
-it finds.
+1. **Real retrieval only.** Every source is actually fetched, its bytes pinned
+   under `sources/raw/<stem>.txt` with a `<stem>.provenance.json` sidecar
+   recording `source_id`, `ref` (the full URL), `retrieved_at`, and a `sha256`
+   that matches the bytes.
+2. **Byte-verbatim quotes.** Every `evidence[].quote` must occur as an exact
+   substring of that source's pinned raw text. Not paraphrased, not
+   normalised, not reflowed. If you cannot quote it, you did not read it.
+3. **Failures are recorded, never hidden.** Anything paywalled, bot-blocked, or
+   otherwise unretrievable goes into the discovery ledger as `skipped` with the
+   attempt text preserved. `demo/lhc-kb/source_ledger.json` does exactly this
+   for two CERN endpoints that returned an anti-bot challenge — match that
+   standard.
+4. **No fabricated grounding and no invented identifiers.** A `doi`, `pmid`, or
+   `pmcid` may appear on a source record only if that exact string occurs in
+   the retrieved bytes.
+5. **No fabricated human decisions.** These knowledge bases are authored, not
+   reviewed. No `DecisionRecord`, no `.epistemic/decisions/` entries, no claim
+   that anything was merged under the protocol. The origin receipt must say
+   `"through_epistemic_pr_protocol": false`.
+6. **Disagreement is preserved, not averaged.** Where sources conflict, the
+   conflict is the knowledge. Record it in the claim's `resolution` block and
+   in opposing `evidence[].stance` values. Never split the difference into a
+   bland middle claim.
 
-- Commit the branch, the packet, full provenance, and a short adjudication note
-  containing the exact `epr decide` command for the owner.
-- If the review finds nothing alarming, that is still the exhibit: a clean merge
-  under governance is the honest product story. Do not go fishing for drama and do
-  not re-roll sources hunting for a catch — the pre-registered source choice is the
-  discipline.
-- After the owner's decision lands, wire the merged change + decision record in as
-  the lead exhibit everywhere (viewer, README, report). If sequencing means the
-  decision hasn't happened yet, the surfaces must present "awaiting human decision"
-  honestly — that state is itself a demonstration of the authority boundary.
-- Optional, same rules: one door-2 `epr challenge` on an existing LHC claim.
+## Outcome 1 — `kbs/covid-origins/`, and it must be the good one
 
-**Acceptance:** packet committed with provenance and rationale; adjudication note
-exists; no seeding anywhere; the lead exhibit (or its honest awaiting-decision
-state) is what a first-time visitor meets.
+Build the COVID origins knowledge base from the starting material the brief
+names: Scott Alexander's writeup of the Rootclaim/Miller debate, Judge Will's
+decision, Judge Eric's decision, Michael Weissman's Bayesian analysis,
+Rootclaim's response, and the debate sessions.
 
-## Outcome 3 — Viewer: knowledge first, GitHub-register quiet
+**What to capture is not "what happened."** A chronology of the debate would be
+worthless — that already exists and is better written. What does not exist in
+navigable form, and what the brief explicitly asks for, is **the structure of
+the disagreement**:
 
-Reorganize the viewer around the knowledge bases. The linear case register from
-round 2 is good — keep it. What's missing is everything around it:
+- The competing hypotheses, stated precisely enough to be wrong.
+- The **cruxes**: the specific sub-questions where a change of view actually
+  moves the conclusion. The market-vs-lab geographic evidence, the furin
+  cleavage site, early-case ascertainment bias, and the choice of priors are
+  candidates — you decide, from the sources.
+- **Which evidence is load-bearing and which is rhetorical.** The judging
+  criteria ask for exactly this: "which pieces are actually driving the
+  conclusion? Which claims and evidence are getting unearned weighting?" A
+  claim carrying one dramatic anecdote and a claim carrying three independent
+  analyses should not look alike in this knowledge base.
+- **Why six independent Bayesian analyses of shared evidence spanned 23 orders
+  of magnitude.** This is the most interesting fact in the whole case. It is
+  almost never a disagreement about data; it is about priors, likelihood-ratio
+  independence assumptions, and reference-class choice. If your knowledge base
+  makes *that* legible, it earns its place.
+- **What the judges' decisions actually turned on** — which is not the same as
+  what the debaters argued about most.
 
-- **Home**: the flagship worked example leads; three KB cards (Attention, LHC,
-  Eggs) with a one-line description and claim/source/topic counts; a quiet link to
-  the controlled study.
-- **KB page**: what this KB is and where it came from (origin disclosures stay);
-  browsable claims, sources, and topics; that KB's PR register as quiet list rows
-  with disposition chips; issues if any exist.
-- **Case page**: keep the current linear flow (change → evidence → concerns →
-  suggestion → decision bar, one collapsed Details).
-- **Study page**: S1/S2/S3, the boundary prose, effort observations, and the
-  attempt audit trail all live here — off the landing.
-- Finish the half-done work: labels and case purposes come from the manifest once
-  (delete the hardcoded `casePurpose()` map and duplicate study-card titles); fix
-  casing in the data and delete the runtime `sentence()` normalizer; resolve the
-  "Placeholder / Unclassified" labels or make them honest one-liners.
-- Preserve untouched: `_safe_json` escaping, `textContent`-only DOM, the locator
-  allow-list, packet-hash verification, source/entity drawers, the decision bar.
+`status: contested` should be doing real work throughout. So should
+`resolution.open_questions` and `would_resolve` — for a live dispute, naming
+what evidence *would* move a claim is more valuable than any current verdict.
 
-**Acceptance:** a first-time reader lands on the flagship, can browse each KB's
-knowledge, and answers "what changed / on what evidence / what's the concern /
-what's suggested" in ≤60s per case. One naming and casing system. Desktop and
-390 px clean with zero console errors — and **earn browser acceptance this time**:
-if `file://` is still policy-blocked, serve `dist/` over local HTTP and test that.
-If it is genuinely blocked again, record the attempt honestly; the owner's agent
-will run the browser pass. Design details are yours; simplicity and elegance
-outrank feature count.
+Scale: substantial enough to be worth navigating. As a rough target, 20–30
+claims across 5–8 topics with 15+ pinned sources — but coverage of the real
+cruxes matters more than hitting a number, and a tight KB that nails the
+disagreement structure beats a padded one.
 
-## Outcome 4 — The report and README say what the thing is
+### COVID retrieval works differently — plan for it
 
-Rewrite `docs/judge_report.md` to lead with the flagship and the properties a
-reader can check by running the code: provenance binding, memory-in-review, human
-authority, compounding records, bounded effort semantics, and the adoption path —
-each with a "run this to see it" hook. The controlled study becomes one supporting
-section that keeps its exact boundaries (narrow fixed-scenario contrast; W2 is
-review-structure evidence, not memory evidence; the effort cells are observations,
-not a curve). The next-tests section stays.
+LHC and Eggs are indexed literature with clean identifiers (arXiv, PubMed/PMC).
+COVID's material is web essays, judge decision documents, and video sessions.
+`src/epr/ingest.py` handles URLs through its generic path, producing `url:<slug>`
+ids where the slug is a lossy, dash-mangled derivative of the URL.
 
-README mirrors the same order: what it is → run the demo → use it on your KB →
-evidence summary → verification. SPEC §7/§8 get this round's decisions; kill
-criteria untouched. Regenerate `docs/claims_audit.md`.
+Two things this forces:
 
-## Outcome 5 — A tree a judge can trust at a glance
+- **Every source record must carry an explicit `url:` frontmatter field** with
+  the full canonical URL, and the provenance `ref` must be that URL, not a bare
+  id. Slug reversal is lossy and must never be used to reconstruct a link — a
+  source the reader cannot click through to is a dead end, and the viewer
+  renders these links directly.
+- **Video sessions cannot be cited as if their text had been read.** If a real
+  transcript is retrievable, ingest it and say so. Otherwise record the session
+  in the ledger as `skipped` with the reason. Never quote a video you did not
+  transcribe.
 
-- **Archive:** create `evidence/live-raw` from the current tip, then remove the
-  `demo/live/v2` raw bulk (stdout/stderr/artifacts/inputs) from main going forward
-  — an ordinary commit, no history rewriting. Keep on main whatever the publisher
-  replay actually needs (finals, summaries, clean-control, ledgers, quarantine).
-  The ledger records the archive branch name and commit. `make verify` stays green.
-- **Delete from the tip:** `docs/implementation_plan.md`, the LessWrong `.html`,
-  both `.docx` files, `demo/live-recovery-retry-plan.json`, the empty `.codex/`
-  directory. Once real browser acceptance passes, consolidate the four
-  `w1-browser-blocked-*.json` receipts into the passing receipt's history note.
-- **Keep:** quarantine / adjudication / study-plan JSONs (they are evidence),
-  `demo/source-captures/`, `demo/lhc-kb/`, and anything a test or ledger binds.
-- Add `LICENSE` (MIT, owner's copyright). Report the clone-size delta in your
-  final report.
-- Anything else that looks off-path: delete it if nothing binds it, and list every
-  deletion in your final report.
+## Outcome 2 — grow `kbs/lhc-safety/` and `kbs/eggs/`
 
-## Verification — you are not done until all of these hold
+Seed each from its frozen fixture, then grow it roughly threefold along the
+same discipline that produced the original.
 
-1. `make verify` green; fresh no-local clone → `uv sync && make verify` green.
-2. The Outcome-1 stranger test passes on a scratch KB.
-3. `docs/claims_audit.md` regenerated; no orphan claims; no doc references a
-   deleted path.
-4. `demo/live` on main shows only additions plus the decided archive moves; ledger
-   hashes still verify.
-5. Browser acceptance receipt contains real booleans, not another blocked record.
-6. Adversarial self-read of the baked viewer and README as a skeptical judge with
-   three minutes. Fix the prose or build the artifact.
+For LHC, `demo/lhc-kb/DISCOVERY.md` records the method to continue:
+crux-first discovery, with explicit rejection criteria — it deliberately
+rejected press pages, FAQs, and a proposed twenty-source expansion as "surface
+area without clarifying this crux." Keep that standard. The existing six claims
+separate natural exposure from transport, capture, and accretion; extend the
+chain rather than restating it, and go after the parts the safety argument
+actually leans on hardest.
+
+For Eggs, the estimand separation is the spine: LDL-C, incident cardiovascular
+disease, and mortality are different questions and must stay different claims.
+Grow along real axes — effect modification by population, dose-response,
+study-design dependence, the biomarker-to-outcome inferential gap.
+
+Do not contradict or silently rewrite what is already there. If you believe an
+existing claim is wrong, add a claim that says so with evidence, set the
+statuses honestly, and note it in the KB's README. That is what the tool is
+for.
+
+## Outcome 3 — make each knowledge base enterable
+
+For every KB, including the two you grow:
+
+- **`README.md`** — what this knowledge base covers, what it deliberately does
+  not, and how to read it.
+- **A "start here" tour**: 2–3 named entry-point claims, recorded as
+  `start_here: [<claim-id>, ...]` in the KB's origin receipt. The brief asks
+  submissions to designate representative slices that fit a judge's reading
+  budget; this is that. Choose the claims that best teach the shape of the
+  case, not the most confident ones.
+- **`discovery-ledger.json`** — model it on `fixtures/eggs-wiki/discovery-ledger.json`
+  (`schema_version`, `created_on`, `scope`, `raw_root`, `provenance`, and a
+  `sources` array whose rows carry `id`, `title`, `canonical_url`,
+  `retrieval_ref`, `identifiers`, `status`, `ingest_scope`, `reliability`,
+  `role`, `raw_path`, `provenance_path`, `source_path`, `raw_sha256`).
+- **`kbs/<name>.origin.json`** — same shape as `fixtures/eggs-wiki.origin.json`:
+  `counts` that reconcile arithmetically with what is on disk, and a
+  `knowledge_layer_authorship` block with an honest `method`,
+  `through_epistemic_pr_protocol: false`, `scope`, and a plain-language
+  `disclosure` of exactly how the knowledge was authored.
+- **`CONTRIBUTING.md`** — the authoring rules specific to that KB, in the style
+  of `fixtures/eggs-wiki/CONTRIBUTING.md`.
+
+The best existing ingest pattern is
+`fixtures/eggs-wiki/construction-attempts/ingest_sources.py`: one-shot, refuses
+to overwrite a raw payload or provenance sidecar, and assigns a stable source
+id only *after* confirming the requested identifier appears in the retrieved
+text. Reuse that shape; keep your ingest script under
+`kbs/<name>/construction-attempts/`.
+
+## What you are not doing
+
+- Not running the review pipeline. No `epr new`, no `epr challenge`, no
+  packets. The live governance demonstrations are ours to run and the owner's
+  to decide.
+- Not touching `fixtures/`, `demo/live/`, `demo/experiment-inputs/`, or any
+  recorded evidence.
+- Not touching the viewer, the report, or the README at the repository root —
+  those are being rebuilt in parallel and will conflict.
+- Not creating git repositories or `.epistemic/` directories inside the KBs.
+
+## Acceptance — these are checkable, and they will be checked
+
+For every knowledge base you deliver:
+
+1. `epr` parses it with **zero parse failures**, and **every entity link
+   resolves** — no claim pointing at a topic or source that does not exist.
+2. **Every evidence quote is a byte-verbatim substring** of the bound raw text,
+   and its source is present in the ledger with status `ingested`.
+3. **Every `sources/raw/*.txt` has a `.provenance.json` sidecar** whose
+   `sha256` matches the bytes and whose `source_id`, `ref`, and `retrieved_at`
+   are non-empty.
+4. Any `doi` / `pmid` / `pmcid` on a source **appears literally in that
+   source's retrieved bytes**.
+5. **Origin-receipt counts reconcile** with the files on disk.
+6. Every source record has a working `url`.
+7. `git status` shows **no modification under `fixtures/`**, and
+   `uv run --extra dev pytest -q tests/test_live_inputs.py
+   tests/test_fixture_provenance.py` still passes. Run this before you finish.
+   (`test_fixture_provenance.py` asserts a global raw-file count that our new
+   KBs will change if you place anything under `fixtures/` — another reason not
+   to.)
+
+Write your own `tests/test_covid_kb.py` modelled on
+`tests/test_eggs_fixture.py`, asserting the invariants above against
+`kbs/covid-origins/`. If a KB cannot pass its own test, it is not done.
 
 ## Working style
 
-Work Outcome 1 → 2 (prepare) → 3 → 4 → 5, interleaving where natural — Outcome 2's
-artifacts feed 3 and 4, and the owner's decide sitting can happen any time after 2
-is prepared. You own the how; these outcomes own the what. If anything here
-conflicts with what you find in the repo, stop and record the conflict in your
-final report instead of silently choosing. Commit in coherent units with honest
-messages; do not rewrite history. Use subagents where independent scrutiny helps
-(adversarial reader over viewer/README, the claims audit) — the value is
-independent eyes, not headcount.
+Outcome 1 is the one that matters; if you run short, deliver a superb COVID
+knowledge base and less growth on the other two. Commit in coherent units with
+honest messages. Do not rewrite history.
 
-When unsure whether something is on-path, ask: does it help a judge meet the tool,
-the knowledge, or the evidence — in that order? Finish with a report: what shipped
-per outcome, what the flagship review actually found, every deletion and deferral
-with reasons, and the exact commands a judge should run first.
+If anything here conflicts with what you find in the repository, stop and
+record the conflict in your final report rather than silently choosing.
+
+Finish with a report covering: what each KB now contains and why those claims;
+which cruxes you identified for COVID and what made you confident they are the
+cruxes; every source you could not retrieve and why; anything you believe is
+wrong or weak in the existing knowledge; and the exact commands to verify your
+work.
+
+One test of whether you have succeeded: a reader who knows the COVID debate
+well should open your knowledge base and find at least one thing that is
+structurally clearer than it was in their own head.
