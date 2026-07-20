@@ -113,15 +113,59 @@ W3_VIEWER_CASES = {
 # artifacts, not regenerated ones: the flagship packet came from one live,
 # pre-registered review (demo/flagship/run-record.json) and its canonical
 # hash is pinned here so a regenerated manifest cannot drift from it.
+# Two kinds of knowledge base, deliberately kept apart.
+#
+# `kbs/` holds the LIVING knowledge bases — one per case in the brief (COVID
+# origins, LHC safety, eggs). They are grown, and they are what a reader should
+# browse.
+#
+# `fixtures/` holds the PINNED experiment inputs. Every byte is hash-bound into
+# the recorded 91-attempt study, so they can never be edited again. They stay in
+# the viewer because the worked examples and the controlled study are bound to
+# them, and a result whose input has moved is not a result.
 KB_REGISTRY = [
+    {
+        "id": "covid-origins",
+        "path": "kbs/covid-origins",
+        "title": "COVID origins",
+        "description": (
+            "Living KB. The structure of the disagreement rather than a "
+            "verdict: competing hypotheses, the cruxes each side turns on, and "
+            "why six Bayesian analyses of shared evidence span 23 orders of "
+            "magnitude."
+        ),
+        "origin": "kbs/covid-origins.origin.json",
+    },
+    {
+        "id": "lhc-safety",
+        "path": "kbs/lhc-safety",
+        "title": "LHC safety",
+        "description": (
+            "Living KB, grown from the pinned LHC fixture: production, "
+            "stopping, capture, and accretion premises made explicit so the "
+            "argument's load-bearing steps are separable."
+        ),
+        "origin": "kbs/lhc-safety.origin.json",
+    },
+    {
+        "id": "eggs",
+        "path": "kbs/eggs",
+        "title": "Eggs & cholesterol",
+        "description": (
+            "Living KB, grown from the pinned eggs fixture: lipid biomarkers, "
+            "incident events, and mortality kept as separate estimands, with "
+            "cohort disagreement preserved rather than averaged away."
+        ),
+        "origin": "kbs/eggs.origin.json",
+    },
     {
         "id": "attention-wiki",
         "path": "fixtures/attention-wiki",
         "title": "Attention wiki",
         "description": (
-            "A curated-debate KB about attention interpretability: does "
-            "attention explain model behavior, and how exact are efficient "
-            "variants?"
+            "Pinned study fixture. A curated-debate KB about attention "
+            "interpretability: does attention explain model behavior, and how "
+            "exact are efficient variants?"
         ),
         "origin": "fixtures/attention-wiki.origin.json",
     },
@@ -130,9 +174,9 @@ KB_REGISTRY = [
         "path": "fixtures/lhc-wiki",
         "title": "LHC safety wiki",
         "description": (
-            "A confident-answer-with-complex-evidence KB: how "
-            "natural-exposure, transport, and capture premises bound "
-            "collider black-hole scenarios."
+            "Pinned study fixture, and the flagship review's target. How "
+            "natural-exposure, transport, and capture premises bound collider "
+            "black-hole scenarios."
         ),
         "origin": "fixtures/lhc-wiki.origin.json",
     },
@@ -141,9 +185,9 @@ KB_REGISTRY = [
         "path": "fixtures/eggs-wiki",
         "title": "Eggs & cholesterol wiki",
         "description": (
-            "A mundane-but-contested nutrition KB: eggs, dietary "
-            "cholesterol, biomarkers, and event outcomes kept as distinct "
-            "estimands."
+            "Pinned study fixture, and the door-2 challenge's target. "
+            "Eggs, dietary cholesterol, biomarkers, and event outcomes kept "
+            "as distinct estimands."
         ),
         "origin": "fixtures/eggs-wiki.origin.json",
     },
@@ -180,6 +224,18 @@ FLAGSHIP = {
     "kb": "lhc-wiki",
     "preregistration": "flagship/source-preregistration.json",
     "run_record": "flagship/run-record.json",
+}
+
+# The judge writeup renders inside the viewer, parsed from this one markdown
+# file at bake time. docs/judge_report.md stays the single source of truth —
+# it is still a normal file a reader can open on GitHub.
+REPORT = {
+    "path": "docs/judge_report.md",
+    "title": "Change control for living knowledge bases",
+    "summary": (
+        "What this is, what the worked examples establish, what the study does "
+        "and does not show, and where the boundaries are."
+    ),
 }
 
 # Second worked example, entered through the other door: a pre-registered
@@ -1836,7 +1892,7 @@ def build() -> None:
         "schema_version": "epr.demo.v1",
         "default_case": "flagship-tegmark-bostrom",
         "results": "results.json", "live_results": "live-results.json",
-        "kbs": KB_REGISTRY, "flagship": flagship_block,
+        "kbs": KB_REGISTRY, "flagship": flagship_block, "report": dict(REPORT),
         "cases": [dict(FLAGSHIP_CASE), dict(EGGS_CHALLENGE_CASE), *cases],
     })
 
