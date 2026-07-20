@@ -1,0 +1,11 @@
+scope:
+  - safety/lhc-micro-black-holes
+  - safety/natural-exposure-and-capture
+  - safety/white-dwarf-constraints
+  - safety/neutron-star-constraints
+  - safety/defence-in-depth
+  - safety/risk-assessment-methodology
+rules:
+  - applies_to: status=established
+    min_supporting: 1
+    min_reliability: preprint

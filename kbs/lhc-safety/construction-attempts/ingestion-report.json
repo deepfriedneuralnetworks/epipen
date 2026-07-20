@@ -1,0 +1,25 @@
+{
+  "retrieved_at": "2026-07-19",
+  "schema_version": "epr.lhc-ingestion.v1",
+  "source_count": 2,
+  "sources": [
+    {
+      "raw_bytes": 14933,
+      "raw_path": "sources/raw/arxiv-astro-ph-0512204.txt",
+      "raw_sha256": "b5c7ae31b3ef30d093d0825190c3ccea7fae321413e6078746a20d0ad478fdc2",
+      "ref": "https://arxiv.org/pdf/astro-ph/0512204v2",
+      "retrieval_kind": "arxiv-pdf-full-text",
+      "source_id": "arxiv:astro-ph/0512204",
+      "validated_identifier": "astro-ph/0512204"
+    },
+    {
+      "raw_bytes": 6582,
+      "raw_path": "sources/raw/file-giddings-mangano-reply-fulltext.txt",
+      "raw_sha256": "c188d6a3fc2e5fe9d60fce30a39947e8dc1d720bd22d1b989cbe21f894123ee4",
+      "ref": "https://arxiv.org/pdf/0808.4087v1",
+      "retrieval_kind": "arxiv-pdf-full-text-artifact",
+      "source_id": "file:giddings-mangano-reply-fulltext",
+      "validated_identifier": "0808.4087"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "LHC Safety living knowledge base",
+  "created_on": "2026-07-19",
+  "seed": "fixtures/lhc-wiki",
+  "license": "CC-BY-4.0",
+  "license_note": "CC-BY-4.0 covers authored KB annotations; retrieved source text retains its originating terms and copyright status.",
+  "discovery_ledger": "kbs/lhc-safety/discovery-ledger.json",
+  "ingestion_report": "kbs/lhc-safety/construction-attempts/ingestion-report.json",
+  "source_policy": "Crux-first primary and institutional records only. Canonical arXiv title-and-abstract payloads are used only for abstract-level claims; explicit PDF retrievals bind full text. Full-text artifacts retain same-work lineage and never count as independent evidence from their canonical abstract record.",
+  "doi_policy": "A DOI, PMID, or PMCID is retained only if its exact string occurs in the source's bound raw bytes. This KB currently records none of those identifier fields.",
+  "start_here": [
+    "earth-cannot-stop-fast-neutral-cosmic-products",
+    "crossover-scale-partitions-earth-and-star-arguments",
+    "plaga-eddington-hazard-is-a-radius-mass-crux"
+  ],
+  "counts": {
+    "discovered_sources": 15,
+    "ingested_sources": 13,
+    "skipped_sources": 2,
+    "source_records": 13,
+    "raw_sources_with_provenance": 13,
+    "canonical_full_text_sources": 3,
+    "abstract_sources": 8,
+    "full_text_file_artifacts": 2,
+    "claims": 21,
+    "topics": 6,
+    "construction_scripts": 2,
+    "human_decisions": 0
+  },
+  "retrieval_failures": [
+    {
+      "source_id": "cern:2003-001",
+      "result": "skipped after CERN CDS anti-bot responses and an unresolved KEK archive host",
+      "details": "kbs/lhc-safety/discovery-ledger.json"
+    },
+    {
+      "source_id": "cern:spc-lsag-2008",
+      "result": "canonical CERN CDS record skipped after anti-bot responses; official CERN Indico PDF retained as file:epr-w6-cern-spc-fulltext",
+      "details": "kbs/lhc-safety/discovery-ledger.json"
+    },
+    {
+      "source_id": "arxiv:astro-ph/0512204",
+      "result": "initial arXiv export API attempt returned HTTP 429; canonical v2 PDF retrieval then succeeded",
+      "details": "kbs/lhc-safety/discovery-ledger.json"
+    }
+  ],
+  "knowledge_layer_authorship": {
+    "method": "frozen_fixture_seed_plus_disclosed_codex_crux_expansion",
+    "through_epistemic_pr_protocol": false,
+    "scope": [
+      "readable source records",
+      "claims",
+      "topics",
+      "discovery ledger",
+      "entry-point tour"
+    ],
+    "disclosure": "The six seed claims were copied unchanged from fixtures/lhc-wiki. Codex then batch-authored fifteen additional claims and three additional topic pages from pinned source bytes, rewrote the living README and contributor guidance, and added the ledger and source-lineage records. No human decision, epr decide action, or Epistemic PR merge occurred.",
+    "review_boundary": "The KB was mechanically checked for parsing, links, exact quotes, hashes, URLs in source records, identifier grounding, and count reconciliation. Those checks are not a human epistemic decision."
+  },
+  "independence_boundaries": [
+    "file:giddings-mangano-reply-fulltext and arxiv:0808.4087 are the same paper and count once.",
+    "The CERN SPC report reviews the LSAG and Giddings–Mangano documents; it is institutional scrutiny, not an independent technical calculation.",
+    "Many expanded claims decompose one peer-reviewed Giddings–Mangano analysis and must not be counted as independent confirmations."
+  ],
+  "notes": "Curated plain-file living KB with no nested git repository, .epistemic directory, or DecisionRecord. The original six fixture claims are preserved byte-for-byte; the expansion makes their hidden production, stopping, capture, and accretion dependencies enterable."
+}
