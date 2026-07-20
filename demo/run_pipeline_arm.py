@@ -91,6 +91,10 @@ def run_question(arm: dict, question: dict, tree: str) -> dict:
            "-m", message, "--effort", effort, "--runner", arm["runner"]]
     if arm.get("model"):
         cmd += ["--model", arm["model"]]
+    if arm["id"] == "epr-widescan":
+        # The context ablation: lift the scan bound so the reviewer sees the
+        # whole KB. Recorded as tier `custom`, which is the point.
+        cmd += ["--hops", "4", "--candidates", "512"]
     print(f"  {question['id']}: epr challenge --effort {effort} "
           f"--runner {arm['runner']}")
     proc = subprocess.run(cmd, cwd=root, capture_output=True, text=True,
@@ -157,6 +161,11 @@ def main(argv: list[str] | None = None) -> int:
 
     prereg = json.loads(PREREG.read_text())
     arms = {arm["id"]: arm for arm in prereg["arms"]}
+    # Amendments add arms without editing the original preregistration, so the
+    # committed plan stays exactly as it was when the first arm ran.
+    for path in sorted(ARMS_DIR.glob("amendment-*.json")):
+        amendment = json.loads(path.read_text())
+        arms[amendment["arm"]["id"]] = amendment["arm"]
     if args.arm not in arms:
         raise SystemExit(f"unknown arm {args.arm}; choose from {sorted(arms)}")
     arm = arms[args.arm]
