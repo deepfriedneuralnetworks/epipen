@@ -37,7 +37,14 @@ def test_manifest_packets_validate_and_match_hashes():
     }
     assert manifest["schema_version"] == "epr.demo.v1"
     assert manifest["default_case"] == "flagship-tegmark-bostrom"
-    assert {c["id"] for c in manifest["cases"]} == (
+    ids = {c["id"] for c in manifest["cases"]}
+    # The live KB runs are generated from demo/kb-runs/, one case per run record.
+    live_runs = {c["id"] for c in manifest["cases"] if c["id"].startswith("kbrun-")}
+    assert live_runs == {
+        f"kbrun-{path.parent.name}"
+        for path in (DEMO / "kb-runs").glob("*/run-record.json")
+    }
+    assert ids - live_runs == (
         set(SCENARIOS) | completed_w3
         | {"flagship-tegmark-bostrom", "eggs-door2-independence"}
     )

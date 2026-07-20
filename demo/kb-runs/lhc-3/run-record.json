@@ -26,7 +26,8 @@
     "source_deltas": 0,
     "suggested_disposition": "merge"
   },
-  "packet_sha256": "1565dd958d6668505987c0243fccaa15676fea6e5b101b73dd529171b8920c82",
+  "packet_file_sha256": "1565dd958d6668505987c0243fccaa15676fea6e5b101b73dd529171b8920c82",
+  "packet_sha256": "5418e2131e75b5481b0a94493342d206ad619c59a8195eae0b6f248170ddd36a",
   "pr_id": "challenge-white-dwarf-stopping-does-not-cover-ev",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

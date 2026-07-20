@@ -30,7 +30,8 @@
     "source_deltas": 1,
     "suggested_disposition": "merge"
   },
-  "packet_sha256": "18167e35d3c190b54cb90ad0724f933e6aea61c8bb44b3fd41fa391b88af24ce",
+  "packet_file_sha256": "18167e35d3c190b54cb90ad0724f933e6aea61c8bb44b3fd41fa391b88af24ce",
+  "packet_sha256": "d3d6d28413db0aba879639742da95077470b86497ccfa55a90ca6700d0085202",
   "pr_id": "new-url-www-ncbi-nlm-nih-gov-pmc-articles-pmc118",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

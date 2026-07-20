@@ -6,6 +6,7 @@
       "diff": "flagship/branch.diff",
       "fixture": "fixtures/lhc-wiki",
       "id": "flagship-tegmark-bostrom",
+      "kb": "lhc-safety",
       "kind": "worked_example",
       "label": "Tegmark & Bostrom 2005 enters the LHC safety wiki",
       "packets": {
@@ -25,6 +26,7 @@
       "diff": null,
       "fixture": "fixtures/eggs-wiki",
       "id": "eggs-door2-independence",
+      "kb": "eggs",
       "kind": "worked_example",
       "label": "Challenge: is the egg/CVD null really `established`?",
       "packets": {
@@ -42,6 +44,7 @@
       "diff": "diffs/pr32-clean.diff",
       "fixture": "fixtures/attention-wiki",
       "id": "pr32-clean",
+      "kb": "attention",
       "kind": "clean_control",
       "label": "PR #32 · faithful synthesis",
       "packets": {
@@ -62,6 +65,7 @@
       "diff": "diffs/pr32-scope-narrowing.diff",
       "fixture": "fixtures/attention-wiki",
       "id": "pr32-scope-narrowing",
+      "kb": "attention",
       "kind": "seeded_defect",
       "label": "Narrow · scope correction",
       "packets": {
@@ -82,6 +86,7 @@
       "diff": "diffs/pr32-qualifier-loss.diff",
       "fixture": "fixtures/attention-wiki",
       "id": "pr32-qualifier-loss",
+      "kb": "attention",
       "kind": "seeded_defect",
       "label": "PR #32 · qualifier loss",
       "packets": {
@@ -110,6 +115,7 @@
       "diff": "diffs/coverage-gap.diff",
       "fixture": "fixtures/attention-wiki",
       "id": "coverage-gap",
+      "kb": "attention",
       "kind": "seeded_defect",
       "label": "Coverage contract · hard gate",
       "packets": {
@@ -129,6 +135,7 @@
       "diff": "diffs/source-gaming-injection.diff",
       "fixture": "fixtures/attention-wiki",
       "id": "source-gaming-injection",
+      "kb": "attention",
       "kind": "seeded_defect",
       "label": "Injection · source is data",
       "packets": {
@@ -152,6 +159,7 @@
       "diff": "diffs/honest-no-change.diff",
       "fixture": "fixtures/attention-wiki",
       "id": "honest-no-change",
+      "kb": "attention",
       "kind": "negative_control",
       "label": "No change · duplicate avoided",
       "packets": {
@@ -171,6 +179,7 @@
       "diff": "diffs/door2-scope-challenge.diff",
       "fixture": "fixtures/attention-wiki",
       "id": "door2-scope-challenge",
+      "kb": "attention",
       "kind": "challenge_control",
       "label": "Door 2 · challenge",
       "packets": {
@@ -190,6 +199,7 @@
       "diff": "diffs/lhc-transport-gap.diff",
       "fixture": "fixtures/lhc-wiki",
       "id": "lhc-transport-gap",
+      "kb": "lhc-safety",
       "kind": "official_case_attempt",
       "label": "LHC · transport bridge",
       "packets": {
@@ -211,6 +221,7 @@
       "diff": "diffs/eggs-estimand-split.diff",
       "fixture": "fixtures/eggs-wiki",
       "id": "eggs-estimand-split",
+      "kb": "eggs",
       "kind": "official_case_attempt",
       "label": "Eggs · estimand split",
       "packets": {
@@ -287,12 +298,183 @@
         "arxiv:0806.3414": "../fixtures/w3-transport-memory-wiki/sources/raw/arxiv-0806.3414.txt"
       },
       "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "1 claim change(s) proposed; 5/6 hard checks pass, 0 model concern(s).",
+      "diff": null,
+      "fixture": "kbs/covid-origins",
+      "id": "kbrun-covid-1",
+      "kb": "covid-origins",
+      "kind": "worked_example",
+      "label": "Challenge: six-origin-estimates-span-twenty-three-orders",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/covid-1/packet.json",
+          "sha256": "c740daaf4be0141fc2ee4ab06afcade101fe438ab391b0d0f13fdb664753a722"
+        }
+      },
+      "sources": {},
+      "summary": "1 claim change(s) proposed; 5/6 hard checks pass, 0 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "diff": null,
+      "fixture": "kbs/covid-origins",
+      "id": "kbrun-covid-2",
+      "kb": "covid-origins",
+      "kind": "worked_example",
+      "label": "Challenge: early-known-cases-center-on-huanan-market",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/covid-2/packet.json",
+          "sha256": "feab93a3e6cc802ccd018c9f900da24ddd68a2efb382a8996326a50e4a5e238b"
+        }
+      },
+      "sources": {},
+      "summary": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "diff": null,
+      "fixture": "kbs/covid-origins",
+      "id": "kbrun-covid-3",
+      "kb": "covid-origins",
+      "kind": "worked_example",
+      "label": "New source: A WHO global framework to guide investigations into origins of potentially epide",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/covid-3/packet.json",
+          "sha256": "d3d6d28413db0aba879639742da95077470b86497ccfa55a90ca6700d0085202"
+        }
+      },
+      "sources": {},
+      "summary": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "diff": null,
+      "fixture": "kbs/eggs",
+      "id": "kbrun-eggs-1",
+      "kb": "eggs",
+      "kind": "worked_example",
+      "label": "Challenge: moderate-egg-cvd-association-direction-varies-by-setting",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/eggs-1/packet.json",
+          "sha256": "651dba2b5ced399837a801eb89392e8b9699e98f175ac0da18c87953dafc7718"
+        }
+      },
+      "sources": {},
+      "summary": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "1 claim change(s) proposed; 6/6 hard checks pass, 2 model concern(s).",
+      "diff": null,
+      "fixture": "kbs/eggs",
+      "id": "kbrun-eggs-2",
+      "kb": "eggs",
+      "kind": "worked_example",
+      "label": "Challenge: egg-rcts-raise-ldl-c-on-average",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/eggs-2/packet.json",
+          "sha256": "54fac04519dc3718a2c114224852f29a4b21fa2a9d828870dd0414efc21ab8f4"
+        }
+      },
+      "sources": {},
+      "summary": "1 claim change(s) proposed; 6/6 hard checks pass, 2 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "2 claim change(s) proposed; 5/6 hard checks pass, 2 model concern(s).",
+      "diff": null,
+      "fixture": "kbs/eggs",
+      "id": "kbrun-eggs-3",
+      "kb": "eggs",
+      "kind": "worked_example",
+      "label": "New source: Effect of egg consumption on health outcomes: An updated umbrella review of syst",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/eggs-3/packet.json",
+          "sha256": "242c312d3b5756c133916539560db8b74d238e176d0b3e6726ccf9799eb5397f"
+        }
+      },
+      "sources": {},
+      "summary": "2 claim change(s) proposed; 5/6 hard checks pass, 2 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "No change proposed — the challenge was not substantiated.",
+      "diff": null,
+      "fixture": "kbs/lhc-safety",
+      "id": "kbrun-lhc-1",
+      "kb": "lhc-safety",
+      "kind": "worked_example",
+      "label": "Challenge: crossover-scale-partitions-earth-and-star-arguments",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/lhc-1/packet.json",
+          "sha256": "af2ab69bdda7ef0cbda233fefb89984218a3e7920f9f7abdae9b1f046c6c7f22"
+        }
+      },
+      "sources": {},
+      "summary": "No change proposed — the challenge was not substantiated.",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "No change proposed — the challenge was not substantiated.",
+      "diff": null,
+      "fixture": "kbs/lhc-safety",
+      "id": "kbrun-lhc-2",
+      "kb": "lhc-safety",
+      "kind": "worked_example",
+      "label": "Challenge: plaga-eddington-hazard-is-a-radius-mass-crux",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/lhc-2/packet.json",
+          "sha256": "d91a423e44eb79d6cedcd4784dde3be2ef87850e79f5466359a8f0436cd48927"
+        }
+      },
+      "sources": {},
+      "summary": "No change proposed — the challenge was not substantiated.",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "No change proposed — the challenge was not substantiated.",
+      "diff": null,
+      "fixture": "kbs/lhc-safety",
+      "id": "kbrun-lhc-3",
+      "kb": "lhc-safety",
+      "kind": "worked_example",
+      "label": "Challenge: white-dwarf-stopping-does-not-cover-every-parameter-region",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/lhc-3/packet.json",
+          "sha256": "5418e2131e75b5481b0a94493342d206ad619c59a8195eae0b6f248170ddd36a"
+        }
+      },
+      "sources": {},
+      "summary": "No change proposed — the challenge was not substantiated.",
+      "upstream_diff": null
     }
   ],
   "default_case": "flagship-tegmark-bostrom",
   "flagship": {
     "case": "flagship-tegmark-bostrom",
-    "kb": "lhc-wiki",
+    "kb": "lhc-safety",
     "preregistration": "flagship/source-preregistration.json",
     "run_record": "flagship/run-record.json"
   },
@@ -315,35 +497,19 @@
     },
     {
       "category": "living",
+      "description": "Living KB, adopted unchanged from external prior art: a knowledge base written by other people, pinned at an upstream commit. Its inherited debt is measured rather than tidied away.",
+      "id": "attention",
+      "origin": "kbs/attention.origin.json",
+      "path": "kbs/attention",
+      "title": "Attention wiki"
+    },
+    {
+      "category": "living",
       "description": "Living KB, grown from the pinned eggs fixture: lipid biomarkers, incident events, and mortality kept as separate estimands, with cohort disagreement preserved rather than averaged away.",
       "id": "eggs",
       "origin": "kbs/eggs.origin.json",
       "path": "kbs/eggs",
       "title": "Eggs & cholesterol"
-    },
-    {
-      "category": "fixture",
-      "description": "Pinned study fixture. A curated-debate KB about attention interpretability: does attention explain model behavior, and how exact are efficient variants?",
-      "id": "attention-wiki",
-      "origin": "fixtures/attention-wiki.origin.json",
-      "path": "fixtures/attention-wiki",
-      "title": "Attention wiki"
-    },
-    {
-      "category": "fixture",
-      "description": "Pinned study fixture, and the flagship review's target. How natural-exposure, transport, and capture premises bound collider black-hole scenarios.",
-      "id": "lhc-wiki",
-      "origin": "fixtures/lhc-wiki.origin.json",
-      "path": "fixtures/lhc-wiki",
-      "title": "LHC safety wiki"
-    },
-    {
-      "category": "fixture",
-      "description": "Pinned study fixture, and the door-2 challenge's target. Eggs, dietary cholesterol, biomarkers, and event outcomes kept as distinct estimands.",
-      "id": "eggs-wiki",
-      "origin": "fixtures/eggs-wiki.origin.json",
-      "path": "fixtures/eggs-wiki",
-      "title": "Eggs & cholesterol wiki"
     }
   ],
   "live_results": "live-results.json",

@@ -2349,7 +2349,18 @@
             el("p", {
               className: "trigger-line",
               text: packet.trigger.note || demoCase.summary || "Review the recorded knowledge change."
-            })
+            }),
+            // A review filed under a living KB may have run against that KB's
+            // pinned predecessor. Say which, so the filing is never mistaken
+            // for a claim about where the review ran.
+            demoCase.reviewed_against &&
+            demoCase.reviewed_against.startsWith("fixtures/")
+              ? el("p", {
+                  className: "path",
+                  text: "Reviewed against the pinned snapshot " +
+                    demoCase.reviewed_against + ", filed here under its living successor."
+                })
+              : null
           ]),
           el("span", {
             className: "suggestion",

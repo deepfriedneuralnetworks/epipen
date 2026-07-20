@@ -10,9 +10,9 @@ record is git-native and hash-bound.
 
 **Where to start.** `uv sync && make demo` bakes one self-contained
 `dist/index.html` with no API key. It opens on [the flagship](#/case/flagship-tegmark-bostrom): a genuinely new
-source entering the [LHC safety wiki](#/kb/lhc-wiki) through a live,
+source entering the [LHC safety wiki](#/kb/lhc-safety) through a live,
 pre-registered review. From there you can browse each knowledge base and its
-[review register](#/kb/lhc-wiki/prs); [the controlled study](#/study) sits one
+[review register](#/kb/lhc-safety/prs); [the controlled study](#/study) sits one
 quiet link away.
 
 ---
@@ -72,7 +72,7 @@ git -C /tmp/lhc-kb log --oneline --all               # baseline → branch → p
 ### A second worked example, through the other door
 
 Door 2 is doubt rather than evidence. We pre-registered [a challenge](#/case/eggs-door2-independence)
-to the [Eggs KB](#/kb/eggs-wiki)'s `moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis`,
+to the [Eggs KB](#/kb/eggs)'s `moderate-egg-intake-not-linked-to-overall-cvd-in-prospective-synthesis`,
 arguing that `established` overstates what an observational null can carry given
 residual confounding.
 
@@ -364,7 +364,7 @@ uv sync && make demo
 
 1. **Meet a real change** — the flagship leads the page: what changed, on what
    evidence, what it touches, what is unresolved. (~60s)
-2. **Browse the knowledge** — open the [LHC safety wiki](#/kb/lhc-wiki): claims with status,
+2. **Browse the knowledge** — open the [LHC safety wiki](#/kb/lhc-safety): claims with status,
    sources with reliability, connections as links, and its PR register. (~60s)
 3. **Then the evidence** — ["Controlled study & evidence"](#/study) for S1/S2/S3 with the
    boundary stated, and the audit trail beneath it. (~60s)

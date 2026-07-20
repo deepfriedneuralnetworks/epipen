@@ -30,7 +30,8 @@
     "source_deltas": 0,
     "suggested_disposition": "merge"
   },
-  "packet_sha256": "6a5277296f4817a99f399c57d2204efba3e4755bd078e82f4220eade2e8a3bb0",
+  "packet_file_sha256": "6a5277296f4817a99f399c57d2204efba3e4755bd078e82f4220eade2e8a3bb0",
+  "packet_sha256": "feab93a3e6cc802ccd018c9f900da24ddd68a2efb382a8996326a50e4a5e238b",
   "pr_id": "challenge-early-known-cases-center-on-huanan-mar",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

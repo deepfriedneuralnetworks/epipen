@@ -26,7 +26,8 @@
     "source_deltas": 0,
     "suggested_disposition": "merge"
   },
-  "packet_sha256": "36071aabb30f9f143afaa94d7f902bd2527812f251968dca61fcbe7c09399524",
+  "packet_file_sha256": "36071aabb30f9f143afaa94d7f902bd2527812f251968dca61fcbe7c09399524",
+  "packet_sha256": "af2ab69bdda7ef0cbda233fefb89984218a3e7920f9f7abdae9b1f046c6c7f22",
   "pr_id": "challenge-crossover-scale-partitions-earth-and-s",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

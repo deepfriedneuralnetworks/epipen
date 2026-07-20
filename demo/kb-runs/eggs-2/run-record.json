@@ -30,7 +30,8 @@
     "source_deltas": 0,
     "suggested_disposition": "narrow"
   },
-  "packet_sha256": "1bbcf4bd811d6b55c821b6633146709067e5e43a9f96edc858f09b73bc91e35a",
+  "packet_file_sha256": "1bbcf4bd811d6b55c821b6633146709067e5e43a9f96edc858f09b73bc91e35a",
+  "packet_sha256": "54fac04519dc3718a2c114224852f29a4b21fa2a9d828870dd0414efc21ab8f4",
   "pr_id": "challenge-egg-rcts-raise-ldl-c-on-average",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

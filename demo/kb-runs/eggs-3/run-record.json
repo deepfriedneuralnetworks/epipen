@@ -30,7 +30,8 @@
     "source_deltas": 1,
     "suggested_disposition": "request_changes"
   },
-  "packet_sha256": "74bbcdbdffe2cd0cb40f217326c36473c42c6ab97ab5829ae35c0f47e40f3ef7",
+  "packet_file_sha256": "74bbcdbdffe2cd0cb40f217326c36473c42c6ab97ab5829ae35c0f47e40f3ef7",
+  "packet_sha256": "242c312d3b5756c133916539560db8b74d238e176d0b3e6726ccf9799eb5397f",
   "pr_id": "new-url-pubmed-ncbi-nlm-nih-gov-39934049",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

@@ -151,6 +151,18 @@ KB_REGISTRY = [
     },
     {
         "category": "living",
+        "id": "attention",
+        "path": "kbs/attention",
+        "title": "Attention wiki",
+        "description": (
+            "Living KB, adopted unchanged from external prior art: a "
+            "knowledge base written by other people, pinned at an upstream "
+            "commit. Its inherited debt is measured rather than tidied away."
+        ),
+        "origin": "kbs/attention.origin.json",
+    },
+    {
+        "category": "living",
         "id": "eggs",
         "path": "kbs/eggs",
         "title": "Eggs & cholesterol",
@@ -160,42 +172,6 @@ KB_REGISTRY = [
             "cohort disagreement preserved rather than averaged away."
         ),
         "origin": "kbs/eggs.origin.json",
-    },
-    {
-        "category": "fixture",
-        "id": "attention-wiki",
-        "path": "fixtures/attention-wiki",
-        "title": "Attention wiki",
-        "description": (
-            "Pinned study fixture. A curated-debate KB about attention "
-            "interpretability: does attention explain model behavior, and how "
-            "exact are efficient variants?"
-        ),
-        "origin": "fixtures/attention-wiki.origin.json",
-    },
-    {
-        "category": "fixture",
-        "id": "lhc-wiki",
-        "path": "fixtures/lhc-wiki",
-        "title": "LHC safety wiki",
-        "description": (
-            "Pinned study fixture, and the flagship review's target. How "
-            "natural-exposure, transport, and capture premises bound collider "
-            "black-hole scenarios."
-        ),
-        "origin": "fixtures/lhc-wiki.origin.json",
-    },
-    {
-        "category": "fixture",
-        "id": "eggs-wiki",
-        "path": "fixtures/eggs-wiki",
-        "title": "Eggs & cholesterol wiki",
-        "description": (
-            "Pinned study fixture, and the door-2 challenge's target. "
-            "Eggs, dietary cholesterol, biomarkers, and event outcomes kept "
-            "as distinct estimands."
-        ),
-        "origin": "fixtures/eggs-wiki.origin.json",
     },
 ]
 
@@ -225,9 +201,26 @@ FLAGSHIP_CASE = {
     "upstream_diff": None,
 }
 
+# The pinned fixtures are experiment inputs, not browsable knowledge, so they no
+# longer appear as knowledge bases. Every fixture has a living successor, and a
+# case that ran against a fixture is filed under that successor. The case keeps
+# its `fixture` field and the viewer states which snapshot the review read, so
+# the filing never reads as a claim about where the review ran.
+FIXTURE_TWIN = {
+    "fixtures/attention-wiki": "attention",
+    "fixtures/lhc-wiki": "lhc-safety",
+    "fixtures/eggs-wiki": "eggs",
+}
+
+
+def _with_display_kb(case: dict) -> dict:
+    twin_id = FIXTURE_TWIN.get(str(case.get("fixture") or ""))
+    return {**case, "kb": twin_id} if twin_id else dict(case)
+
+
 FLAGSHIP = {
     "case": "flagship-tegmark-bostrom",
-    "kb": "lhc-wiki",
+    "kb": "lhc-safety",
     "preregistration": "flagship/source-preregistration.json",
     "run_record": "flagship/run-record.json",
 }
@@ -1743,6 +1736,54 @@ def _live_clean_result(
     }
 
 
+
+def _kb_run_cases() -> list[dict]:
+    """The live Epistemic PRs run against the living knowledge bases.
+
+    Each was pre-registered before it ran; the packet is committed exactly as
+    the pipeline wrote it, and its run record carries the target, the baseline,
+    the branch, and the execution history. None has been decided.
+    """
+    runs_dir = DEMO / "kb-runs"
+    cases: list[dict] = []
+    for record_path in sorted(runs_dir.glob("*/run-record.json")):
+        record = json.loads(record_path.read_text())
+        packet_path = record_path.parent / "packet.json"
+        packet = json.loads(packet_path.read_text())
+        outcome = record["outcome"]
+        # The packet title already carries its own door prefix.
+        title = packet["title"]
+        if outcome["no_change"]:
+            summary = "No change proposed — the challenge was not substantiated."
+        else:
+            summary = (
+                f"{outcome['deltas']} claim change(s) proposed; "
+                f"{outcome['hard_checks_total'] - outcome['hard_checks_failed']}"
+                f"/{outcome['hard_checks_total']} hard checks pass, "
+                f"{outcome['model_concerns']} model concern(s)."
+            )
+        cases.append({
+            "id": f"kbrun-{record['run_id']}",
+            "label": title,
+            "kind": "worked_example",
+            "kb": record["kb"],
+            "fixture": f"kbs/{record['kb']}",
+            "description": summary,
+            "summary": summary,
+            "baseline": None,
+            "diff": None,
+            "upstream_diff": None,
+            "sources": {},
+            "packets": {
+                packet["effort"]["tier"]: {
+                    "path": f"kb-runs/{record['run_id']}/packet.json",
+                    "sha256": record["packet_sha256"],
+                },
+            },
+        })
+    return cases
+
+
 def build() -> None:
     for path in (GOLDENS, PACKETS, DIFFS, BASELINES, CASE_SOURCES):
         path.mkdir(parents=True, exist_ok=True)
@@ -1899,7 +1940,10 @@ def build() -> None:
         "default_case": "flagship-tegmark-bostrom",
         "results": "results.json", "live_results": "live-results.json",
         "kbs": KB_REGISTRY, "flagship": flagship_block, "report": dict(REPORT),
-        "cases": [dict(FLAGSHIP_CASE), dict(EGGS_CHALLENGE_CASE), *cases],
+        "cases": [
+            _with_display_kb(case)
+            for case in (FLAGSHIP_CASE, EGGS_CHALLENGE_CASE, *cases, *_kb_run_cases())
+        ],
     })
 
 

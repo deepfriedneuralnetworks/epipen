@@ -26,7 +26,8 @@
     "source_deltas": 0,
     "suggested_disposition": "merge"
   },
-  "packet_sha256": "e3d2d4e1dc968be603e4d05d6eb0a540eb0a477aea5bce264e121b4ed4a95988",
+  "packet_file_sha256": "e3d2d4e1dc968be603e4d05d6eb0a540eb0a477aea5bce264e121b4ed4a95988",
+  "packet_sha256": "651dba2b5ced399837a801eb89392e8b9699e98f175ac0da18c87953dafc7718",
   "pr_id": "challenge-moderate-egg-cvd-association-direction",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

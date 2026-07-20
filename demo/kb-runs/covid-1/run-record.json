@@ -26,7 +26,8 @@
     "source_deltas": 0,
     "suggested_disposition": "request_changes"
   },
-  "packet_sha256": "ed0de2d445bb6130f822748b74774ae0a6ba5692bca708099512c07d4473b581",
+  "packet_file_sha256": "ed0de2d445bb6130f822748b74774ae0a6ba5692bca708099512c07d4473b581",
+  "packet_sha256": "c740daaf4be0141fc2ee4ab06afcade101fe438ab391b0d0f13fdb664753a722",
   "pr_id": "challenge-six-origin-estimates-span-twenty-three",
   "preregistration": "demo/kb-runs/preregistration.json",
   "preregistration_commit": "2d0a503",

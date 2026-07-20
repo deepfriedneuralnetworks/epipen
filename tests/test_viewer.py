@@ -374,20 +374,80 @@ def test_canonical_displayed_entity_references_have_bundled_text(
     }
 
 
-def test_demo_distinguishes_living_kbs_from_pinned_review_fixtures(
-    committed_viewer_data,
-):
+def test_only_living_knowledge_bases_are_browsable(committed_viewer_data):
+    """Fixtures are experiment inputs, not knowledge to browse.
+
+    Every fixture byte is hash-bound into the recorded study, so a fixture can
+    never change; presenting one as a knowledge base alongside its living
+    successor put six near-duplicate names in front of a reader and invited the
+    idea that the pinned snapshot was somewhere to work. The study still binds
+    the fixtures — they are simply no longer a destination.
+    """
     categories = {
         kb["id"]: kb["category"] for kb in committed_viewer_data["kbs"]
     }
     assert categories == {
         "covid-origins": "living",
         "lhc-safety": "living",
+        "attention": "living",
         "eggs": "living",
-        "attention-wiki": "fixture",
-        "lhc-wiki": "fixture",
-        "eggs-wiki": "fixture",
     }
+
+
+def test_a_review_filed_under_a_successor_names_the_snapshot_it_read(
+    committed_viewer_data,
+):
+    """A case that ran against a pinned fixture is filed under that fixture's
+    living successor. Filing is not a claim about where the review ran, so the
+    case has to say which snapshot it actually read."""
+    read_a_fixture = [
+        case for case in committed_viewer_data["cases"]
+        if str(case.get("reviewed_against", "")).startswith("fixtures/")
+    ]
+    assert read_a_fixture
+
+    for case in read_a_fixture:
+        if case["kb"] is None:
+            # The constructed study scenarios ran against synthetic w3 fixtures
+            # that have no living successor. They belong to the study page, not
+            # to a knowledge base, and are reachable there.
+            assert case["section"] == "Context-only study"
+            assert "w3-" in case["reviewed_against"]
+        else:
+            assert case["kb"] in {"attention", "lhc-safety", "eggs"}
+
+    # The live runs ran against the living KBs themselves and carry no such note.
+    for case in committed_viewer_data["cases"]:
+        if case["id"].startswith("kbrun-"):
+            assert case["reviewed_against"].startswith("kbs/")
+
+
+def test_every_live_kb_run_is_filed_under_its_knowledge_base(
+    committed_viewer_data,
+):
+    runs = [
+        case for case in committed_viewer_data["cases"]
+        if case["id"].startswith("kbrun-")
+    ]
+    kb_ids = {kb["id"] for kb in committed_viewer_data["kbs"]}
+
+    assert len(runs) >= 9
+    for case in runs:
+        assert case["kb"] in kb_ids
+        # Each run ships exactly one packet, at the effort it actually ran.
+        assert len(case["tiers"]) == 1
+        packet = next(iter(case["tiers"].values()))["packet"]
+        assert packet["suggested_disposition"] in {
+            "merge", "narrow", "request_changes", "open_issue",
+        }
+    # No decision is claimed for any of them.
+    assert not any(
+        case["id"].startswith("kbrun-")
+        and case["tiers"] and
+        next(iter(case["tiers"].values()))["packet"]["pr_id"]
+        in (committed_viewer_data.get("decisions") or {})
+        for case in runs
+    )
 
 
 def test_full_text_lhc_sources_bundle_the_pinned_raw_payload(

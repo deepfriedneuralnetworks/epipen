@@ -167,6 +167,7 @@ def _load_baseline(path: Path) -> dict[str, Any]:
 def _source_roots(root: Path) -> tuple[Path, ...]:
     candidates = [root / "demo" / name for name in ("sources", "case-sources")]
     candidates += list((root / "fixtures").glob("*/sources"))
+    candidates += list((root / "kbs").glob("*/sources"))
     candidates += [root / "work" / "kb" / "sources"]
     candidates += list((root / "demo" / "slices").glob("*/head/sources"))
     repo = root.resolve()
@@ -285,6 +286,8 @@ def _entity_roots(root: Path) -> tuple[Path, ...]:
     candidates: list[Path] = []
     for fixture in (root / "fixtures").glob("*"):
         candidates.extend((fixture / "claims", fixture / "topics"))
+    for living in (root / "kbs").glob("*"):
+        candidates.extend((living / "claims", living / "topics"))
     candidates.extend(
         (root / "work" / "kb" / "claims", root / "work" / "kb" / "topics")
     )
@@ -595,6 +598,9 @@ def _build_case(
         "upstream_diff": upstream_diff,
         "upstream_diff_path": upstream_diff_path,
         "baseline": baseline,
+        # What the review actually read, which may be a pinned fixture even
+        # when the case is filed under that fixture's living successor.
+        "reviewed_against": str(raw_case.get("fixture") or ""),
         "sources": _collect_sources(root, raw_case, packet_entries),
         "entities": _collect_entities(
             root, raw_case, packet_entries, diff, diff_path
@@ -1465,11 +1471,22 @@ def _load_kbs(root: Path, manifest: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _case_kb(raw_case: dict[str, Any], kb_ids: set[str]) -> str | None:
+    """Which knowledge base this case is filed under in the viewer.
+
+    A review that ran against a pinned fixture is filed under that fixture's
+    living successor, because the fixtures are experiment inputs rather than
+    browsable knowledge. The case keeps its `fixture` field, and the viewer
+    states which snapshot the review actually read, so being filed under the
+    successor never reads as having run against it.
+    """
+    explicit = raw_case.get("kb")
+    if isinstance(explicit, str):
+        if explicit not in kb_ids:
+            raise BuildError(f"case {raw_case.get('id')}: unknown kb {explicit!r}")
+        return explicit
     fixture = raw_case.get("fixture")
-    if isinstance(fixture, str):
-        name = Path(fixture).name
-        if name in kb_ids:
-            return name
+    if isinstance(fixture, str) and Path(fixture).name in kb_ids:
+        return Path(fixture).name
     return None
 
 

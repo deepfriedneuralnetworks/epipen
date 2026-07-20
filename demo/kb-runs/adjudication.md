@@ -3,7 +3,8 @@
 Three per knowledge base, all targets and rationales committed in
 [`preregistration.json`](preregistration.json) at `2d0a503` **before** any run.
 Runner `codex`, effort `thorough`, 2026-07-20. Every packet is committed here
-exactly as the pipeline wrote it, whatever it says.
+exactly as the pipeline wrote it, whatever it says. Each run record carries both
+the packet's canonical hash and the hash of the committed file bytes.
 
 No `epr decide` has been run on any of these. Nine packets await the owner, and
 that pending state is the point: none of what follows is a human decision.
