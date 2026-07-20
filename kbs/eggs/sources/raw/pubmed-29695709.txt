@@ -1,0 +1,193 @@
+29695709
+2019
+03
+15
+2022
+12
+07
+2044-4052
+8
+1
+2018
+Apr
+25
+Nutr Diabetes
+Longitudinal association between egg consumption and the risk of cardiovascular disease: interaction with type 2 diabetes mellitus.
+20
+20
+20
+10.1038/s41387-018-0033-1
+It remains unclear if high egg consumption has beneficial or adverse effects on cardiometabolic health. The present study prospectively evaluated the longitudinal association between egg-consumption levels and incident cardiovascular disease (CVD) among Korean adults.
+We conducted a prospective cohort study of 9248 Korean adults aged 40-69 years without CVD or cancer at the baseline from the Korean Genome and Epidemiology Study, Ansung-Ansan cohort, South Korea. The egg intake of the participants was estimated using a validated semiquantitative food frequency questionnaire at the baseline and the second follow-up examination and categorized into quartiles. CVD cases were identified using biennial questionnaires and confirmed through repeated in-depth personal interviews. Hazard ratios (HR) and 95% confidence interval (CI) were analyzed using Cox proportional hazard regression.
+During the average follow-up of 7.3 years, 570 cases of CVD were newly diagnosed. After adjusting for multiple confounding variables, egg-intake levels were not associated with CVD incidence (HR: 1.14, 95% CI: 0.87-1.49, P for trend: 0.7). However, the association was modified by type 2 diabetes mellitus (T2DM) status. Egg consumption was significantly associated with an increased risk for incident CVD among participants with T2DM; individuals with the highest egg intake (4.2 ± 0.04 eggs/week) had a 2.8 times higher incidence of CVD (HR: 2.81, 95% CI: 1.25-6.30, P for trend: 0.02) than those with the lowest egg intake (0.1 ± 0.02 eggs/week). However, no association was observed among individuals without T2DM (HR: 1.03, 95% CI: 0.77-1.38, P for trend: 0.8).
+Higher egg consumption may increase the risk for CVD in Korean patients with T2DM. Our findings provide a basis for the development of an optimal dietary cholesterol intake guideline for the Korean population.
+Jang
+Jiyoung
+J
+Department of Food and Nutrition, Yeungnam University, Gyeongsan, Republic of Korea.
+Shin
+Min-Jeong
+MJ
+Department of Public Health Sciences, BK21PLUS Program in Embodiment: Health-Society Interaction, Graduate School, Korea University, Seoul, Republic of Korea.
+Kim
+Oh Yoen
+OY
+Department of Food Science and Nutrition, Dong-A University, Busan, Republic of Korea.
+Park
+Kyong
+K
+0000-0002-4681-1584
+Department of Food and Nutrition, Yeungnam University, Gyeongsan, Republic of Korea. kypark@ynu.ac.kr.
+eng
+Journal Article
+Research Support, Non-U.S. Gov't
+2018
+04
+25
+England
+Nutr Diabetes
+101566341
+2044-4052
+IM
+Adult
+Aged
+Asian People
+Cardiovascular Diseases
+etiology
+Diabetes Mellitus, Type 2
+complications
+Diet
+Diet Surveys
+Eggs
+adverse effects
+Feeding Behavior
+Female
+Follow-Up Studies
+Humans
+Longitudinal Studies
+Male
+Middle Aged
+Proportional Hazards Models
+Prospective Studies
+Republic of Korea
+Surveys and Questionnaires
+The authors declare no conflicts of interest.
+2017
+11
+21
+2018
+3
+16
+2018
+3
+4
+2018
+4
+27
+6
+0
+2018
+4
+27
+6
+0
+2019
+3
+16
+6
+0
+2018
+4
+25
+epublish
+29695709
+PMC5916923
+10.1038/s41387-018-0033-1
+10.1038/s41387-018-0033-1
+Alexander DD, Miller PE, Vargas AJ, Weed DL, Cohen SS. Meta-analysis of egg consumption and risk of coronary heart disease and stroke. J. Am. Coll. Nutr. 2016;35:704–716. doi: 10.1080/07315724.2016.1152928.
+10.1080/07315724.2016.1152928
+27710205
+Hu FB, et al. A prospective study of egg consumption and risk of cardiovascular disease in men and women. JAMA. 1999;281:1387–1394. doi: 10.1001/jama.281.15.1387.
+10.1001/jama.281.15.1387
+10217054
+Rong Y, et al. Egg consumption and risk of coronary heart disease and stroke: dose-response meta-analysis of prospective cohort studies. BMJ. 2013;346:e8539. doi: 10.1136/bmj.e8539.
+10.1136/bmj.e8539
+PMC3538567
+23295181
+Djousse L, Gaziano JM. Egg consumption in relation to cardiovascular disease and mortality: the Physicians’ Health Study. Am. J. Clin. Nutr. 2008;87:964–969. doi: 10.1093/ajcn/87.4.964.
+10.1093/ajcn/87.4.964
+PMC2386667
+18400720
+McCane, R. A. & Widdowson, E. M. McCance and Widdowson’s The Composition of Foods, 6 ed., 125–129 (The Royal Society of Chemistry, Cambridge and the Food Standards Agency: London, 2002).
+Weggemans RM, Zock PL, Katan MB. Dietary cholesterol from eggs increases the ratio of total cholesterol to high-density lipoprotein cholesterol in humans: a meta-analysis. Am. J. Clin. Nutr. 2001;73:885–891. doi: 10.1093/ajcn/73.5.885.
+10.1093/ajcn/73.5.885
+11333841
+Shin JY, Xun P, Nakamura Y, He K. Egg consumption in relation to risk of cardiovascular disease and diabetes: a systematic review and meta-analysis. Am. J. Clin. Nutr. 2013;98:146–159. doi: 10.3945/ajcn.112.051318.
+10.3945/ajcn.112.051318
+PMC3683816
+23676423
+Richard C, et al. Impact of egg consumption on cardiovascular risk factors in individuals with Type 2 diabetes and at risk for developing diabetes: a systematic review of randomized nutritional intervention studies. Can. J. Diabetes. 2017;41:453–463. doi: 10.1016/j.jcjd.2016.12.002.
+10.1016/j.jcjd.2016.12.002
+28359773
+Woo HW, Choi BY, Kim MK. Cross-sectional and longitudinal associations between egg consumption and metabolic syndrome in adults ≥40 years old: The Yangpyeong Cohort of the Korean Genome and Epidemiology Study (KoGES_Yangpyeong) PLoS ONE. 2016;11:e0147729. doi: 10.1371/journal.pone.0147729.
+10.1371/journal.pone.0147729
+PMC4726710
+26808174
+Tamez M, Virtanen JK, Lajous M. Egg consumption and risk of incident type 2 diabetes: a dose–response meta-analysis of prospective cohort studies. Br. J. Nutr. 2016;115:2212–2218. doi: 10.1017/S000711451600146X.
+10.1017/S000711451600146X
+27108219
+Kim Y, Han BG. Cohort profile: The Korean Genome and Epidemiology Study (KoGES) Consortium. Int. J. Epidemiol. 2017;46:e20. doi: 10.1093/ije/dyv316.
+10.1093/ije/dyv316
+PMC5837648
+27085081
+Centers for Disease Control & Prevention Korea National Institute of Health. Manual of Korean Genome and Epidemiology Study (Centers for Disease Control & Prevention Korea National Institute of Health, 2012).
+Willett W, Stampfer MJ. Total energy intake: implications for epidemiologic analyses. Am. J. Epidemiol. 1986;124:17–27. doi: 10.1093/oxfordjournals.aje.a114366.
+10.1093/oxfordjournals.aje.a114366
+3521261
+Ahn Y, et al. Validation and reproducibility of food frequency questionnaire for Korean genome epidemiologic study. Eur. J. Clin. Nutr. 2007;61:1435–1441. doi: 10.1038/sj.ejcn.1602657.
+10.1038/sj.ejcn.1602657
+17299477
+Ainsworth BE, et al. Compendium of physical activities: classification of energy costs of human physical activities. Med. Sci. Sports Exerc. 1993;25:71–80. doi: 10.1249/00005768-199301000-00011.
+10.1249/00005768-199301000-00011
+8292105
+World Health Organization. The Asia-Pacific perspective: redefining obesity and its treatment. Sydney: Health Communications Australia; 2000.
+WHO expert consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004;363:157–163. doi: 10.1016/S0140-6736(03)15268-3.
+10.1016/S0140-6736(03)15268-3
+14726171
+QUINTÃO E, GRUNDY SM, Ahrens E. Effects of dietary cholesterol on the regulation of total body cholesterol in man. J. Lipid Res. 1971;12:233–247.
+5108133
+Lecerf JM, De Lorgeril M. Dietary cholesterol: from physiology to cardiovascular risk. Br. J. Nutr. 2011;106:6–14. doi: 10.1017/S0007114511000237.
+10.1017/S0007114511000237
+21385506
+Ribaya-Mercado JD, Blumberg JB. Lutein and zeaxanthin and their potential roles in disease prevention. J. Am. Coll. Nutr. 2004;23:567s–587ss. doi: 10.1080/07315724.2004.10719427.
+10.1080/07315724.2004.10719427
+15640510
+DeSalvo KB, Olson R, Casavale KO. Dietary guidelines for americans. JAMA. 2016;315:457–458. doi: 10.1001/jama.2015.18396.
+10.1001/jama.2015.18396
+26746707
+U.S. Department of Health and Human Services and U.S. Department of Agriculture. 2015–2020 Dietary Guidelines for Americans. 8 ed. Washington (DC): U.S. Department of Health and Human Services and U.S. Department of Agriculture; 2015.
+Ministry of Health and Welfare and The Korean Nutrition Society. Dietary Reference Intakes for Koreans 2015. Sejong: Ministry of Health and Welfare; 2015.
+Park SY, Murphy SP, Sharma S, Kolonel LN. Dietary intakes and health-related behaviours of Korean American women born in the USA and Korea: the Multiethnic Cohort Study. Public. Health Nutr. 2005;8:904–911. doi: 10.1079/PHN2005740.
+10.1079/PHN2005740
+16277807
+Committee for the Korean Guidelines for the Management of Dyslipidemia. 2015 Korean guidelines for the management of dyslipidemia: executive summary (English Translation) Korean Circ. J. 2016;46:275–306. doi: 10.4070/kcj.2016.46.3.275.
+10.4070/kcj.2016.46.3.275
+PMC4891593
+27275165
+Reiner Z, et al. ESC/EAS Guidelines for the management of dyslipidaemias: the task force for the management of dyslipidaemias of the European Society of Cardiology (ESC) and the European Atherosclerosis Society (EAS) Eur. Heart J. 2011;32:1769–1818. doi: 10.1093/eurheartj/ehr158.
+10.1093/eurheartj/ehr158
+21712404
+Houston DK, et al. Dietary fat and cholesterol and risk of cardiovascular disease in older adults: the Health ABC Study. Nutr. Metab. Cardiovasc. Dis. 2011;21:430–437. doi: 10.1016/j.numecd.2009.11.007.
+10.1016/j.numecd.2009.11.007
+PMC2911502
+20338738
+Riemens SC, Van Tol A, Stulp BK, Dullaart RP. Influence of insulin sensitivity and the TaqIB cholesteryl ester transfer protein gene polymorphism on plasma lecithin:cholesterol acyltransferase and lipid transfer protein activities and their response to hyperinsulinemia in non-diabetic men. J. Lipid Res. 1999;40:1467–1474.
+10428983
+Fielding CJ, Castro GR, Donner C, Fielding PE, Reaven GM. Distribution of apolipoprotein E in the plasma of insulin-dependent and noninsulin-dependent diabetics and its relation to cholesterol net transport. J. Lipid Res. 1986;27:1052–1061.
+3794549
+Venkatesan S, Imrie H, Read S, Halliday D. Apo C subclasses from non-insulin-dependent diabetic patients–a quantitative comparison with control subjects. Biochem. Soc. Trans. 1995;23:278s. doi: 10.1042/bst023278s.
+10.1042/bst023278s
+7672305
+National Heart Foundation of Australia.
+Position statement: dietary fats and dietary cholesterol for cardiovascular health
+. (National Heart Foundation (NHF), Australia, 2009).

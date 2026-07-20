@@ -1,0 +1,68 @@
+{
+  "name": "Egg Evidence living knowledge base",
+  "created_on": "2026-07-19",
+  "date_basis": "UTC (the expansion retrieval ran on 2026-07-19 in America/New_York)",
+  "license": "CC-BY-4.0",
+  "license_note": "CC-BY-4.0 covers authored KB annotations; retrieved source text retains its originating terms and copyright status.",
+  "discovery_ledger": "kbs/eggs/discovery-ledger.json",
+  "ingestion_reports": [
+    "kbs/eggs/construction-attempts/ingestion-report.json",
+    "kbs/eggs/construction-attempts/expansion-ingestion-report.json"
+  ],
+  "source_policy": "NCBI EFetch XML provides the pinned PubMed and PMC text. Stable identifiers and bibliographic metadata are recorded only when present in those bytes. The AHA publisher-PDF HTTP 403 failures remain explicit; the official AHA summary is the labeled fallback.",
+  "start_here": [
+    "egg-evidence-needs-explicit-estimands",
+    "moderate-egg-cvd-association-direction-varies-by-setting",
+    "ldl-c-causality-does-not-directly-quantify-an-egg-event-effect"
+  ],
+  "counts": {
+    "discovered_sources": 22,
+    "ingested_sources": 20,
+    "skipped_sources": 2,
+    "source_records": 20,
+    "raw_sources_with_provenance": 20,
+    "claims": 21,
+    "topics": 7,
+    "retrieval_batches": 2,
+    "human_decisions": 0
+  },
+  "seed_provenance": {
+    "method": "copied_frozen_fixture_then_expanded_only_under_kbs",
+    "source": "fixtures/eggs-wiki",
+    "source_origin_receipt": "fixtures/eggs-wiki.origin.json",
+    "seed_claims_preserved": 7,
+    "seed_sources_preserved": 10,
+    "seed_topics_preserved": 3,
+    "fixture_modified": false
+  },
+  "retrieval_expansion": {
+    "method": "authoritative_ncbi_efetch",
+    "runner": "codex",
+    "script": "kbs/eggs/construction-attempts/ingest_expansion_sources.py",
+    "report": "kbs/eggs/construction-attempts/expansion-ingestion-report.json",
+    "new_ingested_sources": 10,
+    "failed_sources": 0,
+    "interrupted_run_recovery": "NCBI returned HTTP 429 after three records. The helper's checksum-verified --resume path retained those exact bindings, paced subsequent requests, and completed the remaining seven records without overwriting any payload or sidecar."
+  },
+  "knowledge_layer_authorship": {
+    "method": "fixture_seed_plus_disclosed_direct_crux_first_expansion",
+    "through_epistemic_pr_protocol": false,
+    "scope": [
+      "ten new readable source records",
+      "fourteen new claims",
+      "four new topics",
+      "updated navigation and construction records"
+    ],
+    "reason": "This mission authorized knowledge construction but explicitly prohibited running the review pipeline or fabricating human decisions. The expansion was therefore directly authored from pinned evidence after preserving the frozen seed claims.",
+    "disclosure": "The living KB does not claim that its sources or claims were human-approved or merged through Epistemic PRs. Historical review-attempt artifacts from the frozen fixture were deliberately not copied into the living KB because this mission prohibited packets and review-pipeline runs."
+  },
+  "publisher_pdf_boundary": {
+    "doi": "10.1161/CIR.0000000000000743",
+    "attempted_endpoints": [
+      "https://www.ahajournals.org/doi/epdf/10.1161/CIR.0000000000000743",
+      "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000743"
+    ],
+    "result": "Both returned HTTP 403. The official AHA Professional Heart Daily advisory summary is pinned as an explicitly labeled authoritative fallback; both failed rows remain in the discovery ledger."
+  },
+  "notes": "Plain-file living KB with no nested git repository, no .epistemic directory, and no DecisionRecord. Biomarker, incident-CVD, and mortality estimands remain separate; cohort disagreement is retained with opposing evidence stances."
+}

@@ -1,0 +1,194 @@
+27448949
+2018
+03
+26
+2026
+01
+27
+1532-1983
+36
+4
+2017
+Aug
+Clin Nutr
+Egg consumption and cardiovascular disease according to diabetic status: The PREDIMED study.
+1015
+1021
+1015-1021
+10.1016/j.clnu.2016.06.009
+S0261-5614(16)30141-8
+Eggs are a major source of dietary cholesterol and their consumption has been sometimes discouraged. A relationship between egg consumption and the incidence of cardiovascular disease (CVD) has been suggested to be present exclusively among patients with type2 diabetes.
+To assess the association between egg consumption and CVD in a large Mediterranean cohort where approximately 50% of participants had type 2 diabetes.
+We prospectively followed 7216 participants (55-80 years old) at high cardiovascular risk from the PREDIMED (PREvención con DIeta MEDiterránea) study for a mean of 5.8 years. All participants were initially free of CVD. Yearly repeated measurements of dietary information with a validated 137-item food-frequency questionnaire were used to assess egg consumption and other dietary exposures. The endpoint was the rate of major cardiovascular events (myocardial infarction, stroke or death from cardiovascular causes).
+A major cardiovascular event occurred in 342 participants. Baseline egg consumption was not significantly associated with cardiovascular events in the total population. Non-diabetic participants who ate on average >4 eggs/week had a hazard ratio (HR) of 0.96 (95% confidence interval, 0.33-2.76) in the fully adjusted multivariable model when compared with non-diabetic participants who reported the lowest egg consumption (<2 eggs/week). Among diabetic participants, the HR was 1.33 (0.72-2.46). There was no evidence of interaction by diabetic status. HRs per 500 eggs of cumulative consumption during follow-up were 0.94 (0.66-1.33) in non-diabetics and 1.18 (0.90-1.55) in diabetics.
+Low to moderated egg consumption was not associated with an increased CVD risk in diabetic or non-diabetic individuals at high cardiovascular risk. This trial was registered at controlled-trials.com as ISRCTN35739639.
+Copyright © 2016 Elsevier Ltd and European Society for Clinical Nutrition and Metabolism. All rights reserved.
+Díez-Espino
+J
+J
+Primary Health Care, Servicio Navarro de Salud-Osasunbidea, Pamplona, Navarra, Spain; Department of Preventive Medicine and Public Health, University of Navarra-School of Medicine, Pamplona, Navarra, Spain; The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Navarra Institute for Health Research (IdiSNA), Pamplona, Navarra, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain.
+Basterra-Gortari
+F J
+FJ
+Department of Preventive Medicine and Public Health, University of Navarra-School of Medicine, Pamplona, Navarra, Spain; The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Navarra Institute for Health Research (IdiSNA), Pamplona, Navarra, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Department of Endocrinology, Hospital Reina Sofia, Servicio Navarro de Salud-Osasunbidea, Tudela, Navarra, Spain.
+Salas-Salvadó
+J
+J
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Human Nutrition Unit, Faculty of Medicine and Health Sciences, Biochemistry Biotechnology Department, Universitat Rovira i Virgili, Spain; Hospital Universitari de Sant Joan de Reus, IISPV, Reus, Spain.
+Buil-Cosiales
+P
+P
+Primary Health Care, Servicio Navarro de Salud-Osasunbidea, Pamplona, Navarra, Spain; Department of Preventive Medicine and Public Health, University of Navarra-School of Medicine, Pamplona, Navarra, Spain; The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Navarra Institute for Health Research (IdiSNA), Pamplona, Navarra, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain.
+Corella
+D
+D
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Department of Preventive Medicine, University of Valencia, Valencia, Spain.
+Schröder
+H
+H
+Ciber Epidemiolgy and Public Health (CIBERESP), Instituto de Salud Carlos III, Spain; Cardiovascular Risk and Nutrition Research Group, IMIM (Hospital del Mar Medical Research Institut), Spain.
+Estruch
+R
+R
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Department of Internal Medicine, Institut d'Investigacions Biomèdiques August Pi I Sunyer, Hospital Clinic, University of Barcelona, Barcelona, Spain.
+Ros
+E
+E
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Lipid Clinic, Department of Endocrinology and Nutrition, Institutd'Investigacions Biomèdiques August Pi I Sunyer, Hospital Clinic, University of Barcelona, Barcelona, Spain.
+Gómez-Gracia
+E
+E
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Department of Preventive Medicine, University of Malaga, Malaga, Spain.
+Arós
+F
+F
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; University Hospital of Alava, Vitoria, Basque Country, Spain.
+Fiol
+M
+M
+Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Instituto de Investigación Sanitaria de Palma (IdISPa), Hospital Universitario Son Espases, Palma de Mallorca, Spain.
+Lapetra
+J
+J
+Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Department of Family Medicine, Research Unit, Distrito Sanitario Atención Primaria Sevilla, Sevilla, Spain.
+Serra-Majem
+L
+L
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Research Institute of Biomedical and Health Sciences, University of Las Palmas de Gran Canaria, Las Palmas, Spain.
+Pintó
+X
+X
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Lipids and Vascular Risk Unit, Internal Medicine, Hospital Universitario de Bellvitge-IDIBELL-UB, Hospitalet de Llobregat, Barcelona, Spain.
+Babio
+N
+N
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Human Nutrition Unit, Faculty of Medicine and Health Sciences, Biochemistry Biotechnology Department, Universitat Rovira i Virgili, Spain; Hospital Universitari de Sant Joan de Reus, IISPV, Reus, Spain.
+Quiles
+L
+L
+Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Department of Preventive Medicine, University of Valencia, Valencia, Spain.
+Fito
+M
+M
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Ciber Epidemiolgy and Public Health (CIBERESP), Instituto de Salud Carlos III, Spain.
+Marti
+A
+A
+The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Navarra Institute for Health Research (IdiSNA), Pamplona, Navarra, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain; Department of Nutrition and Food Sciences, University of Navarra, Pamplona, Navarra, Spain.
+Toledo
+E
+E
+Department of Preventive Medicine and Public Health, University of Navarra-School of Medicine, Pamplona, Navarra, Spain; The PREDIMED (Prevención con Dieta Mediterránea) Research Network (RD 06/0045), Instituto de Salud Carlos III (ISCIII), Madrid, Spain; Navarra Institute for Health Research (IdiSNA), Pamplona, Navarra, Spain; Centro de Investigación Biomédica en Red Fisiopatología de la Obesidad y Nutrición (CIBEROBN), ISCIII, Madrid, Spain. Electronic address: etoledo@unav.es.
+PREDIMED Investigators
+eng
+ISRCTN
+ISRCTN35739639
+Journal Article
+2016
+06
+29
+England
+Clin Nutr
+8309603
+0261-5614
+IM
+Aged
+Aged, 80 and over
+Cardiovascular Diseases
+complications
+epidemiology
+etiology
+prevention & control
+Cohort Studies
+Diabetes Mellitus, Type 2
+complications
+diet therapy
+ethnology
+Diabetic Angiopathies
+epidemiology
+ethnology
+etiology
+prevention & control
+Diabetic Cardiomyopathies
+epidemiology
+ethnology
+etiology
+prevention & control
+Diet, Diabetic
+adverse effects
+ethnology
+Diet, Fat-Restricted
+adverse effects
+ethnology
+Diet, Mediterranean
+adverse effects
+ethnology
+Eggs
+adverse effects
+Female
+Follow-Up Studies
+Health Status
+Humans
+Incidence
+Male
+Mediterranean Region
+epidemiology
+Middle Aged
+Patient Compliance
+ethnology
+Proportional Hazards Models
+Prospective Studies
+Risk Factors
+Self Report
+Cardiovascular disease
+Diabetes
+Egg consumption
+PREDIMED study
+2015
+8
+25
+2016
+6
+9
+2016
+6
+15
+2016
+7
+28
+6
+0
+2018
+3
+27
+6
+0
+2016
+7
+25
+6
+0
+ppublish
+27448949
+10.1016/j.clnu.2016.06.009
+S0261-5614(16)30141-8

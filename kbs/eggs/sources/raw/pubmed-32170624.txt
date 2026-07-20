@@ -1,0 +1,210 @@
+32170624
+2020
+11
+02
+2021
+03
+18
+1869-1889
+63
+9
+2020
+Sep
+Sci China Life Sci
+Associations of egg consumption with incident cardiovascular disease and all-cause mortality.
+1317
+1327
+1317-1327
+10.1007/s11427-020-1656-8
+Eggs are nutrient-dense while also loaded with abundant cholesterol, thus making the public hesitant about their consumption. We conducted the study to investigate if egg consumption is associated with incident cardiovascular disease (CVD) and all-cause mortality. Using the project of Prediction for Atherosclerotic Cardiovascular Disease Risk in China, we included 102,136 adults free of CVD and assessed their egg consumption with food-frequency questionnaires. CVD endpoints and all-cause mortality were confirmed during follow-ups by interviewing participants or their proxies and checking hospital records/death certificates. The HRs (95% CIs) were calculated using the cohort-stratified Cox regression models. During 777,163 person-years of follow-up, we identified 4,848 incident CVD and 5,511 deaths. U-shaped associations of egg consumption with incident CVD and all-cause mortality were observed. Compared with consumption of 3-<6/week, the multivariable-adjusted HRs (95% CIs) of <1/week and ≥10/week for incident CVD were 1.22 (1.11 to 1.35) and 1.39 (1.28 to 1.52), respectively. The corresponding HRs (95% CIs) for all-cause mortality were 1.29 (1.18 to 1.41) and 1.13 (1.04 to 1.24). Our findings identified that both low and high consumption were associated with increased risk of incident CVD and all-cause mortality, highlighting that moderate egg consumption of 3-<6/week should be recommended for CVD prevention in China.
+Xia
+Xue
+X
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Liu
+Fangchao
+F
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Yang
+Xueli
+X
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Li
+Jianxin
+J
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Chen
+Jichun
+J
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Liu
+Xiaoqing
+X
+Division of Epidemiology, Guangdong Provincial People's Hospital and Cardiovascular Institute, Guangzhou, 510080, China.
+Cao
+Jie
+J
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Shen
+Chong
+C
+Department of Epidemiology and Biostatistics, School of Public Health, Nanjing Medical University, Nanjing, 211166, China.
+Yu
+Ling
+L
+Department of Cardiology, Fujian Provincial Hospital, Fuzhou, 350014, China.
+Zhao
+Yingxin
+Y
+Shandong First Medical University, Jinan, 271016, China.
+Wu
+Xianping
+X
+Sichuan Center for Disease Control and Prevention, Chengdu, 610041, China.
+Zhao
+Liancheng
+L
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Li
+Ying
+Y
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Huang
+Jianfeng
+J
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China.
+Lu
+Xiangfeng
+X
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China. xiangfenglu@sina.com.
+Gu
+Dongfeng
+D
+Department of Epidemiology, Fuwai Hospital, National Center for Cardiovascular Diseases, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100037, China. gudongfeng@cashq.ac.cn.
+eng
+Journal Article
+2020
+03
+10
+China
+Sci China Life Sci
+101529880
+1674-7305
+IM
+Cardiovascular Diseases
+metabolism
+China
+Cohort Studies
+Database Management Systems
+Diet Records
+Eggs
+adverse effects
+statistics & numerical data
+Feeding Behavior
+Female
+Follow-Up Studies
+Humans
+Incidence
+Male
+Middle Aged
+Mortality
+Proportional Hazards Models
+Risk Factors
+Surveys and Questionnaires
+all-cause mortality
+cardiovascular disease
+cohort study
+egg consumption
+2020
+1
+21
+2020
+2
+27
+2020
+3
+15
+6
+0
+2020
+11
+3
+6
+0
+2020
+3
+15
+6
+0
+ppublish
+32170624
+10.1007/s11427-020-1656-8
+10.1007/s11427-020-1656-8
+Carson, J.A.S., Lichtenstein, A.H., Anderson, C.A.M., Appel, L.J., Kris-Etherton, P.M., Meyer, K.A., Petersen, K., Polonsky, T., and Van Horn, L. (2020). Dietary cholesterol and cardiovascular risk: a science advisory from the American Heart Association. Circulation 141, e39–e53.
+10.1161/CIR.0000000000000743
+Choi, Y., Chang, Y., Lee, J.E., Chun, S., Cho, J., Sung, E., Suh, B.S., Rampal, S., Zhao, D., Zhang, Y., et al. (2015). Egg consumption and coronary artery calcification in asymptomatic men and women. Atherosclerosis 241, 305–312.
+10.1016/j.atherosclerosis.2015.05.036
+Cohn, J.S., Kamili, A., Wat, E., Chung, R.W.S., and Tandy, S. (2010). Reduction in intestinal cholesterol absorption by various food components: mechanisms and implications. Atherosc Suppl 11, 45–48.
+10.1016/j.atherosclerosissup.2010.04.004
+Diez-Espino, J., Basterra-Gortari, F.J., Salas-Salvadó, J., Buil-Cosiales, P., Corella, D., Schröder, H., Estruch, R., Ros, E., Gómez-Gracia, E., Arós, F., et al. (2017). Egg consumption and cardiovascular disease according to diabetic status: The PREDIMED study. Clin Nutrition 36, 1015–1021.
+10.1016/j.clnu.2016.06.009
+Grundy, S.M., Stone, N.J., Bailey, A.L., Beam, C., Birtcher, K.K., Blumenthal, R.S., Braun, L.T., de Ferranti, S., Faiella-Tommasino, J., Forman, D.E., et al. (2019). 2018 AHA/ACC/AACVPR/AAPA/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Blood Cholesterol: a report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines. Circulation 139, e1082–e1143.
+30586774
+30586774
+Gu, X., Li, Y., Chen, S., Yang, X., Liu, F., Li, Y., Li, J., Cao, J., Liu, X., Chen, J., et al. (2019). Association of lipids with ischemic and hemorrhagic stroke. Stroke 50, 3376–3384.
+10.1161/STROKEAHA.119.026402
+Han, C., Liu, F., Yang, X., Chen, J., Li, J., Cao, J., Li, Y., Shen, C., Yu, L., Liu, Z., et al. (2018). Ideal cardiovascular health and incidence of atherosclerotic cardiovascular disease among Chinese adults: the China-PAR project. Sci China Life Sci 61, 504–514.
+10.1007/s11427-018-9281-6
+Hu, F.B., Stampfer, M.J., Rimm, E.B., Manson, J.E., Ascherio, A., Colditz, G.A., Rosner, B.A., Spiegelman, D., Speizer, F.E., Sacks, F.M., et al. (1999). A prospective study of egg consumption and risk of cardiovascular disease in men and women. JAMA 281, 1387–1394.
+10.1001/jama.281.15.1387
+Hu, Q., Hao, P., Liu, Q., Dong, M., Gong, Y., Zhang, C., and Zhang, Y. (2019). Mendelian randomization studies on atherosclerotic cardiovascular disease: evidence and limitations. Sci China Life Sci 62, 758–770.
+10.1007/s11427-019-9537-4
+Institute for Health Metrics and Evaluation. (2019). Global Burden of Disease Study 2017 (GBD 2017) data resources. http://ghdx.healthdata.org/gbd-2017 .
+Institute of Preventive Medicine Environmental & Occupational Health, Prolepsis. (2014). National Dietary Guidelines for Adults. http://www.diatrofikoiodigoi.gr/?Page=summary-adults .
+Jacobson, T.A., Maki, K.C., Orringer, C.E., Jones, P.H., Kris-Etherton, P., Sikand, G., La Forge, R., Daniels, S.R., Wilson, D.P., Morris, P.B., et al. (2015). National lipid association recommendations for patient-centered management of dyslipidemia: Part 2. J Clin Lipidol 9, S1–S122.e1.
+10.1016/j.jacl.2015.09.002
+Jia, X., Su, C., Wang, Z., Wang, H., and Zhang, B. (2016). Study on the relationship between egg food intake and dyslipidemia in Chinese adults (in Chinese). Food Nutr China 22, 72–75.
+Key, T.J., Appleby, P.N., Bradbury, K.E., Sweeting, M., Wood, A., Johansson, I., Kühn, T., Steur, M., Weiderpass, E., Wennberg, M., et al. (2019). Consumption of meat, fish, dairy products, and eggs and risk of ischemic heart disease. Circulation 139, 2835–2845.
+10.1161/CIRCULATIONAHA.118.038813
+Ju, L.H., Yu, D.M., Fang, H.Y., Guo, Q.Y., Xu, X.L., Li, S.J., and Zhao, L. Y. (2018). Trends and food sources composition of energy, protein and fat in Chinese residents, 1992–2012 (in Chinese). J Hygiene Res 47, 689–694, 704.
+Miller, C.A., Corbin, K.D., da Costa, K.A., Zhang, S., Zhao, X., Galanko, J. A., Blevins, T., Bennett, B.J., O’Connor, A., and Zeisel, S.H. (2014). Effect of egg ingestion on trimethylamine-N-oxide production in humans: a randomized, controlled, dose-response study. Am J Clin Nutr 100, 778–786.
+10.3945/ajcn.114.087692
+Nakamura, Y., Iso, H., Kita, Y., Ueshima, H., Okada, K., Konishi, M., Inoue, M., and Tsugane, S. (2006). Egg consumption, serum total cholesterol concentrations and coronary heart disease incidence: Japan Public Health Center-based prospective study. Br J Nutr 96, 921–928.
+10.1017/BJN20061937
+National Health Service. (2018). The healthy way to eat eggs—Eat well. https://www.nhs.uk/live-well/eat-well/eggs-nutrition/ .
+Pasiakos, S.M., Agarwal, S., Lieberman, H.R., and Fulgoni, V.L. (2015). Sources and amounts of animal, dairy, and plant protein intake of US adults in 2007–2010. Nutrients 7, 7058–7069.
+10.3390/nu7085322
+Piercy, K.L., Troiano, R.P., Ballard, R.M., Carlson, S.A., Fulton, J.E., Galuska, D.A., George, S.M., and Olson, R.D. (2018). The Physical Activity Guidelines for Americans. JAMA 320, 2020–2028.
+10.1001/jama.2018.14854
+Qin, C., Lv, J., Guo, Y., Bian, Z., Si, J., Yang, L., Chen, Y., Zhou, Y., Zhang, H., Liu, J., et al. (2018). Associations of egg consumption with cardiovascular disease in a cohort study of 0.5 million Chinese adults. Heart 104, 1756–1763.
+10.1136/heartjnl-2017-312651
+Qureshi, A.I., Suri, F.K., Ahmed, S., Nasar, A., Divani, A.A., and Kirmani, J.F. (2007). Regular egg consumption does not increase the risk of stroke and cardiovascular diseases. Med Sci Monit 13, CR1–8..
+17179903
+Rong, Y., Chen, L., Zhu, T., Song, Y., Yu, M., Shan, Z., Sands, A., Hu, F.B., and Liu, L. (2013). Egg consumption and risk of coronary heart disease and stroke: dose-response meta-analysis of prospective cohort studies. BMJ 346, e8539.
+10.1136/bmj.e8539
+Rouhani, M.H., Rashidi-Pourfard, N., Salehi-Abargouei, A., Karimi, M., and Haghighatdoost, F. (2018). Effects of egg consumption on blood lipids: a systematic review and meta-analysis of randomized clinical trials. J Am College Nutrition 37, 99–110.
+10.1080/07315724.2017.1366878
+Sauvaget, C., Nagano, J., Allen, N., Grant, E.J., and Beral, V. (2003). Intake of animal products and stroke mortality in the Hiroshima/Nagasaki Life Span Study. Int J Epidemiol 32, 536–543.
+10.1093/ije/dyg151
+Scrafford, C.G., Tran, N.L., Barraj, L.M., and Mink, P.J. (2011). Egg consumption and CHD and stroke mortality: a prospective study of US adults. Public Health Nutr 14, 261–270.
+10.1017/S1368980010001874
+Spence, J.D., Jenkins, D.J., and Davignon, J. (2010). Dietary cholesterol and egg yolks: not for patients at risk of vascular disease. Can J Cardiol 26, e336–e339.
+10.1016/S0828-282X(10)70456-6
+Spence, J.D., Jenkins, D.J.A., and Davignon, J. (2012). Egg yolk consumption and carotid plaque. Atherosclerosis 224, 469–473.
+10.1016/j.atherosclerosis.2012.07.032
+Su, C., Jia, X., Wang, Z., Wang, H., and Zhang, B. (2015). Trends in dietary cholesterol intake among Chinese adults: a longitudinal study from the China Health and Nutrition Survey, 1991–2011. BMJ Open 5, e007532.
+10.1136/bmjopen-2014-007532
+The China Nutrition Society. (2016). The Chinese Dietary Guidelines (2016). (Beijing: People’s Medical Publishing House).
+US Department of Health and Human Services and US Department of Agriculture. (2015). 2015–2020 Dietary Guidelines for Americans. 8th ed. https://health.gov/dietaryguidelines/2015/guidelines/ .
+Vincent, M.J., Allen, B., Palacios, O.M., Haber, L.T., and Maki, K.C. (2019). Meta-regression analysis of the effects of dietary cholesterol intake on LDL and HDL cholesterol. Am J Clin Nutr 109, 7–16.
+10.1093/ajcn/nqy273
+Wang, W., Jiang, B., Sun, H., Ru, X., Sun, D., Wang, L., Wang, L., Jiang, Y., Li, Y., Wang, Y., et al. (2017). Prevalence, incidence, and mortality of stroke in China. Circulation 135, 759–771.
+10.1161/CIRCULATIONAHA.116.025250
+Xu, L., Lam, T.H., Jiang, C.Q., Zhang, W.S., Zhu, F., Jin, Y.L., Woo, J., Cheng, K.K., and Thomas, G.N. (2019). Egg consumption and the risk of cardiovascular disease and all-cause mortality: Guangzhou Biobank Cohort Study and meta-analyses. Eur J Nutr 58, 785–796.
+10.1007/s00394-018-1692-3
+Yang, X., Li, J., Hu, D., Chen, J., Li, Y., Huang, J., Liu, X., Liu, F., Cao, J., Shen, C., et al. (2016). Predicting the 10-year risks of atherosclerotic cardiovascular disease in Chinese population. Circulation 134, 1430–1440.
+10.1161/CIRCULATIONAHA.116.022367
+Zhang, X., Liu, H., Gao, J., Zhu, M., Wang, Y., Jiang, C., and Xu, M. (2019). Metabolic disorder in the progression of heart failure. Sci China Life Sci 62, 1153–1167.
+10.1007/s11427-019-9548-9
+Zhong, V.W., Van Horn, L., Cornelis, M.C., Wilkins, J.T., Ning, H., Carnethon, M.R., Greenland, P., Mentz, R.J., Tucker, K.L., Zhao, L., et al. (2019). Associations of dietary cholesterol or egg consumption with incident cardiovascular disease and mortality. JAMA 321, 1081–1095.
+10.1001/jama.2019.1572

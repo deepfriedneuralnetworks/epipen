@@ -1,0 +1,389 @@
+Am J Clin Nutr
+Am. J. Clin. Nutr
+673
+ajcn
+0376027
+ajcn
+The American Journal of Clinical Nutrition
+0002-9165
+1938-3207
+American Society for Nutrition
+PMC7138651
+PMC7138651.1
+7138651
+7138651
+31965140
+10.1093/ajcn/nqz348
+nqz348
+1
+Original Research Communications
+AcademicSubjects/MED00060
+AcademicSubjects/MED00160
+Editor's Choice
+Association of egg intake with blood lipids, cardiovascular disease, and mortality in 177,000 people in 50 countries
+Dehghan
+Mahshid
+1
+Mente
+Andrew
+1
+2
+Rangarajan
+Sumathy
+1
+Mohan
+Viswanathan
+3
+Lear
+Scott
+4
+Swaminathan
+Sumathi
+5
+Wielgosz
+Andreas
+6
+Seron
+Pamela
+7
+Avezum
+Alvaro
+8
+Lopez-Jaramillo
+Patricio
+9
+Turbide
+Ginette
+10
+Chifamba
+Jephat
+11
+AlHabib
+Khalid F
+12
+Mohammadifard
+Noushin
+13
+Szuba
+Andrzej
+14
+15
+Khatib
+Rasha
+16
+17
+Altuntas
+Yuksel
+18
+Liu
+Xiaoyun
+19
+Iqbal
+Romaina
+20
+Rosengren
+Annika
+21
+Yusuf
+Rita
+22
+Smuts
+Marius
+23
+Yusufali
+AfzalHussein
+24
+Li
+Ning
+25
+Diaz
+Rafael
+26
+Yusoff
+Khalid
+27
+28
+Kaur
+Manmeet
+29
+Soman
+Biju
+30
+31
+Ismail
+Noorhassim
+32
+Gupta
+Rajeev
+33
+Dans
+Antonio
+34
+Sheridan
+Patrick
+1
+Teo
+Koon
+1
+Anand
+Sonia S
+1
+Yusuf
+Salim
+1
+on behalf of the PURE investigators
+1
+Population Health Research Institute, McMaster University
+, Hamilton, Ontario,
+Canada
+2
+Department of Health Research Methods, Evidence, and Impact, McMaster University
+, Hamilton, Ontario,
+Canada
+3
+Dr. Mohan's Diabetes Specialities Centre
+, Gopalapuram, Chennai,
+India
+4
+Faculty of Health Sciences, Simon Fraser University
+, Burnaby, British Columbia,
+Canada
+5
+Division of Nutrition, St John's Research Institute
+, Koramangala, Bangalore,
+India
+6
+Department of Medicine, Faculty of Medicine, University of Ottawa
+, Ottawa, Ontario,
+Canada
+7
+Faculty of Medicine, University of La Frontera
+, Temuco,
+Chile
+8
+Dante Pazzanese Institute of Cardiology
+, Sao Paulo,
+Brazil
+9
+FOSCAL, Medical School, University of Santander
+, Bucaramanga,
+Colombia
+10
+Heart and Lung Institute, Laval University
+, Quebec City, QC,
+Canada
+11
+University of Zimbabwe College of Health Sciences
+, Harare,
+Zimbabwe
+12
+Department of Cardiac Sciences, King Fahad Cardiac Center, College of Medicine, King Saud University
+, Riyadh,
+Saudi Arabia
+13
+Isfahan Cardiovascular Research Center, Cardiovascular Research Institute, Isfahan University of Medical Sciences
+, Isfahan,
+Iran
+14
+Division of Angiology, Wroclaw Medical University
+, Wroclaw,
+Poland
+15
+Department of Internal Medicine
+, 4th Military Hospital in Wroclaw, Wroclaw,
+Poland
+16
+Institute for Community and Public Health, Birzeit University
+, Birzeit, Palestine
+17
+Advocate Research Institute
+, Advocate Health Care, Chicago, IL,
+USA
+18
+Clinic of Endocrinology and Metabolism Sisli, Istanbul Sisli Hamidiye Etfal Health Training and Research Hospital, Faculty of Medicine, University of Health Sciences
+, Istanbul,
+Turkey
+19
+State Key Laboratory of Cardiovascular Disease, Fuwai Hospital, National Center for Cardiovascular Disease, Chinese Academy of Medical Sciences
+, Beijing,
+China
+20
+Department of Community Health Sciences and Medicine, Aga Khan University
+, Karachi,
+Pakistan
+21
+Department of Molecular and Clinical Medicine, Institute of Medicine, Sahlgrenska Academy, University of Gothenburg, and Region Västra Götaland, Sahlgrenska University Hospital
+, Gothenburg,
+Sweden
+22
+School of Life Sciences, Independent University
+, Dhaka,
+Bangladesh
+23
+Centre of Excellence for Nutrition, North-West University
+, Potchefstroom,
+South Africa
+24
+Hatta Hospital, Dubai Medical University, Dubai Health Authority
+, Dubai,
+UAE
+25
+Qingshan Lake Community Health Service Center
+, Nanchang City,
+China
+26
+Clinical Studies Latin America
+, Rosario, Santa Fe,
+Argentina
+27
+Department of Medicine, Universiti Teknologi MARA, Sungai Buloh, Selangor
+,
+Malaysia
+28
+Department of Medicine, UCSI University
+, Cheras, Selangor,
+Malaysia
+29
+Post Graduate Institute of Medical Education and Research, School of Public Health
+, Chandigarh,
+India
+30
+Health Action by People
+, Thiruvananthapuram,
+India
+31
+Achutha Menon Centre for Health Science Studies, Sree Chitra Tirunal Institute for Medical Sciences & Technology
+, Trivandrum,
+India
+32
+Department of Community Health, University Kebangsaan Malaysia Medical Centre
+, Kuala Lumpur,
+Malaysia
+33
+Eternal Heart Care Centre & Research Institute
+, Jaipur,
+India
+34
+Department of Medicine, University of the Philippines
+, Manila,
+Philippines
+Address correspondence to MD (e-mail:
+mahshid.dehghan@phri.ca
+)
+4
+2020
+21
+1
+2020
+111
+4
+355551
+795
+803
+19
+8
+2019
+26
+12
+2019
+01
+04
+2021
+01
+04
+2021
+14
+04
+2020
+28
+01
+2026
+Copyright © The Author(s) 2020.
+2020
+This article is published and distributed under the terms of the Oxford University Press, Standard Journals Publication Model (
+https://academic.oup.com/journals/pages/open_access/funder_policies/chorus/standard_publication_model
+)
+Egg consumption and risk of chronic disease: an (un-)resolved issue?
+19
+2
+2020
+Am J Clin Nutr
+10.1093/ajcn/nqaa035
+32073601
+Background
+Eggs are a rich source of essential nutrients, but they are also a source of dietary cholesterol. Therefore, some guidelines recommend limiting egg consumption. However, there is contradictory evidence on the impact of eggs on diseases, largely based on studies conducted in high-income countries.
+Objectives
+Our aim was to assess the association of egg consumption with blood lipids, cardiovascular disease (CVD), and mortality in large global studies involving populations from low-, middle-, and high-income countries.
+Methods
+We studied 146,011 individuals from 21 countries in the Prospective Urban Rural Epidemiology (PURE) study. Egg consumption was recorded using country-specific validated FFQs. We also studied 31,544 patients with vascular disease in 2 multinational prospective studies: ONTARGET (Ongoing Telmisartan Alone and in Combination with Ramipril Global End Point Trial) and TRANSCEND (Telmisartan Randomized Assessment Study in ACEI Intolerant Subjects with Cardiovascular Disease). We calculated HRs using multivariable Cox frailty models with random intercepts to account for clustering by study center separately within each study.
+Results
+In the PURE study, we recorded 14,700 composite events (8932 deaths and 8477 CVD events). In the PURE study, after excluding those with history of CVD, higher intake of egg (≥7 egg/wk compared with <1 egg/wk intake) was not significantly associated with blood lipids, composite outcome (HR: 0.96; 95% CI: 0.89, 1.04;
+P
+-trend = 0.74), total mortality (HR: 1.04; 95% CI: 0.94, 1.15;
+P
+-trend = 0.38), or major CVD (HR: 0.92; 95% CI: 0.83, 1.01;
+P
+-trend = 0.20). Similar results were observed in ONTARGET/TRANSCEND studies for composite outcome (HR 0.97; 95% CI: 0.76, 1.25;
+P
+-trend = 0.09), total mortality (HR: 0.88; 95% CI: 0.62, 1.24;
+P
+-trend = 0.55), and major CVD (HR: 0.97; 95% CI: 0.73, 1.29;
+P
+-trend = 0.12).
+Conclusions
+In 3 large international prospective studies including ∼177,000 individuals, 12,701 deaths, and 13,658 CVD events from 50 countries in 6 continents, we did not find significant associations between egg intake and blood lipids, mortality, or major CVD events. The ONTARGET and TRANSCEND trials were registered at
+clinicaltrials.gov
+as
+NCT00153101
+. The PURE trial was registered at
+clinicaltrials.gov
+as
+NCT03225586
+.
+egg intake
+dietary cholesterol
+blood lipids
+mortality
+cardiovascular disease
+Population Health Research Institute
+Hamilton Health Sciences Research Institute
+Canadian Institutes of Health Research
+10.13039/501100000024
+Polish Ministry of Science and Higher Education
+290/W-PURE/2008/0
+Wroclaw Medical University
+10.13039/501100009687
+Saudi Heart Association
+10.13039/501100002393
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+no
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes

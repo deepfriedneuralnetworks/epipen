@@ -1,0 +1,131 @@
+{
+  "failed_attempts": [],
+  "retrieved_at": "2026-07-19",
+  "schema_version": "epr.eggs-expansion-ingestion.v1",
+  "source_count": 10,
+  "sources": [
+    {
+      "provenance_path": "sources/raw/pubmed-27448949.provenance.json",
+      "raw_bytes": 10756,
+      "raw_path": "sources/raw/pubmed-27448949.txt",
+      "raw_sha256": "1a2699568b9361c4f72c6428289d4dcbcb6d21d4c87e7033f70bbf6c192ac545",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27448949&retmode=xml",
+      "resumed_after_verified_partial_run": true,
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:27448949",
+      "validated_identifiers": [
+        "27448949"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pubmed-29695709.provenance.json",
+      "raw_bytes": 10478,
+      "raw_path": "sources/raw/pubmed-29695709.txt",
+      "raw_sha256": "a3fd609b238b3380e22af53ea598cc978c8e4bed14d27c46b000baa8589f82c3",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29695709&retmode=xml",
+      "resumed_after_verified_partial_run": true,
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:29695709",
+      "validated_identifiers": [
+        "29695709"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pubmed-29741558.provenance.json",
+      "raw_bytes": 4775,
+      "raw_path": "sources/raw/pubmed-29741558.txt",
+      "raw_sha256": "8024787b12c2f663f9d2789d8814dc53bd3545770dab7635b8ac144d6e084c6c",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29741558&retmode=xml",
+      "resumed_after_verified_partial_run": true,
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:29741558",
+      "validated_identifiers": [
+        "29741558"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pubmed-32170624.provenance.json",
+      "raw_bytes": 14048,
+      "raw_path": "sources/raw/pubmed-32170624.txt",
+      "raw_sha256": "4fb3d59f9f913ff9768206adb784f24a770d52138104bea710a9e8a91e328057",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32170624&retmode=xml",
+      "retrieval_kind": "ncbi-pubmed-xml",
+      "source_id": "pubmed:32170624",
+      "validated_identifiers": [
+        "32170624"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pmc-PMC3419820.provenance.json",
+      "raw_bytes": 53291,
+      "raw_path": "sources/raw/pmc-PMC3419820.txt",
+      "raw_sha256": "163dae123239260755060b604df2ca682ca62c1d9f24b7ebbda2a47a1473ae3f",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC3419820&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC3419820",
+      "validated_identifiers": [
+        "PMC3419820"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pmc-PMC5837225.provenance.json",
+      "raw_bytes": 83773,
+      "raw_path": "sources/raw/pmc-PMC5837225.txt",
+      "raw_sha256": "d482472adbaa5e102b8836796e84f447c4d126813fadcbe0ded282d5f7c819d0",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC5837225&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC5837225",
+      "validated_identifiers": [
+        "PMC5837225"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pmc-PMC6241631.provenance.json",
+      "raw_bytes": 51315,
+      "raw_path": "sources/raw/pmc-PMC6241631.txt",
+      "raw_sha256": "5c77e39fd25932229ced87e14727d7a3294a7154c7b1e6dca3ade51044835f2b",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC6241631&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC6241631",
+      "validated_identifiers": [
+        "PMC6241631"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pmc-PMC6439941.provenance.json",
+      "raw_bytes": 9836,
+      "raw_path": "sources/raw/pmc-PMC6439941.txt",
+      "raw_sha256": "27b7792cab60dbfb12e06d97691f3108e8b352b4815f0e4a0599af603b2677aa",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC6439941&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC6439941",
+      "validated_identifiers": [
+        "PMC6439941"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pmc-PMC7138651.provenance.json",
+      "raw_bytes": 7978,
+      "raw_path": "sources/raw/pmc-PMC7138651.txt",
+      "raw_sha256": "54f078517fa7cd75ca573068edc8f2da6dabe6efae8aebf7d72778371a52fcbb",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7138651&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC7138651",
+      "validated_identifiers": [
+        "PMC7138651"
+      ]
+    },
+    {
+      "provenance_path": "sources/raw/pmc-PMC7214271.provenance.json",
+      "raw_bytes": 64714,
+      "raw_path": "sources/raw/pmc-PMC7214271.txt",
+      "raw_sha256": "cf8795e829fe1421b369ac3763b9b2d71ef0e455fef665297da1bd9e87ca489f",
+      "ref": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7214271&retmode=xml",
+      "retrieval_kind": "ncbi-pmc-xml",
+      "source_id": "pmc:PMC7214271",
+      "validated_identifiers": [
+        "PMC7214271"
+      ]
+    }
+  ]
+}

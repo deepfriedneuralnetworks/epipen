@@ -1,0 +1,157 @@
+29741558
+2019
+08
+02
+2023
+02
+14
+1938-3207
+107
+6
+2018
+Jun
+01
+Am J Clin Nutr
+Effect of a high-egg diet on cardiometabolic risk factors in people with type 2 diabetes: the Diabetes and Egg (DIABEGG) Study-randomized weight-loss and follow-up phase.
+921
+931
+921-931
+10.1093/ajcn/nqy048
+Some country guidelines recommend that people with type 2 diabetes (T2D) limit their consumption of eggs and cholesterol. Our previously published 3-mo weight-maintenance study showed that a high-egg (≥12 eggs/wk) diet compared with a low-egg diet (<2 eggs/wk) did not have adverse effects on cardiometabolic risk factors in adults with T2D.
+The current study follows the previously published 3-mo weight-maintenance study and assessed the effects of the high-egg compared with the low-egg diets as part of a 3-mo weight-loss period, followed by a 6-mo follow-up period for a total duration of 12 mo.
+Participants with prediabetes or T2D (n = 128) were prescribed a 3-mo daily energy restriction of 2.1 MJ and a macronutrient-matched diet and instructed on specific types and quantities of foods to be consumed, with an emphasis on replacing saturated fats with monounsaturated and polyunsaturated fats. Participants were followed up at the 9- and 12-mo visits.
+From 3 to 12 mo, the weight loss was similar (high-egg compared with low-egg diets: -3.1 ± 6.3 compared with -3.1 ± 5.2 kg; P = 0.48). There were no differences between groups in glycemia (plasma glucose, glycated hemoglobin, 1,5-anhydroglucitol), traditional serum lipids, markers of inflammation (high-sensitivity C-reactive protein, interleukin 6, soluble E-selectin), oxidative stress (F2-isoprostanes), or adiponectin from 3 to 12 mo or from 0 to 12 mo.
+People with prediabetes or T2D who consumed a 3-mo high-egg weight-loss diet with a 6-mo follow-up exhibited no adverse changes in cardiometabolic markers compared with those who consumed a low-egg weight-loss diet. A healthy diet based on population guidelines and including more eggs than currently recommended by some countries may be safely consumed. This trial is registered at http://www.anzctr.org.au/ as ACTRN12612001266853.
+Fuller
+Nicholas R
+NR
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Sainsbury
+Amanda
+A
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Caterson
+Ian D
+ID
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Metabolism and Obesity Services, Royal Prince Alfred Hospital, Camperdown, Australia.
+Denyer
+Gareth
+G
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+School of Molecular Bioscience, University of Sydney, Sydney, Australia.
+Fong
+Mackenzie
+M
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Gerofi
+James
+J
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Leung
+Chloris
+C
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Lau
+Namson S
+NS
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Williams
+Kathryn H
+KH
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Januszewski
+Andrzej S
+AS
+National Health and Medical Research Council Clinical Trials Center, University of Sydney, Sydney, Australia.
+Jenkins
+Alicia J
+AJ
+National Health and Medical Research Council Clinical Trials Center, University of Sydney, Sydney, Australia.
+Markovic
+Tania P
+TP
+The Boden Institute, Sydney Medical School, Charles Perkins Centre, University of Sydney, Sydney, Australia.
+Metabolism and Obesity Services, Royal Prince Alfred Hospital, Camperdown, Australia.
+eng
+ANZCTR
+ACTRN12612001266853
+Journal Article
+Randomized Controlled Trial
+Research Support, Non-U.S. Gov't
+United States
+Am J Clin Nutr
+0376027
+0002-9165
+0
+Blood Glucose
+0
+F2-Isoprostanes
+0
+Interleukin-6
+0
+Lipids
+0
+Selectins
+9007-41-4
+C-Reactive Protein
+Am J Clin Nutr. 2018 Jun 1;107(6):853-854. doi: 10.1093/ajcn/nqy106.
+29868918
+Aged
+Blood Glucose
+C-Reactive Protein
+metabolism
+Cardiovascular Diseases
+diet therapy
+prevention & control
+Diabetes Mellitus, Type 2
+diet therapy
+Diet, Reducing
+Eggs
+F2-Isoprostanes
+blood
+Female
+Follow-Up Studies
+Heart Diseases
+diet therapy
+Humans
+Interleukin-6
+blood
+metabolism
+Lipids
+blood
+Male
+Middle Aged
+Obesity
+blood
+diet therapy
+Risk Factors
+Selectins
+blood
+Treatment Outcome
+Weight Loss
+2017
+12
+5
+2018
+2
+23
+2018
+5
+10
+6
+0
+2019
+8
+3
+6
+0
+2018
+5
+10
+6
+0
+ppublish
+29741558
+10.1093/ajcn/nqy048
+S0002-9165(22)02876-3

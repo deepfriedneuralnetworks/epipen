@@ -1,0 +1,12 @@
+scope:
+  - nutrition/eggs-and-blood-lipids
+  - nutrition/intervention-design-and-dose
+  - cardiovascular/egg-consumption-and-events
+  - cardiovascular/population-effect-modification
+  - methods/estimands-and-evidence-translation
+  - methods/study-design-and-causal-attribution
+  - methods/biomarker-to-outcome-translation
+rules:
+  - applies_to: status=established
+    min_supporting: 2
+    min_reliability: peer-reviewed
