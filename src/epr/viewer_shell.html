@@ -2005,9 +2005,13 @@
       const blocks = report.blocks || [];
       // Heading ids are positional, so they stay stable while the prose around
       // them changes and never collide on repeated wording.
+      // Top-level sections only. Listing subsections too produced a
+      // thirty-seven-line index that was harder to scan than the document.
+      // Level 1 is included so the appendix banner keeps its own entry and
+      // A.1–A.10 do not read as core sections.
       const ids = new Map();
       blocks.forEach((block, index) => {
-        if (block && block.kind === "heading" && (Number(block.level) || 2) <= 3) {
+        if (block && block.kind === "heading" && (Number(block.level) || 2) <= 2) {
           ids.set(index, "report-section-" + (ids.size + 1));
         }
       });

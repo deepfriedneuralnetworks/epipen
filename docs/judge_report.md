@@ -7,20 +7,82 @@ agent writing markdown — record which bytes moved and nothing else: not what
 was claimed, on what evidence, what nearby knowledge the change puts in doubt,
 or who decided.
 
-**An Epistemic PR makes a knowledge change reviewable.** A trigger — new
-evidence, or a doubt — produces a packet: the semantic delta, byte-verbatim
-grounding in pinned sources, a bounded scan of what else is affected,
-deterministic checks, independent model reviewers that can be scaled with inference-time compute, and a suggested disposition.
-A human decides. The record is git-native and hash-bound.
+**Epistemic Version Control makes a knowledge change reviewable.** A trigger —
+new evidence, or a doubt — produces an *Epistemic PR*: a packet carrying the
+semantic delta, quote-level grounding in pinned sources, a bounded scan of what
+else is affected, deterministic checks, and independent model reviewers whose
+number and depth scale with inference-time compute. Code aggregates them into a
+suggested disposition. A human decides. The record is git-native and hash-bound.
 
-We ran twelve live, pre-registered reviews across four knowledge bases. They
-found real defects — a claim whose statement contradicted its own evidence, a
-headline number that overstated its source — and refused four of nine
-challenges with grounded reasons. In four of the twelve the *reviewer itself*
-erred, twice by citing text that does not exist in the cited paper; a byte
-comparison caught every one, and none reached a merge suggestion.
+**What it found.** Twelve live, pre-registered reviews across four knowledge
+bases surfaced real defects — a claim whose statement contradicted its own
+evidence, a headline number that overstated its source — and refused four of
+nine challenges with grounded reasons. In four of the twelve the *reviewer
+itself* erred, twice by citing text absent from the paper it named. A deterministic
+quote check caught every one, and none reached a merge suggestion.
+
+**What it adds over a strong model.** On the one constructed scenario whose
+target defect exists only in the knowledge base and in neither the diff nor the
+cited sources, ordinary review caught it 0 of 3 times and review with recorded
+KB context caught it 3 of 3. Given those same bytes, Claude Opus 4.8 returned a
+richer review that still missed that defect. The missing signal was recorded
+context, not model capability.
+
+**What this is not.** Three constructed scenarios and one model are not a
+general uplift claim; no human has yet decided any of the twelve packets. §9
+collects every boundary in one place.
 
 > **Accepted means reviewed under the recorded protocol, not proven true.**
+
+---
+
+## Start here
+
+```bash
+uv sync && make demo
+```
+
+**Three minutes, in this order.** Open [attn-2](#/case/kbrun-attn-2) first: the
+reviewer fabricated a quote *and* labelled a claim with a status the contract
+does not define, and deterministic checks caught both before either reached a
+merge suggestion (~60s). Then §5 below for the 0/3 → 3/3 context result and the
+boundary stated beside it (~60s). Then one grounded refusal —
+[lhc-1](#/case/kbrun-lhc-1), where the review quoted the source and told the
+challenger the standard they invoked does not govern this KB (~60s).
+
+If a fourth minute is going: [LHC safety](#/kb/lhc-safety) is the knowledge
+itself, which the reviews are only worth as much as.
+
+To exercise it on something you care about:
+
+```bash
+uv run epr run pr32-clean --runner fake --effort thorough   # offline, keyless
+cd /some/kb-of-your-own && epr init && epr challenge <claim>
+```
+
+`make verify` regenerates the demo, replays the golden pipeline in a fresh git
+KB, validates packet, manifest, and ledger hashes, runs the full test suite,
+and rebakes the viewer. Claim-by-claim backing is in
+[`claims_audit.md`](claims_audit.md); boundaries in
+[`verification_receipt.md`](verification_receipt.md) and
+[`adversarial_self_review.md`](adversarial_self_review.md); the protocol,
+threat model, and kill criteria in [`SPEC.md`](../SPEC.md).
+
+Where each judging dimension is earned:
+
+| Dimension | Where |
+|---|---|
+| Epistemic uplift | §5 — matched arms and the Opus 4.8 anchor; §4 — real defects found, refusals grounded |
+| Generalizability | §6 — four case shapes; adoption in place; the stranger test |
+| Compounding & shareability | §3 — what a packet preserves, and what `epr audit` does with it |
+| Scalability | §7 — four knobs buying corroboration, never authority; ceilings stated |
+| Methodological transparency | §2 — the design table; [`SPEC.md`](../SPEC.md); [`claims_audit.md`](claims_audit.md); every failed attempt committed (§5) |
+| Adversarial robustness | §4 — reviewer errors caught deterministically; a [designed source-gaming case](#/case/source-gaming-injection); fail-closed publication (§5) |
+| Insight contribution | the unit of change is an argument, not a file (§1); the uplift was recorded context, not model capability (§5); a reviewer that can refuse (§4) |
+
+The core report below is about 4,800 words — roughly the reading budget.
+**Appendix A is reference material** — every stage in detail plus all seven
+prompts verbatim — and is deliberately outside it.
 
 ---
 
@@ -125,7 +187,7 @@ The eggs knowledge base held this claim:
 
 Its own evidence ledger carried one supporting study, **two contradicting**,
 and one qualifying — and its identifier said the direction *varies*. Statement,
-identifier, and evidence disagreed with each other. We can then run: 
+identifier, and evidence disagreed with each other. We can then run:
 
 ```bash
 epr challenge moderate-egg-cvd-association-direction-varies-by-setting \
@@ -140,7 +202,7 @@ Twelve model calls come back as one packet
 | Stage | What came back |
 |---|---|
 | Propose | One modify-delta rewriting the statement to *"Associations … vary across prospective-cohort settings rather than consistently indicating lower risk"*, with 4 grounding quotes |
-| Hard checks | 6/6 pass — every quote found byte-verbatim in the pinned source text |
+| Hard checks | 6/6 pass — every quote matched against the pinned source text |
 | Impact | 25 candidates scanned at 1 hop, 8 judged affected, including two cohort claims and the sources they share |
 | Review | 5 review families across 3 roles × 3 samples — no concern promoted |
 | Adversary | 1 refutation pass — the change survived |
@@ -152,7 +214,7 @@ git merge that records which packet hash was accepted, by whom.
 
 ### What it costs
 
-Effort is a preset over four independent axes (§6). The default is `focused`.
+Effort is a preset over four independent axes (§7). The default is `focused`.
 
 | Preset | Roles | Samples/role | Adversary | Model calls |
 |---|---:|---:|---:|---:|
@@ -165,9 +227,58 @@ cheaper than a substantiated one. Each stage retries once on a schema failure,
 so billed calls run above these floors: the twelve reviews below took 197
 attempts across 138 stage runs.
 
+### Why it is shaped this way
+
+Every choice here buys something and costs something. The costs are real and we
+would rather state them than have them found.
+
+| Choice | Why | What it costs |
+|---|---|---|
+| Semantic delta, not free-form edit | claim and evidence changes become interrogable, and a model never writes to your files | constrains what a proposal can express to what the schema models |
+| Deterministic quote and coverage checks | recall and arithmetic are not judgment calls, and they run whether or not anyone is suspicious | a check can confirm a quote exists; it cannot judge whether it supports the claim |
+| Two distinct roles to promote a concern | one reviewer cannot escalate itself by sampling harder | at `focused` only one role runs, so nothing can be promoted at all |
+| Bounded, recorded impact scan | the search boundary is visible in the packet instead of implied | a dependency outside the bound is missed, and missed silently |
+| Human holds the decision | authority never transfers to a model, and every merge binds to a packet hash | the benefit of that authority is untested — no packet here has been decided |
+| Prompt hash bound into every run | a packet names the exact instructions that produced it | prompts are effectively frozen once live packets exist (A.10) |
+
 ---
 
-## 3. Results: twelve live reviews
+## 3. What a packet leaves behind
+
+A pull request is discarded once merged; its argument survives only as a commit
+message. An Epistemic PR is built so the argument outlives the merge, because
+the next review needs it.
+
+Each packet is a hash-bound JSON file in *your* repository recording the
+semantic delta, every grounding quote with its locator, the scan's roots and
+bounds, each deterministic check with its detail string, every model finding
+including the dissent that failed to promote, the adversary's attacks with
+their outcomes, and the strongest case against merging even where it was judged
+insufficient. A reader can reconstruct not just what was decided but what was
+considered and rejected.
+
+`epr decide` writes a `DecisionRecord` binding a human choice to that packet's
+hash, and a merge is a `--no-ff` git merge — so the repository records which
+argument was accepted, by whom, and when. Open questions land as greppable
+markdown issues rather than dying in a review thread. `epr audit <merged-pr-id>`
+re-reviews an accepted change against today's knowledge base, which is what
+makes an old conclusion revisitable instead of settled.
+
+Three properties make this useful to someone who is not us. The records are
+plain files in git, so no service has to survive for them to be readable.
+Versioned Packet, Decision, and Issue [JSON Schemas](../schemas/README.md) are
+generated from the canonical models and drift-checked, so an independent
+consumer can parse a packet without reading our code. And `epr init` adopts a
+conforming knowledge base in place, so the artifacts are yours from the start.
+
+**The boundary.** Packet generation is demonstrated live, twelve times.
+The decide → merge → audit cycle is implemented and covered by tests, but these
+twelve packets are all undecided, so longitudinal compounding is shown as a
+mechanism and not as a result.
+
+---
+
+## 4. Results: twelve live reviews
 
 Twelve Epistemic PRs against the four knowledge bases — nine challenges, three
 new sources, `codex` at `--effort thorough`. Every target and rationale was
@@ -199,10 +310,32 @@ magnitude; the source supports the range but records that the analyses use
 different categories, especially for priors — part of that spread is analysts
 answering different questions.
 
+The results above all arrive through door 2, a doubt. Door 1 is new evidence,
+and [covid-3](#/case/kbrun-covid-3) shows what it does with it. A 2025 WHO
+framework for what an adequate pathogen-origin investigation requires entered
+the COVID base. It did not overturn the claim that direct evidence of a
+specific Wuhan laboratory incident is absent — it *qualified* how that absence
+should be read, attaching a `qualifies` evidence edge holding the framework's
+own words: biosafety and biosecurity studies are a necessary element of such an
+investigation. The absence stands; what changed is that it is now recorded as
+methodologically material rather than merely reported. The scan judged 2 of 15
+candidates affected, including a neighbouring claim and a topic page, and one
+open question was opened: whether those studies were ever completed.
+
+That is the distinction worth drawing. Ingesting a citation would have added a
+reference. The review had to decide what the new document *does to a position
+already held* — qualify it, not overturn it — and then name what else now reads
+differently.
+
 ### What they refused
 
 Four of nine challenges returned `no_change` with grounded reasons. The
 protocol is not a yes-machine for the challenger's framing.
+
+A note on reading these, because the vocabulary is easy to misread: for a
+`no_change` packet, a suggested `merge` means **accept the review record and
+leave the knowledge unchanged** — the refusal and its reasoning enter the
+repository, the claims do not move. It never means merging a rejected change.
 
 [lhc-1](#/case/kbrun-lhc-1) rejected the framing outright. The challenge argued
 an `established` claim resting on one source was over-strong, citing other
@@ -211,18 +344,35 @@ claim clears the contract it is actually governed by, and answered: *"Standards
 used by unspecified comparable KBs do not override the contract provided for
 this KB."*
 
-[attn-3](#/case/kbrun-attn-3) agreed with the challenge — a claim was filed
-`contested` while its evidence was uniformly supportive — and still declined to
-act: no defined status fits a narrowly scoped claim with one peer-reviewed
-source and no recorded contradiction, and promoting it would breach the configurable
-coverage floor. It recorded the gap as an open question rather than inventing a
-status to fill it.
+[attn-3](#/case/kbrun-attn-3) is the one that shows why a packet beats a
+verdict. The proposer agreed with the challenge — a claim was filed `contested`
+while its evidence was uniformly supportive — and still declined to act on it:
+no defined status fits a narrowly scoped claim with one peer-reviewed source
+and no recorded contradiction, and promoting it would breach the configurable
+coverage floor. It recorded that gap as an open question rather than inventing
+a status to fill it.
+
+The packet nonetheless suggests `narrow`, and not because of the status
+question at all. Three reviewer roles — `evidence-verifier`, `general-reviewer`,
+and `ripple-hunter` — independently found a *different* material error in the
+same claim: it substitutes "sinusoidal" for the study's Absolute Position
+Embedding condition, so that specific comparison is unsupported by the source
+it cites. The stated challenge went unresolved; review found a separate,
+grounded content error underneath it. A binary answer to the question asked
+would have returned nothing.
 
 ### Reviewer errors, caught by code
 
 The standard objection to an LLM reviewer is that it will cite something that
-does not exist. In these runs it did, twice, and both times a byte comparison
-stopped it.
+does not exist. In these runs it did, twice, and both times a deterministic
+check stopped it.
+
+The check is a normalized-verbatim match against pinned, hash-bound source
+text. It is not a byte-for-byte comparison: markdown emphasis, smart quotes,
+dashes, line wrapping, and case are normalized on both sides first, so a
+faithfully copied quote is not failed by typography. What it catches is a
+quotation that is not in the cited material at all — and that is what these
+reviewers produced.
 
 | Run | What the reviewer did | What caught it |
 |---|---|---|
@@ -236,8 +386,8 @@ output, and all four are suggested `request_changes`, not merge. The invented
 status is the most dangerous: every coverage rule is keyed on
 `status=established`, so a claim relabelled outside the contract would quietly
 have escaped its own evidence floor. None of this depends on the model
-behaving — quote verification is a byte comparison against pinned source text,
-and it runs whether or not anyone suspects a problem.
+behaving. Quote verification is deterministic and runs on every grounding
+quote, whether or not anyone suspects a problem.
 
 ### Designed and live, on the same material
 
@@ -252,7 +402,7 @@ work the live system cannot.
 
 ---
 
-## 4. Anchoring: is this better than a strong baseline?
+## 5. Anchoring: is this better than a strong baseline?
 
 **Does recorded KB context change what a review finds?** Three constructed
 scenarios, three arms, n=3 each, inputs matched and bound by hash, one
@@ -264,12 +414,13 @@ configured model (`gpt-5.6-sol`).
 | S2 · omitted undercutter | 0/3 | 0/3 | 1/3 via `full_context` |
 | S3 · existing equivalent claim | 0/3 | 0/3 | **3/3 via `full_context`** |
 
-One strong contrast, one weak signal, one null, reported as they happened.
-This does not establish general causal uplift, better human decisions, or a
-precision curve. (In a separate set of four target-bearing cases EPR caught 4/4
-against ordinary's 0/4 — but those catches were all visible in the diff or
-cited sources, so they are evidence about review structure, not KB memory, and
-are labelled that way rather than inflating the headline.)
+One strong contrast, one weak signal, one null, reported as they happened —
+three constructed scenarios and one model, which is a mechanism check and not a
+general uplift claim (§9). In a separate set of four target-bearing cases EPR
+caught 4/4 against ordinary's 0/4, but every one of those catches was already
+visible in the diff or the cited sources, so they are evidence about review
+structure rather than about KB memory, and are labelled that way rather than
+folded into the headline.
 
 **Is the missing signal model capability, or missing context?** We replayed
 the exact recorded payload bytes of an S3 ordinary attempt — under its
@@ -286,12 +437,22 @@ committed.
 
 ### The audit trail
 
-All 91 study attempts are committed in `demo/live-results.json`: 63 recorded,
-26 failed, 2 invalid. No failure was discarded. What publishes is decided by a
-rule, not by us — a result counts only inside a complete matched matrix, which
-leaves 37 head-to-head rows and 6 effort cells. Thirteen EPR finals are excluded
+[`demo/live-results.json`](../demo/live-results.json) indexes and summarizes 91
+committed attempt receipts under `demo/live/v2/`: 63 recorded, 26 failed, 2
+invalid. No failure was discarded.
+
+A predeclared deterministic eligibility rule selects which rows publish: a
+result counts only inside a complete matched matrix, which leaves 37
+head-to-head rows and 6 effort cells. We wrote that rule — its virtue is not
+that it is authorless but that it is explicit, committed in
+[`demo/live-study-plan.json`](../demo/live-study-plan.json) before the results
+were summarized, applied by
+[`demo/summarize_live.py`](../demo/summarize_live.py) rather than by hand, and
+replayable by anyone who disagrees with it. Thirteen EPR finals are excluded
 because the harness omitted a raw-source copy and so manufactured a hard
-failure; they stay hash-bound and labelled with the reason.
+failure; each is listed with its reason in
+[`demo/live-publication-quarantine.json`](../demo/live-publication-quarantine.json)
+and stays hash-bound and reachable.
 
 ```bash
 jq '{attempts: .attempt_count, statuses: .status_counts,
@@ -303,7 +464,7 @@ jq '{attempts: .attempt_count, statuses: .status_counts,
 
 ---
 
-## 5. The knowledge, and whether the workflow travels
+## 6. The knowledge, and whether the workflow travels
 
 The four knowledge bases match the brief's case shapes:
 [COVID origins](#/kb/covid-origins) (30 claims) is the curated debate,
@@ -318,7 +479,7 @@ load-bearing rather than rhetorical.
 None of this knowledge was produced by the review protocol, and every origin
 receipt records `through_epistemic_pr_protocol: false`. For the three bases
 built here, `tests/test_living_kbs.py` enforces that every link resolves, every
-quote is byte-verbatim against the retrieved bytes, every raw file carries a
+quote matches the retrieved source text, every raw file carries a
 SHA-256 sidecar, and every declared DOI or PMID appears in its own document.
 Failed retrievals are recorded, not hidden.
 
@@ -357,7 +518,7 @@ a KB written minutes earlier.
 
 ---
 
-## 6. Scaling: what more compute buys
+## 7. Scaling: what more compute buys
 
 Effort is four independent axes, not one dial. Presets set all four; a flag
 overrides one axis and leaves the rest, and any override is recorded as
@@ -398,7 +559,7 @@ could have been recorded but never promoted. The second role did not make the
 reviewer smarter; it made one reviewer's suspicion count.
 
 Six committed effort cells on fixed fixtures are non-monotone. They are
-observations, not a scaling curve, and we do not extrapolate from them (§8).
+observations, not a scaling curve, and we do not extrapolate from them (§9).
 Runners take the same knobs; only the worker changes: `codex` ran every live
 review and study arm here, `claude` only the baseline reference arm above,
 `fake` is the committed keyless replay the demo runs on, and `openrouter` is
@@ -406,7 +567,7 @@ implemented against a mocked endpoint but not live-tested here.
 
 ---
 
-## 7. The brief's four layers
+## 8. The brief's four layers
 
 - **Ingestion** — `epr new` fetches one ref, pins its raw bytes with SHA-256,
   and binds identity (an arXiv PDF must carry its own id in the document
@@ -422,12 +583,22 @@ implemented against a mocked endpoint but not live-tested here.
 
 ---
 
-## 8. Boundaries, and the next tests that matter
+## 9. Boundaries, and the next tests that matter
 
-- No human decision has been recorded for any of the twelve packets. The
-  mechanism is demonstrated; the decision study is not.
-- The effort cells are non-monotone observations on fixed fixtures, not a
-  scaling curve.
+Everything the report declines to claim is collected here, so the sections
+above can state a result once and point at this list rather than re-hedging.
+
+- **No general uplift claim.** The context result rests on three constructed
+  scenarios we authored, one configured model, and three runs per arm. It shows
+  a mechanism, not a population effect, and not better human decisions.
+- **No human decision.** None of the twelve packets has been decided, so the
+  decide → merge → audit cycle is demonstrated as a mechanism and not as an
+  outcome (§3).
+- **No scaling curve.** The effort cells are non-monotone observations on fixed
+  fixtures, not a precision curve, and we do not extrapolate from them.
+- **No timed reader study.** Browser acceptance is earned — four routes at two
+  viewports, zero console messages — but how fast a first reader gets oriented
+  is unmeasured.
 - Cost and latency are reported only where recorded. The codex CLI returns no
   usage, so those fields stay `null` rather than being estimated.
 - Running the system this hard surfaced three defects in `epr` itself, each
@@ -435,7 +606,11 @@ implemented against a mocked endpoint but not live-tested here.
 
 In order of what would move this furthest:
 
-1. **A blind, outside-authored holdout.** The study scenarios were written by
+1. **A human-decision study.** Twelve packets are waiting on a decision; what
+   is missing is n, and a comparison against reviewing the raw diff. It is the
+   shortest path from "the mechanism works" to "it changes what a reviewer
+   concludes."
+2. **A blind, outside-authored holdout.** The study scenarios were written by
    us. The attention wiki was not, and the reviews run against it hold up —
    but a case whose defects we did not choose is the test that counts.
 3. **A motivated-human red team.** Adversarial robustness currently rests on a
@@ -443,47 +618,6 @@ In order of what would move this furthest:
    trying to get bad knowledge merged.
 4. **Repeated scaling cells** across scenarios, if a precision claim is ever
    wanted.
-
----
-
-## For judges
-
-```bash
-uv sync && make demo
-```
-
-Three minutes: open [LHC safety](#/kb/lhc-safety) and read its claims, statuses,
-and evidence (~60s). Then read an Epistemic PR —
-[attn-2](#/case/kbrun-attn-2) is the sharpest example: the reviewer fabricated
-a quote and invented a claim status, and the checks caught both (~90s). Use the
-remaining time to compare another open review from eggs or COVID origins.
-
-To exercise it yourself:
-
-```bash
-uv run epr run pr32-clean --runner fake --effort thorough   # offline, keyless
-cd /some/kb-of-your-own && epr init && epr challenge <claim>
-```
-
-`make verify` regenerates the demo, replays the golden pipeline in a fresh git
-KB, validates packet, manifest, and ledger hashes, runs the full test suite,
-and rebakes the viewer. Claim-by-claim backing is in
-[`claims_audit.md`](claims_audit.md); boundaries in
-[`verification_receipt.md`](verification_receipt.md) and
-[`adversarial_self_review.md`](adversarial_self_review.md); the protocol,
-threat model, and kill criteria in [`SPEC.md`](../SPEC.md).
-
-Where each judging dimension is earned:
-
-| Dimension | Where |
-|---|---|
-| Epistemic uplift | §4 — matched arms and the Opus 4.8 anchor; §3 — real defects found, refusals grounded |
-| Generalizability | §5 — four case shapes; adoption in place; the stranger test |
-| Compounding & shareability | packets, decisions, and issues are hash-bound files in your repository; versioned JSON Schemas in `schemas/`; `epr audit` re-reviews an old merge against today's KB |
-| Scalability | §6 — four knobs buying corroboration, never authority; ceilings stated |
-| Methodological transparency | [`SPEC.md`](../SPEC.md); [`claims_audit.md`](claims_audit.md); every failed attempt committed (§4) |
-| Adversarial robustness | §3 — reviewer hallucinations caught by byte comparison; a [designed source-gaming case](#/case/source-gaming-injection); fail-closed publication (§4) |
-| Insight contribution | the unit of change is an argument, not a file (§1); on S3 the uplift was recorded context, not model capability (§4); a reviewer that can refuse (§3) |
 
 ---
 
@@ -559,15 +693,20 @@ the model findings that share its family.
 |---|---|
 | `frontmatter-valid` | every touched file still parses and satisfies its schema |
 | `links-resolve` | every `[[claim:...]]` / `[[source:...]]` reference resolves to a real entity |
-| `quote-verbatim` | every grounding quote appears byte-for-byte in the pinned source text, under NFKC + case + whitespace normalization |
+| `quote-verbatim` | every grounding quote is found in the pinned source text by normalized-verbatim match — `checks.py::_norm` strips markdown emphasis, folds smart quotes and dashes, collapses whitespace, and lowercases both sides, so typography cannot fail a faithful quote nor rescue an absent one |
 | `status-evidence-lint` | a claim's status is one the schema defines and is consistent with its evidence ledger |
 | `diff-hygiene` | the commit touches only files the deltas named |
 | `coverage-contract` | the arithmetic in `coverage.yaml` holds — minimum supporting sources, minimum reliability, no duplicate evidence edges |
 
-`quote-verbatim` is the anti-hallucination guarantee and it is a byte
-comparison, not a judgment. It fired against our own reviewers twice in twelve
-live runs. `coverage-contract` catches the subtler failure: the same source
-counted twice as independent support, which fired twice more.
+`quote-verbatim` is the anti-hallucination guarantee, and it is a deterministic
+match rather than a judgment. Both sides are normalized first — emphasis
+markers stripped, smart quotes and dashes folded, whitespace collapsed, case
+lowered — so a faithful quote survives reformatting while an absent one is not
+rescued by it. What it cannot do is judge entailment: a real quote that does
+not support the claim it is attached to is a matter for the reviewer roles,
+not this check. It fired against our own reviewers twice in twelve live runs.
+`coverage-contract` catches the subtler failure: the same source counted twice
+as independent support, which fired twice more.
 
 **A hard-check failure is terminal for the disposition** — see A.7. It cannot be
 outvoted by model reviewers who liked the change.
@@ -711,7 +850,8 @@ Reproduced from `src/epr/prompts/`. Each prompt's version hash is recorded in
 every run that used it, and a packet whose recorded prompt hash is not the
 current one fails validation — which means prompts are effectively frozen once
 live packets exist. That is a real constraint on changing them, and the reason
-the status-vocabulary fix above ships in the payload rather than in prose.
+the claim status vocabulary reaches reviewers through the payload (A.2, A.5)
+rather than through prompt text.
 
 ### `propose.md`
 
@@ -931,7 +1071,7 @@ weight exceed its evidential weight?
 
 ### `adversary.md`
 
-Defeat the pr.
+Defeat the PR.
 
 ```text
 # Stage: adversary

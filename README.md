@@ -1,14 +1,11 @@
-# Epistemic PRs
+# Epistemic Version Control
 
 Change control for living AI knowledge bases.
 
-An Epistemic PR turns a durable knowledge update into a reviewable object:
-which claims and evidence changed, the exact grounding, which nearby knowledge
-may now be stale, what deterministic and model checks found, and what remains
-unresolved. The file diff stays available; it is no longer the only review
-object.
-
-> Accepted means **reviewed under the recorded protocol**, not proven true.
+An Epistemic PR turns a durable knowledge update into a reviewable object: what
+changed, based on what evidence, what nearby knowledge is affected, and what
+remains unresolved. Models suggest; a human decides. Accepted means reviewed
+under the recorded protocol, not proven true.
 
 ## Judge in three minutes
 
@@ -20,15 +17,19 @@ make demo
 This rebuilds every committed packet, bakes one self-contained
 `dist/index.html`, and opens it. No API key, server, or frontend toolchain.
 
-The viewer opens on a **real change**: Tegmark & Bostrom 2005 entering the LHC
-safety wiki through a live review whose source was pre-registered before the
-run. Read what changed and on what evidence, then browse the knowledge itself:
-three living knowledge bases, one for each case in the brief — COVID origins,
-LHC safety, and eggs — alongside the pinned fixtures the study is bound to. The
-controlled study is one quiet link away.
+The viewer opens on four living knowledge bases — LHC safety, eggs, COVID
+origins, and attention — with their open Epistemic PRs visible at a glance.
 
-The full walkthrough is [`docs/judge_report.md`](docs/judge_report.md) (~10
-pages).
+**The three-minute path, same order as the report.** Open **attn-2** first: the
+reviewer fabricated a quote *and* labelled a claim with a status the contract
+does not define, and deterministic checks caught both before either reached a
+merge suggestion. Then §5 of the report for the 0/3 → 3/3 context result and
+the boundary stated beside it. Then **lhc-1**, a grounded refusal — the review
+quoted the source and told the challenger the standard they invoked does not
+govern this knowledge base.
+
+The full walkthrough is [`docs/judge_report.md`](docs/judge_report.md); the
+core is ~4,800 words and Appendix A is reference material outside it.
 
 ## The worked examples
 
@@ -116,9 +117,11 @@ jq '{attempts: .attempt_count, statuses: .status_counts,
 ```
 
 Expected: 91 committed attempts (63 recorded / 26 failed / 2 invalid), of which
-37 publish as head-to-head rows. A result publishes only as part of a complete
-matched matrix — the rule, not our judgement, decides. Failures were never
-discarded, and the excluded finals stay visible with their reason attached.
+37 publish as head-to-head rows. A predeclared deterministic eligibility rule
+selects them: a result counts only inside a complete matched matrix. We wrote
+that rule — its virtue is that it was committed before the results were
+summarized and is applied by script rather than by hand. Failures were never
+discarded, and excluded finals stay visible with their reason attached.
 
 ## What changes about the review object
 
