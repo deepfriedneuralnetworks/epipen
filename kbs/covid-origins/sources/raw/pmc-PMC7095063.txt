@@ -1,0 +1,663 @@
+pmc
+Nat Med
+Nat Med
+3814
+phenaturepg
+9502015
+Nature Medicine
+1078-8956
+1546-170X
+pmc-is-collection-domain
+yes
+pmc-collection-title
+Springer Nature - PMC COVID-19 Collection
+PMC7095063
+PMC7095063.1
+7095063
+7095063
+32284615
+10.1038/s41591-020-0820-9
+820
+1
+Correspondence
+The proximal origin of SARS-CoV-2
+Andersen
+Kristian G.
+andersen@scripps.edu
+1
+2
+http://orcid.org/0000-0003-4337-3707
+Rambaut
+Andrew
+3
+Lipkin
+W. Ian
+4
+http://orcid.org/0000-0001-9596-3552
+Holmes
+Edward C.
+5
+Garry
+Robert F.
+6
+7
+1
+0000000122199231
+grid.214007.0
+Department of Immunology and Microbiology,
+The Scripps Research Institute,
+La Jolla, CA USA
+2
+Scripps Research Translational Institute, La Jolla, CA USA
+3
+0000 0004 1936 7988
+grid.4305.2
+Institute of Evolutionary Biology,
+University of Edinburgh,
+Edinburgh, UK
+4
+0000000419368729
+grid.21729.3f
+Center for Infection and Immunity,
+Mailman School of Public Health of Columbia University,
+New York, NY USA
+5
+0000 0004 1936 834X
+grid.1013.3
+Marie Bashir Institute for Infectious Diseases and Biosecurity, School of Life and Environmental Sciences and School of Medical Sciences,
+The University of Sydney,
+Sydney, Australia
+6
+0000 0001 2217 8588
+grid.265219.b
+Tulane University, School of Medicine, Department of Microbiology and Immunology,
+New Orleans, LA USA
+7
+0000 0004 5901 1919
+grid.505518.c
+Zalgen Labs,
+Germantown, MD USA
+17
+3
+2020
+2020
+26
+4
+354810
+450
+452
+25
+03
+2020
+26
+03
+2020
+04
+04
+2025
+© Springer Nature America, Inc. 2020
+This article is made available via the PMC Open Access Subset for unrestricted research re-use and secondary analysis in any form or by any means with acknowledgement of the original source. These permissions are granted for the duration of the World Health Organization (WHO) declaration of COVID-19 as a global pandemic.
+Molecular evolution
+Computational biology and bioinformatics
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+no
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+issue-copyright-statement
+© The Author(s), under exclusive licence to Springer Nature America, Inc. 2020
+To the Editor
+— Since the first reports of novel pneumonia (COVID-19) in Wuhan, Hubei province, China
+1
+,
+2
+, there has been considerable discussion on the origin of the causative virus, SARS-CoV-2
+3
+(also referred to as HCoV-19)
+4
+. Infections with SARS-CoV-2 are now widespread, and as of 11 March 2020, 121,564 cases have been confirmed in more than 110 countries, with 4,373 deaths
+5
+.
+SARS-CoV-2 is the seventh coronavirus known to infect humans; SARS-CoV, MERS-CoV and SARS-CoV-2 can cause severe disease, whereas HKU1, NL63, OC43 and 229E are associated with mild symptoms
+6
+. Here we review what can be deduced about the origin of SARS-CoV-2 from comparative analysis of genomic data. We offer a perspective on the notable features of the SARS-CoV-2 genome and discuss scenarios by which they could have arisen. Our analyses clearly show that SARS-CoV-2 is not a laboratory construct or a purposefully manipulated virus.
+Notable features of the SARS-CoV-2 genome
+Our comparison of alpha- and betacoronaviruses identifies two notable genomic features of SARS-CoV-2: (i) on the basis of structural studies
+7
+–
+9
+and biochemical experiments
+1
+,
+9
+,
+10
+, SARS-CoV-2 appears to be optimized for binding to the human receptor ACE2; and (ii) the spike protein of SARS-CoV-2 has a functional polybasic (furin) cleavage site at the S1–S2 boundary through the insertion of 12 nucleotides
+8
+, which additionally led to the predicted acquisition of three O-linked glycans around the site.
+1. Mutations in the receptor-binding domain of SARS-CoV-2
+The receptor-binding domain (RBD) in the spike protein is the most variable part of the coronavirus genome
+1
+,
+2
+. Six RBD amino acids have been shown to be critical for binding to ACE2 receptors and for determining the host range of SARS-CoV-like viruses
+7
+. With coordinates based on SARS-CoV, they are Y442, L472, N479, D480, T487 and Y4911, which correspond to L455, F486, Q493, S494, N501 and Y505 in SARS-CoV-2
+7
+. Five of these six residues differ between SARS-CoV-2 and SARS-CoV (Fig.
+1a
+). On the basis of structural studies
+7
+–
+9
+and biochemical experiments
+1
+,
+9
+,
+10
+, SARS-CoV-2 seems to have an RBD that binds with high affinity to ACE2 from humans, ferrets, cats and other species with high receptor homology
+7
+.
+Fig. 1
+Features of the spike protein in human SARS-CoV-2 and related coronaviruses.
+a
+, Mutations in contact residues of the SARS-CoV-2 spike protein. The spike protein of SARS-CoV-2 (red bar at top) was aligned against the most closely related SARS-CoV-like coronaviruses and SARS-CoV itself. Key residues in the spike protein that make contact to the ACE2 receptor are marked with blue boxes in both SARS-CoV-2 and related viruses, including SARS-CoV (Urbani strain).
+b
+, Acquisition of polybasic cleavage site and O-linked glycans. Both the polybasic cleavage site and the three adjacent predicted O-linked glycans are unique to SARS-CoV-2 and were not previously seen in lineage B betacoronaviruses. Sequences shown are from NCBI GenBank, accession codes
+MN908947
+,
+MN996532
+,
+AY278741
+,
+KY417146
+and
+MK211376
+. The pangolin coronavirus sequences are a consensus generated from
+SRR10168377
+and
+SRR10168378
+(NCBI BioProject
+PRJNA573298
+)
+29
+,
+30
+.
+While the analyses above suggest that SARS-CoV-2 may bind human ACE2 with high affinity, computational analyses predict that the interaction is not ideal
+7
+and that the RBD sequence is different from those shown in SARS-CoV to be optimal for receptor binding
+7
+,
+11
+. Thus, the high-affinity binding of the SARS-CoV-2 spike protein to human ACE2 is most likely the result of natural selection on a human or human-like ACE2 that permits another optimal binding solution to arise. This is strong evidence that SARS-CoV-2 is not the product of purposeful manipulation.
+2. Polybasic furin cleavage site and O-linked glycans
+The second notable feature of SARS-CoV-2 is a polybasic cleavage site (RRAR) at the junction of S1 and S2, the two subunits of the spike
+8
+(Fig.
+1b
+). This allows effective cleavage by furin and other proteases and has a role in determining viral infectivity and host range
+12
+. In addition, a leading proline is also inserted at this site in SARS-CoV-2; thus, the inserted sequence is PRRA (Fig.
+1b
+). The turn created by the proline is predicted to result in the addition of O-linked glycans to S673, T678 and S686, which flank the cleavage site and are unique to SARS-CoV-2 (Fig.
+1b
+). Polybasic cleavage sites have not been observed in related ‘lineage B’ betacoronaviruses, although other human betacoronaviruses, including HKU1 (lineage A), have those sites and predicted O-linked glycans
+13
+. Given the level of genetic variation in the spike, it is likely that SARS-CoV-2-like viruses with partial or full polybasic cleavage sites will be discovered in other species.
+The functional consequence of the polybasic cleavage site in SARS-CoV-2 is unknown, and it will be important to determine its impact on transmissibility and pathogenesis in animal models. Experiments with SARS-CoV have shown that insertion of a furin cleavage site at the S1–S2 junction enhances cell–cell fusion without affecting viral entry
+14
+. In addition, efficient cleavage of the MERS-CoV spike enables MERS-like coronaviruses from bats to infect human cells
+15
+. In avian influenza viruses, rapid replication and transmission in highly dense chicken populations selects for the acquisition of polybasic cleavage sites in the hemagglutinin (HA) protein
+16
+, which serves a function similar to that of the coronavirus spike protein. Acquisition of polybasic cleavage sites in HA, by insertion or recombination, converts low-pathogenicity avian influenza viruses into highly pathogenic forms
+16
+. The acquisition of polybasic cleavage sites by HA has also been observed after repeated passage in cell culture or through animals
+17
+.
+The function of the predicted O-linked glycans is unclear, but they could create a ‘mucin-like domain’ that shields epitopes or key residues on the SARS-CoV-2 spike protein
+18
+. Several viruses utilize mucin-like domains as glycan shields involved immunoevasion
+18
+. Although prediction of O-linked glycosylation is robust, experimental studies are needed to determine if these sites are used in SARS-CoV-2.
+Theories of SARS-CoV-2 origins
+It is improbable that SARS-CoV-2 emerged through laboratory manipulation of a related SARS-CoV-like coronavirus. As noted above, the RBD of SARS-CoV-2 is optimized for binding to human ACE2 with an efficient solution different from those previously predicted
+7
+,
+11
+. Furthermore, if genetic manipulation had been performed, one of the several reverse-genetic systems available for betacoronaviruses would probably have been used
+19
+. However, the genetic data irrefutably show that SARS-CoV-2 is not derived from any previously used virus backbone
+20
+. Instead, we propose two scenarios that can plausibly explain the origin of SARS-CoV-2: (i) natural selection in an animal host before zoonotic transfer; and (ii) natural selection in humans following zoonotic transfer. We also discuss whether selection during passage could have given rise to SARS-CoV-2.
+1. Natural selection in an animal host before zoonotic transfer
+As many early cases of COVID-19 were linked to the Huanan market in Wuhan
+1
+,
+2
+, it is possible that an animal source was present at this location. Given the similarity of SARS-CoV-2 to bat SARS-CoV-like coronaviruses
+2
+, it is likely that bats serve as reservoir hosts for its progenitor. Although RaTG13, sampled from a
+Rhinolophus affinis
+bat
+1
+, is ~96% identical overall to SARS-CoV-2, its spike diverges in the RBD, which suggests that it may not bind efficiently to human ACE2
+7
+(Fig.
+1a
+).
+Malayan pangolins (
+Manis javanica
+) illegally imported into Guangdong province contain coronaviruses similar to SARS-CoV-2
+21
+. Although the RaTG13 bat virus remains the closest to SARS-CoV-2 across the genome
+1
+, some pangolin coronaviruses exhibit strong similarity to SARS-CoV-2 in the RBD, including all six key RBD residues
+21
+(Fig.
+1
+). This clearly shows that the SARS-CoV-2 spike protein optimized for binding to human-like ACE2 is the result of natural selection.
+Neither the bat betacoronaviruses nor the pangolin betacoronaviruses sampled thus far have polybasic cleavage sites. Although no animal coronavirus has been identified that is sufficiently similar to have served as the direct progenitor of SARS-CoV-2, the diversity of coronaviruses in bats and other species is massively undersampled. Mutations, insertions and deletions can occur near the S1–S2 junction of coronaviruses
+22
+, which shows that the polybasic cleavage site can arise by a natural evolutionary process. For a precursor virus to acquire both the polybasic cleavage site and mutations in the spike protein suitable for binding to human ACE2, an animal host would probably have to have a high population density (to allow natural selection to proceed efficiently) and an ACE2-encoding gene that is similar to the human ortholog.
+2. Natural selection in humans following zoonotic transfer
+It is possible that a progenitor of SARS-CoV-2 jumped into humans, acquiring the genomic features described above through adaptation during undetected human-to-human transmission. Once acquired, these adaptations would enable the pandemic to take off and produce a sufficiently large cluster of cases to trigger the surveillance system that detected it
+1
+,
+2
+.
+All SARS-CoV-2 genomes sequenced so far have the genomic features described above and are thus derived from a common ancestor that had them too. The presence in pangolins of an RBD very similar to that of SARS-CoV-2 means that we can infer this was also probably in the virus that jumped to humans. This leaves the insertion of polybasic cleavage site to occur during human-to-human transmission.
+Estimates of the timing of the most recent common ancestor of SARS-CoV-2 made with current sequence data point to emergence of the virus in late November 2019 to early December 2019
+23
+, compatible with the earliest retrospectively confirmed cases
+24
+. Hence, this scenario presumes a period of unrecognized transmission in humans between the initial zoonotic event and the acquisition of the polybasic cleavage site. Sufficient opportunity could have arisen if there had been many prior zoonotic events that produced short chains of human-to-human transmission over an extended period. This is essentially the situation for MERS-CoV, for which all human cases are the result of repeated jumps of the virus from dromedary camels, producing single infections or short transmission chains that eventually resolve, with no adaptation to sustained transmission
+25
+.
+Studies of banked human samples could provide information on whether such cryptic spread has occurred. Retrospective serological studies could also be informative, and a few such studies have been conducted showing low-level exposures to SARS-CoV-like coronaviruses in certain areas of China
+26
+. Critically, however, these studies could not have distinguished whether exposures were due to prior infections with SARS-CoV, SARS-CoV-2 or other SARS-CoV-like coronaviruses. Further serological studies should be conducted to determine the extent of prior human exposure to SARS-CoV-2.
+3. Selection during passage
+Basic research involving passage of bat SARS-CoV-like coronaviruses in cell culture and/or animal models has been ongoing for many years in biosafety level 2 laboratories across the world
+27
+, and there are documented instances of laboratory escapes of SARS-CoV
+28
+. We must therefore examine the possibility of an inadvertent laboratory release of SARS-CoV-2.
+In theory, it is possible that SARS-CoV-2 acquired RBD mutations (Fig.
+1a
+) during adaptation to passage in cell culture, as has been observed in studies of SARS-CoV
+11
+. The finding of SARS-CoV-like coronaviruses from pangolins with nearly identical RBDs, however, provides a much stronger and more parsimonious explanation of how SARS-CoV-2 acquired these via recombination or mutation
+19
+.
+The acquisition of both the polybasic cleavage site and predicted O-linked glycans also argues against culture-based scenarios. New polybasic cleavage sites have been observed only after prolonged passage of low-pathogenicity avian influenza virus in vitro or in vivo
+17
+. Furthermore, a hypothetical generation of SARS-CoV-2 by cell culture or animal passage would have required prior isolation of a progenitor virus with very high genetic similarity, which has not been described. Subsequent generation of a polybasic cleavage site would have then required repeated passage in cell culture or animals with ACE2 receptors similar to those of humans, but such work has also not previously been described. Finally, the generation of the predicted O-linked glycans is also unlikely to have occurred due to cell-culture passage, as such features suggest the involvement of an immune system
+18
+.
+Conclusions
+In the midst of the global COVID-19 public-health emergency, it is reasonable to wonder why the origins of the pandemic matter. Detailed understanding of how an animal virus jumped species boundaries to infect humans so productively will help in the prevention of future zoonotic events. For example, if SARS-CoV-2 pre-adapted in another animal species, then there is the risk of future re-emergence events. In contrast, if the adaptive process occurred in humans, then even if repeated zoonotic transfers occur, they are unlikely to take off without the same series of mutations. In addition, identifying the closest viral relatives of SARS-CoV-2 circulating in animals will greatly assist studies of viral function. Indeed, the availability of the RaTG13 bat sequence helped reveal key RBD mutations and the polybasic cleavage site.
+The genomic features described here may explain in part the infectiousness and transmissibility of SARS-CoV-2 in humans. Although the evidence shows that SARS-CoV-2 is not a purposefully manipulated virus, it is currently impossible to prove or disprove the other theories of its origin described here. However, since we observed all notable SARS-CoV-2 features, including the optimized RBD and polybasic cleavage site, in related coronaviruses in nature, we do not believe that any type of laboratory-based scenario is plausible.
+More scientific data could swing the balance of evidence to favor one hypothesis over another. Obtaining related viral sequences from animal sources would be the most definitive way of revealing viral origins. For example, a future observation of an intermediate or fully formed polybasic cleavage site in a SARS-CoV-2-like virus from animals would lend even further support to the natural-selection hypotheses. It would also be helpful to obtain more genetic and functional data about SARS-CoV-2, including animal studies. The identification of a potential intermediate host of SARS-CoV-2, as well as sequencing of the virus from very early cases, would similarly be highly informative. Irrespective of the exact mechanisms by which SARS-CoV-2 originated via natural selection, the ongoing surveillance of pneumonia in humans and other animals is clearly of utmost importance.
+Acknowledgements
+We thank all those who have contributed sequences to the GISAID database (
+https://www.gisaid.org/
+) and analyses to Virological.org (
+http://virological.org/
+). We thank M. Farzan for discussions, and the Wellcome Trust for support. K.G.A. is a Pew Biomedical Scholar and is supported by NIH grant U19AI135995. A.R. is supported by the Wellcome Trust (Collaborators Award 206298/Z/17/Z―ARTIC network) and the European Research Council (grant agreement no. 725422―ReservoirDOCS). E.C.H. is supported by an ARC Australian Laureate Fellowship (FL170100022). R.F.G. is supported by NIH grants U19AI135995, U54 HG007480 and U19AI142790.
+Competing interests
+R.F.G. is co-founder of Zalgen Labs, a biotechnology company that develops countermeasures to emerging viruses.
+References
+1.
+Zhou
+P
+Nature
+2020
+10.1038/s41586-020-2012-7
+32269352
+2.
+Wu
+F
+Nature
+2020
+10.1038/s41586-020-2008-3
+32269338
+3.
+Gorbalenya
+AE
+bioRxiv
+2020
+10.1101/2020.02.07.937862
+4.
+Jiang
+S
+Lancet
+2020
+10.1016/S0140-6736(20)30419-0
+32272084
+PMC7239666
+5.
+Dong
+E
+Du
+H
+Gardner
+L
+Lancet Infect. Dis.
+2020
+10.1016/S1473-3099(20)30120-1
+32087114
+PMC7159018
+6.
+Corman
+VM
+Muth
+D
+Niemeyer
+D
+Drosten
+C
+Adv. Virus Res.
+2018
+100
+163
+188
+10.1016/bs.aivir.2018.01.001
+29551135
+PMC7112090
+7.
+Wan
+Y
+Shang
+J
+Graham
+R
+Baric
+RS
+Li
+F
+J. Virol.
+2020
+10.1128/JVI.00127-20
+31996437
+PMC7081895
+8.
+Walls
+AC
+bioRxiv
+2020
+10.1101/2020.02.19.956581
+9.
+Wrapp
+D
+Science
+2020
+10.1126/science.abb2507
+32075877
+PMC7164637
+10.
+Letko
+M
+Marzi
+A
+Munster
+V
+Nat. Microbiol.
+2020
+10.1038/s41564-020-0688-y
+32094589
+PMC7095430
+11.
+Sheahan
+T
+J. Virol.
+2008
+82
+2274
+2285
+10.1128/JVI.02041-07
+18094188
+PMC2258931
+12.
+Nao
+N
+MBio
+2017
+8
+e02298-16
+10.1128/mBio.02298-16
+28196963
+PMC5312086
+13.
+Chan
+C-M
+Exp. Biol. Med.
+2008
+233
+1527
+1536
+10.3181/0806-RM-197
+18849544
+14.
+Follis
+KE
+York
+J
+Nunberg
+JH
+Virology
+2006
+350
+358
+369
+10.1016/j.virol.2006.02.003
+16519916
+PMC7111780
+15.
+Menachery
+VD
+J. Virol.
+2019
+10.1128/JVI.01774-19
+31462558
+PMC6819921
+16.
+Alexander
+DJ
+Brown
+IH
+Rev. Sci. Tech.
+2009
+28
+19
+38
+10.20506/rst.28.1.1856
+19618616
+17.
+Ito
+T
+J. Virol.
+2001
+75
+4439
+4443
+10.1128/JVI.75.9.4439-4443.2001
+11287597
+PMC114193
+18.
+Bagdonaite
+I
+Wandall
+HH
+Glycobiology
+2018
+28
+443
+467
+10.1093/glycob/cwy021
+29579213
+PMC7108637
+19.
+Cui
+J
+Li
+F
+Shi
+Z-L
+Nat. Rev. Microbiol.
+2019
+17
+181
+192
+10.1038/s41579-018-0118-9
+30531947
+PMC7097006
+20.
+Almazán
+F
+Virus Res.
+2014
+189
+262
+270
+10.1016/j.virusres.2014.05.026
+24930446
+PMC4727449
+21.
+Zhang
+T
+Wu
+Q
+Zhang
+Z
+bioRxiv
+2020
+10.1101/2020.02.19.950253
+22.
+Yamada
+Y
+Liu
+DX
+J. Virol.
+2009
+83
+8744
+8758
+10.1128/JVI.00613-09
+19553314
+PMC2738192
+23.
+Rambaut, A.
+Virological.org
+http://virological.org/t/356
+(2020).
+24.
+Huang
+C
+Lancet
+2020
+10.1016/S0140-6736(20)30183-5
+32243822
+25.
+Dudas
+G
+Carvalho
+LM
+Rambaut
+A
+Bedford
+T
+eLife
+2018
+7
+e31257
+10.7554/eLife.31257
+29669683
+PMC5908435
+26.
+Wang
+N
+Virol. Sin.
+2018
+33
+104
+107
+10.1007/s12250-018-0012-7
+29500691
+PMC6178078
+27.
+Ge
+X-Y
+Nature
+2013
+503
+535
+538
+10.1038/nature12711
+24172901
+PMC5389864
+28.
+Lim
+PL
+N. Engl. J. Med.
+2004
+350
+1740
+1745
+10.1056/NEJMoa032565
+15103000
+29.
+Wong
+MC
+Javornik Cregeen
+SJ
+Ajami
+NJ
+Petrosino
+JF
+bioRxiv
+2020
+10.1101/2020.02.07.939207
+30.
+Liu
+P
+Chen
+W
+Chen
+J-P
+Viruses
+2019
+11
+979
+10.3390/v11110979
+PMC6893680
+31652964

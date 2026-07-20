@@ -1,0 +1,11 @@
+{
+  "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095063/",
+  "retrieval_kind": "ncbi-pmc-full-text-xml",
+  "retrieval_sha256": "42d430b819fb4dd19568af4932a0b92f823f9ab8c89fea83c0584abaec925a69",
+  "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7095063&retmode=xml",
+  "retrieved_at": "2026-07-20",
+  "retrieved_title": "Subject terms",
+  "sha256": "f1d27547f33d81f89c7397e8bf46868892f8f51699179c1c8d328d860cca717c",
+  "source_id": "pmc:PMC7095063",
+  "title": "The proximal origin of SARS-CoV-2"
+}

@@ -1,0 +1,4156 @@
+pmc
+Science
+Science
+3837
+pheaaas
+0404511
+science
+Science (New York, N.y.)
+0036-8075
+1095-9203
+pmc-is-collection-domain
+yes
+pmc-collection-title
+AAAS - PMC COVID-19 Collection
+PMC9348750
+PMC9348750.1
+9348750
+9348750
+35881010
+10.1126/science.abp8715
+abp8715
+1
+Research Article
+Research Articles
+R-Articles
+Epidemiology
+Coronavirus
+The Huanan Seafood Wholesale Market in Wuhan was the early epicenter of the COVID-19 pandemic
+https://orcid.org/0000-0002-3578-1367
+Worobey
+Michael
+Conceptualization
+Data curation
+Formal analysis
+Funding acquisition
+Investigation
+Methodology
+Project administration
+Resources
+Supervision
+Validation
+Visualization
+Writing - original draft
+Writing - review &amp; editing
+1
+*
+https://orcid.org/0000-0001-7573-7793
+Levy
+Joshua I.
+Data curation
+Formal analysis
+Investigation
+Methodology
+Software
+Validation
+Visualization
+Writing - review &amp; editing
+2
+https://orcid.org/0000-0002-4598-7385
+Serrano
+Lorena Malpica
+Data curation
+Formal analysis
+Funding acquisition
+Methodology
+Software
+Validation
+Visualization
+Writing - review &amp; editing
+1
+Crits-Christoph
+Alexander
+Conceptualization
+Formal analysis
+Investigation
+Methodology
+Software
+Validation
+Visualization
+Writing - original draft
+Writing - review &amp; editing
+3
+https://orcid.org/0000-0003-0977-2886
+Pekar
+Jonathan E.
+Formal analysis
+Investigation
+Methodology
+Software
+Validation
+Visualization
+Writing - review &amp; editing
+4
+5
+https://orcid.org/0000-0002-9397-1097
+Goldstein
+Stephen A.
+Conceptualization
+Methodology
+Writing - original draft
+Writing - review &amp; editing
+6
+https://orcid.org/0000-0001-9462-3169
+Rasmussen
+Angela L.
+Funding acquisition
+Investigation
+Methodology
+Visualization
+Writing - review &amp; editing
+7
+8
+https://orcid.org/0000-0001-8838-7147
+Kraemer
+Moritz U. G.
+Formal analysis
+Funding acquisition
+Methodology
+Software
+Supervision
+Writing - review &amp; editing
+9
+https://orcid.org/0000-0002-9284-6526
+Newman
+Chris
+Conceptualization
+Investigation
+Resources
+Visualization
+Writing - original draft
+Writing - review &amp; editing
+10
+https://orcid.org/0000-0002-5204-2312
+Koopmans
+Marion P. G.
+Conceptualization
+Investigation
+Validation
+Writing - original draft
+Writing - review &amp; editing
+11
+12
+https://orcid.org/0000-0001-9818-479X
+Suchard
+Marc A.
+Conceptualization
+Data curation
+Formal analysis
+Funding acquisition
+Investigation
+Methodology
+Project administration
+Resources
+Software
+Supervision
+Validation
+Visualization
+Writing - original draft
+Writing - review &amp; editing
+13
+14
+15
+https://orcid.org/0000-0003-4882-5856
+Wertheim
+Joel O.
+Conceptualization
+Funding acquisition
+Methodology
+Project administration
+Supervision
+Writing - review &amp; editing
+16
+https://orcid.org/0000-0003-2826-5353
+Lemey
+Philippe
+Formal analysis
+Funding acquisition
+Investigation
+Methodology
+Software
+Validation
+Visualization
+Writing - review &amp; editing
+17
+18
+https://orcid.org/0000-0001-6338-0221
+Robertson
+David L.
+Conceptualization
+Funding acquisition
+Investigation
+Writing - review &amp; editing
+19
+https://orcid.org/0000-0002-5683-3250
+Garry
+Robert F.
+Formal analysis
+Investigation
+Writing - original draft
+Writing - review &amp; editing
+18
+20
+21
+https://orcid.org/0000-0001-9596-3552
+Holmes
+Edward C.
+Conceptualization
+Funding acquisition
+Writing - original draft
+Writing - review &amp; editing
+22
+https://orcid.org/0000-0003-4337-3707
+Rambaut
+Andrew
+Conceptualization
+Formal analysis
+Funding acquisition
+Investigation
+Methodology
+Software
+Validation
+Visualization
+Writing - review &amp; editing
+23
+https://orcid.org/0000-0001-6431-5982
+Andersen
+Kristian G.
+Conceptualization
+Data curation
+Formal analysis
+Funding acquisition
+Investigation
+Methodology
+Project administration
+Resources
+Supervision
+Validation
+Visualization
+Writing - original draft
+Writing - review &amp; editing
+2
+24
+*
+1
+Department of Ecology and Evolutionary Biology, University of Arizona, Tucson, AZ 85721, USA.
+2
+Department of Immunology and Microbiology, The Scripps Research Institute, La Jolla, CA 92037, USA.
+3
+W. Harry Feinstone Department of Molecular Microbiology and Immunology, Johns Hopkins Bloomberg School of Public Health, Baltimore, MD 21205, USA.
+4
+Bioinformatics and Systems Biology Graduate Program, University of California San Diego, La Jolla, CA 92093, USA.
+5
+Department of Biomedical Informatics, University of California San Diego, La Jolla, CA 92093, USA.
+6
+Department of Human Genetics, University of Utah School of Medicine, Salt Lake City, UT 84112, USA.
+7
+Vaccine and Infectious Disease Organization, University of Saskatchewan, Saskatoon SK S7N 5E3, Canada.
+8
+Center for Global Health Science and Security, Georgetown University, Washington, DC 20057, USA.
+9
+Department of Zoology, University of Oxford, Oxford OX1 3SZ, UK.
+10
+Wildlife Conservation Research Unit, Department of Zoology, The Recanati-Kaplan Centre, University of Oxford, Oxford OX13 5QL, UK.
+11
+Pandemic and Disaster Preparedness Centre, Erasmus University Medical Center, 3015 CE Rotterdam, Netherlands.
+12
+Department of Viroscience, Erasmus University Medical Center, 3015 CE Rotterdam, Netherlands.
+13
+Department of Biostatistics, Fielding School of Public Health, University of California Los Angeles, Los Angeles, CA 90095, USA.
+14
+Department of Human Genetics, David Geffen School of Medicine, University of California Los Angeles, Los Angeles, CA 90095, USA.
+15
+Department of Computational Medicine, David Geffen School of Medicine, University of California Los Angeles, Los Angeles, CA 90095, USA.
+16
+Department of Medicine, University of California San Diego, La Jolla, CA 92093, USA.
+17
+Department of Microbiology, Immunology and Transplantation, Rega Institute for Medical Research, KU Leuven, 3000 Leuven, Belgium.
+18
+Global Virus Network (GVN), Baltimore, MD 21201, USA.
+19
+MRC-University of Glasgow Center for Virus Research, Glasgow G61 1QH, UK.
+20
+Tulane University, School of Medicine, Department of Microbiology and Immunology, New Orleans, LA 70112, USA.
+21
+Zalgen Labs, Frederick, MD 21703, USA.
+22
+Sydney Institute for Infectious Diseases, School of Life and Environmental Sciences and School of Medical Sciences, The University of Sydney, Sydney, New South Wales 2006, Australia.
+23
+Institute of Evolutionary Biology, University of Edinburgh, Edinburgh EH9 3FL, UK.
+24
+Scripps Research Translational Institute, La Jolla, CA 92037, USA.
+*
+Corresponding author. Email:
+worobey@arizona.edu
+(MW);
+andersen@scripps.edu
+(KGA)
+26
+7
+2022
+413893
+abp8715
+02
+3
+2022
+18
+7
+2022
+26
+07
+2022
+05
+08
+2022
+21
+09
+2024
+Copyright © 2022 The Authors, some rights reserved; exclusive licensee American Association for the Advancement of Science. No claim to original U.S. Government Works. Distributed under a Creative Commons Attribution License 4.0 (CC BY).
+2022
+The Authors
+https://creativecommons.org/licenses/by/4.0/
+This is an open-access article distributed under the terms of the
+Creative Commons Attribution license
+, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+Wildlife trade is likely the source of SARS-CoV-2.
+377
+6609
+25
+8
+2022
+925
+926
+Science
+36007033
+Erratum for the Research Article “The Huanan Seafood Wholesale Market in Wuhan was the early epicenter of the COVID-19 pandemic” by M. Worobey
+et al
+.
+383
+6688
+14
+3
+2024
+eadp1133
+Science (New York, N.y.)
+10.1126/science.adp1133
+PMC11225943
+38484083
+Understanding how severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) emerged in 2019 is critical to preventing zoonotic outbreaks before they become the next pandemic. The Huanan Seafood Wholesale Market in Wuhan, China, was identified as a likely source of cases in early reports but later this conclusion became controversial. We show the earliest known COVID-19 cases from December 2019, including those without reported direct links, were geographically centered on this market. We report that live SARS-CoV-2 susceptible mammals were sold at the market in late 2019 and, within the market, SARS-CoV-2-positive environmental samples were spatially associated with vendors selling live mammals. While there is insufficient evidence to define upstream events, and exact circumstances remain obscure, our analyses indicate that the emergence of SARS-CoV-2 occurred via the live wildlife trade in China, and show that the Huanan market was the epicenter of the COVID-19 pandemic.
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+5T32AI007244-38
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+F32AI152341
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+T15LM011271
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+AI135992
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+AI136056
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+R01AI153044
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+R01AI132223
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+R01AI132244
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+U19AI142790
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+U54CA260581
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+U54HG007480
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+OT2HL158260
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+U19AI135995
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+U01AI151812
+http://dx.doi.org/10.13039/100000002
+National Institutes of Health
+UL1TR002550
+http://dx.doi.org/10.13039/100010269
+Wellcome
+220977/Z/20/Z
+http://dx.doi.org/10.13039/100010269
+Wellcome
+206298/Z/17/Z
+http://dx.doi.org/10.13039/100010661
+Horizon 2020 Framework Programme
+874735
+http://dx.doi.org/10.13039/100010663
+H2020 European Research Council
+725422
+http://dx.doi.org/10.13039/100012737
+Department of Health and Human Services, State Government of Victoria
+75N93021C00015
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+FL170100022
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+75N93021C00015
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+5T32AI007244-38
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+F32AI152341
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+T15LM011271
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+AI135992
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+AI136056
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+12014/12
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+220977/Z/20/Z
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+206298/Z/17/Z
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+725422
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+R01AI153044
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+175622
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+874735
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+R01AI132223
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+R01AI132244
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+U19AI142790
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+U54CA260581
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+U54HG007480
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+OT2HL158260
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+U19AI135995
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+U01AI151812
+http://dx.doi.org/10.13039/100019505
+Laureate Education
+UL1TR002550
+http://dx.doi.org/10.13039/501100000024
+Canadian Institutes of Health Research
+175622
+http://dx.doi.org/10.13039/501100007155
+Medical Research Council Canada
+12014/12
+FUNDING
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY
+On 31 December 2019, the Chinese government notified the World Health Organization (WHO) of an outbreak of severe pneumonia of unknown etiology in Wuhan, Hubei province (
+1
+–
+4
+), a city of approximately 11 million people. Of the initial 41 people hospitalized with unknown pneumonia by 2 January 2020, 27 (66%) had direct exposure to the Huanan Wholesale Seafood Market (hereafter, “Huanan market”) (
+2
+,
+5
+,
+6
+). These first cases were confirmed to be infected with a novel coronavirus, subsequently named severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) and were suffering from a disease later named coronavirus disease 2019 (COVID-19). The initial diagnoses of COVID-19 were made in several hospitals independently between 18 and 29 December 2019 (
+5
+). These early reports were free from ascertainment bias as they were based on signs and symptoms before the Huanan market was identified as a shared risk factor (
+5
+). A subsequent systematic review of all cases notified to China’s National Notifiable Disease Reporting System by hospitals in Wuhan as part of the joint WHO-Chinese “WHO-convened global study of origins of SARS-CoV-2: China Part” (hereafter, “WHO mission report”) (
+7
+) showed that 55 of 168 of the earliest known COVID-19 cases were associated with this market. However, the observation that the preponderance of early cases were linked to the Huanan market does not establish that the pandemic originated there.
+Sustained live mammal sales during 2019 occurred at the Huanan and three other markets in Wuhan, including wild and farmed wild-life (
+8
+). Several of these species are known to be experimentally susceptible to SARS-related coronaviruses (SARSr-CoVs), such as SARS-CoV (hereafter, “SARS-CoV-1”) and SARS-CoV-2 (
+9
+–
+11
+). During the early stages of the COVID-19 pandemic, animals sold at the Huanan market were hypothesized to be the source of the unexplained pneumonia cases (
+12
+–
+19
+)
+(
+data S1), consistent with the emergence of SARS-CoV-1 from 2002-2004 (
+20
+), as well as other viral zoonoses (
+21
+–
+23
+). This led to the decision to close and sanitize the Huanan market on 1 January 2020, with environmental samples also being collected from vendors’ stalls (
+7
+,
+12
+,
+24
+) (data S1).
+Determining the epicenter of the COVID-19 pandemic at a neighborhood- rather than city-level could help resolve if SARS-CoV-2 had a zoonotic origin, similar to SARS-CoV-1 (
+20
+). In this study, we obtained data from a range of sources to test the hypothesis that the COVID-19 pandemic began at the Huanan market. Despite limited testing of live wildlife sold at the market, collectively, our results provide evidence that the Huanan market was the early epicenter of the COVID-19 pandemic and suggest that SARS-CoV-2 likely emerged from the live wildlife trade in China. However, events upstream of the market, as well as exact circumstances at the market, remain obscure, highlighting the need for further studies to understand and lower the risk of future pandemics.
+Early cases lived near to and centered on the Huanan market
+The 2021 WHO mission report identified 174 COVID-19 cases in Hubei province in December 2019 after careful examination of reported case histories (
+7
+). Although geographical coordinates of the residential locations of the 164 cases who lived within Wuhan were unavailable, we were able to reliably extract the latitude and longitude coordinates of 155 cases from maps in the report (figs. S1 to S8).
+While early COVID-19 cases occurred across Wuhan, the majority clustered in central Wuhan near the west bank of the Yangtze River, with a high density of cases near to, and surrounding, the Huanan market (
+Fig. 1A
+). We used a kernel density estimate (KDE) to reconstruct an underlying probability density function from which the home locations for each case were drawn (
+25
+). Using all 155 December 2019 cases, the location of the Huanan market lies within the highest density contour that contains 1% of the probability mass (
+Fig. 1B
+). For a KDE estimated using the 120 cases with no known linkage to the market, the market remains within the highest density 1% contour (
+Fig. 1C
+). The clustering of COVID-19 cases in December around the Huanan market (
+Fig. 1, B and C
+, insets) contrasts with the pattern of widely dispersed cases across Wuhan by early January through mid-February 2020 (
+Fig. 1, D and E
+), which we mapped using location data from individuals using a COVID-19 assistance app on Sina Weibo (
+26
+). Weibo-based data analyses show that, unlike early COVID-19 cases, by January and February many of the sick who sought help resided in highly populated areas of the city, and particularly in areas with a high density of older people
+(
+Fig. 1E
+and figs. S9 and S10).
+Fig. 1.
+Spatial patterns of COVID-19 cases in Wuhan in December 2019 and January-February 2020.
+(
+A
+) Locations of the 155 cases we extracted from the WHO mission report (
+7
+). Inset: map of Wuhan with December 2019 case indicated with gray dots. (No cases are obscured by the inset.) In both the inset and the main panel the location of the Huanan market is indicated with a red square. (
+B
+) Probability density contours reconstructed by a kernel density estimate (KDE) using all 155 COVID-19 cases locations from December 2019. The highest density 50% contour marked is the area for which cases drawn from the probability distribution are as likely to lie inside as outside. Also shown are the highest density 25%, 10%, 5%, and 1% contours. Inset showing an expanded view and the highest density 1% probability density contour. (
+C
+) Probability density contours reconstructed using the 120 COVID-19 cases locations from December 2019 that were unlinked to the Huanan market. (
+D
+) Locations of 737 COVID-19 cases from Weibo data dating to January and February of 2020. (
+E
+) The same highest probability density contours (50% through 1%) for 737 COVID-19 case locations from Weibo data.
+We also investigated whether the December COVID-19 cases were closer to the market than expected based on an empirical null distribution of Wuhan’s population density (data from worldpop.org (
+27
+,
+28
+)), with its median distance to the Huanan market of 16.11km (
+25
+). To account for older individuals being more likely to be hospitalized and sick with COVID-19 (
+29
+), we age-matched the population data to the December 2019 COVID-19 case data. We considered three categories of cases, and they were all significantly closer to the Huanan market than expected: (
+i
+) all cases (median 4.28km:
+p
+<0.001), (
+ii
+) cases linked directly to the Huanan market (median 5.74km;
+p
+<0.001), and (
+iii
+) cases with no evidence of a direct link to the Huanan market (median 4.00km:
+p
+<0.001) (
+Fig. 2A
+). The cases with no known link to the market on average resided closer to the market than the cases with links to the market (
+p
+=0.029). Furthermore, the distances between the center-points (
+Fig. 2B
+) and the Huanan market were shorter than expected for all categories of December cases compared with the empirical null distribution of Wuhan’s population density (
+Fig. 2A
+). For all the December cases the center-point was located 1.02km away (
+p
+=0.007); the center-point for cases with market links was 2.28km away (
+p
+=0.034), and the center-point for the cases with no reported link to the market was 0.91km away (
+p
+=0.006). In comparison, the center-point of age-matched samples drawn from the empirical null distribution was 4.65km away from the market (
+Fig. 2A
+).
+Fig. 2.
+Spatial analyses.
+(
+A
+) Inset: map of Wuhan, with gray dots indicating 1000 random samples from worldpop.com null distribution. Main panel: median distance between Huanan market and (1) worldpop.org null distribution shown with a black circle and (2) December cases shown by red circles (distance to Huanan market depicted in purple boxes). Center-point of Wuhan population density data shown by blue dot. Center-points of December case locations shown by red dots (‘all’, ‘linked’ and ‘unlinked’ cases); dark blue dot (lineage A cases); and yellow dot (lineage B cases). Distance from center-points to Huanan market depicted in orange boxes. (
+B
+) Schematic showing how cases can be near to, but not centered on, a specific location. We hypothesized that if the Huanan market epicenter of the pandemic then early cases should fall not just unexpectedly near to it but should also be unexpectedly centered on it (see Methods). The blue cases show how cases quite near the Huanan market could nevertheless not be centered on it. (
+C
+) Tolerance contours based on relative risk of COVID-19 cases in December, 2019 versus data from January-February 2020. The dots show the December case locations. The contours represent the probability of observing that density of December cases within the bounds of the given contour if the December cases had been drawn from the same spatial distribution as the January-February data.
+We tested the robustness of our results to the possibility of ascertainment bias (
+25
+). For all mapped cases (
+n
+=155), under the ‘center-point distance to the Huanan market’ test, the 38 cases residing closest to the market (within a radius of 1.6km) could be removed from the data set before losing significance at the α
+=0.05
+level (fig. S12). For the ‘median distance to Huanan market’ test, we could remove 98 (63%) (
+r=
+5.8km). For cases not directly linked to the Huanan market (n=120), we could remove 36 (30%) (
+r=
+1.5km) and 81 (68%) (
+r=
+4.3km) for the two tests, respectively, before losing significance at the α
+=0.05
+level (fig. S12).
+We performed a spatial relative risk analysis (
+25
+) to compare December 2019 COVID-19 cases with January-February 2020 cases, reported via Weibo (
+Fig. 2C
+). The Huanan market is located within a well-defined area with high case density that would be expected to be observed in fewer than one in 100,000 samplings of the Weibo data empirical distribution (relative risk analysis in
+Fig. 2C
+, control distribution in
+Fig. 1D
+). No other regions in Wuhan showed a comparable case density.
+Both early lineages of SARS-CoV-2 were geographically associated with the market
+Two lineages of SARS-CoV-2 designated A and B (
+30
+) have co-circulated globally since early in the COVID-19 pandemic (
+31
+). Until a report in a recent preprint (
+24
+), only lineage B sequences had been sampled at the Huanan market. The eleven lineage B cases from December 2019, for which we have location information, resided closer than expected to the Huanan market compared to the age-matched Wuhan population distribution (median 8.30km;
+p
+=0.017) (
+25
+). The center-point of the eleven lineage B cases was 1.95km from the Huanan market, also closer than expected (
+p
+=0.026). The two lineage A cases for which we have location information involved the two earliest lineage A genomes known to date. Neither case reported any contact to the Huanan market (
+7
+). The first case was detected before any knowledge of a possible association of unexplained pneumonia in Wuhan with the Huanan market (
+5
+) and therefore could not have been a product of ascertainment bias in favor of cases residing near the market. The second had stayed in a hotel near the market (
+32
+) for the five days preceding symptom onset (
+25
+). Relative to the age-matched Wuhan population distribution, the first individual resided closer to the Huanan market (2.31km) than expected (
+p
+=0.034). While the exact location of the hotel near the market was not reported (
+32
+), there are at least 20 hotels within 500 m (table S1). Under the conservative assumption that the hotel could have been located as far as 2.31km from the Huanan market (as was the residence of the other lineage A case), and assuming this location is comparable to a residential location given the timing of the stay prior to symptom onset (
+25
+), it would be unlikely to observe both the earliest lineage A cases this near to the Huanan market (
+p
+=0.001 or less). That both identified lineage A cases had a geographical connection to the market, in combination with the detection of lineage A within the market (
+24
+), support the likelihood that during the early epidemic lineage A was, like lineage B, disseminating outward from the Huanan market into the surrounding neighborhoods.
+Our statistical results were robust to a range of factors, for example, the use of an empirical control distribution based on presumptive COVID-19 cases locations later in the Wuhan epidemic (Weibo data); laboratory-confirmed versus clinically-diagnosed cases; and uncertainty in case location or missing data (figs. S13 to S15) (
+25
+). For instance, we artificially introduced location uncertainty (‘noise’) in each case location in our data set by randomly re-sampling each point within a circle of radius 1000m centered on its original center-point; the conclusions were unaffected (fig. S13). The extraction method we employed actually introduced up to about 50m of noise in each case location estimate (fig. S7), ruling out the possibility that our overall results were affected by this source of error. The results were also robust when corrected for multiple hypothesis testing (table S4).
+Wild animal trading in Wuhan markets
+In addition to selling seafood, poultry, and other commodities, the Huanan market was among four markets in Wuhan reported to consistently sell a variety of live, wild-captured or farmed, mammal species in the years and months leading up to the COVID-19 pandemic (
+8
+). There are, however, no prior reports of which species, if any, were sold at the Huanan market in the months leading up to the pandemic. Here, we report that multiple plausible intermediate wildlife hosts of SARS-CoV-2 progenitor viruses, including red foxes (
+Vulpes vulpes
+), hog badgers (
+Arctonyx albogularis
+) and common raccoon dogs (
+Nyctereutes procyonoides
+), were sold live at the Huanan market up until at least November of 2019
+(
+Table 1
+and table S5
+)
+. No reports are known to be available for SARS-CoV-2 test results from these mammals at the Huanan market. Despite a general slow-down in live animal sales during the winter months, we report that raccoon dogs that are sold for both meat and fur were consistently available for sale throughout the year, including at the Huanan market in November 2019 (
+Table 1
+and table S5).
+Table 1.
+Live mammals traded at the Huanan market in November and December 2019
+Species (susceptibility*)
+Family
+(susceptibility*)
+Order (susceptibility*)
+Observed at Huanan market, November 2019
+Raccoon dog (
+Nyctereutes procyonoides
+) (Y)
+Canidae (Y)
+Carnivora (Y)
+Y
+Amur hedgehog (
+Erinaceus amurensis
+)
+Erinaceidae
+Eulipotyphla
+Y
+Hog badger (
+Arctonyx albogularis
+) (Y)
+Mustelidae (Y)
+Carnivora (Y)
+Y
+Asian badger (
+Meles leucurus
+)
+Mustelidae (Y)
+Carnivora (Y)
+Y
+Chinese hare (
+Lepus sinensis
+)
+Leporidae (Y)
+Lagomorpha (Y)
+Y
+Chinese bamboo rat (
+Rhizomys sinensis
+) (Y)
+Spalacidae (Y)
+Rodentia (Y)
+Y
+Malayan porcupine (
+Hystrix brachyura
+)
+Hystricidae
+Rodentia (Y)
+Y
+Chinese muntjac (
+Muntiacus reevesi
+)
+Cervidae (Y)
+Artiodactyla (Y)
+Y
+Marmot (
+Marmota himalayana
+)
+Sciuridae
+Rodentia (Y)
+Y
+Red fox (
+Vulpes vulpes
+) (Y)
+Canidae (Y)
+Carnivora (Y)
+Y
+Siberian weasel (
+Mustela sibirica
+)
+Mustelidae (Y)
+Carnivora (Y)
+N†
+Pallas's squirrel (
+Callosciurus erythraeus
+)
+Sciuridae
+Rodentia (Y)
+N
+Masked palm civet (
+Paguma larvata
+) (Y)
+Viverridae (Y)
+Carnivora (Y)
+N
+Coypu (
+Myocastor coypus
+)
+Echimyidae
+Rodentia (Y)
+N
+Mink (
+Neovison vison
+) (Y)
+Mustelidae (Y)
+Carnivora (Y)
+N
+Red squirrel (
+Sciurus vulgaris
+)
+Sciuridae
+Rodentia (Y)
+N
+Wild boar (
+Sus scrofa
+) (Y)
+Suidae (Y)
+Artiodactyla (Y)
+N
+Complex-toothed flying squirrel (
+Trogopterus xanthipes
+)
+Sciuridae
+Rodentia (Y)
+N
+*Based on live susceptibility findings, serological findings, or ACE2-binding assays. See table S5 for details and associated references.
+†Animals listed as “No” were, however, present at Wuhan markets during the 2017–2019 study period (
+8
+).
+There were potentially many locations in Wuhan, a city of 11 million, that would have been equally or more likely than the Huanan market to sustain the first recognized cluster of a new respiratory pathogen had its introduction not been linked to a live animal market, including other shopping venues, hospitals, elder care facilities, workplaces, universities, and places of worship. To investigate possible sites, we compared the relative extent of intra-urban human traffic to the Huanan market versus other locations within the city of Wuhan using a location-specific data set of social media check-ins in the Sina Visitor System (
+25
+,
+33
+). We found at least 70 other markets throughout the city of Wuhan that received more social media visitors than the Huanan market (
+Fig. 3
+). To extend this analysis beyond only markets, we also used a subsequently published list of known SARS-CoV-2 superspreader locations (
+34
+) to identify 430 locations in Wuhan that may have been at high risk for superspreader events and which received more check-ins than the Huanan market (
+Fig. 3
+, inset). The Huanan market accounted for 0.12% (120 of 98,146) of social media check-ins to markets in the data set that received at least as many check-ins as the Huanan market. The market accounted for 0.04% (120 of 262,233) of all social media check-ins to the >400 sites in Wuhan identified as especially likely to be potential superspreader locations and which received at least as many social media visits as the Huanan market. Considering the number of check-ins to all four markets selling live, wild animals in Wuhan (combined), they accounted for 0.21% (206 of 98,146) of market visits and 0.079% (206 of 262,233) of visits to the 430 potential superspreader sites, where a new respiratory disease might first be noticed in a large city.
+Fig. 3.
+Visitors to locations throughout Wuhan.
+Number of social media check-ins in the Sina Visitor System from 2013-2014 as shared by (
+33
+). Number of visitors to individual markets throughout the city are shown in comparison to the Huanan market. Inset: the total number of check-ins to all individual locations across the city of Wuhan, grouped by category. Locations with more than 50 visitor check-ins are shown, and the locations which received more check-ins than the Huanan market in the same period are shown in red.
+A data set from the Chinese Center for Disease Prevention and Control (CCDC) report dated 22 January 2020
+(
+data S1
+)
+(
+12
+,
+13
+,
+15
+,
+16
+) was made publicly available in June 2020 (
+24
+,
+35
+). 585 environmental samples were initially taken from various surfaces in the Huanan market on 1 and 12 January 2020 by the CCDC
+(
+tables S6 and S7 and data S1) (
+12
+,
+13
+,
+15
+,
+16
+,
+24
+,
+35
+), with further samples taken through the market during January and February (
+24
+). We extended the analysis in the WHO mission report (
+7
+) by integrating public online maps and photographic evidence, data from public business registries
+(
+table S8 and data S2
+)
+, information about which live mammal species were sold at the Huanan market in late 2019 (
+Table 1
+and table S5
+)
+, and the CCDC report
+(
+data S1). We reconstructed the floor plan of the market and integrated information from business registries of vendors at the market (fig. S16 and table S8), as well as an official report (
+36
+) recording fines to three business owners for illegal sale of live mammals (data S2
+)
+(
+36
+). From this, we identified an additional five stalls that were likely selling live or freshly butchered mammals or other unspecified meat products in the southwest corner of the western section of the market (
+Fig. 4A
+, figs. S16 and S17, and table S6).
+Fig. 4.
+Map of the Huanan Wholesale Seafood Market.
+(
+A
+) Aggregated environmental sampling and human case data from Huanan Market. Captions (left) describe the types of SARS-CoV-2 positive environmental samples obtained from known live animal vendors and (center) from stalls with samples with known virus lineage. Lineage is unknown unless noted; sequencing data has not been released for some samples and many samples were PCR-positive but not sequenced. Image (left) of raccoon dogs in a metal cage, on top of caged birds, taken in business with five positive environmental samples (photo credit: E.C.H.). Rectangle with dashed outline is used to denote the ‘wildlife’ section of the market. (
+B
+) Relative risk analysis of positive environmental samples. Tolerance contours enclose regions with statistically significant elevation in density of positive environmental samples relative to the distribution of sampled stalls. (
+C
+) Distribution of positive environmental samples. Sample locations (centroid of corresponding business) and quantity are shown as black circles. (
+D
+) Control distribution for relative risk analysis. All businesses investigated with environmental sampling are shown as black circles (one per business, whether or not a positive sample was found). See table S12 for details on stalls that were SARS-CoV-2-negative.
+Five of the SARS-CoV-2-positive environmental samples were taken from a single stall selling live mammals in late 2019 (table S6). Further, the objects sampled showed an association with animal sales, including a metal cage, two carts (of the kind frequently used to transport mobile animal cages) and a hair/feather remover (table S6). No human COVID-19 cases were reported there (
+7
+,
+12
+). The same stall was visited by one of us (ECH) in 2014, who then observed live raccoon dogs housed in a metal cage stacked on top of a cage with live birds (
+Fig. 4A
+) (
+37
+). A recent report (
+24
+) identified that the grates outside of this stall, upon which animal cages were stacked (
+37
+), were positive for SARS-CoV-2.
+Positive environmental samples linked both to live mammal sales and to human cases at the Huanan market
+We used a spatial relative risk analysis to identify potential regions of the market with an increased density of positive environmental samples (
+25
+). We found evidence (
+p
+<0.05) of a region in the southwest area of the market where live mammals were on sale (
+Fig. 4B
+). Although environmental sampling of the market was incomplete and spatially heterogeneous
+(
+data S1 and table S6
+)
+, our analysis accounts for the empirical environmental sampling distribution, which was biased toward ‘stalls related to December cases’ as well as ‘stalls that sold livestock, poultry, farmed wildlife’ (
+7
+)
+(
+Fig. 4, C and D
+)
+. The ‘distance to the nearest vendor selling live mammals’ and ‘distance to the nearest human case’ were independently predictive of environmental sample positivity (
+p
+=0.004 and 0.014, respectively for N=6; table S9). To further investigate the robustness of these findings to possible sampling biases, we considered three scenarios: (
+i
+) oversampling of live mammal and unknown meat stalls, (
+ii
+) over-counting of positive samples, and (
+iii
+) exclusion of the seafood stand near the wildlife area of the market (with five positive samples) from our analysis (table S10). In each case, the distance to live mammal vendors remained predictive of environmental sample positivity, and the region of increased positive sample density in the southwest corner of the western section of the market remained consistent (fig. S18).
+Finally, to analyze the spatial patterning of human cases within the Huanan market, we plotted cases as a function of symptom onset from the WHO mission report (
+7
+) (
+Fig. 5A
+and table S11) (
+25
+). All eight COVID-19 cases detected prior to 20 December were from the western side of the market, where mammal species were also sold (
+Fig. 5, B and C
+). Unlike SARS-CoV-2 positive environmental samples (
+Fig. 4, A and C
+), we found that COVID-19 cases were more diffuse throughout the building (
+Fig. 5
+).
+Fig. 5.
+Location and timing of human cases in Huanan market.
+(
+A
+) Outline colors correspond to the timing of the first known case in each business. Individual case timing is denoted by marker color and shown within the outlined business. (
+B
+) Distribution of known cases on or before December 20th, 2019. Locations of each case are shown as a black circle. (
+C
+) Distribution of all known human cases in Huanan Market. See table S11 for details on SARS-CoV-2 positive human cases with the Huanan market.
+Study limitations
+There are several limitations to our study. We have been able to recover location data for most of the December-onset COVID-19 cases identified by the WHO mission (
+7
+) and have been able to do so with sufficient precision to support our conclusions. However, we do not have access to the precise latitude and longitude coordinates of all these cases. Should such data exist, they may be accompanied by additional metadata, some of which we have reconstructed, but some of which, including the date of onset of each case, would be valuable for ongoing studies. We also lack direct evidence of an intermediate animal infected with a SARS-CoV-2 progenitor virus either at the Huanan market or at a location connected to its supply chain, like a farm. Additionally, no line list of early COVID-19 cases is available and we do not have complete details of environmental sampling, though compared to many other outbreaks, we have more comprehensive information on early cases, hospitalizations and environmental sampling (
+7
+).
+Discussion
+Several lines of evidence support the hypothesis that the Huanan market was the epicenter of the COVID-19 pandemic and that SARS-CoV-2 emerged from activities associated with live wildlife trade. Spatial analyses within the market show that SARS-CoV-2-positive environmental samples, including cages, carts, and freezers, were associated with activities concentrated in the southwest corner of the market. This is the same section where vendors were selling live mammals, including raccoon dogs, hog badgers, and red foxes, immediately prior to the COVID-19 pandemic. Multiple positive samples were taken from one stall known to have sold live mammals, and the water drain proximal to this stall, as well as other sewerages and a nearby wildlife stall on the southwest side of the market, tested positive for SARS-CoV-2 (
+24
+). These findings suggest that infected animals were present at the Huanan market at the beginning of the COVID-19 pandemic; however, we do not have access to any live animal samples from relevant species. Additional information, including sequencing data and detailed sampling strategy, would be invaluable to test this hypothesis comprehensively.
+In a related study, we infer separate introductions of SARS-CoV-2 lineages A and B into humans from likely infected animals at the Huanan market (
+38
+). We estimate the first COVID-19 case to have occurred in November 2019, with few human cases and hospitalizations occurring through mid-December (
+38
+). A recent preprint (
+24
+) confirms the authenticity of the CCDC report
+(
+data S1
+)
+and records additional positive environmental samples in the southwestern area of the market selling live animals. This report also documents the early presence of the A lineage of SARS-CoV-2 in a Huanan market environmental sample. This, along with the lineage A cases we report in close geographical proximity to the market in December, challenges the suggestion that the market was simply a superspreading event, which would be lineage-specific. Rather, it adds to the evidence presented here that lineage A, like lineage B, may have originated at the Huanan market then spread from this epicenter into the neighborhoods surrounding the market and then beyond.
+Several observations suggest that the geographic association of early COVID-19 cases with the Huanan market is unlikely to have been the result of ascertainment bias (supplementary text and tables S2 and S3) (
+39
+). These include: (
+i
+) few, if any, cases among Huanan market-unlinked individuals are likely to have been detected by active searching in the neighborhoods around the market – only in hospitals – since all cases analyzed here were hospitalized (
+7
+), (
+ii
+) public health officials simultaneously became aware of Huanan-linked cases near and far from the Huanan market, not just ones near it (fig. S11) (
+5
+), (
+iii
+) Huanan-unlinked cases would not be expected to live significantly closer to the market than linked cases if they had been ascertained as contacts traced from those market-linked cases, and (
+iv
+) seroprevalence in Wuhan was highest in the districts around the market (
+40
+,
+41
+). It is also noteworthy that the December 2019 COVID-19 cases we consider here were identified based on reviews of clinical signs and symptoms, not epidemiological factors such as where they resided or links to the Huanan market (
+7
+) and that excess deaths from pneumonia rose first in the districts surrounding the market (
+42
+). Moreover, the spatial relationship with the Huanan market remains after removing the two-thirds of the unlinked cases residing nearest the market.
+One of the key findings of our study is that ‘unlinked’ early COVID-19 patients, those who neither worked at the market or knew someone who did, nor had recently visited the market, resided significantly closer to the market than patients with a direct link to the market. The observation that a substantial proportion of early cases had no known epidemiological link had previously been used as an argument against a Huanan market epicenter of the pandemic. However, this group of cases resided significantly closer to the market than those who worked there, indicating that they had been exposed to the virus at, or near, the Huanan market. For market workers, the exposure risk was their place of work not their residential locations, which were significantly further afield than those cases not formally linked to the market.
+Our spatial analyses show how patterns of COVID-19 cases shifted between late 2019, when the outbreak began (
+43
+), and early 2020, as the epidemic spread widely across Wuhan. COVID-19 cases in December 2019 were associated with the Huanan market in a manner unrelated to Wuhan population density or demographic patterns, unlike the wide spatial distribution of cases observed during later stages of the epidemic in January and February. This observation fits with the evidence from other sources that SARS-CoV-2 was not widespread in Wuhan at the end of 2019. For example, no SARS-CoV-2-positive sera or influenza-like illness (ILI) reports were recorded among more 40,000 blood donor samples collected up to December 2019 (
+44
+,
+45
+), and none of thousands of samples taken from ILI patients at Wuhan hospitals in October-December 2019 tested for SARS-CoV-2 RNA was positive (
+7
+).
+The sustained presence of a potential source of virus transmission into the human population in late 2019, plausibly from infected live mammals sold at the Huanan market, offers an explanation of our findings and the origins of SARS-CoV-2. The pattern of COVID-19 cases reported for the Huanan market, with the earliest cases in the same part of the market as the wildlife sales and evidence of at least two introductions (
+38
+), resembles the multiple cross-species transmissions of SARS-CoV-2 subsequently observed during the pandemic from animals to humans on mink farms (
+46
+), and from infected hamsters to humans in the pet trade (
+47
+). There was an extensive network of wildlife farms in western Hubei province, including hundreds of thousands of raccoon dogs on farms in Enshi prefecture, which supplied the Huanan market (
+48
+). This region of Hubei contains extensive cave complexes housing
+Rhinolophus
+bats, which carry SARSr-CoVs (
+49
+). SARS-CoV-1 was recovered from farmed masked palm civets from Hubei in 2003 and 2004 (
+20
+). The animals on these farms (nearly 1 million) were rapidly released, sold, or killed in early 2020 (
+48
+), apparently without testing for SARS-CoV-2 (
+7
+). Live animals sold at the market (
+Table 1
+) were apparently not sampled either. By contrast, during the SARS-CoV-1 outbreaks farms and markets remained open for over a year after the first human cases occurred, allowing sampling of viruses from infected animals (
+20
+).
+The live animal trade and live animal markets are a common theme in virus spillover events (
+21
+–
+23
+,
+50
+), with markets such as the Huanan market selling live mammals being in the highest risk category (
+51
+). The events leading up to the COVID-19 pandemic mirror the SARS-CoV-1 outbreaks from 2002-2004, which were traced to infected animals in Guangdong, Jiangxi, Henan, Hunan, and Hubei provinces in China (
+20
+). Maximum effort must now be applied to elucidate the upstream events that might have brought SARS-CoV-2 into the Huanan market, culminating in the COVID-19 pandemic. To reduce the risk of future pandemics we must understand, and then limit, the routes and opportunities for virus spillover.
+Methods summary
+Ethics statement
+This research was reviewed by the Human Subject Protection Program at the University of Arizona and the Institutional Review Board at The Scripps Research Institute and determined to be exempt from IRB approval because it constitutes secondary research for which consent is not required.
+Data sources
+COVID-19 case data from December 2019 was obtained from the WHO mission report (
+7
+) and our previous analyses (
+5
+). Location information was extracted and sensitivity analyses performed to confirm accuracy and assess potential ascertainment bias. Geotagged January/February 2020 data from Weibo COVID-19 help seekers was obtained from the authors (
+26
+). Population density data was obtained from worldpop.org (
+27
+). Sequencing- or qPCR-based environmental sample SARS-CoV-2 positivity from the Huanan market was obtained from a January 2020 China CDC report (data S1) (
+24
+).
+Wildlife trading at the Huanan market
+Animal sales from Wuhan wet markets immediately prior to the COVID-19 pandemic was previously reported (
+8
+) and in this study we report details about animals for sale at the Huanan market up until November 2019.
+Spatial analyses of COVID-19 cases
+Haversine distances to the Huanan market were calculated for each of the geolocated December 2019 cases. Center-points and median distances from cases to the Huanan market were calculated separately for (1) all 155 cases, (2) the 35 cases epidemiologically linked to the Huanan market, (3) for the 120 cases not epidemiologically linked to the market, (4) the eleven lineage B cases, and (5) the earliest lineage A case. These distances were also calculated for the 737 Weibo help seekers from 8 January to 10 February 2020 (
+26
+). Empirical null distributions were generated from the population density data and the Weibo data. The population density null distributions were age-matched to the December 2019 cases.. Kernel density estimates were also generated for the market-linked cases, unlinked-cases and all cases, to infer a probability density function from which the cases could have been drawn. Highest-density contours representing specific probability masses (0.5, 0.25, 0.1, 0.05, and 0.01) were inferred and the location of the market compared to these.
+Mobility analyses
+To estimate the relative amount of intra-urban human traffic to the Huanan market compared to other locations within the city of Wuhan, we utilized a location-specific dataset of social media check-ins in the Sina Visitor System as shared by Li
+et al
+. 2015 (
+33
+). This dataset is based on 1,491,499 individual check-in events across the city of Wuhan from the years 2013-2014 (5-6 years before the start of the COVID-19 pandemic), and 770,521 visits are associated with 312,190 unique user identifiers. Location names and categories were translated using a Python API for Google Translate.
+Spatial analyses of environmental samples at the Huanan market
+We used the official maps from the China CDC (
+12
+) (data S1) and WHO map (
+7
+), as well as satellite photographs (Google Maps, Google Earth, Baidu Maps), aerial photographs, and images of the market in the public domain to reconstruct the floorplan of the market. Market stalls were assigned by categories of the types of goods sold using official reports and data from the
+TianYanCha.com
+business directory (table S8). Final maps of the Huanan market were converted into geojson format for spatial analyses. Significance testing of live animal vendors and/or human SARS-CoV-2 cases on the number of positive environmental samples was performed using a binomial GLM. Distances between businesses were defined as the distance between their respective center-points and spatial relative risk analysis was performed using the ‘sparr’ package in R, using linear boundary kernels for edge correction (
+52
+), with bandwidth selection performed using least squares cross-validation.
+Acknowledgments
+We thank the researchers who generated the geospatial and environmental sample data and the members of the China team involved in producing the WHO mission report for the maps that made this work possible. We thank Michael Standaert, Bonnie LaFleur, @babarlelephant, Maciej Boni, Florence Débarre and Benjamin Pierce for comments and assistance. We thank worldpop.org for making population density and demographic data from Wuhan freely available. We thank both the patients and the clinicians and researchers whose data made this research possible. We thank five reviewers for insightful comments and feedback.
+Funding:
+This project has been funded in whole or in part with Federal funds from the National Institute of Allergy and Infectious Diseases, National Institutes of Health, Department of Health and Human Services, under Contract No. 75N93021C00015 (MW). JIL acknowledges support from the NIH (5T32AI007244-38). SAG acknowledges support from the NIH (F32AI152341). JEP acknowledges support from the NIH (T15LM011271). JOW acknowledges support from NIH (AI135992 and AI136056). DLR acknowledges support of the Medical Research Council (MC_UU_12014/12) and the Wellcome Trust (220977/Z/20/Z). MAS, PL and AR acknowledge the support of the Wellcome Trust (Collaborators Award 206298/Z/17/Z – ARTIC network), the European Research Council (grant agreement no. 725422 – ReservoirDOCS) and NIH grant R01AI153044. ALR is supported by the Canadian Institutes of Health Research as part of the Coronavirus Variants Rapid Response Network (CoVaRR-Net; CIHR FRN#175622) and acknowledges that VIDO receives operational funding from the Canada Foundation for Innovation – Major Science Initiatives Fund and from the Government of Saskatchewan through Innovation Saskatchewan and the Ministry of Agriculture. MK receives funding from the European Union's Horizon 2020 research and innovation program under grant agreement No. 874735 (VEO, Versatile Emerging infectious disease Observatory). RFG is supported by the NIH (R01AI132223, R01AI132244, U19AI142790, U54CA260581, U54HG007480, OT2HL158260), the Coalition for Epidemic Preparedness Innovation, the Wellcome Trust Foundation, Gilead Sciences, and the European and Developing Countries Clinical Trials Partnership Programme. ECH is supported by an Australian Research Council Laureate Fellowship (FL170100022). KGA is supported by the NIH (U19AI135995, U01AI151812, and UL1TR002550).
+Contributions:
+Conceptualization: MW, KGA; Methodology: MW, JIL, AC-C, LM, JEP, MUGK, MAS, ALR, DLR, SAG, AR, JOW, RFG, PL, ECH, KGA; Software: LM, JIL, JEP, JOW, PL, AR; Validation: MW, LM, JIL, JEP, PL, JOW, KGA; Formal analysis: MW, JIL, AC-C, LM, JEP, MUGK, MAS, ALR, DLR, SAG, AR, JOW, RFG, PL, ECH, KGA; Investigation: MW, JIL, AC-C, LM, JEP, MUGK, MAS, MK, ALR, DLR, CN, SAG, AR, JOW, RFG, PL, ECH, KGA; Resources: MW, JOW, KGA; Data Curation: MW, AR, KGA; Writing - original draft preparation: MW, RFG; Writing - review and editing: MW, JIL, AC-C, LM, JEP, MUGK, MAS, MK, ALR, CN, DLR, SAG, AR, JOW, RFG, PL, ECH, KGA; Visualization: MW, JIL, LM, JEP, ALR, AR, JOW, RFG, PL, ECH, KGA; Supervision: MW, JOW, KGA; Project administration: MW, KGA. Funding acquisition: MW, JIL, AC-C, LM, JEP, MUGK, MAS, ALR, DLR, SAG, AR, JOW, RFG, PL, ECH, KGA
+Competing interests:
+JOW receives funding from the CDC via contracts to his institution unrelated to this research. MAS receives funding from Janssen Research & Development, US Food & Drug Administration, and the US Department of Veterans Affairs via contracts and grants unrelated to this research. RFG is a co-founder of Zalgen Labs, a biotechnology company developing countermeasures for emerging viruses. MW, ALR, AR, MAS, ECH, SAG, JOW, and KGA have received consulting fees and/or provided compensated expert testimony on SARS-CoV-2 and the COVID-19 pandemic. MK has participated in the second WHO mission to China to study the origins of the pandemic and has served as scientific advisor on emerging disease preparedness to the Guangdong CDC prior to 2020.
+Data and materials availability:
+Data and code for this manuscript are available from (
+53
+). We acquired the Weibo data set from (
+26
+).
+Supplementary Materials
+This PDF file includes:
+Materials and Methods
+Supplementary Text
+Figs. S1 to S18
+Tables S1 to S12
+References (
+54
+–
+81
+)
+Data S1 and S2
+Click here for additional data file.
+Other Supplementary Material for this manuscript includes the following:
+MDAR Reproducibility Checklist
+Click here for additional data file.
+References and Notes
+1
+Sina Finance, “Wuhan pneumonia of unknown cause cases isolated, test results to be announced ASAP” (Sina Finance, 2019);
+https://finance.sina.cn/2019-12-31/detail-iihnzahk1074832.d.html?from=wap
+.
+2
+Wuhan Municipal Health Commission, “Wuhan Municipal Health Commission’s briefing on the current situation of pneumonia in our city” (Wuham Municipal Health Commission, 2019);
+https://web.archive.org/web/20200131202951/http:/wjw.wuhan.gov.cn/front/web/showDetail/2019123108989
+.
+3
+World Health Organization, “COVID-19 – China” (WHO, 2020);
+https://www.who.int/emergencies/disease-outbreak-news/item/2020-DON229
+.
+4
+The Novel Coronavirus Pneumonia Emergency Response Epidemiology Team
+,
+The epidemiological characteristics of an outbreak of 2019 novel coronavirus diseases (COVID-19) – China, 2020
+.
+China CDC Wkly
+2
+,
+113
+–
+122
+(
+2020
+).
+10.46234/ccdcw2020.032
+34594836
+PMC8392929
+5
+M.
+Worobey
+,
+Dissecting the early COVID-19 cases in Wuhan
+.
+Science
+374
+,
+1202
+–
+1204
+(
+2021
+).
+10.1126/science.abm4454
+34793199
+6
+C.
+Huang
+,
+Y.
+Wang
+,
+X.
+Li
+,
+L.
+Ren
+,
+J.
+Zhao
+,
+Y.
+Hu
+,
+L.
+Zhang
+,
+G.
+Fan
+,
+J.
+Xu
+,
+X.
+Gu
+,
+Z.
+Cheng
+,
+T.
+Yu
+,
+J.
+Xia
+,
+Y.
+Wei
+,
+W.
+Wu
+,
+X.
+Xie
+,
+W.
+Yin
+,
+H.
+Li
+,
+M.
+Liu
+,
+Y.
+Xiao
+,
+H.
+Gao
+,
+L.
+Guo
+,
+J.
+Xie
+,
+G.
+Wang
+,
+R.
+Jiang
+,
+Z.
+Gao
+,
+Q.
+Jin
+,
+J.
+Wang
+,
+B.
+Cao
+,
+Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China
+.
+Lancet
+395
+,
+497
+–
+506
+(
+2020
+).
+10.1016/S0140-6736(20)30183-5
+31986264
+PMC7159299
+7
+World Health Organization, “WHO-convened global study of origins of SARS-CoV-2: China Part” (WHO, 2021);
+https://www.who.int/publications/i/item/who-convened-global-study-of-origins-of-sars-cov-2-china-part
+.
+8
+X.
+Xiao
+,
+C.
+Newman
+,
+C. D.
+Buesching
+,
+D. W.
+Macdonald
+,
+Z.-M.
+Zhou
+,
+Animal sales from Wuhan wet markets immediately prior to the COVID-19 pandemic
+.
+Sci. Rep.
+11
+,
+11898
+(
+2021
+).
+10.1038/s41598-021-91470-2
+34099828
+PMC8184983
+9
+C. M.
+Freuling
+,
+A.
+Breithaupt
+,
+T.
+Müller
+,
+J.
+Sehl
+,
+A.
+Balkema-Buschmann
+,
+M.
+Rissmann
+,
+A.
+Klein
+,
+C.
+Wylezich
+,
+D.
+Höper
+,
+K.
+Wernike
+,
+A.
+Aebischer
+,
+D.
+Hoffmann
+,
+V.
+Friedrichs
+,
+A.
+Dorhoi
+,
+M. H.
+Groschup
+,
+M.
+Beer
+,
+T. C.
+Mettenleiter
+,
+Susceptibility of raccoon dogs for experimental SARS-CoV-2 infection
+.
+Emerg. Infect. Dis.
+26
+,
+2982
+–
+2985
+(
+2020
+).
+10.3201/eid2612.203733
+33089771
+PMC7706974
+10
+W. K.
+Jo
+,
+E. F.
+de Oliveira-Filho
+,
+A.
+Rasche
+,
+A. D.
+Greenwood
+,
+K.
+Osterrieder
+,
+J. F.
+Drexler
+,
+Potential zoonotic sources of SARS-CoV-2 infections
+.
+Transbound. Emerg. Dis.
+68
+,
+1824
+–
+1834
+(
+2021
+).
+10.1111/tbed.13872
+33034151
+PMC7675418
+11
+I. R.
+Fischhoff
+,
+A. A.
+Castellanos
+,
+J. P. G. L. M.
+Rodrigues
+,
+A.
+Varsani
+,
+B. A.
+Han
+,
+Predicting the zoonotic capacity of mammals to transmit SARS-CoV-2
+.
+Proc. Biol. Sci.
+288
+,
+20211651
+(
+2021
+).
+10.1098/rspb.2021.1651
+34784766
+PMC8596006
+12
+W. Guizhen, “Chinese CDC disease control report” (see data S1).
+13
+Xinhua News, “Good news! Phased progress made in tracing the origin of the coronavirus” (Xinhua News, 2020);
+http://www.xinhuanet.com/politics/2020-01/26/c_1125503792.htm
+.
+14
+Beijing News, “Huanan Seafood Market in the pneumonia of unexplained incident” (Beijing News, 2020);
+http://www.bjnews.com.cn/feature/2020/01/02/669054.html
+.
+15
+Chinese Center for Disease Control and Prevention, “Chinese Center for Disease Control and Prevention detects large quantity of novel coronavirus in Wuhan Huanan Seafood Market” (Chinese CDC, 2020);
+https://www.chinacdc.cn/yw_9324/202001/t20200127_211469.html
+.
+16
+Yicai Global, “China detects large quantity of novel coronavirus at Wuhan Seafood Market” (Yicai Global, 2020);
+https://www.yicaiglobal.com/opinion/yicai.global/china-detects-large-quantity-of-novel-coronavirus-at-wuhan-seafood-market
+.
+17
+Chinese Center for Disease Control and Prevention, “China CDC calls on the public to protect themselves” (Chinese CDC, 2020);
+https://www.chinacdc.cn/yw_9324/202001/t20200128_211498.html
+.
+18
+Chinese Center for Disease Control and Prevention, “On the front line, disease control warriors race against the new coronavirus” (Chinese CDC, 2020);
+https://www.chinacdc.cn/yw_9324/202002/t20200201_212137.html
+.
+19
+Xinhua News, “China detects large quantity of novel coronavirus at Wuhan seafood market” (Xinhua News, 2020);
+https://web.archive.org/web/20200126230041/http://www.xinhuanet.com/english/2020-01/27/c_138735677.htm
+.
+20
+Z.
+Shi
+,
+Z.
+Hu
+,
+A review of studies on animal reservoirs of the SARS coronavirus
+.
+Virus Res.
+133
+,
+74
+–
+87
+(
+2008
+).
+10.1016/j.virusres.2007.03.012
+17451830
+PMC7114516
+21
+W. B.
+Karesh
+,
+R. A.
+Cook
+,
+E. L.
+Bennett
+,
+J.
+Newcomb
+,
+Wildlife trade and global disease emergence
+.
+Emerg. Infect. Dis.
+11
+,
+1000
+–
+1002
+(
+2005
+).
+10.3201/eid1107.050194
+16022772
+PMC3371803
+22
+N. D.
+Wolfe
+,
+P.
+Daszak
+,
+A. M.
+Kilpatrick
+,
+D. S.
+Burke
+,
+Bushmeat hunting, deforestation, and prediction of zoonoses emergence
+.
+Emerg. Infect. Dis.
+11
+,
+1822
+–
+1827
+(
+2005
+).
+10.3201/eid1112.040789
+16485465
+PMC3367616
+23
+C. K.
+Johnson
+,
+P. L.
+Hitchens
+,
+P. S.
+Pandit
+,
+J.
+Rushmore
+,
+T. S.
+Evans
+,
+C. C. W.
+Young
+,
+M. M.
+Doyle
+,
+Global shifts in mammalian population trends reveal key predictors of virus spillover risk
+.
+Proc. Biol. Sci.
+287
+,
+20192736
+(
+2020
+).
+10.1098/rspb.2019.2736
+32259475
+PMC7209068
+24
+G. Gao, W. Liu, P. Liu, W. Lei, Z. Jia, X. He, L.-L. Liu, W. Shi, Y. Tan, S. Zou, X. Zhao, G. Wong, J. Wang, F. Wang, G. Wang, K. Qin, R. Gao, J. Zhang, M. Li, W. Xiao, Y. Guo, Z. Xu, Y. Zhao, J. Song, J. Zhang, W. Zhen, W. Zhou, B. Ye, J. Song, M. Yang, W. Zhou, Y. Bi, K. Cai, D. Wang, W. Tan, J. Han, W. Xu, G. Wu, “Surveillance of SARS-CoV-2 in the environment and animal samples of the Huanan Seafood Market” [Preprint] (Research Square, 2022);
+https://www.researchsquare.com/article/rs-1370392/v1
+.
+10.21203/rs.3.rs-1370392/v1
+25
+Material and methods are available as supplementary materials.
+26
+Z.
+Peng
+,
+R.
+Wang
+,
+L.
+Liu
+,
+H.
+Wu
+,
+Exploring urban spatial features of COVID-19 transmission in Wuhan based on social media data
+.
+ISPRS Int. J. Geoinf.
+9
+,
+402
+(
+2020
+).
+10.3390/ijgi9060402
+27
+WorldPop, “WorldPop: Open spatial demographic data and research” (2020);
+http://worldpop.org
+.
+28
+A. J.
+Tatem
+,
+WorldPop, open data for spatial demography
+.
+Sci. Data
+4
+,
+170004
+(
+2017
+).
+10.1038/sdata.2017.4
+28140397
+PMC5283060
+29
+M.
+O’Driscoll
+,
+G.
+Ribeiro Dos Santos
+,
+L.
+Wang
+,
+D. A. T.
+Cummings
+,
+A. S.
+Azman
+,
+J.
+Paireau
+,
+A.
+Fontanet
+,
+S.
+Cauchemez
+,
+H.
+Salje
+,
+Age-specific mortality and immunity patterns of SARS-CoV-2
+.
+Nature
+590
+,
+140
+–
+145
+(
+2021
+).
+10.1038/s41586-020-2918-0
+33137809
+30
+A.
+Rambaut
+,
+E. C.
+Holmes
+,
+Á.
+O’Toole
+,
+V.
+Hill
+,
+J. T.
+McCrone
+,
+C.
+Ruis
+,
+L.
+du Plessis
+,
+O. G.
+Pybus
+,
+A dynamic nomenclature proposal for SARS-CoV-2 lineages to assist genomic epidemiology
+.
+Nat. Microbiol.
+5
+,
+1403
+–
+1407
+(
+2020
+).
+10.1038/s41564-020-0770-5
+32669681
+PMC7610519
+31
+outbreak.info, “SARS-CoV-2 (hCoV-19) mutation reports: Lineage/mutation tracker” (outbreak.info, 2022);
+https://outbreak.info/situation-reports
+.
+32
+R.
+Lu
+,
+X.
+Zhao
+,
+J.
+Li
+,
+P.
+Niu
+,
+B.
+Yang
+,
+H.
+Wu
+,
+W.
+Wang
+,
+H.
+Song
+,
+B.
+Huang
+,
+N.
+Zhu
+,
+Y.
+Bi
+,
+X.
+Ma
+,
+F.
+Zhan
+,
+L.
+Wang
+,
+T.
+Hu
+,
+H.
+Zhou
+,
+Z.
+Hu
+,
+W.
+Zhou
+,
+L.
+Zhao
+,
+J.
+Chen
+,
+Y.
+Meng
+,
+J.
+Wang
+,
+Y.
+Lin
+,
+J.
+Yuan
+,
+Z.
+Xie
+,
+J.
+Ma
+,
+W. J.
+Liu
+,
+D.
+Wang
+,
+W.
+Xu
+,
+E. C.
+Holmes
+,
+G. F.
+Gao
+,
+G.
+Wu
+,
+W.
+Chen
+,
+W.
+Shi
+,
+W.
+Tan
+,
+Genomic characterisation and epidemiology of 2019 novel coronavirus: Implications for virus origins and receptor binding
+.
+Lancet
+395
+,
+565
+–
+574
+(
+2020
+).
+10.1016/S0140-6736(20)30251-8
+32007145
+PMC7159086
+33
+L.
+Li
+,
+L.
+Yang
+,
+H.
+Zhu
+,
+R.
+Dai
+,
+Explorative analysis of Wuhan Intra-urban human mobility using social media check-in data
+.
+PLOS ONE
+10
+,
+e0135286
+(
+2015
+).
+10.1371/journal.pone.0135286
+26288273
+PMC4545943
+34
+D.
+Majra
+,
+J.
+Benson
+,
+J.
+Pitts
+,
+J.
+Stebbing
+,
+SARS-CoV-2 (COVID-19) superspreader events
+.
+J. Infect.
+82
+,
+36
+–
+40
+(
+2021
+).
+10.1016/j.jinf.2020.11.021
+33245943
+PMC7685932
+35
+Epoch Times, “[Exclusive] The secret of Wuhan Huanan Seafood Market testing” (Epoch Times, 2020);
+https://www.epochtimes.com/gb/20/5/31/n12150755.htm
+.
+36
+Wuhan Municipal Bureau of Landscape Architecture and Forestry, “Administrative penalties in 2019” (Wuhan Municipal Bureau of Landscape Architecture and Forestry, 2019);
+https://web.archive.org/web/20211117124950/http://ylj.wuhan.gov.cn/zwgk/zwxxgkzl_12298/cfqz/xzcf/202011/t20201110_1499879.shtml
+.
+37
+Y.-Z.
+Zhang
+,
+E. C.
+Holmes
+,
+A genomic perspective on the origin and emergence of SARS-CoV-2
+.
+Cell
+181
+,
+223
+–
+227
+(
+2020
+).
+10.1016/j.cell.2020.03.035
+32220310
+PMC7194821
+38
+J. E. Pekar, A. Magee, E. Parker, N. Moshiri, K. Izhikevich, J. L. Havens, K. Gangavarapu, L. M. Malpica Serrano, A. Crits-Christoph, N. L. Matteson, M. Zeller, J. I. Levy, J. C. Wang, S. Hughes, J. Lee, H. Park, M.-S. Park, K. Ching Zi Yan, R. T. Pin Lin, M. N. Mat Isa, Y. M. Noor, T. I. Vasylyeva, R. F. Garry, E. C. Holmes, A. Rambaut, M. A. Suchard, K. G. Andersen, M. Worobey, J. O. Wertheim, “SARS-CoV-2 emergence very likely resulted from at least two zoonotic events” (Zenodo, 2022);
+https://zenodo.org/record/6291628#.YtbMInbMKUk
+.
+39
+N.
+Chen
+,
+M.
+Zhou
+,
+X.
+Dong
+,
+J.
+Qu
+,
+F.
+Gong
+,
+Y.
+Han
+,
+Y.
+Qiu
+,
+J.
+Wang
+,
+Y.
+Liu
+,
+Y.
+Wei
+,
+J.
+Xia
+,
+T.
+Yu
+,
+X.
+Zhang
+,
+L.
+Zhang
+,
+Epidemiological and clinical characteristics of 99 cases of 2019 novel coronavirus pneumonia in Wuhan, China: A descriptive study
+.
+Lancet
+395
+,
+507
+–
+513
+(
+2020
+).
+10.1016/S0140-6736(20)30211-7
+32007143
+PMC7135076
+40
+Z.
+Li
+,
+X.
+Guan
+,
+N.
+Mao
+,
+H.
+Luo
+,
+Y.
+Qin
+,
+N.
+He
+,
+Z.
+Zhu
+,
+J.
+Yu
+,
+Y.
+Li
+,
+J.
+Liu
+,
+Z.
+An
+,
+W.
+Gao
+,
+X.
+Wang
+,
+X.
+Sun
+,
+T.
+Song
+,
+X.
+Yang
+,
+M.
+Wu
+,
+X.
+Wu
+,
+W.
+Yao
+,
+Z.
+Peng
+,
+J.
+Sun
+,
+L.
+Wang
+,
+Q.
+Guo
+,
+N.
+Xiang
+,
+J.
+Liu
+,
+B.
+Zhang
+,
+X.
+Su
+,
+L.
+Rodewald
+,
+L.
+Li
+,
+W.
+Xu
+,
+H.
+Shen
+,
+Z.
+Feng
+,
+G. F.
+Gao
+,
+Antibody seroprevalence in the epicenter Wuhan, Hubei, and six selected provinces after containment of the first epidemic wave of COVID-19 in China
+.
+Lancet Reg Health West Pac
+8
+,
+100094
+(
+2021
+).
+10.1016/j.lanwpc.2021.100094
+33585828
+PMC7864613
+41
+Z.
+He
+,
+L.
+Ren
+,
+J.
+Yang
+,
+L.
+Guo
+,
+L.
+Feng
+,
+C.
+Ma
+,
+X.
+Wang
+,
+Z.
+Leng
+,
+X.
+Tong
+,
+W.
+Zhou
+,
+G.
+Wang
+,
+T.
+Zhang
+,
+Y.
+Guo
+,
+C.
+Wu
+,
+Q.
+Wang
+,
+M.
+Liu
+,
+C.
+Wang
+,
+M.
+Jia
+,
+X.
+Hu
+,
+Y.
+Wang
+,
+X.
+Zhang
+,
+R.
+Hu
+,
+J.
+Zhong
+,
+J.
+Yang
+,
+J.
+Dai
+,
+L.
+Chen
+,
+X.
+Zhou
+,
+J.
+Wang
+,
+W.
+Yang
+,
+C.
+Wang
+,
+Seroprevalence and humoral immune durability of anti-SARS-CoV-2 antibodies in Wuhan, China: A longitudinal, population-level, cross-sectional study
+.
+Lancet
+397
+,
+1075
+–
+1084
+(
+2021
+).
+10.1016/S0140-6736(21)00238-5
+33743869
+PMC7972311
+42
+E. C.
+Holmes
+,
+S. A.
+Goldstein
+,
+A. L.
+Rasmussen
+,
+D. L.
+Robertson
+,
+A.
+Crits-Christoph
+,
+J. O.
+Wertheim
+,
+S. J.
+Anthony
+,
+W. S.
+Barclay
+,
+M. F.
+Boni
+,
+P. C.
+Doherty
+,
+J.
+Farrar
+,
+J. L.
+Geoghegan
+,
+X.
+Jiang
+,
+J. L.
+Leibowitz
+,
+S. J. D.
+Neil
+,
+T.
+Skern
+,
+S. R.
+Weiss
+,
+M.
+Worobey
+,
+K. G.
+Andersen
+,
+R. F.
+Garry
+,
+A.
+Rambaut
+,
+The origins of SARS-CoV-2: A critical review
+.
+Cell
+184
+,
+4848
+–
+4856
+(
+2021
+).
+10.1016/j.cell.2021.08.017
+34480864
+PMC8373617
+43
+J.
+Pekar
+,
+M.
+Worobey
+,
+N.
+Moshiri
+,
+K.
+Scheffler
+,
+J. O.
+Wertheim
+,
+Timing the SARS-CoV-2 index case in Hubei province
+.
+Science
+372
+,
+412
+–
+417
+(
+2021
+).
+10.1126/science.abf8003
+33737402
+PMC8139421
+44
+L.
+Chang
+,
+W.
+Hou
+,
+L.
+Zhao
+,
+Y.
+Zhang
+,
+Y.
+Wang
+,
+L.
+Wu
+,
+T.
+Xu
+,
+L.
+Wang
+,
+J.
+Wang
+,
+J.
+Ma
+,
+L.
+Wang
+,
+J.
+Zhao
+,
+J.
+Xu
+,
+J.
+Dong
+,
+Y.
+Yan
+,
+R.
+Yang
+,
+Y.
+Li
+,
+F.
+Guo
+,
+W.
+Cheng
+,
+Y.
+Su
+,
+J.
+Zeng
+,
+W.
+Han
+,
+T.
+Cheng
+,
+J.
+Zhang
+,
+Q.
+Yuan
+,
+N.
+Xia
+,
+L.
+Wang
+,
+The prevalence of antibodies to SARS-CoV-2 among blood donors in China
+.
+Nat. Commun.
+12
+,
+1383
+(
+2021
+).
+10.1038/s41467-021-21503-x
+33654063
+PMC7925561
+45
+L.
+Chang
+,
+L.
+Zhao
+,
+Y.
+Xiao
+,
+T.
+Xu
+,
+L.
+Chen
+,
+Y.
+Cai
+,
+X.
+Dong
+,
+C.
+Wang
+,
+X.
+Xiao
+,
+L.
+Ren
+,
+L.
+Wang
+,
+Serosurvey for SARS-CoV-2 among blood donors in Wuhan, China from September to December 2019
+.
+Protein Cell
+pwac013
+(
+2019
+).
+10.1093/procel/pwac013
+PMC9871965
+36726761
+46
+L.
+Lu
+,
+R. S.
+Sikkema
+,
+F. C.
+Velkers
+,
+D. F.
+Nieuwenhuijse
+,
+E. A. J.
+Fischer
+,
+P. A.
+Meijer
+,
+N.
+Bouwmeester-Vincken
+,
+A.
+Rietveld
+,
+M. C. A.
+Wegdam-Blans
+,
+P.
+Tolsma
+,
+M.
+Koppelman
+,
+L. A. M.
+Smit
+,
+R. W.
+Hakze-van der Honing
+,
+W. H. M.
+van der Poel
+,
+A. N.
+van der Spek
+,
+M. A. H.
+Spierenburg
+,
+R. J.
+Molenaar
+,
+J.
+Rond
+,
+M.
+Augustijn
+,
+M.
+Woolhouse
+,
+J. A.
+Stegeman
+,
+S.
+Lycett
+,
+B. B.
+Oude Munnink
+,
+M. P. G.
+Koopmans
+,
+Adaptation, spread and transmission of SARS-CoV-2 in farmed minks and associated humans in the Netherlands
+.
+Nat. Commun.
+12
+,
+6802
+(
+2021
+).
+10.1038/s41467-021-27096-9
+34815406
+PMC8611045
+47
+H.-L.
+Yen
+,
+T. H. C.
+Sit
+,
+C. J.
+Brackman
+,
+S. S. Y.
+Chuk
+,
+H.
+Gu
+,
+K. W. S.
+Tam
+,
+P. Y. T.
+Law
+,
+G. M.
+Leung
+,
+M.
+Peiris
+,
+L. L. M.
+Poon
+,
+S. M. S.
+Cheng
+,
+L. D. J.
+Chang
+,
+P.
+Krishnan
+,
+D. Y. M.
+Ng
+,
+G. Y. Z.
+Liu
+,
+M. M. Y.
+Hui
+,
+S. Y.
+Ho
+,
+W.
+Su
+,
+S. F.
+Sia
+,
+K.-T.
+Choy
+,
+S. S. Y.
+Cheuk
+,
+S. P. N.
+Lau
+,
+A. W. Y.
+Tang
+,
+J. C. T.
+Koo
+,
+L.
+Yung
+,
+Transmission of SARS-CoV-2 (Variant Delta) from pet hamsters to humans and onward human propagation of the adapted strain: A case study
+.
+Lancet
+399
+,
+1070
+–
+1078
+(
+2022
+).
+10.1016/S0140-6736(22)00326-9
+35279259
+PMC8912929
+48
+M. Standaert, E. Dou, “In search for coronavirus origins, Hubei caves and wildlife farms draw new scrutiny,”
+The Washington Post
+, 11 October 2021;
+https://www.washingtonpost.com/world/asia_pacific/china-covid-bats-caves-hubei/2021/10/10/082eb8b6-1c32-11ec-bea8-308ea134594f_story.html
+.
+49
+X.-D.
+Lin
+,
+W.
+Wang
+,
+Z.-Y.
+Hao
+,
+Z.-X.
+Wang
+,
+W.-P.
+Guo
+,
+X.-Q.
+Guan
+,
+M.-R.
+Wang
+,
+H.-W.
+Wang
+,
+R.-H.
+Zhou
+,
+M.-H.
+Li
+,
+G.-P.
+Tang
+,
+J.
+Wu
+,
+E. C.
+Holmes
+,
+Y.-Z.
+Zhang
+,
+Extensive diversity of coronaviruses in bats from China
+.
+Virology
+507
+,
+1
+–
+10
+(
+2017
+).
+10.1016/j.virol.2017.03.019
+28384506
+PMC7111643
+50
+Q.
+Li
+,
+L.
+Zhou
+,
+M.
+Zhou
+,
+Z.
+Chen
+,
+F.
+Li
+,
+H.
+Wu
+,
+N.
+Xiang
+,
+E.
+Chen
+,
+F.
+Tang
+,
+D.
+Wang
+,
+L.
+Meng
+,
+Z.
+Hong
+,
+W.
+Tu
+,
+Y.
+Cao
+,
+L.
+Li
+,
+F.
+Ding
+,
+B.
+Liu
+,
+M.
+Wang
+,
+R.
+Xie
+,
+R.
+Gao
+,
+X.
+Li
+,
+T.
+Bai
+,
+S.
+Zou
+,
+J.
+He
+,
+J.
+Hu
+,
+Y.
+Xu
+,
+C.
+Chai
+,
+S.
+Wang
+,
+Y.
+Gao
+,
+L.
+Jin
+,
+Y.
+Zhang
+,
+H.
+Luo
+,
+H.
+Yu
+,
+J.
+He
+,
+Q.
+Li
+,
+X.
+Wang
+,
+L.
+Gao
+,
+X.
+Pang
+,
+G.
+Liu
+,
+Y.
+Yan
+,
+H.
+Yuan
+,
+Y.
+Shu
+,
+W.
+Yang
+,
+Y.
+Wang
+,
+F.
+Wu
+,
+T. M.
+Uyeki
+,
+Z.
+Feng
+,
+Epidemiology of human infections with avian influenza A(H7N9) virus in China
+.
+N. Engl. J. Med.
+370
+,
+520
+–
+532
+(
+2014
+).
+10.1056/NEJMoa1304617
+23614499
+PMC6652192
+51
+B.
+Lin
+,
+M. L.
+Dietrich
+,
+R. A.
+Senior
+,
+D. S.
+Wilcove
+,
+A better classification of wet markets is key to safeguarding human health and biodiversity
+.
+Lancet Planet. Health
+5
+,
+e386
+–
+e394
+(
+2021
+).
+10.1016/S2542-5196(21)00112-1
+34119013
+PMC8578676
+52
+T. M.
+Davies
+,
+J. C.
+Marshall
+,
+M. L.
+Hazelton
+,
+Tutorial on kernel estimation of continuous spatial and spatiotemporal relative risk
+.
+Stat. Med.
+37
+,
+1191
+–
+1221
+(
+2018
+).
+10.1002/sim.7577
+29226352
+53
+Data and code for: M. Worobey, J. I. Levy, L. Malpica Serrano, A. Crits-Christoph, J. E. Pekar, S. A. Goldstein, A. L. Rasmussen, M. U. G. Kraemer, C. Newman, M. P. G. Koopmans, M. A. Suchard, J. O. Wertheim, P. Lemey, D. L. Robertson, R. F. Garry, E. C. Holmes, A. Rambaut, K. G. Andersen, The Huanan Seafood Wholesale Market in Wuhan was the early epicenter of the COVID-19, Zenodo (2022); .
+10.5281/zenodo.6786454
+PMC9348750
+35881010
+54
+M. Bondarenko, D. Kerr, A. Sorichetta, A. Tatem, “Census/projection-disaggregated gridded population datasets for 189 countries in 2020 using Built-Settlement Growth Model (BSGM) outputs” (WorldPop, 2020).
+55
+M. L.
+Hazelton
+,
+T. M.
+Davies
+,
+Inference based on kernel estimates of the relative risk function in geographical epidemiology
+.
+Biom. J.
+51
+,
+98
+–
+109
+(
+2009
+).
+10.1002/bimj.200810495
+19197958
+56
+K. G.
+Andersen
+,
+A.
+Rambaut
+,
+W. I.
+Lipkin
+,
+E. C.
+Holmes
+,
+R. F.
+Garry
+,
+The proximal origin of SARS-CoV-2
+.
+Nat. Med.
+26
+,
+450
+–
+452
+(
+2020
+).
+10.1038/s41591-020-0820-9
+32284615
+PMC7095063
+57
+W.
+Wang
+,
+J.-H.
+Tian
+,
+X.
+Chen
+,
+R.-X.
+Hu
+,
+X.-D.
+Lin
+,
+Y.-Y.
+Pei
+,
+J.-X.
+Lv
+,
+J.-J.
+Zheng
+,
+F.-H.
+Dai
+,
+Z.-G.
+Song
+,
+Y.-M.
+Chen
+,
+Y.-Z.
+Zhang
+,
+Coronaviruses in wild animals sampled in and around Wuhan at the beginning of COVID-19 emergence
+.
+Virus Evol.
+8
+,
+veac046
+(
+2022
+).
+10.1093/ve/veac046
+35769892
+PMC9214087
+58
+E. C.
+Holmes
+,
+A.
+Rambaut
+,
+K. G.
+Andersen
+,
+Pandemics: Spend on surveillance, not prediction
+.
+Nature
+558
+,
+180
+–
+182
+(
+2018
+).
+10.1038/d41586-018-05373-w
+29880819
+59
+W.-H.
+Kong
+,
+Y.
+Li
+,
+M.-W.
+Peng
+,
+D.-G.
+Kong
+,
+X.-B.
+Yang
+,
+L.
+Wang
+,
+M.-Q.
+Liu
+,
+SARS-CoV-2 detection in patients with influenza-like illness
+.
+Nat. Microbiol.
+5
+,
+675
+–
+678
+(
+2020
+).
+10.1038/s41564-020-0713-1
+32265517
+60
+J.
+Tao
+,
+H.
+Gao
+,
+S.
+Zhu
+,
+L.
+Yang
+,
+D.
+He
+,
+Influenza versus COVID-19 cases among influenza-like illness patients in travelers from Wuhan to Hong Kong in January 2020
+.
+Int. J. Infect. Dis.
+101
+,
+323
+–
+325
+(
+2020
+).
+10.1016/j.ijid.2020.09.1474
+33011280
+PMC7528737
+61
+J.
+Bai
+,
+F.
+Shi
+,
+J.
+Cao
+,
+H.
+Wen
+,
+F.
+Wang
+,
+S.
+Mubarik
+,
+X.
+Liu
+,
+Y.
+Yu
+,
+J.
+Ding
+,
+C.
+Yu
+,
+The epidemiological characteristics of deaths with COVID-19 in the early stage of epidemic in Wuhan, China
+.
+Glob. Health Res. Policy
+5
+,
+54
+(
+2020
+).
+10.1186/s41256-020-00183-y
+33349271
+PMC7750392
+62
+Q.
+Li
+,
+X.
+Guan
+,
+P.
+Wu
+,
+X.
+Wang
+,
+L.
+Zhou
+,
+Y.
+Tong
+,
+R.
+Ren
+,
+K. S. M.
+Leung
+,
+E. H. Y.
+Lau
+,
+J. Y.
+Wong
+,
+X.
+Xing
+,
+N.
+Xiang
+,
+Y.
+Wu
+,
+C.
+Li
+,
+Q.
+Chen
+,
+D.
+Li
+,
+T.
+Liu
+,
+J.
+Zhao
+,
+M.
+Liu
+,
+W.
+Tu
+,
+C.
+Chen
+,
+L.
+Jin
+,
+R.
+Yang
+,
+Q.
+Wang
+,
+S.
+Zhou
+,
+R.
+Wang
+,
+H.
+Liu
+,
+Y.
+Luo
+,
+Y.
+Liu
+,
+G.
+Shao
+,
+H.
+Li
+,
+Z.
+Tao
+,
+Y.
+Yang
+,
+Z.
+Deng
+,
+B.
+Liu
+,
+Z.
+Ma
+,
+Y.
+Zhang
+,
+G.
+Shi
+,
+T. T. Y.
+Lam
+,
+J. T.
+Wu
+,
+G. F.
+Gao
+,
+B. J.
+Cowling
+,
+B.
+Yang
+,
+G. M.
+Leung
+,
+Z.
+Feng
+,
+Early transmission dynamics in Wuhan, China, of novel coronavirus-infected pneumonia
+.
+N. Engl. J. Med.
+382
+,
+1199
+–
+1207
+(
+2020
+).
+10.1056/NEJMoa2001316
+31995857
+PMC7121484
+63
+Y.
+Jia
+,
+Z.
+Zheng
+,
+Q.
+Zhang
+,
+M.
+Li
+,
+X.
+Liu
+,
+Associations of spatial aggregation between neighborhood facilities and the population of age groups based on points-of-interest data
+.
+Sustainability (Basel)
+12
+,
+1692
+(
+2020
+).
+10.3390/su12041692
+64
+F. Maussion, TimoRoth, R. Bell, F. Li, J. Landmann, M. Dusch, “fmaussion/salem: v0.3.7” (Zenodo, 2021);
+https://zenodo.org/record/596573
+.
+65
+D.
+Wang
+,
+B.
+Hu
+,
+C.
+Hu
+,
+F.
+Zhu
+,
+X.
+Liu
+,
+J.
+Zhang
+,
+B.
+Wang
+,
+H.
+Xiang
+,
+Z.
+Cheng
+,
+Y.
+Xiong
+,
+Y.
+Zhao
+,
+Y.
+Li
+,
+X.
+Wang
+,
+Z.
+Peng
+,
+Clinical characteristics of 138 hospitalized patients with 2019 novel coronavirus-infected pneumonia in Wuhan, China
+.
+JAMA
+323
+,
+1061
+–
+1069
+(
+2020
+).
+10.1001/jama.2020.1585
+32031570
+PMC7042881
+66
+D.
+Wang
+,
+J.
+Cai
+,
+T.
+Shi
+,
+Y.
+Xiao
+,
+X.
+Feng
+,
+M.
+Yang
+,
+W.
+Li
+,
+W.
+Liu
+,
+L.
+Yu
+,
+Z.
+Ye
+,
+T.
+Xu
+,
+J.
+Ma
+,
+M.
+Li
+,
+W.
+Chen
+,
+Epidemiological characteristics and the entire evolution of coronavirus disease 2019 in Wuhan, China
+.
+Respir. Res.
+21
+,
+257
+(
+2020
+).
+10.1186/s12931-020-01525-7
+33032592
+PMC7542568
+67
+F.
+Li
+,
+Y.-Y.
+Li
+,
+M.-J.
+Liu
+,
+L.-Q.
+Fang
+,
+N. E.
+Dean
+,
+G. W. K.
+Wong
+,
+X.-B.
+Yang
+,
+I.
+Longini
+,
+M. E.
+Halloran
+,
+H.-J.
+Wang
+,
+P.-L.
+Liu
+,
+Y.-H.
+Pang
+,
+Y.-Q.
+Yan
+,
+S.
+Liu
+,
+W.
+Xia
+,
+X.-X.
+Lu
+,
+Q.
+Liu
+,
+Y.
+Yang
+,
+S.-Q.
+Xu
+,
+Household transmission of SARS-CoV-2 and risk factors for susceptibility and infectivity in Wuhan: A retrospective observational study
+.
+Lancet Infect. Dis.
+21
+,
+617
+–
+628
+(
+2021
+).
+10.1016/S1473-3099(20)30981-6
+33476567
+PMC7833912
+68
+K.
+Wernike
+,
+A.
+Aebischer
+,
+A.
+Michelitsch
+,
+D.
+Hoffmann
+,
+C.
+Freuling
+,
+A.
+Balkema-Buschmann
+,
+A.
+Graaf
+,
+T.
+Müller
+,
+N.
+Osterrieder
+,
+M.
+Rissmann
+,
+D.
+Rubbenstroth
+,
+J.
+Schön
+,
+C.
+Schulz
+,
+J.
+Trimpert
+,
+L.
+Ulrich
+,
+A.
+Volz
+,
+T.
+Mettenleiter
+,
+M.
+Beer
+,
+Multi-species ELISA for the detection of antibodies against SARS-CoV-2 in animals
+.
+Transbound. Emerg. Dis.
+68
+,
+1779
+–
+1785
+(
+2021
+).
+10.1111/tbed.13926
+33191578
+PMC7753575
+69
+X.
+Zhao
+,
+D.
+Chen
+,
+R.
+Szabla
+,
+M.
+Zheng
+,
+G.
+Li
+,
+P.
+Du
+,
+S.
+Zheng
+,
+X.
+Li
+,
+C.
+Song
+,
+R.
+Li
+,
+J.-T.
+Guo
+,
+M.
+Junop
+,
+H.
+Zeng
+,
+H.
+Lin
+,
+Broad and differential animal angiotensin-converting enzyme 2 receptor usage by SARS-CoV-2
+.
+J. Virol.
+94
+,
+e00940-20
+(
+2020
+).
+10.1128/JVI.00940-20
+32661139
+PMC7459545
+70
+A. Z.
+Mykytyn
+,
+M. M.
+Lamers
+,
+N. M. A.
+Okba
+,
+T. I.
+Breugem
+,
+D.
+Schipper
+,
+P. B.
+van den Doel
+,
+P.
+van Run
+,
+G.
+van Amerongen
+,
+L.
+de Waal
+,
+M. P. G.
+Koopmans
+,
+K. J.
+Stittelaar
+,
+J. M. A.
+van den Brand
+,
+B. L.
+Haagmans
+,
+Susceptibility of rabbits to SARS-CoV-2
+.
+Emerg. Microbes Infect.
+10
+,
+1
+–
+7
+(
+2021
+).
+10.1080/22221751.2020.1868951
+33356979
+PMC7832544
+71
+P.
+Chen
+,
+J.
+Wang
+,
+X.
+Xu
+,
+Y.
+Li
+,
+Y.
+Zhu
+,
+X.
+Li
+,
+M.
+Li
+,
+P.
+Hao
+,
+Molecular dynamic simulation analysis of SARS-CoV-2 spike mutations and evaluation of ACE2 from pets and wild animals for infection risk
+.
+Comput. Biol. Chem.
+96
+,
+107613
+(
+2022
+).
+10.1016/j.compbiolchem.2021.107613
+34896769
+PMC8634692
+72
+V. L.
+Hale
+,
+P. M.
+Dennis
+,
+D. S.
+McBride
+,
+J. M.
+Nolting
+,
+C.
+Madden
+,
+D.
+Huey
+,
+M.
+Ehrlich
+,
+J.
+Grieser
+,
+J.
+Winston
+,
+D.
+Lombardi
+,
+S.
+Gibson
+,
+L.
+Saif
+,
+M. L.
+Killian
+,
+K.
+Lantz
+,
+R. M.
+Tell
+,
+M.
+Torchetti
+,
+S.
+Robbe-Austerman
+,
+M. I.
+Nelson
+,
+S. A.
+Faith
+,
+A. S.
+Bowman
+,
+SARS-CoV-2 infection in free-ranging white-tailed deer
+.
+Nature
+602
+,
+481
+–
+486
+(
+2022
+).
+10.1038/s41586-021-04353-x
+34942632
+PMC8857059
+73
+S. M. Porter, A. E. Hartwig, H. Bielefeldt-Ohmann, A. M. Bosco-Lauth, J. J. Root, Susceptibility of wild canids to severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). bioRxiv 478082 [Preprint] (2022); .
+10.1101/2022.01.27.478082
+74
+L.
+Jemeršić
+,
+I.
+Lojkić
+,
+N.
+Krešić
+,
+T.
+Keros
+,
+T. A.
+Zelenika
+,
+L.
+Jurinović
+,
+D.
+Skok
+,
+I.
+Bata
+,
+J.
+Boras
+,
+B.
+Habrun
+,
+D.
+Brnić
+,
+Investigating the presence of SARS CoV-2 in free-living and captive animals
+.
+Pathogens
+10
+,
+635
+(
+2021
+).
+10.3390/pathogens10060635
+34064271
+PMC8224323
+75
+C. S.
+Lupala
+,
+V.
+Kumar
+,
+X.-D.
+Su
+,
+C.
+Wu
+,
+H.
+Liu
+,
+Computational insights into differential interaction of mammalian angiotensin-converting enzyme 2 with the SARS-CoV-2 spike receptor binding domain
+.
+Comput. Biol. Med.
+141
+,
+105017
+(
+2022
+).
+10.1016/j.compbiomed.2021.105017
+34758907
+PMC8565036
+76
+C. D.
+Eckstrand
+,
+T. J.
+Baldwin
+,
+K. A.
+Rood
+,
+M. J.
+Clayton
+,
+J. K.
+Lott
+,
+R. M.
+Wolking
+,
+D. S.
+Bradway
+,
+T.
+Baszler
+,
+An outbreak of SARS-CoV-2 with high mortality in mink (Neovison vison) on multiple Utah farms
+.
+PLOS Pathog.
+17
+,
+e1009952
+(
+2021
+).
+10.1371/journal.ppat.1009952
+34767598
+PMC8589170
+77
+N.
+Oreshkova
+,
+R. J.
+Molenaar
+,
+S.
+Vreman
+,
+F.
+Harders
+,
+B. B.
+Oude Munnink
+,
+R. W.
+Hakze-van der Honing
+,
+N.
+Gerhards
+,
+P.
+Tolsma
+,
+R.
+Bouwstra
+,
+R. S.
+Sikkema
+,
+M. G.
+Tacken
+,
+M. M.
+de Rooij
+,
+E.
+Weesendorp
+,
+M. Y.
+Engelsma
+,
+C. J.
+Bruschke
+,
+L. A.
+Smit
+,
+M.
+Koopmans
+,
+W. H.
+van der Poel
+,
+A.
+Stegeman
+,
+SARS-CoV-2 infection in farmed minks, the Netherlands, April and May 2020
+.
+Euro Surveill.
+25
+, (
+2020
+).
+10.2807/1560-7917.ES.2020.25.23.2001005
+32553059
+PMC7403642
+78
+A. S.
+Hammer
+,
+M. L.
+Quaade
+,
+T. B.
+Rasmussen
+,
+J.
+Fonager
+,
+M.
+Rasmussen
+,
+K.
+Mundbjerg
+,
+L.
+Lohse
+,
+B.
+Strandbygaard
+,
+C. S.
+Jørgensen
+,
+A.
+Alfaro-Núñez
+,
+M. W.
+Rosenstierne
+,
+A.
+Boklund
+,
+T.
+Halasa
+,
+A.
+Fomsgaard
+,
+G. J.
+Belsham
+,
+A.
+Bøtner
+,
+SARS-CoV-2 transmission between mink (
+Neovison vison
+) and humans, Denmark
+.
+Emerg. Infect. Dis.
+27
+,
+547
+–
+551
+(
+2021
+).
+10.3201/eid2702.203794
+33207152
+PMC7853580
+79
+Z.
+Song
+,
+L.
+Bao
+,
+W.
+Deng
+,
+J.
+Liu
+,
+E.
+Ren
+,
+Q.
+Lv
+,
+M.
+Liu
+,
+F.
+Qi
+,
+T.
+Chen
+,
+R.
+Deng
+,
+F.
+Li
+,
+Y.
+Liu
+,
+Q.
+Wei
+,
+H.
+Gao
+,
+P.
+Yu
+,
+Y.
+Han
+,
+W.
+Zhao
+,
+J.
+Zheng
+,
+X.
+Liang
+,
+F.
+Yang
+,
+C.
+Qin
+,
+Integrated histopathological, lipidomic, and metabolomic profiles reveal mink is a useful animal model to mimic the pathogenicity of severe COVID-19 patients
+.
+Signal Transduct. Target. Ther.
+7
+,
+29
+(
+2022
+).
+10.1038/s41392-022-00891-6
+35091528
+PMC8795751
+80
+H.-L.
+Zhang
+,
+Y.-M.
+Li
+,
+J.
+Sun
+,
+Y.-Y.
+Zhang
+,
+T.-Y.
+Wang
+,
+M.-X.
+Sun
+,
+M.-H.
+Wang
+,
+Y.-L.
+Yang
+,
+X.-L.
+Hu
+,
+Y.-D.
+Tang
+,
+J.
+Zhao
+,
+X.
+Cai
+,
+Evaluating angiotensin-converting enzyme 2-mediated SARS-CoV-2 entry across species
+.
+J. Biol. Chem.
+296
+,
+100435
+(
+2021
+).
+10.1016/j.jbc.2021.100435
+33610551
+PMC7892319
+81
+K. L. Stout, “‘Wuhan SARS’: Tracing the origin of the new virus to China’s wild animal markets” (YouTube, 2020);
+https://www.youtube.com/watch?v=Je0_U2ym_r0
+.

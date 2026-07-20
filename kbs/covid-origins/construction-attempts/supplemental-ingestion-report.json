@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-07-20",
+  "schema_version": "epr.covid-ingestion-supplement.v1",
+  "source_count": 2,
+  "sources": [
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9220909/",
+      "id": "pmc:PMC9220909",
+      "identifiers": [
+        "PMC9220909"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC9220909.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC9220909.txt",
+      "raw_sha256": "8d9e869f2d6c9124eb3cf9a7450d5b54fee6a80586ebf685972935859e255294",
+      "reliability": "peer-reviewed",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9220909/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC9220909&retmode=xml",
+      "role": "Market-amplification alternative and within-market spatial critique",
+      "source_path": "sources/pmc-PMC9220909.md",
+      "status": "ingested",
+      "title": "SARS-CoV-2 infection at the Huanan seafood market"
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10134824/",
+      "id": "pmc:PMC10134824",
+      "identifiers": [
+        "PMC10134824"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC10134824.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC10134824.txt",
+      "raw_sha256": "28e5c32dde0e85d16b5b047a0d81d9728731050ee7cf4654ee2ace0440fbd539",
+      "reliability": "peer-reviewed",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10134824/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC10134824&retmode=xml",
+      "role": "Hypothesis definitions and genomic tests of laboratory adaptation",
+      "source_path": "sources/pmc-PMC10134824.md",
+      "status": "ingested",
+      "title": "A Critical Analysis of the Evidence for the SARS-CoV-2 Origin Hypotheses"
+    }
+  ],
+  "status_counts": {
+    "ingested": 2
+  }
+}

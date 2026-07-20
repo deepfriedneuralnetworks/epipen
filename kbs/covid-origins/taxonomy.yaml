@@ -1,0 +1,35 @@
+origins:
+  description: Competing causal routes into the first humans and the distinctions needed to compare them.
+  nodes:
+    hypothesis-space: Zoonotic, field-exposure, natural-virus handling, adaptation, construction, cold-chain, and deliberate routes.
+
+epidemiology:
+  description: Early human cases, market exposures, environmental sampling, and ascertainment.
+  nodes:
+    market-and-ascertainment: Huanan as observed early focus versus inferred spillover site or amplifier.
+
+phylogenetics:
+  description: What early sequence diversity can and cannot identify about introductions and timing.
+  nodes:
+    early-lineages-and-timing: Lineages A/B, rooting, multiple introductions, recovered sequences, and model sensitivity.
+
+genomics:
+  description: Viral features invoked to distinguish natural evolution from purposeful construction.
+  nodes:
+    furin-site-and-engineering: Unusualness, natural comparators, mechanism specificity, and missing denominators.
+
+laboratory:
+  description: Direct records and missing links for proposed or actual coronavirus research.
+  nodes:
+    defuse-and-wiv: Proposed work, implementation uncertainty, precursor holdings, biosafety, and incident evidence.
+
+methods:
+  description: How explicit inference exposes and sometimes magnifies disagreement.
+  nodes:
+    bayesian-disagreement: Priors, factor dependence, Huanan likelihoods, model error, and model checks.
+
+adjudication:
+  description: What moved the judges, the current assessment, and the evidence most likely to update it.
+  nodes:
+    judges-and-update-frontier: Transparent verdicts, dated synthesis, non-closure, and decisive missing records.
+

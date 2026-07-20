@@ -1,0 +1,12 @@
+{
+  "pdf_bytes": 1007917,
+  "ref": "https://www.who.int/publications/m/item/independent-assessment-of-the-origins-of-sars-cov-2-from-the-scientific-advisory-group-for-the-origins-of-novel-pathogens",
+  "retrieval_kind": "who-pdf-full-text",
+  "retrieval_sha256": "2adb7806dffff08be58e200b1480936ad2e11de40555d68daf8703136d06a75f",
+  "retrieval_url": "https://cdn.who.int/media/docs/default-source/documents/epp/sago/independent-assessment-of-the-origins-of-sars-cov-2-by-sago.pdf?download=true&sfvrsn=b0f90ad4_6",
+  "retrieved_at": "2026-07-20",
+  "retrieved_title": "",
+  "sha256": "5ba4bc5062d8305e04e44c3f37746894c3520cae047dc649d55687f8b7fd0349",
+  "source_id": "url:who-sago-2025-assessment",
+  "title": "Independent assessment of the origins of SARS-CoV-2"
+}

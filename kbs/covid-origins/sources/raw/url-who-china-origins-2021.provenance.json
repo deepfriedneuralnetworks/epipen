@@ -1,0 +1,12 @@
+{
+  "pdf_bytes": 6134175,
+  "ref": "https://www.who.int/publications/m/item/who-convened-global-study-of-the-origins-of-sars-cov-2",
+  "retrieval_kind": "who-pdf-full-text",
+  "retrieval_sha256": "837b2065456379582949282cc70a336081847b1ad5e1326146272efae6bffc25",
+  "retrieval_url": "https://www.who.int/docs/default-source/coronaviruse/who-convened-global-study-of-origins-of-sars-cov-2-china-part-joint-report.pdf",
+  "retrieved_at": "2026-07-20",
+  "retrieved_title": "",
+  "sha256": "b9b03ec55895ebc78405764903a66e3acf0c3ae9738aa265c5b66f142a87e9de",
+  "source_id": "url:who-china-origins-2021",
+  "title": "WHO-convened global study of origins of SARS-CoV-2: China Part"
+}

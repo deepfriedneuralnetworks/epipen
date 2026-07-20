@@ -1,0 +1,13 @@
+scope:
+  - origins/hypothesis-space
+  - epidemiology/market-and-ascertainment
+  - phylogenetics/early-lineages-and-timing
+  - genomics/furin-site-and-engineering
+  - laboratory/defuse-and-wiv
+  - methods/bayesian-disagreement
+  - adjudication/judges-and-update-frontier
+rules:
+  - applies_to: status=established
+    min_supporting: 2
+    min_reliability: peer-reviewed
+

@@ -1,0 +1,345 @@
+{
+  "retrieved_at": "2026-07-20",
+  "schema_version": "epr.covid-ingestion.v1",
+  "source_count": 18,
+  "sources": [
+    {
+      "canonical_url": "https://www.astralcodexten.com/p/practically-a-book-review-rootclaim",
+      "id": "url:acx-rootclaim-debate",
+      "identifiers": [],
+      "ingest_scope": "web-essay-full-page-text",
+      "provenance_path": "sources/raw/url-acx-rootclaim-debate.provenance.json",
+      "raw_path": "sources/raw/url-acx-rootclaim-debate.txt",
+      "raw_sha256": "1a764a73f666136d368042462b46eef1a0b53f75b165ad6daa1a10ea62306b23",
+      "reliability": "blog",
+      "retrieval_ref": "https://www.astralcodexten.com/p/practically-a-book-review-rootclaim",
+      "retrieval_url": "https://www.astralcodexten.com/p/practically-a-book-review-rootclaim",
+      "role": "Independent narrative reconstruction and cross-analysis of the debate",
+      "source_path": "sources/url-acx-rootclaim-debate.md",
+      "status": "ingested",
+      "title": "Practically-A-Book Review: Rootclaim $100,000 Lab Leak Debate"
+    },
+    {
+      "canonical_url": "https://drive.google.com/file/d/1YhmkYB32RpGsXvQTsX4xZ0Yul1wiwh8Z/view",
+      "id": "url:judge-will-decision",
+      "identifiers": [],
+      "ingest_scope": "google-drive-pdf-full-text",
+      "provenance_path": "sources/raw/url-judge-will-decision.provenance.json",
+      "raw_path": "sources/raw/url-judge-will-decision.txt",
+      "raw_sha256": "daf7754e73cfd9a7454fa862bda6266b6e63290be19be573130dfc11b67c5aed",
+      "reliability": "expert-analysis",
+      "retrieval_ref": "https://drive.google.com/file/d/1YhmkYB32RpGsXvQTsX4xZ0Yul1wiwh8Z/view",
+      "retrieval_url": "https://drive.google.com/uc?export=download&id=1YhmkYB32RpGsXvQTsX4xZ0Yul1wiwh8Z",
+      "role": "Judge Will's written decision",
+      "source_path": "sources/url-judge-will-decision.md",
+      "status": "ingested",
+      "title": "Will van Treuren's decision in the Rootclaim COVID origins debate"
+    },
+    {
+      "canonical_url": "https://drive.google.com/file/d/1aHlhPd-16EOabzXhiajT5PBm3uVCAG3T/view",
+      "id": "url:judge-eric-decision",
+      "identifiers": [],
+      "ingest_scope": "google-drive-pdf-full-text",
+      "provenance_path": "sources/raw/url-judge-eric-decision.provenance.json",
+      "raw_path": "sources/raw/url-judge-eric-decision.txt",
+      "raw_sha256": "46f10314755ad48e1c49bcc232d8f2bcb9332efea0a7193323fd0ffb0bc49b6a",
+      "reliability": "expert-analysis",
+      "retrieval_ref": "https://drive.google.com/file/d/1aHlhPd-16EOabzXhiajT5PBm3uVCAG3T/view",
+      "retrieval_url": "https://drive.google.com/uc?export=download&id=1aHlhPd-16EOabzXhiajT5PBm3uVCAG3T",
+      "role": "Judge Eric's written decision",
+      "source_path": "sources/url-judge-eric-decision.md",
+      "status": "ingested",
+      "title": "Eric Stansifer's decision in the Rootclaim COVID origins debate"
+    },
+    {
+      "canonical_url": "https://michaelweissman.substack.com/p/an-inconvenient-probability-v57",
+      "id": "url:weissman-inconvenient-probability",
+      "identifiers": [],
+      "ingest_scope": "web-essay-full-page-text",
+      "provenance_path": "sources/raw/url-weissman-inconvenient-probability.provenance.json",
+      "raw_path": "sources/raw/url-weissman-inconvenient-probability.txt",
+      "raw_sha256": "410f1bce4895fc9e0de2d647577971abcddd6b69f7b215d9863c595b95c3f414",
+      "reliability": "expert-analysis",
+      "retrieval_ref": "https://michaelweissman.substack.com/p/an-inconvenient-probability-v57",
+      "retrieval_url": "https://michaelweissman.substack.com/p/an-inconvenient-probability-v57",
+      "role": "Independent Bayesian analysis favoring a research-related origin",
+      "source_path": "sources/url-weissman-inconvenient-probability.md",
+      "status": "ingested",
+      "title": "An Inconvenient Probability (living version)"
+    },
+    {
+      "canonical_url": "https://blog.rootclaim.com/covid-origins-debate-response-to-scott-alexander/",
+      "id": "url:rootclaim-response-to-scott",
+      "identifiers": [],
+      "ingest_scope": "web-essay-full-page-text",
+      "provenance_path": "sources/raw/url-rootclaim-response-to-scott.provenance.json",
+      "raw_path": "sources/raw/url-rootclaim-response-to-scott.txt",
+      "raw_sha256": "3b6ec6aec6bc7f05ae65b966ef6b1192e62e88e12ed562955232f9dfbf1df99e",
+      "reliability": "advocacy-analysis",
+      "retrieval_ref": "https://blog.rootclaim.com/covid-origins-debate-response-to-scott-alexander/",
+      "retrieval_url": "https://blog.rootclaim.com/covid-origins-debate-response-to-scott-alexander/",
+      "role": "Rootclaim's response and defense of its likelihood assignments",
+      "source_path": "sources/url-rootclaim-response-to-scott.md",
+      "status": "ingested",
+      "title": "COVID origins debate: Response to Scott Alexander"
+    },
+    {
+      "attempts": [
+        {
+          "ref": "https://www.youtube.com/watch?v=Y1vaooTKHCM",
+          "result": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+          "retrieved_at": "2026-07-20"
+        }
+      ],
+      "canonical_url": "https://www.youtube.com/watch?v=Y1vaooTKHCM",
+      "id": "url:debate-session-1-transcript",
+      "identifiers": [],
+      "ingest_scope": "none",
+      "provenance_path": null,
+      "raw_path": null,
+      "raw_sha256": null,
+      "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "reliability": "primary-debate-record",
+      "retrieval_ref": "https://www.youtube.com/watch?v=Y1vaooTKHCM",
+      "retrieval_url": "https://www.youtube.com/watch?v=Y1vaooTKHCM",
+      "role": "Session 1 auto-generated English transcript",
+      "source_path": null,
+      "status": "skipped",
+      "title": "Rootclaim COVID origins debate session 1: epidemiology"
+    },
+    {
+      "attempts": [
+        {
+          "ref": "https://www.youtube.com/watch?v=KdORmvU8MLI",
+          "result": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+          "retrieved_at": "2026-07-20"
+        }
+      ],
+      "canonical_url": "https://www.youtube.com/watch?v=KdORmvU8MLI",
+      "id": "url:debate-session-2-transcript",
+      "identifiers": [],
+      "ingest_scope": "none",
+      "provenance_path": null,
+      "raw_path": null,
+      "raw_sha256": null,
+      "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "reliability": "primary-debate-record",
+      "retrieval_ref": "https://www.youtube.com/watch?v=KdORmvU8MLI",
+      "retrieval_url": "https://www.youtube.com/watch?v=KdORmvU8MLI",
+      "role": "Session 2 auto-generated English transcript",
+      "source_path": null,
+      "status": "skipped",
+      "title": "Rootclaim COVID origins debate session 2: viral genetics"
+    },
+    {
+      "attempts": [
+        {
+          "ref": "https://www.youtube.com/watch?v=d1dbfoK8nSE",
+          "result": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+          "retrieved_at": "2026-07-20"
+        }
+      ],
+      "canonical_url": "https://www.youtube.com/watch?v=d1dbfoK8nSE",
+      "id": "url:debate-session-3-transcript",
+      "identifiers": [],
+      "ingest_scope": "none",
+      "provenance_path": null,
+      "raw_path": null,
+      "raw_sha256": null,
+      "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "reliability": "primary-debate-record",
+      "retrieval_ref": "https://www.youtube.com/watch?v=d1dbfoK8nSE",
+      "retrieval_url": "https://www.youtube.com/watch?v=d1dbfoK8nSE",
+      "role": "Session 3 auto-generated English transcript",
+      "source_path": null,
+      "status": "skipped",
+      "title": "Rootclaim COVID origins debate session 3: inference"
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9348750/",
+      "id": "pmc:PMC9348750",
+      "identifiers": [
+        "PMC9348750"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC9348750.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC9348750.txt",
+      "raw_sha256": "4a88e6c841ac602d9844bb59e1494d579da02e324cb95ab7356b00fbe917f0ff",
+      "reliability": "peer-reviewed",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9348750/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC9348750&retmode=xml",
+      "role": "Geospatial and market-environment evidence",
+      "source_path": "sources/pmc-PMC9348750.md",
+      "status": "ingested",
+      "title": "The Huanan Seafood Wholesale Market in Wuhan was the early epicenter of the COVID-19 pandemic"
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9348752/",
+      "id": "pmc:PMC9348752",
+      "identifiers": [
+        "PMC9348752"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC9348752.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC9348752.txt",
+      "raw_sha256": "172d2ac3d6d7bcca23d49352cabf3dc49634cc22b22c65ad81e4194c680876b8",
+      "reliability": "peer-reviewed",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9348752/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC9348752&retmode=xml",
+      "role": "Lineage A/B and multiple-introduction model",
+      "source_path": "sources/pmc-PMC9348752.md",
+      "status": "ingested",
+      "title": "The molecular epidemiology of multiple zoonotic origins of SARS-CoV-2"
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10515900/",
+      "id": "pmc:PMC10515900",
+      "identifiers": [
+        "PMC10515900"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC10515900.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC10515900.txt",
+      "raw_sha256": "fd35284abd57ec6a724bdfd3c0531a167fd179ff020249738d02343ea0f08245",
+      "reliability": "preprint",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10515900/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC10515900&retmode=xml",
+      "role": "Reanalysis of market metagenomic data and host candidates",
+      "source_path": "sources/pmc-PMC10515900.md",
+      "status": "ingested",
+      "title": "Genetic tracing of market wildlife and viruses at the epicenter of the COVID-19 pandemic"
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8373617/",
+      "id": "pmc:PMC8373617",
+      "identifiers": [
+        "PMC8373617"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC8373617.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC8373617.txt",
+      "raw_sha256": "7b3cd642a424b9a3b13ac615d8becb68047ee467cff25369feddc1c4d60bb2f3",
+      "reliability": "peer-reviewed",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8373617/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC8373617&retmode=xml",
+      "role": "Scientific synthesis favoring zoonotic emergence",
+      "source_path": "sources/pmc-PMC8373617.md",
+      "status": "ingested",
+      "title": "The origins of SARS-CoV-2: A critical review"
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436388/",
+      "id": "pmc:PMC8436388",
+      "identifiers": [
+        "PMC8436388"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC8436388.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC8436388.txt",
+      "raw_sha256": "d9ceff44c103e57d8aefa371db92f5bb863fea6a332f719655b43b3e61d40fa7",
+      "reliability": "peer-reviewed",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436388/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC8436388&retmode=xml",
+      "role": "Recovered early sequences and data-availability limits",
+      "source_path": "sources/pmc-PMC8436388.md",
+      "status": "ingested",
+      "title": "Recovery of Deleted Deep Sequencing Data Sheds More Light on the Early Wuhan SARS-CoV-2 Epidemic"
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095063/",
+      "id": "pmc:PMC7095063",
+      "identifiers": [
+        "PMC7095063"
+      ],
+      "ingest_scope": "ncbi-pmc-full-text-xml",
+      "provenance_path": "sources/raw/pmc-PMC7095063.provenance.json",
+      "raw_path": "sources/raw/pmc-PMC7095063.txt",
+      "raw_sha256": "f1d27547f33d81f89c7397e8bf46868892f8f51699179c1c8d328d860cca717c",
+      "reliability": "peer-reviewed",
+      "retrieval_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095063/",
+      "retrieval_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7095063&retmode=xml",
+      "role": "Early genomic analysis of manipulation and natural-selection hypotheses",
+      "source_path": "sources/pmc-PMC7095063.md",
+      "status": "ingested",
+      "title": "The proximal origin of SARS-CoV-2"
+    },
+    {
+      "canonical_url": "https://www.who.int/publications/m/item/independent-assessment-of-the-origins-of-sars-cov-2-from-the-scientific-advisory-group-for-the-origins-of-novel-pathogens",
+      "id": "url:who-sago-2025-assessment",
+      "identifiers": [],
+      "ingest_scope": "who-pdf-full-text",
+      "provenance_path": "sources/raw/url-who-sago-2025-assessment.provenance.json",
+      "raw_path": "sources/raw/url-who-sago-2025-assessment.txt",
+      "raw_sha256": "5ba4bc5062d8305e04e44c3f37746894c3520cae047dc649d55687f8b7fd0349",
+      "reliability": "institutional-review",
+      "retrieval_ref": "https://www.who.int/publications/m/item/independent-assessment-of-the-origins-of-sars-cov-2-from-the-scientific-advisory-group-for-the-origins-of-novel-pathogens",
+      "retrieval_url": "https://cdn.who.int/media/docs/default-source/documents/epp/sago/independent-assessment-of-the-origins-of-sars-cov-2-by-sago.pdf?download=true&sfvrsn=b0f90ad4_6",
+      "role": "Current evidence assessment and explicit update frontier",
+      "source_path": "sources/url-who-sago-2025-assessment.md",
+      "status": "ingested",
+      "title": "Independent assessment of the origins of SARS-CoV-2"
+    },
+    {
+      "attempts": [
+        {
+          "ref": "https://www.dni.gov/files/ODNI/documents/assessments/Report-on-Potential-Links-Between-the-Wuhan-Institute-of-Virology-and-the-Origins-of-COVID-19-20230623.pdf",
+          "result": "HTTPError: HTTP Error 403: Forbidden",
+          "retrieved_at": "2026-07-20"
+        }
+      ],
+      "canonical_url": "https://www.dni.gov/files/ODNI/documents/assessments/Report-on-Potential-Links-Between-the-Wuhan-Institute-of-Virology-and-the-Origins-of-COVID-19-20230623.pdf",
+      "id": "url:odni-wiv-links-2023",
+      "identifiers": [],
+      "ingest_scope": "none",
+      "provenance_path": null,
+      "raw_path": null,
+      "raw_sha256": null,
+      "reason": "HTTPError: HTTP Error 403: Forbidden",
+      "reliability": "government-assessment",
+      "retrieval_ref": "https://www.dni.gov/files/ODNI/documents/assessments/Report-on-Potential-Links-Between-the-Wuhan-Institute-of-Virology-and-the-Origins-of-COVID-19-20230623.pdf",
+      "retrieval_url": "https://www.dni.gov/files/ODNI/documents/assessments/Report-on-Potential-Links-Between-the-Wuhan-Institute-of-Virology-and-the-Origins-of-COVID-19-20230623.pdf",
+      "role": "Declassified limits on WIV holdings, incidents, and biosafety evidence",
+      "source_path": null,
+      "status": "skipped",
+      "title": "The Potential Links Between the Wuhan Institute of Virology and the Origin of the COVID-19 Pandemic"
+    },
+    {
+      "canonical_url": "https://www.who.int/publications/m/item/who-convened-global-study-of-the-origins-of-sars-cov-2",
+      "id": "url:who-china-origins-2021",
+      "identifiers": [],
+      "ingest_scope": "who-pdf-full-text",
+      "provenance_path": "sources/raw/url-who-china-origins-2021.provenance.json",
+      "raw_path": "sources/raw/url-who-china-origins-2021.txt",
+      "raw_sha256": "b9b03ec55895ebc78405764903a66e3acf0c3ae9738aa265c5b66f142a87e9de",
+      "reliability": "institutional-review",
+      "retrieval_ref": "https://www.who.int/publications/m/item/who-convened-global-study-of-the-origins-of-sars-cov-2",
+      "retrieval_url": "https://www.who.int/docs/default-source/coronaviruse/who-convened-global-study-of-origins-of-sars-cov-2-china-part-joint-report.pdf",
+      "role": "Early-case review, market sampling, and origin-study recommendations",
+      "source_path": "sources/url-who-china-origins-2021.md",
+      "status": "ingested",
+      "title": "WHO-convened global study of origins of SARS-CoV-2: China Part"
+    },
+    {
+      "canonical_url": "https://zenodo.org/records/15031167",
+      "id": "url:defuse-grant-proposal",
+      "identifiers": [
+        "DEFUSE"
+      ],
+      "ingest_scope": "archived-primary-document-pdf",
+      "provenance_path": "sources/raw/url-defuse-grant-proposal.provenance.json",
+      "raw_path": "sources/raw/url-defuse-grant-proposal.txt",
+      "raw_sha256": "01e0a7a497ecc893c66a14a6525167e32a61ad0b82fd725449f520842669c2a4",
+      "reliability": "primary-document",
+      "retrieval_ref": "https://zenodo.org/records/15031167",
+      "retrieval_url": "https://zenodo.org/records/15031167/files/Project%20DEFUSE%20Grant%20Proposal.pdf?download=1",
+      "role": "Rejected 2018 research proposal cited in the viral-genetics dispute",
+      "source_path": "sources/url-defuse-grant-proposal.md",
+      "status": "ingested",
+      "title": "Project DEFUSE grant proposal"
+    }
+  ],
+  "status_counts": {
+    "ingested": 14,
+    "skipped": 4
+  }
+}

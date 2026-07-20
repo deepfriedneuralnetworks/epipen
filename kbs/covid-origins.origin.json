@@ -1,0 +1,56 @@
+{
+  "name": "COVID Origins living knowledge base",
+  "created_on": "2026-07-20",
+  "date_basis": "UTC date (retrieval ran late on 2026-07-19 in America/New_York)",
+  "license": "CC-BY-4.0",
+  "license_note": "CC-BY-4.0 covers authored annotations; pinned retrieved text retains its originating terms and copyright status.",
+  "start_here": [
+    "market-cluster-allows-spillover-or-amplification",
+    "six-origin-estimates-span-twenty-three-orders",
+    "current-evidence-favors-zoonosis-without-closing-lab-route"
+  ],
+  "discovery_ledger": "kbs/covid-origins/discovery-ledger.json",
+  "ingestion_reports": [
+    "kbs/covid-origins/construction-attempts/ingestion-report.json",
+    "kbs/covid-origins/construction-attempts/supplemental-ingestion-report.json"
+  ],
+  "source_policy": "Real retrieval only; byte-verbatim quote binding; explicit full URLs; failed video and ODNI retrievals remain skipped; no mirror or snippet substitution.",
+  "counts": {
+    "discovered_sources": 20,
+    "ingested_sources": 16,
+    "skipped_sources": 4,
+    "source_records": 16,
+    "raw_sources_with_provenance": 16,
+    "claims": 30,
+    "topics": 7,
+    "construction_scripts": 3,
+    "ingestion_reports": 2,
+    "human_decisions": 0
+  },
+  "knowledge_layer_authorship": {
+    "method": "retrieval_grounded_batch_authorship",
+    "through_epistemic_pr_protocol": false,
+    "scope": [
+      "source records",
+      "claims",
+      "topics",
+      "taxonomy",
+      "coverage contract",
+      "reader tour",
+      "discovery and construction receipts"
+    ],
+    "disclosure": "Codex retrieved and pinned the sources, compared the debate materials with scientific and institutional records, and batch-authored the knowledge graph. No epr review pipeline, human decision, DecisionRecord, packet, or protocol merge was run or represented."
+  },
+  "retrieval_failures": {
+    "youtube_transcripts": "Three caption-track attempts returned zero timed-text bytes and were skipped; no video was quoted.",
+    "odni_pdf": "The official PDF endpoint returned HTTP 403, including a browser-user-agent retry; no mirror was substituted."
+  },
+  "known_weaknesses": [
+    "The retrieved text layers for Will's decision and DEFUSE collapse spacing; exact quotes retain that damage.",
+    "The Weissman source is a living document whose visible and metadata versions disagree.",
+    "Debate essays and judge decisions share argumentative lineage and are not independent object-level confirmations.",
+    "SAGO did not have all requested raw, wildlife-chain, early-case, or laboratory information.",
+    "Several important phylogenetic conclusions are model-based and remain contested at the level of code, priors, topology, and ascertainment."
+  ],
+  "notes": "Plain-file living KB with no nested git repository and no .epistemic directory. The current synthesis is time-indexed through the 2025 SAGO assessment."
+}
