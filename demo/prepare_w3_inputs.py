@@ -1099,12 +1099,27 @@ def build_case(case_id: str, destination: Path, *, fixture: Path | None = None) 
     })
 
 
+# Editor and OS droppings are not fixture content. The receipt tree hasher in
+# viewer/build.py already ignores exactly these; the byte-stability check has to
+# agree with it, or a stray .DS_Store makes a frozen fixture look unstable.
+_HOUSEKEEPING_NAMES = frozenset({
+    ".DS_Store", ".epistemic", ".git", ".pytest_cache", "__pycache__",
+})
+_HOUSEKEEPING_SUFFIXES = frozenset({".pyc", ".pyo"})
+
+
 def _tree_bytes(root: Path) -> dict[str, bytes]:
-    return {
-        path.relative_to(root).as_posix(): path.read_bytes()
-        for path in sorted(root.rglob("*"))
-        if path.is_file()
-    }
+    out: dict[str, bytes] = {}
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(root)
+        if any(part in _HOUSEKEEPING_NAMES for part in relative.parts):
+            continue
+        if path.suffix in _HOUSEKEEPING_SUFFIXES:
+            continue
+        out[relative.as_posix()] = path.read_bytes()
+    return out
 
 
 def verify_case(case_id: str) -> None:
