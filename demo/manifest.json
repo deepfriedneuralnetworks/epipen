@@ -301,8 +301,65 @@
     },
     {
       "baseline": null,
-      "description": "1 claim change(s) proposed; 5/6 hard checks pass, 0 model concern(s).",
+      "description": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "diff": "kb-runs/attn-1/branch.diff",
+      "fixture": "kbs/attention",
+      "id": "kbrun-attn-1",
+      "kb": "attention",
+      "kind": "worked_example",
+      "label": "New source: Attention is not Explanation",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/attn-1/packet.json",
+          "sha256": "dae2f5983ed69f5f0786c2e823ce317003e12dbb771a8bca85cbc3b0b0a96b34"
+        }
+      },
+      "sources": {},
+      "summary": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "1 claim change(s) proposed; 4/6 hard checks pass, 1 model concern(s).",
+      "diff": "kb-runs/attn-2/branch.diff",
+      "fixture": "kbs/attention",
+      "id": "kbrun-attn-2",
+      "kb": "attention",
+      "kind": "worked_example",
+      "label": "Challenge: self-attention-is-approximately-low-rank",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/attn-2/packet.json",
+          "sha256": "0e69357d862cdc105ba25b55d56d0c1fdd1149533fd5fbfbef46171b7464c478"
+        }
+      },
+      "sources": {},
+      "summary": "1 claim change(s) proposed; 4/6 hard checks pass, 1 model concern(s).",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "No change proposed — the challenge was not substantiated.",
       "diff": null,
+      "fixture": "kbs/attention",
+      "id": "kbrun-attn-3",
+      "kb": "attention",
+      "kind": "worked_example",
+      "label": "Challenge: nope-decoder-only-length-generalization",
+      "packets": {
+        "thorough": {
+          "path": "kb-runs/attn-3/packet.json",
+          "sha256": "f8720836d72aaf772103839bdeecf2f509bd0560fa993578651aacf68891af01"
+        }
+      },
+      "sources": {},
+      "summary": "No change proposed — the challenge was not substantiated.",
+      "upstream_diff": null
+    },
+    {
+      "baseline": null,
+      "description": "1 claim change(s) proposed; 5/6 hard checks pass, 0 model concern(s).",
+      "diff": "kb-runs/covid-1/branch.diff",
       "fixture": "kbs/covid-origins",
       "id": "kbrun-covid-1",
       "kb": "covid-origins",
@@ -321,7 +378,7 @@
     {
       "baseline": null,
       "description": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
-      "diff": null,
+      "diff": "kb-runs/covid-2/branch.diff",
       "fixture": "kbs/covid-origins",
       "id": "kbrun-covid-2",
       "kb": "covid-origins",
@@ -340,7 +397,7 @@
     {
       "baseline": null,
       "description": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
-      "diff": null,
+      "diff": "kb-runs/covid-3/branch.diff",
       "fixture": "kbs/covid-origins",
       "id": "kbrun-covid-3",
       "kb": "covid-origins",
@@ -359,7 +416,7 @@
     {
       "baseline": null,
       "description": "1 claim change(s) proposed; 6/6 hard checks pass, 0 model concern(s).",
-      "diff": null,
+      "diff": "kb-runs/eggs-1/branch.diff",
       "fixture": "kbs/eggs",
       "id": "kbrun-eggs-1",
       "kb": "eggs",
@@ -378,7 +435,7 @@
     {
       "baseline": null,
       "description": "1 claim change(s) proposed; 6/6 hard checks pass, 2 model concern(s).",
-      "diff": null,
+      "diff": "kb-runs/eggs-2/branch.diff",
       "fixture": "kbs/eggs",
       "id": "kbrun-eggs-2",
       "kb": "eggs",
@@ -397,7 +454,7 @@
     {
       "baseline": null,
       "description": "2 claim change(s) proposed; 5/6 hard checks pass, 2 model concern(s).",
-      "diff": null,
+      "diff": "kb-runs/eggs-3/branch.diff",
       "fixture": "kbs/eggs",
       "id": "kbrun-eggs-3",
       "kb": "eggs",

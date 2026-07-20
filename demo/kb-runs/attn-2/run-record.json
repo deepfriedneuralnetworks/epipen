@@ -1,0 +1,38 @@
+{
+  "branch": "epr/challenge-self-attention-is-approximately-low-ra",
+  "door": "challenge",
+  "effort": "thorough",
+  "execution_history": {
+    "attempts": 2,
+    "note": "Re-executed under the shipped code after two bugs this run surfaced were fixed (the resolution staleness guard and the missing claim-status vocabulary check). Same pre-registered target and prompt; the earlier attempt described a tool that no longer exists."
+  },
+  "kb": "attention",
+  "kb_baseline_commit": "33ad74d0c366",
+  "outcome": {
+    "adversary_passes": 1,
+    "attempts": 22,
+    "deltas": 1,
+    "effort_tier": "thorough",
+    "hard_checks_failed": 2,
+    "hard_checks_total": 6,
+    "impact_affected": 2,
+    "impact_scanned": 9,
+    "model_concerns": 1,
+    "model_insufficient": 0,
+    "no_change": false,
+    "no_change_reason": "",
+    "open_questions": 1,
+    "runs": 12,
+    "source_deltas": 0,
+    "suggested_disposition": "request_changes"
+  },
+  "packet_file_sha256": "053708389f449253c551829538c9511b870f9c768b8cdedeab3396f3a38932ce",
+  "packet_sha256": "0e69357d862cdc105ba25b55d56d0c1fdd1149533fd5fbfbef46171b7464c478",
+  "pr_id": "challenge-self-attention-is-approximately-low-ra",
+  "preregistration": "demo/kb-runs/preregistration-attention.json",
+  "preregistration_commit": "8e8ce90",
+  "run_id": "attn-2",
+  "runner": "codex",
+  "schema_version": "epr.kb-run-record.v1",
+  "target": "claim:self-attention-is-approximately-low-rank"
+}

@@ -1,0 +1,438 @@
+diff --git a/claims/direct-evidence-of-a-specific-wuhan-lab-incident-is-absent.md b/claims/direct-evidence-of-a-specific-wuhan-lab-incident-is-absent.md
+index bb4fb5e..17dd6c7 100644
+--- a/claims/direct-evidence-of-a-specific-wuhan-lab-incident-is-absent.md
++++ b/claims/direct-evidence-of-a-specific-wuhan-lab-incident-is-absent.md
+@@ -1,31 +1,51 @@
+ ---
+ id: direct-evidence-of-a-specific-wuhan-lab-incident-is-absent
+-statement: "No public scientific evidence available to SAGO documents a specific Wuhan laboratory incident that initiated the pandemic, while withheld audit and health records prevent confirmation or elimination of that route."
++statement: No public scientific evidence available to SAGO documents a specific Wuhan laboratory
++  incident that initiated the pandemic, while withheld audit and health records prevent confirmation
++  or elimination of that route.
+ topic: laboratory/defuse-and-wiv
+ status: emerging
+-tags: [laboratory-incident, missing-records, sago, falsifiability]
++tags:
++- laboratory-incident
++- missing-records
++- sago
++- falsifiability
+ evidence:
+-  - source: url:who-sago-2025-assessment
+-    stance: supports
+-    quote: |-
+-      and, to date,  no scientific data or evidence has been made available to SAGO or WHO to evaluate 
+-      whether a laboratory incident could have initiated the COVID-19 pandemic.
+-    note: "This is a bounded claim about evidence made available to SAGO and WHO."
+-  - source: pmc:PMC8373617
+-    stance: supports
+-    quote: "There is no evidence that any early cases had any connection to the WIV, in contrast to the clear epidemiological links to animal markets in Wuhan, nor evidence that the WIV possessed or worked on a progenitor of SARS-CoV-2 prior to the pandemic."
+-    note: "This 2021 review records the absence of direct early-case and progenitor links at that time."
++- source: url:who-sago-2025-assessment
++  stance: supports
++  quote: "and, to date,  no scientific data or evidence has been made available to SAGO or\
++    \ WHO to evaluate \nwhether a laboratory incident could have initiated the COVID-19 pandemic."
++  note: This is a bounded claim about evidence made available to SAGO and WHO.
++- source: pmc:PMC8373617
++  stance: supports
++  quote: There is no evidence that any early cases had any connection to the WIV, in contrast
++    to the clear epidemiological links to animal markets in Wuhan, nor evidence that the WIV
++    possessed or worked on a progenitor of SARS-CoV-2 prior to the pandemic.
++  note: This 2021 review records the absence of direct early-case and progenitor links at
++    that time.
++- source: url:www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613
++  stance: qualifies
++  quote: '• Biosafety/Biosecurity studies
++
++    to determine if a breach in laboratory or research activities may have been associated
++    with the first cases of infection in humans.'
++  note: The WHO framework identifies biosafety and biosecurity investigation as one necessary
++    element of an adequate pathogen-origin investigation; it does not report the result of
++    such an investigation for SARS-CoV-2.
+ resolution:
+   state: open
+-  summary: "Direct incident evidence is absent from the accessible record, but the evidential search is incomplete because the records best suited to test the hypothesis have not been independently reviewed."
++  summary: Direct incident evidence is absent from the accessible record, but the evidential
++    search is incomplete because the records best suited to test the hypothesis have not been
++    independently reviewed.
+   open_questions:
+-    - "What do 2019 staff health, absenteeism, biosafety, inventory, and incident records show?"
+-    - "Can an independent team audit relevant databases and laboratories?"
+-  would_resolve: "Independent access to complete dated records, interviews, samples, inventories, and incident logs with verifiable chain of custody."
++  - What do 2019 staff health, absenteeism, biosafety, inventory, and incident records show?
++  - Can an independent team audit relevant databases and laboratories?
++  would_resolve: Independent access to complete dated records, interviews, samples, inventories,
++    and incident logs with verifiable chain of custody.
+ related:
+-  - origin-hypotheses-must-separate-research-routes
+-  - defuse-resemblance-requires-unobserved-implementation
+-  - current-evidence-favors-zoonosis-without-closing-lab-route
++- origin-hypotheses-must-separate-research-routes
++- defuse-resemblance-requires-unobserved-implementation
++- current-evidence-favors-zoonosis-without-closing-lab-route
+ ---
+ 
+ ## Update frontier
+diff --git a/sources/raw/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.provenance.json b/sources/raw/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.provenance.json
+new file mode 100644
+index 0000000..d6e0e93
+--- /dev/null
++++ b/sources/raw/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.provenance.json
+@@ -0,0 +1,7 @@
++{
++  "source_id": "url:www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613",
++  "ref": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11876613/",
++  "title": "A WHO global framework to guide investigations into origins of potentially epidemic and pandemic pathogens - PMC",
++  "retrieved_at": "2026-07-20",
++  "sha256": "defa14962d9b0484d66cb704d61ed59483671f72d43fdee7e1bdc76ad08558e9"
++}
+\ No newline at end of file
+diff --git a/sources/raw/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.txt b/sources/raw/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.txt
+new file mode 100644
+index 0000000..d46605e
+--- /dev/null
++++ b/sources/raw/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.txt
+@@ -0,0 +1,318 @@
++Skip to main content
++Official websites use .gov
++A
++.gov
++website belongs to an official
++                            government organization in the United States.
++Secure .gov websites use HTTPS
++A
++lock
++(
++Lock
++Locked padlock icon
++) or
++https://
++means you've safely
++                                connected to the .gov website. Share sensitive
++                                information only on official, secure websites.
++Search PMC Full-Text Archive
++Search in PMC
++Journal List
++User Guide
++PERMALINK
++Copy
++As a library, NLM provides access to scientific literature. Inclusion in an NLM database does not imply endorsement of, or agreement with,
++    the contents by NLM or the National Institutes of Health.
++Learn more:
++PMC Disclaimer
++|
++PMC Copyright Notice
++Nat Commun
++. 2025 Mar 3;16:2122. doi:
++10.1038/s41467-025-57218-6
++A WHO global framework to guide investigations into origins of potentially epidemic and pandemic pathogens
++The Scientific Advisory Committee for the Origins of Novel Pathogens (SAGO) and WHO SAGO Secretariat
++1
++Author information
++Article notes
++Copyright and License information
++1
++Emerging Viral Threats, One Health, Surveillance and Vaccines (EViTOH) division, Infectious Disease and Oncology Institute (IDORI), University of the Witwatersrand, Johannesburg, South Africa
++2
++Centre for Emerging and Reemerging Arbo and Respiratory Virus Research at the University of Pretoria, Pretoria, South Africa
++3
++Environment and Infectious Risks Unit & Emergency Biological Intervention Unit (CIBU), Institut Pasteur; Université Paris Cité, Paris, France
++4
++Animal Biology Division at the Institute of Biological Sciences, University of the Philippines, Manila, Philippines
++5
++Ministry of Health, Riyadh, Saudi Arabia
++6
++Center for Tropical Medicine and Global Health, Nuffield Department of Medicine, University of Oxford, Oxford, UK
++7
++Adjunct clinical faculty, School of medicine, Emory university, Atlanta, GA USA
++8
++Pasteur Institute, Saint Petersburg, Russian Federation
++9
++Charité-Universitätsmedizin, Institute of Virology, Berlin, Germany
++10
++Qatar University, Doha, Qatar
++11
++Department of Public Health (UC) & Department of Clinical Research (NH), University of Copenhagen and Nordsjaellands Hospital, Copenhagen, Denmark
++12
++Faculty of Medical and Health Sciences, Symbiosis International Deemed University, Pune, India
++13
++Directorate of Prevention at the Ministry of Health, Beirut, Lebanon
++14
++Center for Research, Diagnostic and Reference of the Institute of Tropical Medicine, Pedro Kouri, La Habana Cuba
++15
++African Center of Excellence for Genomics of Infectious Disease (ACEGID), Redeemer’s University, Ede, Nigeria
++16
++Conservation Through Public Health, Entebbe, Uganda
++17
++Public Health Agency of Canada, Ottawa, ON Canada
++18
++Epidemiology and Public Health Unit at the Institut Pasteur du Cambodge, Phnom Penh, Cambodia
++19
++Exeins Health Initiative, Jakarta, Indonesia
++20
++Center for Technological Development in Health at the Oswaldo Cruz Foundation (Fiocruz) and Ministry of Health, Rio de Janeiro, Brazil
++21
++International Livestock Research Institute (ILRI / CGIAR), Nairobi, Kenya
++22
++Nigeria Centre for Disease Control and Prevention, Abuja, Nigeria
++23
++Department Sapporo City Health and Welfare Bureau, Sapporo, Japan
++24
++Centre for Virus Research, Kenya Medical Research Institute (KEMRI), Nairobi, Kenya
++25
++Institute for Infectious Diseases at the University of Berne, Berne, Switzerland
++26
++King Chulalongkorn Memorial Hospital, Bangkok, Thailand
++27
++Research Department of Infection and Population Health, University College, London, UK
++28
++China National Center for Bioinformation, Beijing, China
++29
++Health Emergencies Programme, World Health Organization, Geneva, Switzerland
++Received 2024 Sep 3; Accepted 2025 Feb 12; Collection date 2025.
++© The Author(s) 2025
++Open Access
++This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
++http://creativecommons.org/licenses/by-nc-nd/4.0/
++.
++PMC Copyright notice
++PMCID: PMC11876613  PMID:
++40032843
++Abstract
++In outbreak situations involving a novel pathogen timely and coordinated response is crucial. The WHO Scientific Advisory Group for the Origins of Novel Pathogens recently released a global framework to guide future scientific investigations into the origin of emerging pathogens.
++Subject terms:
++Epidemiology, Virology
++The risk of epidemics or pandemics caused by emerging or re-emerging pathogens remains a constant global threat. The COVID-19 pandemic
++1
++,
++2
++, as well as recurrent outbreaks of Ebola, Marburg, mpox, and other viruses are stark reminders of this. When outbreaks occur, understanding the origins of the pathogens and their pathways into the human population is critical. This knowledge not only guides the immediate public health response by identifying at-risk populations and transmission dynamics, it also informs epidemic and pandemic preparedness efforts, reducing the likelihood of future re-emergence.
++The need to understand the origins of novel pathogens
++In November 2021, the World Health Organization (WHO) appointed 27 scientists with a diverse range of appropriate expertise (acting in an individual capacity) to advise the Organization on technical and scientific considerations regarding the origins of emerging and re-emerging pathogens. This Scientific Advisory Group for the Origins of Novel Pathogens (SAGO)
++3
++was tasked to develop a standardized framework to assist member states in investigating the origins of emerging and re-emerging infectious pathogens as soon as they are identified. This will support national responses in quickly identifying pathogens, implementing measures to contain the spread, where possible, and ensuring all relevant data is captured when investigating the origins. The framework encourages rapid reporting to national and international public health agencies (including WHO) and to the global community of scientific experts to allow for an effective global response. Such a comprehensive guide has not been available so far and aims to improve the investigation process of the emergence of future pathogens. The SAGO has continuously advocated for a transparent, comprehensive, and coordinated approach to investigations and research on novel pathogens and has advised on studies into the origins of SARS-CoV-2 and monkeypox virus
++4
++. With the support of the SAGO, WHO has launched this
++global framework to define and guide studies into the origins of emerging and re-emerging pathogens with epidemic and pandemic potential
++5
++, the components of which are described here.
++About the framework
++The framework proposes a multi-disciplinary, multi-stakeholder,
++One Health
++approach to ensure coordination and collaboration in better understanding the origins of a pathogen’s initial emergence or re-emergence through a set of scientific investigations and research studies. The global framework outlines six key technical elements (Table
++1
++) needed as part of the investigation and provides practical guidance on the required capacities and on specific recommended studies. The elements are complementary and should be conducted concurrently, depending on the circumstances of the emergence, as soon as a novel or re-emerging pathogen is detected.
++Table 1.
++Six key elements to include in investigations of the origins of novel pathogens presented in the global framework
++Six technical elements of the global framework
++•
++Early investigations include investigations
++to discover the first identified cases/clusters/outbreaks to identify potential sources of exposure, identify the samples needed to be collected at the source, define the characteristics of the novel pathogen involved for establishment of diagnostic assays.
++•
++Human studies
++to understand the epidemiology of the disease, including clinical presentation, modes of transmission, pathology and earliest presence in syndromic surveillance samples.
++• Human/Animal interface
++studies to identify potential animal reservoirs, intermediate hosts, and reverse zoonoses.
++• Environmental and Ecological
++studies to identify insect vectors or other sources of infection as well as earliest presence in the environment.
++•
++Genomics and Phylogenetics
++studies to identify precursor strains, genomic characteristics, evolution in intermediate hosts and humans, and spatial distribution over time.
++• Biosafety/Biosecurity studies
++to determine if a breach in laboratory or research activities may have been associated with the first cases of infection in humans.
++Open in a new tab
++The framework highlights the capacities required at a country level to effectively implement the six elements and advocates for capacity building in these areas, including surveillance systems and expertise required to detect zoonotic events, which account for the majority of novel pathogen emergence. Advice related to biosafety/biosecurity investigations was also developed in consultation with WHO’s Technical Advisory Group on Biosafety
++6
++. The framework provides recommendations on laboratory biosafety and biosecurity measures that should be in place in countries and on the scientific tools required to investigate if a pathogen is of either zoonotic origin or linked to possible laboratory-related events.
++The framework recommends that these scientific investigations into the origins of a novel pathogen are implemented as soon as possible from the time the pathogen is detected and verified. It is imperative for countries to act swiftly to implement the framework, allowing multidisciplinary teams to investigate early cases and possible spillover events from zoonotic exposures. The framework further guides countries on the necessary surveillance systems that should be in place to identify the pathogen in humans, animals, and the environment, on laboratory capacities needed to detect and characterize pathogens as well as genomic investigations required to identify the closest precursor strains that can identify reservoir or intermediate hosts. The framework promotes a One Health approach to detect and respond to emerging and zoonotic diseases and is in line with International Health Regulations’ core capacities (Fig.
++1
++). Transparent investigations into the origins of novel pathogens require close cooperation between the local government, scientists, and international agencies.
++Fig. 1. Implementing the WHO global framework to define and guide studies into the origins of novel pathogens.
++Open in a new tab
++The six key elements of the framework are indicated relative to the capacities countries need to have in place and their alignment with the International Health Regulations (IHR), emphasizing the importance of the One Health approach.
++Conclusion
++SARS-CoV-2 was not the first novel pathogen to trigger a pandemic and it will not be the last. Identifying how these pathogens emerge is both a scientific imperative, to help prevent future epidemics and pandemics, and a moral imperative for the sake of those who have lost their lives to COVID-19 and other epidemics and pandemics. This framework is a tool for meeting those twin imperatives, towards making the world a safer place.
++Acknowledgements
++The authors would like to thank Judith Ann Mandelbaum-Schmidt for her editorial input to the global framework document.
++Author contributions
++M.V. wrote the manuscript; J.C.M., A.S., M.V.K., and J.G. provided comments and revised the manuscript; J.G. & M.V. prepared the figure. M.V., J.C.M., P.A., A.A., S.D.B., I.K.D., V.D., C.D., E.F., T.K.F., R.G., N.G., M.G., C.H., G.K.Z., N.L., S.L.Y., K.M., C.M., H.N.V., C.O., M.S., R.S., K.S., S.W., J.W., Y.Y., J.G., A.S., M.D.V.K. all contributed to compiling the “WHO Global Framework to define and guide studies into the origins of emerging and re-emerging pathogens with epidemic and pandemic potential” and critically reviewed and approved the final version of this manuscript for publication in
++Nature Communications
++.
++Peer review
++Peer review information
++Nature Communications
++thanks Jennifer Nuzzo, and the other, anonymous, reviewer for their contribution to the peer review of this work.
++Competing interests
++The authors declare no competing interests.
++Footnotes
++Publisher’s note
++Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
++A list of authors and their affiliations appears at the end of the paper.
++Contributor Information
++The Scientific Advisory Committee for the Origins of Novel Pathogens (SAGO) and WHO SAGO Secretariat:
++Marietjie Venter
++,
++Jean-Claude Manuguerra
++,
++Phillip Alviola
++,
++Abdullah Assiri
++,
++Stuart D. Blacksell
++,
++Inger K. Damon
++,
++Vladimir Dedkov
++,
++Christian Drosten
++,
++Elmoubasher Farag
++,
++Thea K. Fischer
++,
++Raman Gangakhedkar
++,
++Nada Ghosn
++,
++Maria G Guzman
++,
++Christian Happi
++,
++Gladys Kalema-Zikusoka
++,
++Normand Labbe
++,
++Sowath Ly
++,
++Khin Myint
++,
++Carlos Morel
++,
++Hung Nguyen-Viet
++,
++Chinwe Lucia Ochu
++,
++Masayuki Saijo
++,
++Rosemary Sang
++,
++Kathrina Summermatter
++,
++Supaporn Wacharapluesadee
++,
++John Watson
++,
++Yungui Yang
++,
++Jeffrey Gilbert
++,
++Alice Simniceanu
++, and
++Maria D. Van Kerkhove
++References
++1.
++World Health Organization (WHO).
++WHO COVID-19 Dashboard
++.
++https://covid19.who.int/
++(2025).
++2.
++Wang, H. et al. Estimating excess mortality due to the COVID-19 pandemic: a systematic analysis of COVID-19-related mortality, 2020–21.
++Lancet
++399
++, 1513–1536 (2022).
++[
++DOI
++] [
++PMC free article
++] [
++PubMed
++] [
++Google Scholar
++]
++3.
++WHO.
++Scientific Advisory Group for the Origins of Novel Pathogens
++.
++https://www.who.int/groups/scientific-advisory-group-on-the-origins-of-novel-pathogens-(sago)
++(2024).
++4.
++Venter, M. Why the world needs more transparency on the origins of novel pathogens.
++Nature
++618
++, 27–29 (2023).
++[
++DOI
++] [
++PubMed
++] [
++Google Scholar
++]
++5.
++WHO.
++Global Framework to Define and Guide Studies Into the Origins of Emerging and Re-emerging Pathogens with Epidemic and Pandemic Potential.
++https://www.who.int/publications/m/item/who-global-framework-to-define-and-guide-studies-into-the-origins-of-emerging-and-re-emerging-pathogens-with-epidemic-and-pandemic-potential
++(2024).
++6.
++WHO.
++Technical Advisory Group on Biosafety
++.
++https://www.who.int/groups/technical-advisory-group-on-biosafety-(tag-b))
++(2024).
++ACTIONS
++View on publisher site
++PDF (1.0 MB)
++Cite
++Collections
++Permalink
++PERMALINK
++Copy
++RESOURCES
++Similar articles
++Cited by other articles
++Links to NCBI Databases
++Cite
++Copy
++Download .nbib
++.nbib
++Format:
++AMA
++APA
++MLA
++NLM
++Add to Collections
++Create a new collection
++Add to an existing collection
++Name your collection
++*
++Choose a collection
++Unable to load your collection due to an error
++Please try again
++Add
++Cancel
++Back to Top
+\ No newline at end of file
+diff --git a/sources/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.md b/sources/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.md
+new file mode 100644
+index 0000000..c309c77
+--- /dev/null
++++ b/sources/url-www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613.md
+@@ -0,0 +1,18 @@
++---
++id: url:www-ncbi-nlm-nih-gov-pmc-articles-pmc11876613
++type: web
++title: A WHO global framework to guide investigations into origins of potentially epidemic
++  and pandemic pathogens
++reliability: peer-reviewed
++description: A peer-reviewed Nature Communications article by SAGO and the WHO SAGO Secretariat
++  describing WHO's multidisciplinary framework for pathogen-origin investigations.
++perspective_tags:
++- WHO
++- SAGO
++- pathogen-origins
++- investigative-framework
++---
++
++## Summary
++
++The framework calls for six complementary investigative elements to be pursued promptly and concurrently, including early-case, human, human-animal interface, environmental, genomic/phylogenetic, and biosafety/biosecurity studies. The biosafety component is intended to determine whether a laboratory or research-activity breach may have been associated with the first human cases.

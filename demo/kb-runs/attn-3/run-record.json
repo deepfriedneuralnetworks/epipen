@@ -1,0 +1,38 @@
+{
+  "branch": "epr/challenge-nope-decoder-only-length-generalizatio",
+  "door": "challenge",
+  "effort": "thorough",
+  "execution_history": {
+    "attempts": 2,
+    "note": "Re-executed under the shipped code after two bugs this run surfaced were fixed (the resolution staleness guard and the missing claim-status vocabulary check). Same pre-registered target and prompt; the earlier attempt described a tool that no longer exists."
+  },
+  "kb": "attention",
+  "kb_baseline_commit": "33ad74d0c366",
+  "outcome": {
+    "adversary_passes": 0,
+    "attempts": 18,
+    "deltas": 0,
+    "effort_tier": "thorough",
+    "hard_checks_failed": 0,
+    "hard_checks_total": 6,
+    "impact_affected": 0,
+    "impact_scanned": 0,
+    "model_concerns": 1,
+    "model_insufficient": 1,
+    "no_change": true,
+    "no_change_reason": "The concern identifies a real ledger/status mismatch: the provided evidence is uniformly supportive, while the stated reason for `contested` is uncertainty about generalization beyond the paper's regime, not a recorded contradiction. However, the material does not define an alternative status appropriate for a scoped result supported by only one source, and changing the claim to `established` would violate the coverage contract requiring at least two peer-reviewed supporting sources. A safe semantic status change therefore cannot be determined from the supplied material.",
+    "open_questions": 2,
+    "runs": 10,
+    "source_deltas": 0,
+    "suggested_disposition": "narrow"
+  },
+  "packet_file_sha256": "c0ab2eecfa8cce70f5d49b93fff62b1aaec5c8ca2127e84fcf73bad3e6e75676",
+  "packet_sha256": "f8720836d72aaf772103839bdeecf2f509bd0560fa993578651aacf68891af01",
+  "pr_id": "challenge-nope-decoder-only-length-generalizatio",
+  "preregistration": "demo/kb-runs/preregistration-attention.json",
+  "preregistration_commit": "8e8ce90",
+  "run_id": "attn-3",
+  "runner": "codex",
+  "schema_version": "epr.kb-run-record.v1",
+  "target": "claim:nope-decoder-only-length-generalization"
+}

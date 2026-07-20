@@ -1,0 +1,38 @@
+{
+  "branch": "epr/new-arxiv-1902-10186",
+  "door": "new",
+  "effort": "thorough",
+  "execution_history": {
+    "attempts": 1,
+    "note": "Re-executed once so all three attention packets come from the same shipped code."
+  },
+  "kb": "attention",
+  "kb_baseline_commit": "33ad74d0c366",
+  "outcome": {
+    "adversary_passes": 1,
+    "attempts": 15,
+    "deltas": 1,
+    "effort_tier": "thorough",
+    "hard_checks_failed": 0,
+    "hard_checks_total": 6,
+    "impact_affected": 1,
+    "impact_scanned": 1,
+    "model_concerns": 0,
+    "model_insufficient": 0,
+    "no_change": false,
+    "no_change_reason": "",
+    "open_questions": 2,
+    "runs": 13,
+    "source_deltas": 1,
+    "suggested_disposition": "merge"
+  },
+  "packet_file_sha256": "088a836bac8835fe9ec60aa4d1a748095d6c414753a80226d8562a1e267faabf",
+  "packet_sha256": "dae2f5983ed69f5f0786c2e823ce317003e12dbb771a8bca85cbc3b0b0a96b34",
+  "pr_id": "new-arxiv-1902-10186",
+  "preregistration": "demo/kb-runs/preregistration-attention.json",
+  "preregistration_commit": "8e8ce90",
+  "run_id": "attn-1",
+  "runner": "codex",
+  "schema_version": "epr.kb-run-record.v1",
+  "target": "https://arxiv.org/abs/1902.10186"
+}

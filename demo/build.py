@@ -1771,7 +1771,12 @@ def _kb_run_cases() -> list[dict]:
             "description": summary,
             "summary": summary,
             "baseline": None,
-            "diff": None,
+            # The semantic diff from the KB's main to the PR branch tip, so the
+            # viewer can materialize proposed entity text and show the raw file
+            # change. A no_change packet produced none.
+            "diff": (f"kb-runs/{record['run_id']}/branch.diff"
+                     if (runs_dir / record["run_id"] / "branch.diff").is_file()
+                     else None),
             "upstream_diff": None,
             "sources": {},
             "packets": {

@@ -913,8 +913,21 @@
       });
     }
 
+    // A knowledge base's register shows reviews that actually ran against a
+    // model. FakeRunner replays are deterministic keyless fixtures — they exist
+    // so `make demo` works without an API key, and so the study has a stable
+    // display object for its live comparison arms. They are not review history,
+    // so they do not sit in a register beside real runs.
+    function isDesignedReplay(demoCase) {
+      return demoCase.evidence_class === "designed";
+    }
+
     function casesForKb(kbId) {
-      return DATA.cases.filter(item => item.kb === kbId);
+      return DATA.cases.filter(item => item.kb === kbId && !isDesignedReplay(item));
+    }
+
+    function designedCasesForKb(kbId) {
+      return DATA.cases.filter(item => item.kb === kbId && isDesignedReplay(item));
     }
 
     function registerChip(demoCase) {
@@ -1665,16 +1678,39 @@
       ]);
     }
 
+    // Designed replays stay reachable, behind a disclosure that says what they
+    // are. Demoted, not hidden — several of them carry the study's live
+    // comparison arms, and a reader following the evidence must be able to
+    // get to them.
+    function renderDesignedDisclosure(kb) {
+      const designed = designedCasesForKb(kb.id);
+      if (!designed.length) return null;
+      return el("details", { className: "disclosure" }, [
+        el("summary", {
+          text: plural(designed.length, "designed FakeRunner replay") +
+            ", not part of this register"
+        }),
+        el("p", {
+          className: "detail-copy",
+          text: "These are deterministic keyless fixtures: they let make demo run without an API key, and several are the display object for the controlled study's live comparison arms. No model reviewed them, so they are not review history."
+        }),
+        ...designed.map(prRow)
+      ]);
+    }
+
     function renderPrsIndex(kb) {
       const cases = casesForKb(kb.id);
       const issues = (DATA.issues || {})[kb.id] || [];
       // A knowledge base with no review history gets a real empty state, not a
       // blank panel: what it means, and the command that opens the first one.
       if (!cases.length && !issues.length) {
-        return el("div", { className: "empty" }, [
-          el("strong", { text: "No Epistemic PR has been opened on this knowledge base." }),
-          document.createTextNode(
-            "Every claim here stands as its authors left it. Run epr challenge <claim-id> to question one, or epr new <url|arxiv|file> to bring in a source.")
+        return el("div", {}, [
+          el("div", { className: "empty" }, [
+            el("strong", { text: "No Epistemic PR has been opened on this knowledge base." }),
+            document.createTextNode(
+              "Every claim here stands as its authors left it. Run epr challenge <claim-id> to question one, or epr new <url|arxiv|file> to bring in a source.")
+          ]),
+          renderDesignedDisclosure(kb)
         ]);
       }
       return el("div", {}, [
@@ -1692,7 +1728,8 @@
               text: issue.id + (issue.opened_by ? " · opened by " + issue.opened_by : "")
             })
           ]))
-        ]) : null
+        ]) : null,
+        renderDesignedDisclosure(kb)
       ]);
     }
 

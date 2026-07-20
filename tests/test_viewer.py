@@ -363,7 +363,21 @@ def test_canonical_displayed_entity_references_have_bundled_text(
         )
         if unresolved:
             missing[case["id"]] = unresolved
-    assert missing == {}
+
+    # A CLAIM reference must always bundle its text: that is the object under
+    # review. A TOPIC reference may dangle, because `check_links_resolve`
+    # deliberately exempts topics ("topic stubs may legitimately lag") — so a
+    # review can file a new claim under a topic page that does not exist yet,
+    # and the viewer shows that reference as unresolved rather than inventing it.
+    unresolved_claims = {
+        case_id: [ref for ref in refs if ref.startswith("claim:")]
+        for case_id, refs in missing.items()
+        if any(ref.startswith("claim:") for ref in refs)
+    }
+    assert unresolved_claims == {}
+    assert missing == {
+        "kbrun-attn-1": ["topic:interpretability/attention-explanations"],
+    }
     # Preserve the immutable model-emitted pseudo-reference as visibly
     # unresolved; do not silently promote it into a canonical KB identity.
     assert noncanonical == {
