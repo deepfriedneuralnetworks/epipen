@@ -344,7 +344,8 @@
           "enum": [
             "focused",
             "thorough",
-            "adversarial"
+            "adversarial",
+            "custom"
           ],
           "title": "Tier",
           "type": "string"

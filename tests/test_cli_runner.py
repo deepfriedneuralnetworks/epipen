@@ -11,10 +11,11 @@ from types import SimpleNamespace
 import pytest
 from pydantic import BaseModel, ConfigDict, Field
 
-from epr import cli, gitops, runner as runner_mod
+from epr import cli, gitops, pipeline, runner as runner_mod
 from epr.model import Attack, OutputBasisError, RunRecord, _validate_output_basis
 from epr.stages import (
-    AdversaryOutput, CheckPassOutput, FAMILIES, FindingOut, ProposeOutput,
+    AdversaryOutput, CHECK_ROLES, CheckPassOutput, FAMILIES, FindingOut,
+    ProposeOutput,
 )
 
 
@@ -1204,7 +1205,8 @@ def test_codex_runner_uses_prompt_validation_for_exact_propose_output(
 
 
 @pytest.mark.parametrize("tier", ["focused", "thorough", "adversarial"])
-def test_cli_keeps_codex_reasoning_fixed_across_effort_tiers(tier, tmp_path):
+def test_cli_defaults_codex_reasoning_to_high_across_effort_tiers(tier, tmp_path):
+    """Effort tier scales samples, roles, and breadth — never per-call reasoning."""
     args = SimpleNamespace(runner="codex", model="gpt-test")
     ctx = SimpleNamespace(
         effort=SimpleNamespace(tier=tier),
@@ -1214,6 +1216,80 @@ def test_cli_keeps_codex_reasoning_fixed_across_effort_tiers(tier, tmp_path):
     assert isinstance(resolved, runner_mod.CodexRunner)
     assert resolved.reasoning_effort == "high"
     assert resolved.model == "gpt-test"
+
+
+def test_cli_reasoning_effort_is_an_override_with_high_as_the_default():
+    parser = cli.build_parser()
+    assert parser.parse_args(["new", "paper.md"]).reasoning_effort is None
+
+    args = parser.parse_args(["new", "paper.md", "--reasoning-effort", "medium"])
+    resolved = cli._runner(args, SimpleNamespace(effort=None, run_dir=Path(".")))
+    assert resolved.reasoning_effort == "medium"
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(["new", "paper.md", "--reasoning-effort", "colossal"])
+
+
+def test_effort_overrides_layer_on_a_preset_and_mark_the_run_custom():
+    assert pipeline.resolve_effort("thorough") is pipeline.EFFORT["thorough"]
+
+    custom = pipeline.resolve_effort("thorough", samples=7)
+    assert custom.tier == "custom"
+    assert custom.check_samples == 7
+    # Untouched axes keep the preset's values.
+    assert (custom.check_passes, custom.adversary_passes, custom.hop_limit,
+            custom.candidate_limit) == (3, 1, 1, 16)
+
+    # An override that happens to match the preset is still an overridden run:
+    # the tier names a protocol, not a coincidence of numbers.
+    assert pipeline.resolve_effort("thorough", samples=3).tier == "custom"
+
+    wide = pipeline.resolve_effort("focused", roles=len(CHECK_ROLES),
+                                   adversary=4, hops=2, candidates=64)
+    assert (wide.tier, wide.check_passes, wide.adversary_passes,
+            wide.hop_limit, wide.candidate_limit) == ("custom", 5, 4, 2, 64)
+
+
+def test_effort_role_ceiling_is_the_defined_roles_not_a_slider():
+    assert pipeline.EFFORT_AXES["roles"][2] == len(CHECK_ROLES)
+    with pytest.raises(ValueError) as excinfo:
+        pipeline.resolve_effort("thorough", roles=len(CHECK_ROLES) + 1)
+    assert "--roles must be between 1 and 5" in str(excinfo.value)
+    assert "reviewer roles are defined" in str(excinfo.value)
+
+
+@pytest.mark.parametrize("flag,value", [
+    ("--samples", "0"), ("--adversary", "-1"), ("--hops", "9"),
+    ("--candidates", "0"), ("--roles", "6"),
+])
+def test_cli_rejects_out_of_range_effort_knobs_before_doing_work(
+    flag, value, tmp_path, capsys,
+):
+    kb = tmp_path / "kb"
+    assert cli.main(["--kb", str(kb), "run", "pr32-clean", flag, value]) == 1
+    assert flag in capsys.readouterr().err
+    assert not kb.exists()
+
+
+def test_cli_binds_overrides_into_one_effort_and_names_the_run_custom():
+    parser = cli.build_parser()
+    effort = cli._effort(parser.parse_args(
+        ["run", "pr32-clean", "--effort", "thorough", "--samples", "5"]))
+    assert effort.tier == "custom"
+    assert (effort.check_samples, effort.check_passes) == (5, 3)
+
+    plain = cli._effort(
+        parser.parse_args(["run", "pr32-clean", "--effort", "adversarial"]))
+    assert plain is pipeline.EFFORT["adversarial"]
+
+
+def test_cli_rejects_reasoning_effort_for_runners_that_ignore_it(tmp_path, capsys):
+    assert cli.main([
+        "--kb", str(tmp_path / "kb"), "run", "pr32-clean",
+        "--runner", "fake", "--reasoning-effort", "low",
+    ]) == 1
+    assert "--reasoning-effort applies to the codex runner only" in (
+        capsys.readouterr().err)
 
 
 class _HTTPResponse:

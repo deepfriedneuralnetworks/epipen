@@ -831,7 +831,7 @@ class CodexRunner:
     """
 
     kind = "codex"
-    EFFORTS = {"low", "medium", "high"}
+    EFFORTS = ("low", "medium", "high")
 
     def __init__(self, model: str | None = None, reasoning_effort: str | None = None):
         self.model = model or os.environ.get("EPR_CODEX_MODEL")

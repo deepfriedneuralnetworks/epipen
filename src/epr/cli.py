@@ -23,9 +23,9 @@ import webbrowser
 from pathlib import Path
 
 from . import gitops, ingest as ingest_mod, kb as kbmod, pipeline
-from .model import DecisionRecord, IssueRecord, Packet, Trigger
-from .pipeline import EFFORT, PRContext
-from .runner import resolve as resolve_runner
+from .model import DecisionRecord, Effort, IssueRecord, Packet, Trigger
+from .pipeline import EFFORT, EFFORT_AXES, PRContext
+from .runner import CodexRunner, resolve as resolve_runner
 
 ROOT = Path.cwd()
 DEMO_KB = ROOT / "work" / "kb"
@@ -115,12 +115,44 @@ def _common(sp: argparse.ArgumentParser, has_message: bool = True,
             default_runner: str = "codex") -> None:
     if has_message:
         sp.add_argument("-m", "--message", default="", help="your framing question/concern")
-    sp.add_argument("--effort", choices=list(EFFORT), default="focused")
+    sp.add_argument("--effort", choices=list(EFFORT), default="focused",
+                    help="named preset (default: focused); the knobs below "
+                         "override one axis each and mark the run `custom`")
+    sp.add_argument("--roles", type=int, default=None, metavar="N",
+                    help=f"distinct reviewer roles to enable "
+                         f"(1-{EFFORT_AXES['roles'][2]}; bounded by the "
+                         f"defined roles, not a slider)")
+    sp.add_argument("--samples", type=int, default=None, metavar="N",
+                    help="fresh samples per role; a within-role majority "
+                         "becomes that role's raise")
+    sp.add_argument("--adversary", type=int, default=None, metavar="N",
+                    help="independent refutation attempts")
+    sp.add_argument("--hops", type=int, default=None, metavar="N",
+                    help="ripple-scan hop limit")
+    sp.add_argument("--candidates", type=int, default=None, metavar="N",
+                    help="ripple-scan candidate limit")
     sp.add_argument("--runner", default=default_runner, choices=RUNNER_CHOICES)
+    sp.add_argument("--reasoning-effort", default=None,
+                    choices=list(CodexRunner.EFFORTS),
+                    help="codex per-call reasoning setting (default: high)")
     sp.add_argument("--model", default=None, help="provider model override")
     sp.add_argument("--open", action="store_true",
                     help="rebuild and open the viewer with the new packet")
     sp.add_argument("--id", dest="pr_id", default=None, help="explicit PR id")
+
+
+def _effort(args) -> Effort:
+    """Resolve `--effort` plus any axis overrides into one Effort.
+
+    Called before a command does anything, so a bad knob costs nothing: no
+    branch, no ingestion, no model call. Any override makes the run `custom`.
+    """
+    if getattr(args, "reasoning_effort", None) is not None and args.runner != "codex":
+        raise ValueError(
+            f"--reasoning-effort applies to the codex runner only; "
+            f"--runner {args.runner} ignores it")
+    return pipeline.resolve_effort(
+        args.effort, **{name: getattr(args, name, None) for name in EFFORT_AXES})
 
 
 # --- commands ---------------------------------------------------------------------
@@ -187,12 +219,13 @@ def cmd_init(args) -> int:
 
 def cmd_new(args) -> int:
     _require_kb()
+    effort = _effort(args)
     today = dt.date.today().isoformat()
     ing = ingest_mod.ingest(args.ref, today)
     pr_id = args.pr_id or _slug(f"new-{ing.source_id}")
     ctx = _start(pr_id, title=f"New source: {ing.title[:80]}",
                  trigger=Trigger(kind="new_source", ref=args.ref, note=args.message),
-                 effort=args.effort)
+                 effort=effort)
     ingest_mod.save_raw(WORK_KB, ing)
     gitops.commit_all(WORK_KB, f"epr: ingest raw {ing.source_id}")
 
@@ -208,11 +241,12 @@ def cmd_new(args) -> int:
 
 def cmd_challenge(args) -> int:
     _require_kb()
+    effort = _effort(args)
     kind, eid = _resolve_target(args.target)
     pr_id = args.pr_id or _slug(f"challenge-{eid}")
     ctx = _start(pr_id, title=f"Challenge: {eid}",
                  trigger=Trigger(kind="question", ref=f"{kind}:{eid}", note=args.message),
-                 effort=args.effort)
+                 effort=effort)
     runner = _runner(args, ctx)
     proposal = pipeline.run_propose(ctx, runner, challenge=True,
                                     targets=[(kind, eid)])
@@ -221,6 +255,7 @@ def cmd_challenge(args) -> int:
 
 def cmd_run(args) -> int:
     """Replay one committed scenario through the same propose/review pipeline."""
+    effort = _effort(args)
     scenario_dir = (GOLDENS / args.scenario).resolve()
     try:
         relative_scenario = scenario_dir.relative_to(GOLDENS.resolve())
@@ -275,8 +310,8 @@ def cmd_run(args) -> int:
             f"current working KB lacks {', '.join(missing_targets)}; intentionally "
             f"replace it with `epr init --force --fixture {fixture_name}`")
 
-    pr_id = args.pr_id or f"{_slug(args.scenario)}-{args.effort}"
-    ctx = _start(pr_id, title=title, trigger=trigger, effort=args.effort)
+    pr_id = args.pr_id or f"{_slug(args.scenario)}-{effort.tier}"
+    ctx = _start(pr_id, title=title, trigger=trigger, effort=effort)
     if raw_sources:
         raw_dir = WORK_KB / "sources" / "raw"
         raw_dir.mkdir(parents=True, exist_ok=True)
@@ -323,6 +358,7 @@ def cmd_audit(args) -> int:
     correction or records a genuine no-change result against today's KB.
     """
     _require_kb()
+    effort = _effort(args)
     packet = _load_packet(args.source_pr_id)
     packet_hash = packet.sha256()
     targets = _audit_targets(packet)
@@ -337,7 +373,7 @@ def cmd_audit(args) -> int:
                      ref=f"{args.source_pr_id}@{packet_hash}",
                      note=(f"Re-evaluate merged Epistemic PR {args.source_pr_id} "
                            f"(packet {packet_hash}) against the current KB.")),
-                 effort=args.effort)
+                 effort=effort)
     runner = _runner(args, ctx)
     proposal = pipeline.run_propose(ctx, runner, challenge=True, targets=targets)
     return _finish(ctx, runner, proposal, open_viewer=args.open)
@@ -394,11 +430,11 @@ def _require_kb() -> None:
         raise SystemExit(1)
 
 
-def _start(pr_id: str, title: str, trigger: Trigger, effort: str) -> PRContext:
+def _start(pr_id: str, title: str, trigger: Trigger, effort: Effort) -> PRContext:
     gitops.validate_pr_id(pr_id)
     base = gitops.start_pr(WORK_KB, pr_id)
     ctx = PRContext(work_kb=WORK_KB, run_dir=RUNS / pr_id, pr_id=pr_id,
-                    title=title, trigger=trigger, effort=EFFORT[effort],
+                    title=title, trigger=trigger, effort=effort,
                     base_commit=base)
     ctx.run_dir.mkdir(parents=True, exist_ok=True)
     return ctx
@@ -411,7 +447,8 @@ def _runner(args, ctx: PRContext, *, golden_dir: Path | None = None):
     if args.runner == "codex":
         return resolve_runner(
             "codex", model=model,
-            reasoning_effort=CODEX_REASONING_EFFORT)
+            reasoning_effort=(getattr(args, "reasoning_effort", None)
+                              or CODEX_REASONING_EFFORT))
     return resolve_runner(args.runner, model=model)
 
 
@@ -443,7 +480,11 @@ def _open_viewer(packet_path: Path) -> None:
 
 def _summarize(p: Packet) -> None:
     print(f"\n━━ Epistemic PR {p.pr_id} ━━ {p.title}")
-    print(f"effort {p.effort.tier} · suggested: {p.suggested_disposition.upper()}")
+    e = p.effort
+    print(f"effort {e.tier} ({e.check_passes} role×{e.check_samples} sample, "
+          f"{e.adversary_passes} adversary, {e.hop_limit} hop/"
+          f"{e.candidate_limit} candidates) · "
+          f"suggested: {p.suggested_disposition.upper()}")
     if p.no_change:
         print(f"\nNO CHANGE — {p.no_change.reason}")
     for d in p.deltas:

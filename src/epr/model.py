@@ -651,7 +651,9 @@ def validate_current_run_contract(run: RunRecord) -> None:
 
 
 class Effort(Strict):
-    tier: Literal["focused", "thorough", "adversarial"]
+    # `custom` is any run that overrode an axis of a named preset. An
+    # overridden run never reports the preset name it started from.
+    tier: Literal["focused", "thorough", "adversarial", "custom"]
     check_passes: int              # enabled, distinct check roles
     check_samples: int = 1         # independent samples per enabled role
     source_request_cap: int = 0    # pinned raw-text grants allowed per sample

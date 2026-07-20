@@ -41,6 +41,47 @@ EFFORT = {
                           hop_limit=2, candidate_limit=32),
 }
 
+# Per-axis overrides layered on a preset: flag -> (Effort field, min, max).
+# `roles` is bounded by the defined reviewer roles — it is a ceiling, not a
+# slider. Adding a role is a code change, not a bigger number. The remaining
+# axes are bounded only by patience and cost.
+EFFORT_AXES = {
+    "roles":      ("check_passes", 1, len(stages.CHECK_ROLES)),
+    "samples":    ("check_samples", 1, 25),
+    "adversary":  ("adversary_passes", 0, 25),
+    "hops":       ("hop_limit", 0, 4),
+    "candidates": ("candidate_limit", 1, 512),
+}
+
+
+def resolve_effort(tier: str, **overrides: int | None) -> Effort:
+    """Layer per-axis overrides on a named preset.
+
+    Presets are the defaults; a supplied axis replaces just that axis. Any
+    override at all makes the run `custom` — an overridden run must never be
+    recorded under a preset name whose settings it no longer has.
+    """
+    if tier not in EFFORT:
+        raise ValueError(f"unknown effort tier {tier!r}; "
+                         f"choose from {', '.join(EFFORT)}")
+    unknown = sorted(set(overrides) - set(EFFORT_AXES))
+    if unknown:
+        raise ValueError(f"unknown effort axis {unknown[0]!r}")
+    applied = {name: value for name, value in overrides.items() if value is not None}
+    if not applied:
+        return EFFORT[tier]
+    values = EFFORT[tier].model_dump()
+    for name, value in applied.items():
+        field_name, low, high = EFFORT_AXES[name]
+        if not low <= value <= high:
+            hint = (f" ({len(stages.CHECK_ROLES)} reviewer roles are defined)"
+                    if name == "roles" else "")
+            raise ValueError(
+                f"--{name} must be between {low} and {high}{hint}; got {value}")
+        values[field_name] = value
+    values["tier"] = "custom"
+    return Effort(**values)
+
 
 @dataclass
 class PRContext:
