@@ -4,7 +4,7 @@
   "registered_by": "repository owner's implementing agent",
   "purpose": "Three live Epistemic PRs on kbs/attention, the fourth living knowledge base. Targets and rationales committed BEFORE any run.",
   "why_this_kb_is_different": "The other three living KBs were built by this project, source by source, with raw bytes pinned per source. This one is external prior art: written by the upstream attention-wiki project, downloaded at a pinned commit, adopted unchanged. It is the generalizability case \u2014 a knowledge base written by strangers \u2014 and its provenance is an upstream pin rather than per-source retrieval, so quote verification here is weaker and is disclosed as such.",
-  "inherited_tension": "17 of its 21 claims carry `established` status on a single supporting source, several with multiple evidence edges pointing at that same source. `epr init` wrote the default contract (>=2 supporting at >=peer-reviewed). Those claims were inherited below that floor, not pushed below it, and the deterministic coverage check should say so the moment one is touched.",
+  "inherited_tension": "18 of its 21 claims carry `established` status on a single supporting source, several with multiple evidence edges pointing at that same source. `epr init` wrote the default contract (>=2 supporting at >=peer-reviewed). Those claims were inherited below that floor, not pushed below it, and the deterministic coverage check should say so the moment one is touched.",
   "honesty_conditions": [
     "No outcome is predicted. A rebutted challenge is a result and will be reported as one.",
     "Nothing is re-rolled. A completed packet is committed whatever it says.",

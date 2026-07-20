@@ -12,18 +12,18 @@
     "pinned_commit": "f7539ceeb0b1b068fe8c50d419f53f490ada8f9e",
     "downloaded_on": "2026-07-16",
     "license": "CC-BY-4.0",
-    "note": "This knowledge base was written by other people. It is external prior art, adopted in place — not authored by this project. Its own upstream pull-request protocol is not an Epistemic PR contribution of ours."
+    "note": "This knowledge base was written by other people. It is external prior art, adopted in place \u2014 not authored by this project. Its own upstream pull-request protocol is not an Epistemic PR contribution of ours."
   },
   "provenance_model": {
     "kind": "upstream_pin",
-    "explanation": "Unlike kbs/covid-origins, kbs/eggs, and kbs/lhc-safety — which this project retrieved source by source, pinning raw bytes with a SHA-256 sidecar per source — this KB's provenance is a pinned upstream commit. It ships source records without sources/raw/*.txt, so evidence quotes verify against the source records rather than against separately retrieved bytes.",
+    "explanation": "Unlike kbs/covid-origins, kbs/eggs, and kbs/lhc-safety \u2014 which this project retrieved source by source, pinning raw bytes with a SHA-256 sidecar per source \u2014 this KB's provenance is a pinned upstream commit. It ships source records without sources/raw/*.txt, so evidence quotes verify against the source records rather than against separately retrieved bytes.",
     "raw_sources_with_provenance": 0,
     "consequence": "Quote verification here is weaker than in the retrieval-built KBs, and that difference is deliberate rather than hidden. Adopting a KB as it stands is the realistic case: most knowledge bases a reader would point epr at were not assembled by us."
   },
   "coverage_contract": {
     "status": "adopted_default_on_init",
     "rules": "status=established requires >=2 supporting sources at >=peer-reviewed",
-    "known_tension": "The upstream KB carries 17 of 21 `established` claims backed by a single source, several with more than one evidence edge pointing at that same source. Under the default contract those claims do not meet the floor. This was inherited, not introduced, and the deterministic coverage check will say so the moment any of them is touched."
+    "known_tension": "The upstream KB carries 18 of 21 `established` claims backed by a single source, several with more than one evidence edge pointing at that same source. Under the default contract those claims do not meet the floor. This was inherited, not introduced, and the deterministic coverage check will say so the moment any of them is touched."
   },
   "start_here": [
     "self-attention-is-approximately-low-rank",
@@ -43,5 +43,12 @@
     "disclosure": "Every claim, source record, and topic page here was authored upstream by the attention-wiki project and copied unchanged from the pinned fixture. This project added no knowledge to it. Any change that appears later must arrive through a reviewed Epistemic PR and be visible as one.",
     "stub_topic_disclosure": "Topic pages marked `maturity: stub` are inherited upstream stubs; this project did not author or complete them."
   },
-  "notes": "Plain-file living KB with no nested git repository, no .epistemic directory, and no DecisionRecord at the time of writing. This is the generalizability case in the set: a knowledge base written by strangers, adopted as it stands."
+  "notes": "Plain-file living KB with no nested git repository, no .epistemic directory, and no DecisionRecord at the time of writing. This is the generalizability case in the set: a knowledge base written by strangers, adopted as it stands.",
+  "inherited_debt": {
+    "dangling_references": 26,
+    "evidence_quotes": 40,
+    "quotes_not_verifiable_against_source_records": 26,
+    "established_claims_below_the_default_contract": 18,
+    "note": "Measured, not estimated, and inherited rather than introduced. This KB ships no retrieved raw bytes, so most of its quotes cannot be verified the way a built KB's can, and it arrived with references to claims and sources that do not exist in it. epr reports pre-existing dangling references as standing debt rather than blocking on them; a change that INTRODUCES one is a hard failure."
+  }
 }
