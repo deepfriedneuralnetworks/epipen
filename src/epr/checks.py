@@ -11,10 +11,15 @@ from __future__ import annotations
 import re
 from collections import Counter
 from pathlib import Path
+from typing import get_args
 
 from . import kb as kbmod
 from .kb import KB
-from .model import ClaimDelta, CoverageContract, Excerpt, HardCheck, SourceDelta
+from .model import (ClaimDelta, ClaimStatus, CoverageContract, Excerpt,
+                    HardCheck, SourceDelta)
+
+# The claim statuses this contract defines. Anything else is not a status.
+CLAIM_STATUSES = frozenset(get_args(ClaimStatus))
 
 # Ranked weakest to strongest for coverage arithmetic. `institutional` and
 # `institutional-review` sit above preprint and below peer-reviewed: an expert
@@ -186,6 +191,15 @@ def check_status_lints(head: KB, deltas: list[ClaimDelta]) -> list[HardCheck]:
         evidence = ent.front.get("evidence") or []
         status = ent.front.get("status")
         stances = [e.get("stance") for e in evidence]
+        # The status vocabulary is recall, not judgment, so code owns it. A live
+        # review proposed `contested` -> `provisional`, which is not a status
+        # this contract defines; nothing caught it, and merging would have
+        # written a seventh status into the knowledge base — one that every
+        # coverage rule keyed on `status=established` would then silently skip.
+        if status is not None and str(status) not in CLAIM_STATUSES:
+            problems.append(
+                f"{d.claim_id}: status {str(status)!r} is not one of "
+                f"{', '.join(sorted(CLAIM_STATUSES))}")
         if status == "established" and "supports" not in stances:
             problems.append(f"{d.claim_id}: established without supporting evidence")
         if "contradicts" in stances:

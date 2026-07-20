@@ -237,3 +237,38 @@ def test_lineage_candidates_flag_same_team(work_kb):
 def test_qualifier_diff_detects_dropped_hedge():
     out = checks.qualifier_diff("Gives up to ~3x speedup", "Gives 3x speedup")
     assert "dropped:up" in out and "dropped:~" in out
+
+
+def test_status_lint_rejects_a_status_outside_the_contract(work_kb):
+    """The status vocabulary is recall, not judgment, so code owns it.
+
+    A live challenge on kbs/attention proposed `contested` -> `provisional`.
+    Nothing caught it: the packet validated, the lint passed, and only an
+    unrelated duplicate-edge failure kept it from suggesting merge. Merging
+    would have written a seventh status into the KB — one that every coverage
+    rule keyed on `status=established` would then silently skip.
+    """
+    delta = ClaimDelta(
+        op="modify", claim_id="flash-attention-is-exact",
+        status=BeforeAfter(before="established", after="provisional"),
+        rationale="test")
+    kb.apply(work_kb, [delta], [])
+    result = by_name(checks.check_status_lints(kb.load(work_kb), [delta]),
+                     "status-evidence-lint")
+
+    assert result.status == "fail"
+    assert "provisional" in result.detail
+    assert "established" in result.detail      # names the allowed vocabulary
+
+
+def test_status_lint_still_passes_every_status_the_contract_defines(work_kb):
+    for status in sorted(checks.CLAIM_STATUSES):
+        delta = ClaimDelta(
+            op="modify", claim_id="flash-attention-is-exact",
+            status=BeforeAfter(before=None, after=status), rationale="test")
+        kb.apply(work_kb, [delta], [])
+        result = by_name(checks.check_status_lints(kb.load(work_kb), [delta]),
+                         "status-evidence-lint")
+        # `established` legitimately trips the separate supporting-evidence rule
+        # only when support is absent; this fixture has it.
+        assert "not one of" not in result.detail, status
