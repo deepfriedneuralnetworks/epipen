@@ -134,6 +134,24 @@ def kb_payload(kb_id: str, target_ref: str) -> dict:
     }
 
 
+def payload_corpus(payload: dict) -> str:
+    """Every byte of prose the arm was actually shown, as plain text.
+
+    Deliberately NOT json.dumps(payload): a JSON encoding turns each literal
+    newline into the two characters \\ and n, neither of which is whitespace,
+    so a normalized comparison would reject any quote spanning a line break.
+    An early version of this checker did exactly that and reported three real,
+    correctly-copied quotes as unverifiable.
+    """
+    parts = [payload.get("challenge", ""), payload.get("coverage_contract", "")]
+    for entity in payload["entities"]:
+        parts += [entity["id"], entity["path"],
+                  json.dumps(entity["front"], ensure_ascii=False, indent=2),
+                  entity["body"]]
+    parts += list(payload["cited_source_texts"].values())
+    return "\n".join(parts)
+
+
 def verify_quotes(review: dict, payload: dict) -> dict:
     """Run epr's own verbatim check on the arm's quotes, post hoc.
 
@@ -141,8 +159,7 @@ def verify_quotes(review: dict, payload: dict) -> dict:
     review has no such gate, so checking it here measures what an unstructured
     review would have shipped.
     """
-    corpus = json.dumps(payload, ensure_ascii=False)
-    corpus_key, _ = _normalized_match_key(corpus)
+    corpus_key, _ = _normalized_match_key(payload_corpus(payload))
     checked, unverified = [], []
     for finding in review.get("findings", []):
         quote = finding.get("evidence_quote", "")

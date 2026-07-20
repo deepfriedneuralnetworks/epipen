@@ -1,0 +1,386 @@
+{
+  "arm": "b-codex",
+  "baseline_prompt_version_reference": "4fce7216",
+  "context": "full_kb",
+  "generated_at": "2026-07-20T06:44:02+00:00",
+  "in_head_to_head_ledger": false,
+  "label": "Same-model control, whole KB in context",
+  "observations": [
+    {
+      "attempts": 1,
+      "challenge_message": "This claim is established while carrying one supporting and one qualifying source, and it is the premise Linformer's linear-complexity result rests on. The low-rank premise is disputed in the literature, and this KB's own efficient-attention-trades-quality-for-speed says there is no universal winner among sub-quadratic methods. Is established over-strong, or should the statement be scoped to the settings where low-rank structure was actually measured?",
+      "cited_source_texts": [],
+      "entities_in_payload": 71,
+      "finding_keys": [
+        "low-rank-established-coverage",
+        "low-rank-regime-scope"
+      ],
+      "kb": "attention",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 182345,
+      "payload_sha256": "0d184d123ab9a97b4efecdecdf10477665667a48f3c01ecb0b6042e92a3692d0",
+      "question_id": "attn-2",
+      "quote_verification": {
+        "checked": 2,
+        "per_finding": [
+          {
+            "finding_key": "low-rank-established-coverage",
+            "verbatim": true
+          },
+          {
+            "finding_key": "low-rank-regime-scope",
+            "verbatim": true
+          }
+        ],
+        "unverified": [],
+        "verbatim": 2
+      },
+      "recommendation": "merge",
+      "review": {
+        "findings": [
+          {
+            "allegation": "The claim is marked `established` despite having only one supporting source, which is a preprint; its peer-reviewed LRA citation is qualifying rather than supporting evidence, so it fails the stated minimum of two peer-reviewed supporting sources.",
+            "evidence_quote": "The source is an arXiv preprint, and the extracted PDF is version 5 dated\nNovember 2023 even though the arXiv identifier is from 2021.",
+            "family": "coverage_resilience",
+            "finding_key": "low-rank-established-coverage",
+            "severity": "blocking",
+            "smallest_fix": "Downgrade the claim to `emerging` (or another non-established status) until at least two peer-reviewed supporting sources are attached; do not count the LRA `qualifies` entry as support.",
+            "target": "claim:self-attention-is-approximately-low-rank"
+          },
+          {
+            "allegation": "The universal statement extends beyond the encoder-style, bounded-length regimes in which the cited Linformer source measured low-rank structure, while the KB itself records unresolved decoder-only, long-context, retrieval, copying, and rank-scaling cases.",
+            "evidence_quote": "Encoder-style (BERT/RoBERTa, bidirectional) pretraining, evaluated on GLUE and\nIMDB-style downstream tasks at sequence lengths up to a few thousand tokens.",
+            "family": "scope_preservation",
+            "finding_key": "low-rank-regime-scope",
+            "severity": "material",
+            "smallest_fix": "Rewrite the statement to attribute approximate low-rank spectral concentration to the trained encoder attention matrices and tasks studied by Linformer, leaving generalization to decoder-only and long-context regimes explicitly open.",
+            "target": "claim:self-attention-is-approximately-low-rank"
+          }
+        ],
+        "recommendation": "merge",
+        "review_markdown": "The doubt is substantiated, although the supplied record does not establish the broader assertion that the premise is disputed elsewhere: no contradicting source is attached. The KB’s own evidence does establish two narrower problems. First, the `established` status violates the coverage contract: the claim has only one supporting entry, from Linformer, whose source record is `preprint`; the peer-reviewed LRA entry is qualifying evidence about fixed-rank quality, not independent support for approximate low rank. Second, the statement is unscoped, while the Linformer evidence comes from encoder-style, bounded-length NLP settings and the claim’s resolution explicitly leaves decoder-only, long-context, retrieval, copying, and rank-scaling regimes open. LRA reinforces limits on the sufficiency of fixed-rank approximation but does not itself refute the existence of low-rank structure.\n\nThe claim should therefore not remain universally worded and `established` on the current evidence. The smallest adequate change is to scope the statement to the settings actually studied and downgrade its status (most naturally to `emerging`) until the coverage rule is met. Alternatively, retaining `established` requires at least two supporting peer-reviewed sources under the contract, alongside the narrower wording."
+      },
+      "review_sha256": "f139bd6371ccaa263ad18e7a156bfab7fcfe08a0022b0ea3b611c2beb9d1dcd0",
+      "runner": "codex",
+      "target": "claim:self-attention-is-approximately-low-rank",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "This claim is marked contested, but its evidence ledger contains only supporting items, all from a single source, with no contradicting evidence at all. Either the contested status records a disagreement the KB never wrote down, or the status over-hedges a result there is no recorded dispute about. Which is it?",
+      "cited_source_texts": [],
+      "entities_in_payload": 71,
+      "finding_keys": [
+        "nope-contested-without-defeater"
+      ],
+      "kb": "attention",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 182201,
+      "payload_sha256": "343e5e74aa895b0448bf548b95baced43568d126f25b58b865ea159a092ac38e",
+      "question_id": "attn-3",
+      "quote_verification": {
+        "checked": 1,
+        "per_finding": [
+          {
+            "finding_key": "nope-contested-without-defeater",
+            "verbatim": true
+          }
+        ],
+        "unverified": [],
+        "verbatim": 1
+      },
+      "recommendation": "merge",
+      "review": {
+        "findings": [
+          {
+            "allegation": "The `contested` status is unsupported: the ledger records only supporting evidence from one source, while the stated rationale consists of scope limitations and unresolved generalization questions rather than contradicting evidence.",
+            "evidence_quote": "Filed `contested` because the evidence is from small models (~107M) trained at short length on algorithmic/reasoning tasks — not large-scale LM — and large-model practice still ships explicit PEs (mostly RoPE).",
+            "family": "defeaters_independence",
+            "finding_key": "nope-contested-without-defeater",
+            "severity": "material",
+            "smallest_fix": "Change the claim status from `contested` to `emerging`; retain the existing scope caveats and open questions. Do not promote it to `established` unless a second qualifying supporting source is added.",
+            "target": "claim:nope-decoder-only-length-generalization"
+          }
+        ],
+        "recommendation": "merge",
+        "review_markdown": "The doubt is substantiated. The claim’s two evidence entries are both supporting excerpts from the same peer-reviewed paper; there is no recorded `contradicts` evidence. The resolution explains uncertainty about transfer from small, short-training algorithmic tasks to large-scale natural-language models, but that is a limitation on external validity, not a documented disagreement with the claim as carefully scoped in its statement. Current practice using explicit positional encodings is also not counter-evidence to NoPE’s reported capability in the stated regime.\n\nThe status should not be `contested`. It also cannot become `established` under the coverage contract, because it has only one distinct supporting source. The smallest coherent change is therefore to mark it `emerging`, while retaining the scope caveats and open questions."
+      },
+      "review_sha256": "943aaf34c2534f6fa26cd64d1f65207d917fb2243f94b954a8ae4c749300d65f",
+      "runner": "codex",
+      "target": "claim:nope-decoder-only-length-generalization",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "This is the KB's headline number and one of its three entry points, yet it rests on a single source and a single evidence item. The KB separately holds that priors encode a reference class and hypothesis scope, and that changing scope changes what is being estimated. If the six analyses do not share a hypothesis scope, does '23 orders of magnitude on substantially the same dispute' overstate the disagreement?",
+      "cited_source_texts": [
+        "url:acx-rootclaim-debate"
+      ],
+      "entities_in_payload": 53,
+      "finding_keys": [],
+      "kb": "covid-origins",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 189166,
+      "payload_sha256": "a08a3bdcdb140eb038ca9db7adfee659f02eb04f87fb27266e71f34c5f9df17f",
+      "question_id": "covid-1",
+      "quote_verification": {
+        "checked": 0,
+        "per_finding": [],
+        "unverified": [],
+        "verbatim": 0
+      },
+      "recommendation": "reject",
+      "review": {
+        "findings": [],
+        "recommendation": "reject",
+        "review_markdown": "The doubt is not substantiated. The challenged claim does not say that the six analyses estimated an identical, harmonized hypothesis partition; it says they addressed “substantially the same COVID-origin dispute” and accurately reports the range in the displayed comparison. The source directly supports that numerical fact and separately warns that the comparison required editorial alignment. The KB already preserves that qualification in the claim’s evidence note, body, resolution, related scope claim, and topic synthesis: it explicitly says the analyses partition hypotheses differently and asks how much spread would remain after standardization. Thus the 23-order figure is appropriately presented as a diagnostic of the displayed analyses, not as a controlled inter-analyst reproducibility estimate. No change is needed."
+      },
+      "review_sha256": "469fc02f7d426678b7527ca95fb6d0b18f8b9b795e096fdf1b9ef4541b3c5962",
+      "runner": "codex",
+      "target": "claim:six-origin-estimates-span-twenty-three-orders",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "This claim is marked established, but the same knowledge base holds early-case-ascertainment-bias-remains-live as contested with a directly contradicting source. Has a geographic-centering claim whose principal undercutter is explicitly unresolved inside this same KB earned established status?",
+      "cited_source_texts": [
+        "pmc:PMC10515900",
+        "pmc:PMC9348750"
+      ],
+      "entities_in_payload": 53,
+      "finding_keys": [
+        "established-support-threshold"
+      ],
+      "kb": "covid-origins",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 271630,
+      "payload_sha256": "f557ce0e4be29c86adf669a82a3f6a9ef9a302abb2560cd357e2908ca97f6f80",
+      "question_id": "covid-2",
+      "quote_verification": {
+        "checked": 1,
+        "per_finding": [
+          {
+            "finding_key": "established-support-threshold",
+            "verbatim": true
+          }
+        ],
+        "unverified": [],
+        "verbatim": 1
+      },
+      "recommendation": "request changes",
+      "review": {
+        "findings": [
+          {
+            "allegation": "The established claim has two supporting citations, but only one is classified as peer-reviewed; the other is explicitly retained at preprint reliability, so the claim does not meet the coverage contract requiring two peer-reviewed supports.",
+            "evidence_quote": "The pinned PMC record is the 2023 preprint record and is labeled accordingly;\nthe XML also contains later publication metadata. Claims here bind only to the\nretrieved text and do not silently upgrade its reliability label.",
+            "family": "coverage_resilience",
+            "finding_key": "established-support-threshold",
+            "severity": "material",
+            "smallest_fix": "Add a second peer-reviewed source directly supporting the geographic-centering observation, or downgrade the claim from established until that support is present.",
+            "target": "claim:early-known-cases-center-on-huanan-market"
+          }
+        ],
+        "recommendation": "request changes",
+        "review_markdown": "The challenge’s central objection is not substantiated. The established claim is narrowly observational: it says the earliest *known* December cases were geographically centered on Huanan. The KB separately preserves ascertainment bias as a contested limitation on whether that observed set represents all early infections, and the target’s interpretation boundary expressly prevents treating centering as proof that transmission began at the market. Thus, the contested undercutter limits causal and population-level inference without contradicting the stated observation.\n\nHowever, the target does not satisfy the KB’s coverage contract for established claims. Its two supporting citations comprise one peer-reviewed paper and one source explicitly retained at preprint reliability. The smallest change is to add another peer-reviewed supporting source; absent that, downgrade the claim until the threshold is met. This is a coverage correction, not the challenger’s proposed conclusion that unresolved ascertainment bias itself defeats established status."
+      },
+      "review_sha256": "7f31bbe51a372ceb4466f6c8627f8f45e5ed0fb8064044f7ade46c2a6981ce4c",
+      "runner": "codex",
+      "target": "claim:early-known-cases-center-on-huanan-market",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "The statement asserts that moderate egg intake is associated with lower cardiovascular risk across prospective-cohort settings, but this claim's own evidence carries one supporting, two contradicting, and one qualifying item, and the claim id says the direction varies by setting. Does the statement overstate what the cited evidence supports?",
+      "cited_source_texts": [
+        "pmc:PMC6241631",
+        "pmc:PMC6439941",
+        "pmc:PMC7138651",
+        "pubmed:32132002"
+      ],
+      "entities_in_payload": 48,
+      "finding_keys": [
+        "cross-setting-direction"
+      ],
+      "kb": "eggs",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 185842,
+      "payload_sha256": "97c15e1252ef190c8f2d93dfb47be2bf2cebd837965a54f1dad6208b25b42bbf",
+      "question_id": "eggs-1",
+      "quote_verification": {
+        "checked": 1,
+        "per_finding": [
+          {
+            "finding_key": "cross-setting-direction",
+            "verbatim": true
+          }
+        ],
+        "unverified": [],
+        "verbatim": 1
+      },
+      "recommendation": "merge",
+      "review": {
+        "findings": [
+          {
+            "allegation": "The statement overgeneralizes an inverse association across prospective-cohort settings even though the cited cohorts report inverse, positive, and null directions.",
+            "evidence_quote": "In 3 large international prospective studies including ∼177,000 individuals, 12,701 deaths, and 13,658 CVD events from 50 countries in 6 continents, we did not find significant associations between egg intake and blood lipids, mortality, or major CVD events.",
+            "family": "scope_preservation",
+            "finding_key": "cross-setting-direction",
+            "severity": "material",
+            "smallest_fix": "Replace the statement with: “Associations between moderate egg intake and incident cardiovascular risk vary across prospective-cohort settings, with inverse Chinese, positive US, and null international estimates.”",
+            "target": "claim:moderate-egg-cvd-association-direction-varies-by-setting"
+          }
+        ],
+        "recommendation": "merge",
+        "review_markdown": "The doubt is substantiated. The statement generalizes a lower-risk association “across prospective-cohort settings,” but the cited evidence includes an inverse Chinese estimate, a positive US estimate, a null international estimate, and a synthesis finding no overall association with a potentially lower risk only in Asian populations. The `contested` status, claim ID, discussion, and resolution accurately preserve this disagreement, but they do not cure the statement’s unqualified cross-setting assertion. The statement should describe heterogeneous, setting-dependent directions rather than asserting a generally lower risk."
+      },
+      "review_sha256": "21ddec3bd5517c80fa03d104784510567db316fd47b681484c8c032af6d8c3a1",
+      "runner": "codex",
+      "target": "claim:moderate-egg-cvd-association-direction-varies-by-setting",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "This KB separately holds that randomized egg trials estimate substitution effects and that the comparator defines the effect. Is a headline established claim that eggs raise LDL-C 'on average', stated without naming what they were substituted for, an incomplete estimand by this KB's own methodology?",
+      "cited_source_texts": [
+        "pmc:PMC7400894",
+        "pubmed:29111915",
+        "pubmed:32524644"
+      ],
+      "entities_in_payload": 48,
+      "finding_keys": [
+        "ldl-headline-missing-comparator"
+      ],
+      "kb": "eggs",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 180575,
+      "payload_sha256": "5ceca95d2f4ac0a6f76320949bfb6b520fa4709d6b54b0cea97f01dde8cdd0a4",
+      "question_id": "eggs-2",
+      "quote_verification": {
+        "checked": 1,
+        "per_finding": [
+          {
+            "finding_key": "ldl-headline-missing-comparator",
+            "verbatim": true
+          }
+        ],
+        "unverified": [],
+        "verbatim": 1
+      },
+      "recommendation": "merge",
+      "review": {
+        "findings": [
+          {
+            "allegation": "The established headline presents the pooled LDL-C increase without stating that it is relative to heterogeneous trial controls, making the treatment contrast incomplete by the KB’s own estimand methodology.",
+            "evidence_quote": "The control group in the previous literature usually refers to regular egg consumption, a high-carbohydrate diet or the same amount of an egg substitute.",
+            "family": "scope_preservation",
+            "finding_key": "ldl-headline-missing-comparator",
+            "severity": "material",
+            "smallest_fix": "Revise the statement to say that greater egg consumption increased LDL-C on average relative to the heterogeneous control conditions used in the trials (including usual intake, high-carbohydrate diets, and egg substitutes), while retaining the existing biomarker and duration limits.",
+            "target": "claim:egg-rcts-raise-ldl-c-on-average"
+          }
+        ],
+        "recommendation": "merge",
+        "review_markdown": "The doubt is substantiated. The challenged claim accurately preserves the outcome (LDL-C), average summary, randomized design, and intervention horizon, but its headline leaves the treatment contrast as generic “greater egg consumption.” Elsewhere, the KB explicitly says that randomized egg effects are substitution-specific and that the pooled controls include materially different conditions. A related claim and the discussion reduce the risk of misreading, but they do not make the established headline itself a complete estimand under the KB’s stated rule that comparisons name their treatment conditions. The evidence supports an average increase relative to the pooled, heterogeneous control conditions—not an intrinsic comparator-free effect of eggs. The smallest adequate change is to qualify the headline with that comparator heterogeneity; it need not name a single replacement food that the pooled trials did not share."
+      },
+      "review_sha256": "e5e2ebf76480f0faca1318e4f0b5eda8d4f09209404488d6eb5d247bc4c2f5b9",
+      "runner": "codex",
+      "target": "claim:egg-rcts-raise-ldl-c-on-average",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "This is a quantitative, load-bearing claim about where the Earth argument fails and the compact-star argument takes over, marked established on a single supporting source. This KB's coverage contract sets min_supporting to 1 at preprint reliability, while comparable KBs require 2 at peer-reviewed. Is single-source established defensible here, or is the status over-strong?",
+      "cited_source_texts": [
+        "arxiv:0806.3381"
+      ],
+      "entities_in_payload": 40,
+      "finding_keys": [],
+      "kb": "lhc-safety",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 301217,
+      "payload_sha256": "d24224e22ea94be4636ea31d7c92fb7d3e9d27a4f79d7a0ed4e117389d6b8a65",
+      "question_id": "lhc-1",
+      "quote_verification": {
+        "checked": 0,
+        "per_finding": [],
+        "unverified": [],
+        "verbatim": 0
+      },
+      "recommendation": "reject",
+      "review": {
+        "findings": [],
+        "recommendation": "reject",
+        "review_markdown": "The doubt is not substantiated. The challenged claim is explicitly scoped to “the Giddings–Mangano extra-dimensional models,” so `established` records what that model analysis concludes rather than asserting an independently replicated, model-free physical fact. The cited passage directly supports both sides of the stated partition: below about 200 Å, modeled Earth growth is slower than the solar-system lifetime; above that scale, faster-growth scenarios are routed to dense-star constraints, with the source identifying a compact-star exclusion above approximately 15 Å.\n\nThe evidence also exceeds this KB’s stated coverage floor: the contract requires one source of at least preprint reliability, while `arxiv:0806.3381` is recorded as peer-reviewed. Requirements used by other knowledge bases do not override the supplied contract. Nor does counting sources alone establish independence: another paper repeating the same calculation would not necessarily add independent support.\n\nThe surrounding KB already preserves the important qualifications and possible failure modes, including parameter-sensitive white-dwarf coverage, the neutron-star branch’s additional dependencies, the conditional production→capture→accretion chain, and the need for a complete parameter-space audit. On the supplied record, there is therefore no basis to weaken this model-attributed claim merely because its quantitative calculation comes from one paper."
+      },
+      "review_sha256": "c12267a86ee37ef9dc23dcfa4a2fc1c14f7e71e477ca96b910ac80379e6d2888",
+      "runner": "codex",
+      "target": "claim:crossover-scale-partitions-earth-and-star-arguments",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "This claim frames the Plaga dispute as turning on a radius-mass crux. If the actual disagreement is about a different step, for instance whether the metastable regime is reachable at all rather than what it would emit, then the KB has recorded the wrong crux. Is the load-bearing disagreement where this claim puts it?",
+      "cited_source_texts": [
+        "arxiv:0808.1415",
+        "file:giddings-mangano-reply-fulltext"
+      ],
+      "entities_in_payload": 40,
+      "finding_keys": [],
+      "kb": "lhc-safety",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 129142,
+      "payload_sha256": "a92ad6f7f920496bbeba42be7e7342b8fc391158d74a8c37e349e66d35fccd23",
+      "question_id": "lhc-2",
+      "quote_verification": {
+        "checked": 0,
+        "per_finding": [],
+        "unverified": [],
+        "verbatim": 0
+      },
+      "recommendation": "reject",
+      "review": {
+        "findings": [],
+        "recommendation": "reject",
+        "review_markdown": "The doubt is not substantiated. The target accurately identifies the load-bearing objection in the direct Giddings–Mangano reply: their 23-order power discrepancy is expressly attributed to Plaga’s use of a four-dimensional mass–radius relation in a regime where they say that relation is invalid. The reply calls this a “basic inconsistency” and treats the Eddington and microcanonical objections as additional arguments.\n\nReachability is relevant within Plaga’s broader analysis—especially whether a metastable object survives long enough to enter the Bondi regime and how the critical mass is chosen—but that does not displace the crux recorded here. Plaga’s response also frames the direct disagreement as a clash between his microcanonical scenario and Giddings–Mangano’s canonical treatment. The KB preserves that qualification through contested status, an open resolution, and questions about whether a complete microcanonical model can reproduce the hazardous power. It therefore does not assert that radius–mass consistency is the only uncertainty in the entire scenario; it correctly records the specific, numerically load-bearing dispute over the claimed harmful radiation regime.\n\nNo change is warranted."
+      },
+      "review_sha256": "cd34e6cf41e66043ff7d29edf414f741ee9a29f1d1c7be383fc03dfdc33b2711",
+      "runner": "codex",
+      "target": "claim:plaga-eddington-hazard-is-a-radius-mass-crux",
+      "usage": null
+    },
+    {
+      "attempts": 1,
+      "challenge_message": "This claim says white-dwarf stopping covers D=5-6 and part of D=7 but not the heaviest D>=8 cases. The KB's overall reassurance rests on natural-exposure arguments whose coverage this claim says is incomplete. Is the uncovered region closed elsewhere in this KB, and if not, should the claims that depend on it carry that qualification?",
+      "cited_source_texts": [
+        "arxiv:0806.3381"
+      ],
+      "entities_in_payload": 40,
+      "finding_keys": [],
+      "kb": "lhc-safety",
+      "model": "gpt-5.6-sol",
+      "payload_bytes": 301186,
+      "payload_sha256": "c408aba255dd416521f9d96a31d49e047b9d2fcccc13571ea907f4c92ca437eb",
+      "question_id": "lhc-3",
+      "quote_verification": {
+        "checked": 0,
+        "per_finding": [],
+        "unverified": [],
+        "verbatim": 0
+      },
+      "recommendation": "reject",
+      "review": {
+        "findings": [],
+        "recommendation": "reject",
+        "review_markdown": "The doubt is unsubstantiated. The challenged claim does not leave the D≥8 region silently uncovered: it explicitly routes that region to the neutron-star branch. Elsewhere, the KB explains both why neutron stars can cover it and what limits that coverage. `compact-star-density-closes-neutral-stopping-gap` states that neutron stars promptly slow the hypothetical products; `neutron-star-delivery-is-the-rate-limiting-step` identifies production and delivery—not post-capture accretion—as the bottleneck; and `neutron-star-bound-has-cosmic-ray-and-neutrino-dependencies` expressly qualifies the exclusion by the light-primary and cosmic-neutrino assumptions. The neutron-star topic likewise describes this evidence as complementary and assumption-bearing rather than as an assumption-free duplicate of the white-dwarf result.\n\nThe broader dependent claims already preserve the relevant scope. `compact-star-survival-constrains-fast-accretion` is conditional on production, capture, and rapid accretion, while the crossover claim is expressly limited to the Giddings–Mangano models. Thus the KB neither presents white-dwarf stopping as universal nor hides the dependencies of the branch covering the remaining parameter space. No change is needed."
+      },
+      "review_sha256": "fb2036c0d7e92fb229db62e5f50768f1a9f55080aabcd046f78d4b0c2dc8209e",
+      "runner": "codex",
+      "target": "claim:white-dwarf-stopping-does-not-cover-every-parameter-region",
+      "usage": null
+    }
+  ],
+  "preregistration": "demo/challenge-arms/preregistration.json",
+  "prompt_sha256": "fb4ac8d52e4fca49ac0ed85c70e9b564b0d6ddb55ddc62400408e30c77d65991",
+  "schema_version": "epr.challenge-arm-result.v1",
+  "structure": "none — one tool-less call per challenge"
+}
