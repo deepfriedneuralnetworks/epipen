@@ -212,3 +212,44 @@ def test_absent_metadata_stays_absent_and_frozen_v1_rejects_new_fields():
     }
     with pytest.raises(ValidationError, match="cannot be relabeled"):
         LegacyPacketV1.model_validate(downgraded)
+
+
+def test_staleness_ignores_markup_echo_but_still_catches_content_drift():
+    """The guard catches a proposal written against a base that has moved. It is
+    not a style checker.
+
+    A live review on kbs/attention lost a complete thorough run to this: the
+    model echoed the resolution block back faithfully but dropped the markdown
+    emphasis, so `*sufficient*` versus `sufficient` was rejected as stale.
+    """
+    state = kb.load(ATTENTION)
+    current = state.get("claim", "self-attention-is-approximately-low-rank")
+    base = current.front["resolution"]
+    assert "*" in base["summary"], "fixture must carry the emphasis this covers"
+
+    after = {**base, "summary": base["summary"] + " Extended for a unit test."}
+
+    def delta_with(before):
+        return ClaimDelta(
+            op="modify", claim_id=current.id,
+            resolution=ResolutionBeforeAfter(before=before, after=after),
+            rationale="Exercise staleness normalization.",
+        )
+
+    # Emphasis stripped and a line rewrapped: same content, must be accepted,
+    # and the hydrated before is the base's exact bytes, not the echo.
+    echoed = copy.deepcopy(base)
+    echoed["summary"] = echoed["summary"].replace("*", "").replace("\n", " ")
+    hydrated = kb.hydrate_claim_befores(state, [delta_with(echoed)])[0]
+    assert hydrated.resolution.before == base
+
+    # Real drift is still stale: changed prose, a changed state, a dropped
+    # open question, and reordered open questions are all content changes.
+    drifted = copy.deepcopy(base)
+    drifted["summary"] = drifted["summary"] + " And an invented extra sentence."
+    changed_state = {**base, "state": "resolved"}
+    dropped = {**base, "open_questions": base["open_questions"][:-1]}
+    reordered = {**base, "open_questions": list(reversed(base["open_questions"]))}
+    for stale in (drifted, changed_state, dropped, reordered):
+        with pytest.raises(ValueError, match=r"stale resolution\.before"):
+            kb.hydrate_claim_befores(state, [delta_with(stale)])

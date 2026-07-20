@@ -115,9 +115,10 @@ jq '{attempts: .attempt_count, statuses: .status_counts,
   demo/live-results.json
 ```
 
-Expected: 91 immutable attempts (63 recorded / 26 failed / 2 invalid), 45
-eligible observations, 37 head-to-head rows. Thirteen contaminated finals stay
-visible but ineligible; failures were never discarded.
+Expected: 91 committed attempts (63 recorded / 26 failed / 2 invalid), of which
+37 publish as head-to-head rows. A result publishes only as part of a complete
+matched matrix — the rule, not our judgement, decides. Failures were never
+discarded, and the excluded finals stay visible with their reason attached.
 
 ## What changes about the review object
 

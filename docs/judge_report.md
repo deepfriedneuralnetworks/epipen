@@ -229,10 +229,14 @@ committed so a reader can disagree.
 
 ### The audit trail
 
-91 immutable attempts: 63 recorded, 26 failed, 2 invalid. Thirteen contaminated
-EPR finals are quarantined — visible but ineligible. That leaves 45 eligible
-observations, 37 head-to-head rows, 8 complete matrices, and 6 complete effort
-cells. No failure was silently discarded.
+All 91 attempts are committed and reachable: 63 recorded, 26 failed, 2 invalid.
+No failure was discarded.
+
+What publishes is decided by a rule rather than by us: a result counts only as
+part of a complete matched matrix, which leaves 37 head-to-head rows and 6
+complete effort cells. Thirteen EPR finals are excluded because the harness
+omitted a raw-source copy and so manufactured a hard failure; they stay visible,
+hash-bound, and labelled with the reason.
 
 ```bash
 jq '{attempts: .attempt_count, statuses: .status_counts,

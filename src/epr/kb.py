@@ -161,6 +161,31 @@ def _contained_path(root: Path, directory: str, filename: str) -> Path:
     return path
 
 
+def _staleness_key(value: object) -> object:
+    """Compare free-text metadata for CONTENT drift, not for formatting.
+
+    The staleness guard exists to catch a proposal written against a base that
+    has since moved. It is not a style checker. A model asked to echo a claim's
+    resolution block back verbatim will faithfully reproduce the content while
+    normalizing markdown emphasis or rewrapping a line, and failing on
+    `*sufficient*` versus `sufficient` rejects a sound proposal after the whole
+    review has run.
+
+    So string leaves compare on markup- and whitespace-normalized text, exactly
+    as quote verification already does. Structure is still compared exactly:
+    a changed key, a changed `state`, or a reordered or resized list of open
+    questions all remain stale, because those are content.
+    """
+    if isinstance(value, str):
+        text = re.sub(r"[*_`]", "", value)
+        return re.sub(r"\s+", " ", text).strip()
+    if isinstance(value, dict):
+        return {key: _staleness_key(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_staleness_key(item) for item in value]
+    return value
+
+
 def _canonical_resolution(value: object) -> object:
     """Return a stable domain-first ordering for a resolution mapping."""
     if not isinstance(value, dict):
@@ -333,7 +358,7 @@ def hydrate_claim_befores(base: KB, deltas: Iterable[ClaimDelta]) -> list[ClaimD
                 "before": actual, "after": change.after,
             })
             if ("before" in change.model_fields_set and
-                    change.before != hydrated.before):
+                    _staleness_key(change.before) != _staleness_key(hydrated.before)):
                 raise ValueError(
                     f"stale {label}.before for {delta.claim_id}: "
                     f"proposal has {change.before!r}, base has {hydrated.before!r}")
