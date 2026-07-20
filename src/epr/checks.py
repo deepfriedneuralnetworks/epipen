@@ -16,7 +16,17 @@ from . import kb as kbmod
 from .kb import KB
 from .model import ClaimDelta, CoverageContract, Excerpt, HardCheck, SourceDelta
 
-RELIABILITY_ORDER = ["anecdotal", "blog", "vendor", "model-card", "preprint", "peer-reviewed"]
+# Ranked weakest to strongest for coverage arithmetic. `institutional` and
+# `institutional-review` sit above preprint and below peer-reviewed: an expert
+# committee document (an AHA scientific advisory, a CERN SPC safety review) is
+# stronger than an unreviewed preprint but is a synthesis rather than an
+# independently refereed result. Ordering only ever enters `check_coverage` as a
+# relative comparison, so inserting a tier below `peer-reviewed` leaves every
+# committed rule (all of which require `peer-reviewed`) deciding exactly as before.
+RELIABILITY_ORDER = [
+    "anecdotal", "blog", "vendor", "model-card", "preprint",
+    "institutional", "institutional-review", "peer-reviewed",
+]
 
 
 def _norm(text: str) -> str:

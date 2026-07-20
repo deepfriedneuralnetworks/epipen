@@ -31,7 +31,7 @@ status: emerging        # established | contested | open | refuted | emerging | 
 tags: [nutrition]
 evidence:
   - source: url:example-review
-    stance: supports    # what this source does to the claim
+    stance: supports    # supports | contradicts | qualifies | mentions
     quote: "Caffeine improved sustained-attention scores."
 resolution: {state: open, summary: '', open_questions: [], would_resolve: ''}
 related: []             # other claim ids
@@ -45,8 +45,17 @@ related: []             # other claim ids
 id: url:example-review
 type: web
 title: Example caffeine review
-reliability: anecdotal  # anecdotal | blog | vendor | model-card | preprint | peer-reviewed
+reliability: anecdotal  # ranked weakest to strongest, see below
 ```
+
+`reliability` is ranked: `anecdotal` · `blog` · `vendor` · `model-card` ·
+`preprint` · `institutional` · `institutional-review` · `peer-reviewed`. The
+two institutional tiers name expert-committee documents — a scientific advisory,
+a laboratory safety review — which are stronger than an unreviewed preprint but
+are syntheses rather than independently refereed results. Only the relative
+order matters: it is used solely by the coverage check, to decide whether a
+claim's supporting evidence clears the floor its status demands. A value outside
+this list is scored as the weakest tier, so keep to the vocabulary.
 
 **Topic** (`topics/<category>/<node>.md`): optional `key_claims:` and
 `sources:` lists; the id is the path, e.g. `general/habits`.

@@ -166,6 +166,38 @@ def test_coverage_passes_on_well_supported_claim(work_kb):
     assert r.status == "pass"  # flash-attention-is-exact has 2 supporting peer-reviewed/preprint…
 
 
+def test_every_reliability_value_used_in_the_corpus_is_ranked():
+    """An unranked reliability silently scores 0 — as low as `anecdotal`.
+
+    Two committed sources (an AHA scientific advisory, a CERN SPC review) carry
+    `institutional` / `institutional-review`, which were previously missing from
+    RELIABILITY_ORDER and therefore floored to `anecdotal` in coverage arithmetic.
+    """
+    root = Path(__file__).parent.parent
+    used = {
+        str(entity.front.get("reliability"))
+        for fixture in sorted((root / "fixtures").glob("*/"))
+        if (fixture / "sources").is_dir()
+        for entity in kb.load(fixture).entities.values()
+        if entity.kind == "source" and entity.front.get("reliability")
+    }
+    assert used
+    assert used <= set(checks.RELIABILITY_ORDER), (
+        f"unranked reliability value(s): {sorted(used - set(checks.RELIABILITY_ORDER))}"
+    )
+
+
+def test_institutional_tiers_rank_above_preprint_and_below_peer_reviewed():
+    """The insertion point is what keeps committed coverage outcomes identical.
+
+    Every coverage rule in this repo requires `peer-reviewed`. Ranking the
+    institutional tiers below it means no previously failing check now passes.
+    """
+    rank = {name: index for index, name in enumerate(checks.RELIABILITY_ORDER)}
+    assert rank["preprint"] < rank["institutional"] < rank["institutional-review"]
+    assert rank["institutional-review"] < rank["peer-reviewed"]
+
+
 # --- candidate generators --------------------------------------------------------------
 
 def test_duplicate_candidates_catch_restatement(work_kb):
