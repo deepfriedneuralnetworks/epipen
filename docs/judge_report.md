@@ -99,7 +99,7 @@ They are built crux-first. The COVID KB does not try to settle the question; it
 captures **the structure of the disagreement** — the competing hypotheses, the
 cruxes each side's conclusion actually turns on, which evidence is load-bearing
 rather than rhetorical, and why
-[six Bayesian analyses of shared evidence span 23 orders of magnitude](#/kb/covid-origins/claims/six-origin-estimates-span-twenty-three-orders).
+[six published analyses of COVID origins display estimates spanning 23 orders of magnitude](#/kb/covid-origins/claims/six-origin-estimates-span-twenty-three-orders).
 `status: contested` does real work there, and dissent is preserved rather than
 averaged away.
 

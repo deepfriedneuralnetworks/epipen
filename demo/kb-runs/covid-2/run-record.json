@@ -1,0 +1,41 @@
+{
+  "branch": "epr/challenge-early-known-cases-center-on-huanan-mar",
+  "door": "challenge",
+  "effort": "thorough",
+  "execution_history": {
+    "attempts": 2,
+    "cause": "`.epistemic/packets/` does not survive `git checkout main`, and write_packet did not create it \u2014 see src/epr/gitops.py",
+    "first_attempt": "crashed in write_packet after completing its review",
+    "first_attempt_produced_a_packet": false,
+    "note": "Not a re-roll. The first attempt produced no packet to discard, and the pre-registration predates both executions.",
+    "target_and_prompt_identical_across_attempts": true
+  },
+  "kb": "covid-origins",
+  "kb_baseline_commit": "70c0c7251471",
+  "outcome": {
+    "adversary_passes": 1,
+    "attempts": 13,
+    "deltas": 1,
+    "effort_tier": "thorough",
+    "hard_checks_failed": 0,
+    "hard_checks_total": 6,
+    "impact_affected": 0,
+    "impact_scanned": 14,
+    "model_concerns": 0,
+    "model_insufficient": 0,
+    "no_change": false,
+    "no_change_reason": "",
+    "open_questions": 0,
+    "runs": 12,
+    "source_deltas": 0,
+    "suggested_disposition": "merge"
+  },
+  "packet_sha256": "6a5277296f4817a99f399c57d2204efba3e4755bd078e82f4220eade2e8a3bb0",
+  "pr_id": "challenge-early-known-cases-center-on-huanan-mar",
+  "preregistration": "demo/kb-runs/preregistration.json",
+  "preregistration_commit": "2d0a503",
+  "run_id": "covid-2",
+  "runner": "codex",
+  "schema_version": "epr.kb-run-record.v1",
+  "target": "claim:early-known-cases-center-on-huanan-market"
+}

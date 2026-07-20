@@ -1,0 +1,41 @@
+{
+  "branch": "epr/challenge-egg-rcts-raise-ldl-c-on-average",
+  "door": "challenge",
+  "effort": "thorough",
+  "execution_history": {
+    "attempts": 2,
+    "cause": "`.epistemic/packets/` does not survive `git checkout main`, and write_packet did not create it \u2014 see src/epr/gitops.py",
+    "first_attempt": "crashed in write_packet after completing its review",
+    "first_attempt_produced_a_packet": false,
+    "note": "Not a re-roll. The first attempt produced no packet to discard, and the pre-registration predates both executions.",
+    "target_and_prompt_identical_across_attempts": true
+  },
+  "kb": "eggs",
+  "kb_baseline_commit": "820502de6ff9",
+  "outcome": {
+    "adversary_passes": 1,
+    "attempts": 21,
+    "deltas": 1,
+    "effort_tier": "thorough",
+    "hard_checks_failed": 0,
+    "hard_checks_total": 6,
+    "impact_affected": 2,
+    "impact_scanned": 25,
+    "model_concerns": 2,
+    "model_insufficient": 0,
+    "no_change": false,
+    "no_change_reason": "",
+    "open_questions": 0,
+    "runs": 12,
+    "source_deltas": 0,
+    "suggested_disposition": "narrow"
+  },
+  "packet_sha256": "1bbcf4bd811d6b55c821b6633146709067e5e43a9f96edc858f09b73bc91e35a",
+  "pr_id": "challenge-egg-rcts-raise-ldl-c-on-average",
+  "preregistration": "demo/kb-runs/preregistration.json",
+  "preregistration_commit": "2d0a503",
+  "run_id": "eggs-2",
+  "runner": "codex",
+  "schema_version": "epr.kb-run-record.v1",
+  "target": "claim:egg-rcts-raise-ldl-c-on-average"
+}

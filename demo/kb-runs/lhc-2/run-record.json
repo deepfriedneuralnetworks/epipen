@@ -1,0 +1,41 @@
+{
+  "branch": "epr/challenge-plaga-eddington-hazard-is-a-radius-mas",
+  "door": "challenge",
+  "effort": "thorough",
+  "execution_history": {
+    "attempts": 2,
+    "cause": "`.epistemic/packets/` does not survive `git checkout main`, and write_packet did not create it \u2014 see src/epr/gitops.py",
+    "first_attempt": "crashed in write_packet after completing its review",
+    "first_attempt_produced_a_packet": false,
+    "note": "Not a re-roll. The first attempt produced no packet to discard, and the pre-registration predates both executions.",
+    "target_and_prompt_identical_across_attempts": true
+  },
+  "kb": "lhc-safety",
+  "kb_baseline_commit": "93f0900c37f5",
+  "outcome": {
+    "adversary_passes": 0,
+    "attempts": 13,
+    "deltas": 0,
+    "effort_tier": "thorough",
+    "hard_checks_failed": 1,
+    "hard_checks_total": 6,
+    "impact_affected": 0,
+    "impact_scanned": 0,
+    "model_concerns": 0,
+    "model_insufficient": 0,
+    "no_change": true,
+    "no_change_reason": "The concern is not substantiated by the supplied sources. The direct reply expressly asks \u201cWhere did [1] go wrong?\u201d and answers that it is \u201cthe inconsistent application of formula (2),\u201d specifically use of \u201cthe four-dimensional relationship between radius and mass\u201d where that relation is said to be wrong. In the same passage, the reply conditionally describes the black hole as evolving to the crossover radius, so the provided text does not relocate its objection to whether the metastable regime is reachable at all. Plaga instead attributes the broader difference in conclusions to different initial assumptions. The claim's contested status and open resolution preserve that disagreement while accurately identifying the reply's stated numerical crux.",
+    "open_questions": 0,
+    "runs": 10,
+    "source_deltas": 0,
+    "suggested_disposition": "request_changes"
+  },
+  "packet_sha256": "67d1780d3cf3d6184b726010cb9c42f25aacf5df374b661b2ceef95054dc9c69",
+  "pr_id": "challenge-plaga-eddington-hazard-is-a-radius-mas",
+  "preregistration": "demo/kb-runs/preregistration.json",
+  "preregistration_commit": "2d0a503",
+  "run_id": "lhc-2",
+  "runner": "codex",
+  "schema_version": "epr.kb-run-record.v1",
+  "target": "claim:plaga-eddington-hazard-is-a-radius-mass-crux"
+}

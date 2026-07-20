@@ -1,0 +1,37 @@
+{
+  "branch": "epr/challenge-white-dwarf-stopping-does-not-cover-ev",
+  "door": "challenge",
+  "effort": "thorough",
+  "execution_history": {
+    "attempts": 1,
+    "note": "Completed on its first execution."
+  },
+  "kb": "lhc-safety",
+  "kb_baseline_commit": "93f0900c37f5",
+  "outcome": {
+    "adversary_passes": 0,
+    "attempts": 12,
+    "deltas": 0,
+    "effort_tier": "thorough",
+    "hard_checks_failed": 0,
+    "hard_checks_total": 6,
+    "impact_affected": 0,
+    "impact_scanned": 0,
+    "model_concerns": 0,
+    "model_insufficient": 0,
+    "no_change": true,
+    "no_change_reason": "The concern is not substantiated by the supplied neighborhood. The challenged claim already says that the remaining D\u22658 region needs the neutron-star branch, matching the source's statement that those scenarios are addressed in the neutron-star case. The immediate neighborhood also contains a dedicated established claim qualifying that exclusion by its light-primary and neutrino-flux dependencies. Thus the coverage gap is neither silently ignored nor represented as assumption-free, and the supplied evidence does not identify a dependent claim requiring correction.",
+    "open_questions": 0,
+    "runs": 10,
+    "source_deltas": 0,
+    "suggested_disposition": "merge"
+  },
+  "packet_sha256": "1565dd958d6668505987c0243fccaa15676fea6e5b101b73dd529171b8920c82",
+  "pr_id": "challenge-white-dwarf-stopping-does-not-cover-ev",
+  "preregistration": "demo/kb-runs/preregistration.json",
+  "preregistration_commit": "2d0a503",
+  "run_id": "lhc-3",
+  "runner": "codex",
+  "schema_version": "epr.kb-run-record.v1",
+  "target": "claim:white-dwarf-stopping-does-not-cover-every-parameter-region"
+}
