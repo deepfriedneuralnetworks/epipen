@@ -1,0 +1,38 @@
+{
+  "schema_version": "epr.challenge-arms-amendment.v1",
+  "amendment": 1,
+  "registered_on": "2026-07-20",
+  "amends": "demo/challenge-arms/preregistration.json",
+  "does_not_edit_the_original": "The original preregistration is committed at aed3811 and is not modified. This file adds one arm and states why, before that arm runs.",
+  "question": "How much of the baseline-versus-protocol difference is just context scope? The baseline arms were handed every entity in the knowledge base; the protocol hands its reviewers a bounded, ranked neighbourhood. If the bound is the whole story, then removing it should close the gap — and the protocol already has knobs that remove it.",
+  "why_now": "On attn-3 the codex baseline proposed a status the protocol said did not exist. Reading the payload builders explains it mechanically: stages.check_payload passes context_entities bounded by candidate_limit (16 at thorough), while the baseline saw all 71 entities. entity_text truncates a neighbour's body at 2500 characters but always passes its full frontmatter, and `status` lives in frontmatter — so at a high enough candidate limit the protocol's reviewer would have seen the two sibling claims already filed `emerging`. That is a testable prediction, so it gets tested rather than asserted.",
+  "arm": {
+    "id": "epr-widescan",
+    "label": "The protocol with the scan bound removed",
+    "runner": "codex",
+    "model": "gpt-5.6-sol",
+    "structure": "full pipeline at --effort thorough --hops 4 --candidates 512 (recorded as tier custom)",
+    "context": "protocol",
+    "runs_per_question": 1,
+    "questions": ["attn-3", "lhc-2", "covid-1"],
+    "why_these_three": "attn-3 is the question the protocol lost to the baseline, and the one the mechanism above predicts should flip. lhc-2 is where Opus rejected the challenger's framing and then found a defect underneath it that the protocol did not raise. covid-1 is where the protocol and the codex baseline reached opposite conclusions on the same material."
+  },
+  "measured_context_difference": {
+    "note": "Recorded before the run so the comparison is not framed after the fact. Entity counts are from the pinned KB trees; the truncation figure is the share of entities whose body exceeds MAX_NEIGHBOR_CHARS = 2500.",
+    "attention": {"entities": 71, "over_2500_chars": 22},
+    "eggs": {"entities": 48, "over_2500_chars": 0},
+    "lhc-safety": {"entities": 40, "over_2500_chars": 0},
+    "covid-origins": {"entities": 53, "over_2500_chars": 0},
+    "implication": "For the three knowledge bases we built, a high candidate limit gives the protocol's reviewer the whole KB with no truncation at all, so this arm is a clean context ablation there. In the attention wiki 30% of entities are truncated in body, though never in frontmatter, so attn-3 remains a partial ablation and is reported as one."
+  },
+  "predictions": [
+    "If context scope is the whole story, epr-widescan flips attn-3 to a status change and the protocol's remaining advantage is only its deterministic machinery, not what its reviewers see.",
+    "If the bound is not the whole story, attn-3 stays refused even with the whole KB visible, and the cause is the prompt or the role brief rather than the retrieval bound.",
+    "Either outcome is reportable. The second is worse for the tidy story and better for knowing what to fix."
+  ],
+  "honesty_conditions": [
+    "This arm is run once per question, no re-rolls, and every packet is committed exactly as the pipeline writes it.",
+    "The nine committed thorough runs are NOT re-run and are not retroactively improved. If this arm does better, that is a finding about a configuration we did not use, not a correction to what we reported.",
+    "No code is changed before this arm runs. It uses --hops and --candidates, which already exist and already record tier custom."
+  ]
+}
