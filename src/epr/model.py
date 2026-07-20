@@ -668,6 +668,10 @@ class Scan(Strict):
     source_set: list[str]           # source ids whose text was available to reviewers
     hop_limit: int
     candidate_limit: int
+    # Entities actually placed in front of the reviewers. Bounded by a context
+    # budget rather than by candidate_limit, which governs the ripple scan, so
+    # this number is what a reader needs to know what the reviewer could see.
+    context_entities: int = 0
     network: Literal["off", "allowed"] = "off"
     exclusions: list[str] = []      # regions deliberately not scanned
     parse_failures: list[str] = []  # files we tried and failed to parse
@@ -966,21 +970,33 @@ class Packet(Strict):
     def _review_runs_bind_the_grant_protocol(self) -> "Packet":
         if self.schema_version != PACKET_SCHEMA_VERSION:
             return self
+        # Each stage lists every payload shape it accepts. `claim_status_vocabulary`
+        # was added after the committed runs were recorded, so both the shape with
+        # it and the shape without it are valid: a packet is checked against the
+        # contract that was in force when it was written, not against today's.
+        propose_payload_keys = {
+            "trigger", "ingested_source_id", "triggering_source_text",
+            "accepted_source_locators", "target_files", "neighborhood",
+            "coverage_contract",
+        }
+        check_payload_keys = {
+            "review_context", "packet_draft", "cited_source_texts",
+            "corpus_manifest", "granted_raw_source_texts",
+            "duplicate_candidates", "stale_candidates",
+            "lineage_candidates", "context_entities", "qualifier_diffs",
+            "coverage_contract",
+        }
         allowed_payloads = {
             "propose": (
                 {"candidate"},
-                {"trigger", "ingested_source_id", "triggering_source_text",
-                 "accepted_source_locators", "target_files", "neighborhood",
-                 "coverage_contract"},
+                propose_payload_keys,
+                propose_payload_keys | {"claim_status_vocabulary"},
             ),
             "impact": ({"deltas", "explicit", "candidates"},),
-            "check": ({
-                "review_context", "packet_draft", "cited_source_texts",
-                "corpus_manifest", "granted_raw_source_texts",
-                "duplicate_candidates", "stale_candidates",
-                "lineage_candidates", "context_entities", "qualifier_diffs",
-                "coverage_contract",
-            },),
+            "check": (
+                check_payload_keys,
+                check_payload_keys | {"claim_status_vocabulary"},
+            ),
             "adversary": ({
                 "review_context", "packet_draft", "cited_source_texts",
                 "corpus_manifest", "granted_raw_source_texts",
@@ -1127,6 +1143,12 @@ class Packet(Strict):
 
     def artifact_dict(self) -> dict:
         data = self.model_dump(mode="json")
+        # `scan.context_entities` postdates every committed packet. A packet
+        # that never set it must still hash to the bytes it was committed as,
+        # so it is dropped unless it was set explicitly — the same rule the
+        # fields below follow.
+        if "context_entities" not in self.scan.model_fields_set:
+            data["scan"].pop("context_entities", None)
         if self.schema_version == PACKET_SCHEMA_VERSION:
             for index, run in enumerate(self.runs):
                 if "source_request_audit" not in run.model_fields_set:

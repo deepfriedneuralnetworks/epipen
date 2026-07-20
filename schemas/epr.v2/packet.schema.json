@@ -1011,6 +1011,11 @@
           "title": "Candidate Limit",
           "type": "integer"
         },
+        "context_entities": {
+          "default": 0,
+          "title": "Context Entities",
+          "type": "integer"
+        },
         "exclusions": {
           "default": [],
           "items": {

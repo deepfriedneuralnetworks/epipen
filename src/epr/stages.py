@@ -13,14 +13,22 @@ import os
 import re
 from importlib import resources
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal, Optional, get_args
 
 from pydantic import model_validator
 
 from .kb import KB, Entity, sanitize_source_id
-from .model import (Attack, CheckFamily, ClaimDelta, CorpusSource, Excerpt,
-                    FindingBasis, NoChange, NonBlankText, OpenQuestion,
+from .model import (Attack, CheckFamily, ClaimDelta, ClaimStatus, CorpusSource,
+                    Excerpt, FindingBasis, NoChange, NonBlankText, OpenQuestion,
                     ReviewContext, SourceDelta, Strict)
+
+# The statuses a claim may carry, straight from the schema that enforces them.
+# A reviewer that cannot see this list has two ways to go wrong, and we watched
+# both happen: attn-2 invented a status the contract does not define, and
+# attn-3 refused a correct status change because it concluded no valid status
+# existed. The vocabulary was discoverable only from a comment on one line of
+# one file, which is not a contract.
+CLAIM_STATUSES = list(get_args(ClaimStatus))
 
 _PROMPTS_ENV = os.environ.get("EPR_PROMPTS")
 PROMPTS_DIR = (Path(_PROMPTS_ENV) if _PROMPTS_ENV
@@ -213,6 +221,7 @@ def propose_payload(trigger: dict, source_text: str | None, targets: list[Entity
         "target_files": [entity_text(t) for t in targets],
         "neighborhood": [entity_text(n, full=False) for n in neighbors],
         "coverage_contract": coverage,
+        "claim_status_vocabulary": CLAIM_STATUSES,
     }
 
 
@@ -248,6 +257,7 @@ def check_payload(packet_draft: dict, source_texts: dict[str, str],
             entity_text(entity, full=False) for entity in (context_entities or [])],
         "qualifier_diffs": qualifier_diffs,
         "coverage_contract": coverage,
+        "claim_status_vocabulary": CLAIM_STATUSES,
     }
 
 

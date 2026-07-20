@@ -1120,3 +1120,57 @@ def test_coverage_rejects_duplicate_edges_and_counts_distinct_sources(work_kb):
     assert result.status == "fail"
     assert "duplicate evidence edge" in result.detail
     assert "has 1" in result.detail
+
+
+def test_reviewers_see_the_whole_kb_when_it_fits_and_degrade_when_it_does_not():
+    """The scan bound governs the ripple record, not what a reviewer may read.
+
+    Binding both to candidate_limit meant a reviewer on a 71-entity KB saw
+    sixteen truncated neighbours. It refused a warranted status change because
+    it concluded no valid status existed, while the KB was already using one.
+    """
+    base = kb.load(ROOT / "kbs" / "attention")
+
+    everything = pipeline._review_context_entities(base, [], [])
+    assert len(everything) == len(base.entities)
+    statuses = {e.front.get("status") for e in everything if e.kind == "claim"}
+    assert "emerging" in statuses      # the status that run believed absent
+
+    # A KB too large to fit degrades to as much as fits, never to everything.
+    squeezed = pipeline._review_context_entities(base, [], [], 5_000)
+    assert 0 < len(squeezed) < len(everything)
+
+    # Ranked neighbours keep their place at the front of the reading order.
+    explicit, neighbors, _ = kb.neighborhood(
+        base, base, [("claim", "self-attention-is-approximately-low-rank")],
+        pipeline.EFFORT["thorough"].hop_limit,
+        pipeline.EFFORT["thorough"].candidate_limit)
+    if explicit:
+        ranked = pipeline._review_context_entities(base, explicit, neighbors)
+        first = f"{ranked[0].kind}:{ranked[0].id}"
+        assert first in {item.target for item in explicit}
+
+    # And the pipeline actually uses it: a generated packet records reviewers
+    # reading past the ripple scan's candidate limit. Asserting on the function
+    # alone would still pass with the old bound wired in.
+    generated = [json.loads(path.read_text())["scan"]
+                 for path in sorted((ROOT / "demo" / "packets").glob("*.json"))]
+    assert any(scan["context_entities"] > scan["candidate_limit"]
+               for scan in generated)
+
+
+def test_every_reviewer_is_told_which_claim_statuses_exist():
+    """A status vocabulary discoverable only from a comment is not a contract.
+
+    Two recorded runs went wrong on this: one invented a status the contract
+    does not define, one refused a correct change believing none fit.
+    """
+    assert set(stages.CLAIM_STATUSES) == {
+        "established", "contested", "open", "refuted", "emerging", "superseded"}
+
+    propose = stages.propose_payload({"kind": "question", "ref": "claim:x"},
+                                     None, [], [], {})
+    assert propose["claim_status_vocabulary"] == stages.CLAIM_STATUSES
+
+    check = stages.check_payload({}, {}, [], [], [], {}, {})
+    assert check["claim_status_vocabulary"] == stages.CLAIM_STATUSES

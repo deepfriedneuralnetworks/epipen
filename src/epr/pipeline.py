@@ -346,9 +346,21 @@ def _validate_source_binding(base_kb: kbmod.KB, out: stages.ProposeOutput,
             f"new source {expected_source_id!r} needs a source_delta before use")
 
 
+# How much knowledge base a reviewer may be shown, in characters of entity
+# text. Entity bodies are truncated at MAX_NEIGHBOR_CHARS before they count, so
+# this is a bound on the assembled payload rather than on the KB.
+CONTEXT_BUDGET_CHARS = 300_000
+
+
 def _bounded_context_entities(head_kb: kbmod.KB, explicit, candidates,
                               limit: int) -> list[kbmod.Entity]:
-    """Prefer directly linked claims, then fill a bounded mixed neighborhood."""
+    """The count-bounded neighbourhood the recorded W3 study inputs were built with.
+
+    Superseded as the live default by `_review_context_entities`, and retained
+    because the committed study inputs are hash-bound to the bytes this
+    produced. Verifying a frozen artifact requires the code path that wrote it;
+    rebuilding it under today's rule would check the wrong thing.
+    """
     ordered = sorted(explicit, key=lambda item: (
         not item.target.startswith("claim:"), item.hops, item.target,
         item.relationship)) + list(candidates)
@@ -361,6 +373,59 @@ def _bounded_context_entities(head_kb: kbmod.KB, explicit, candidates,
         entity = head_kb.get(*neighbor.target.split(":", 1))
         if entity:
             out.append(entity)
+    return out
+
+
+def _review_context_entities(head_kb: kbmod.KB, explicit, candidates,
+                             budget: int = CONTEXT_BUDGET_CHARS
+                             ) -> list[kbmod.Entity]:
+    """Scan-ranked neighbours first, then the rest of the KB while it fits.
+
+    What the *impact* stage enumerates and what a *reviewer* should see are two
+    different questions, and binding both to candidate_limit conflated them. A
+    ripple scan is deliberately bounded because its candidate list is an output
+    — the record of what was considered. A reviewer's context is bounded only
+    by how much there is room for.
+
+    Conflating them cost a real finding: on a 71-entity knowledge base the
+    reviewer saw 16 truncated neighbours, missed that the KB already used a
+    status it needed, and refused a correct change because it concluded that
+    status did not exist. An unstructured baseline holding the whole KB found
+    it immediately.
+
+    Ranked neighbours still come first, so the ordering the scan earns is the
+    ordering the reviewer reads; the remainder follows deterministically and
+    stops at the budget. On a KB too large to fit, this degrades to exactly the
+    old behaviour — the ranked neighbourhood, and nothing that did not fit.
+    """
+    ordered = sorted(explicit, key=lambda item: (
+        not item.target.startswith("claim:"), item.hops, item.target,
+        item.relationship)) + list(candidates)
+    out: list[kbmod.Entity] = []
+    seen: set[str] = set()
+    used = 0
+
+    def take(entity: kbmod.Entity) -> bool:
+        nonlocal used
+        cost = min(len(entity.body), stages.MAX_NEIGHBOR_CHARS)
+        if out and used + cost > max(0, budget):
+            return False
+        out.append(entity)
+        used += cost
+        return True
+
+    for neighbor in ordered:
+        if neighbor.target in seen:
+            continue
+        seen.add(neighbor.target)
+        entity = head_kb.get(*neighbor.target.split(":", 1))
+        if entity and not take(entity):
+            return out
+    for key in sorted(head_kb.entities):
+        if f"{key[0]}:{key[1]}" in seen:
+            continue
+        if not take(head_kb.entities[key]):
+            break
     return out
 
 
@@ -411,9 +476,10 @@ def run_review(ctx: PRContext, runner: Runner, proposal: stages.ProposeOutput,
         exclusions=([f"{truncated} ranked candidates beyond limit"] if truncated else []),
         parse_failures=head_kb.parse_failures,
     )
-    context_entities = _bounded_context_entities(
-        head_kb, explicit_n, candidate_n, ctx.effort.candidate_limit
+    context_entities = _review_context_entities(
+        head_kb, explicit_n, candidate_n
     ) if full_context else []
+    scan.context_entities = len(context_entities)
 
     draft = {
         "deltas": [d.model_dump(mode="json") for d in proposal.deltas],

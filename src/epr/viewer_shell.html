@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Epistemic PRs · Knowledge under governance</title>
+  <title>Epistemic Version Control</title>
   <style>
     /* --- the ledger -------------------------------------------------------
        A register of record: ink on warm paper, hairline rules instead of
@@ -12,10 +12,9 @@
 
        Two disciplines carry the whole design:
 
-       1. Colour is epistemic. If a pixel is green, red, or ochre it is
-          asserting something about EVIDENCE — supports, contradicts,
-          qualifies. Never a button, a hover, or a decoration. Everything
-          else is ink, paper, and one navy chrome accent.
+       1. Colour is semantic. Strong colours describe evidence; quiet washes
+          distinguish suggested dispositions. Everything else is ink, paper,
+          and one navy chrome accent.
        2. Type teaches the data model. Identifiers are mono, propositions
           are serif, chrome is sans.
        --------------------------------------------------------------------- */
@@ -32,10 +31,20 @@
       --accent-wash: #E7ECF3;
       --shadow-soft: 0 12px 34px rgba(50, 43, 29, .055);
 
-      /* Reserved for evidence. Nothing else may use these. */
+      /* Evidence. */
       --supports: #2F6B4F;
       --contradicts: #A8322A;
       --qualifies: #9A6B1F;
+
+      /* Suggested dispositions: related, deliberately quieter colours. */
+      --merge: #285E46;
+      --merge-wash: #E7F0EA;
+      --narrow: #815A19;
+      --narrow-wash: #F4EEDC;
+      --changes: #94352F;
+      --changes-wash: #F5E7E4;
+      --issue: #554A82;
+      --issue-wash: #ECE9F4;
 
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -159,25 +168,8 @@
     .masthead h1 { max-width: 20ch; font-family: var(--serif); font-size: clamp(32px, 5.4vw, 50px); font-weight: 400; letter-spacing: -.02em; }
     .lede { max-width: 62ch; color: var(--ink-muted); font-size: 16.5px; line-height: 1.55; }
 
-    .home-intro {
-      display: grid; grid-template-columns: minmax(280px, .82fr) minmax(380px, 1.18fr);
-      gap: clamp(34px, 6vw, 82px); align-items: end;
-    }
-    .home-title h1 { margin-bottom: 0; font-size: clamp(45px, 6vw, 68px); line-height: .99; }
-    .home-thesis { padding-bottom: 4px; }
-    .home-thesis .lede { margin-bottom: 14px; }
-    .home-thesis .detail-copy { margin-bottom: 0; }
-
-    .review-path {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      list-style: none; margin: 28px 0 0; padding: 0;
-      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-    }
-    .review-path li { position: relative; min-width: 0; padding: 14px 16px 15px 0; }
-    .review-path li + li { padding-left: 16px; border-left: 1px solid var(--rule); }
-    .review-path-index { display: block; margin-bottom: 5px; color: var(--ink-faint); font: 650 9px/1 var(--mono); letter-spacing: .1em; }
-    .review-path strong { display: block; font-family: var(--serif); font-size: 15px; font-weight: 500; line-height: 1.25; }
-    .review-path small { display: block; margin-top: 3px; color: var(--ink-faint); font-size: 10.5px; line-height: 1.35; }
+    .home-masthead h1 { max-width: none; font-size: clamp(34px, 4.5vw, 46px); }
+    .home-masthead .lede { max-width: 82ch; margin-bottom: 0; }
 
     .flagship {
       display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px;
@@ -198,7 +190,13 @@
     .kb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
     .kb-card { display: flex; flex-direction: column; min-width: 0; min-height: 210px; padding: 20px; text-align: left; background: var(--paper-raised); }
     .kb-card:hover { background: var(--paper-sunk); }
-    .kb-card-kind { margin-bottom: 16px; color: var(--ink-faint); font: 650 9px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .kb-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .kb-card-kind { color: var(--ink-faint); font: 650 9px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .kb-card-prs {
+      flex: 0 0 auto; padding: 4px 8px; color: var(--accent);
+      background: var(--accent-wash); border: 1px solid #C7D1DF;
+      font: 650 10px/1.2 var(--mono);
+    }
     .kb-card h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; }
     .kb-card p { margin: 0; color: var(--ink-muted); font-size: 12.5px; }
     .kb-card-foot { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 18px; }
@@ -221,7 +219,7 @@
     .kb-head h1 { font-family: var(--serif); font-weight: 400; }
     .kb-blurb { max-width: 66ch; margin-bottom: 12px; color: var(--ink-muted); font-size: 15px; }
     .kb-review-line { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
-    .kb-review-line strong { color: var(--ink); font-weight: 650; }
+    .kb-review-line .review-count { color: var(--accent); font-weight: 700; }
 
     .legend { margin-top: 14px; font-size: 12.5px; }
     .legend > summary { color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -470,6 +468,11 @@
     .tag.tone-contradicts { color: var(--contradicts); border-color: var(--contradicts); }
     .tag.tone-qualifies { color: var(--qualifies); border-color: var(--qualifies); }
     .tag.tone-strong { color: var(--ink); border-color: var(--ink); }
+    .disposition { font-weight: 650; }
+    .disposition-merge { color: var(--merge); background: var(--merge-wash); border-color: #9FB9A9; }
+    .disposition-narrow { color: var(--narrow); background: var(--narrow-wash); border-color: #CEBA83; }
+    .disposition-request-changes { color: var(--changes); background: var(--changes-wash); border-color: #D8AAA4; }
+    .disposition-open-issue { color: var(--issue); background: var(--issue-wash); border-color: #B6AED0; }
 
     .reference-button, .source-button { display: inline-flex; align-items: center; padding: 4px 8px; color: var(--accent); font: 10px/1.4 var(--mono); border: 1px solid var(--rule-strong); background: var(--paper-raised); }
     .reference-button:hover, .source-button:hover { background: var(--paper-sunk); }
@@ -496,21 +499,6 @@
     .family-summary { margin: 13px 0 0; color: var(--ink-muted); font-size: 12.5px; }
     .insufficient-notice { margin: 13px 0 0; padding: 10px 13px; color: var(--ink-muted); background: var(--paper-sunk); border-left: 2px solid var(--rule-strong); font-size: 12.5px; }
 
-    /* --- study page -------------------------------------------------------- */
-    .study-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 18px; background: var(--rule); border: 1px solid var(--rule); }
-    .study-card { display: flex; flex-direction: column; min-width: 0; padding: 17px; background: var(--paper-raised); }
-    .study-outcome { margin-bottom: 7px; color: var(--ink-faint); font: 650 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .study-card.result-strong { border-top: 2px solid var(--ink); }
-    .study-card.result-strong .study-outcome { color: var(--ink); }
-    .study-card h3 { min-height: 40px; margin-bottom: 12px; font-family: var(--serif); font-size: 16px; font-weight: 500; }
-    .arm-list { display: grid; gap: 5px; margin-bottom: 13px; }
-    .arm-row { display: flex; justify-content: space-between; gap: 9px; font-size: 12px; }
-    .arm-row span { color: var(--ink-muted); }
-    .arm-row strong { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
-    .study-route { min-height: 34px; margin: 0 0 13px; color: var(--ink-faint); font-size: 11.5px; }
-    .study-card .btn { align-self: flex-start; margin-top: auto; padding: 6px 10px; font-size: 11.5px; }
-    .study-boundary { margin: 16px 0 0; padding: 13px 15px; color: var(--ink-muted); background: var(--paper-sunk); border-left: 2px solid var(--rule-strong); font-size: 12.5px; }
-
     .details-shell { margin-top: 18px; border: 1px solid var(--rule); background: var(--paper-raised); }
     .details-shell > summary { padding: 14px 17px; color: var(--ink); font-size: 13px; font-weight: 600; }
     .details-body { padding: 0 17px 17px; border-top: 1px solid var(--rule); }
@@ -531,13 +519,6 @@
     table { width: 100%; min-width: 620px; margin-top: 11px; border-collapse: collapse; font-size: 11px; }
     th, td { padding: 8px 7px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
     th { color: var(--ink-faint); font-size: 9.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
-    .scaling-panel > summary { display: flex; justify-content: space-between; gap: 14px; }
-    .scaling-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
-    .scaling-cell { padding: 13px; background: var(--paper-sunk); }
-    .scaling-cell h3 { margin-bottom: 7px; font-size: 12.5px; }
-    .scaling-cell p { margin-bottom: 4px; color: var(--ink-muted); font-size: 11.5px; }
-    .scaling-cell strong { color: var(--ink); font-family: var(--mono); font-size: 11px; }
-
     /* --- decision bar ------------------------------------------------------ */
     .decision-bar {
       position: sticky; z-index: 20; bottom: 0;
@@ -585,27 +566,18 @@
       .case-button { width: 220px; }
       .case-why { display: none; }
       .workspace { padding-top: 20px; }
-      .home-intro { grid-template-columns: 1fr; gap: 18px; align-items: start; }
-      .home-title h1 { max-width: 13ch; }
-      .review-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .review-path li:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-      .review-path li:nth-child(4) { border-top: 1px solid var(--rule); }
       .flagship { grid-template-columns: 1fr; }
       .flagship .btn-row { justify-content: flex-start; max-width: none; }
       .band-head { display: block; }
       .band-note { margin-top: 5px; text-align: left; }
       .decision-bar { grid-template-columns: 1fr 1fr; }
       .decision-actions { grid-column: 1 / -1; justify-content: flex-start; }
-      .study-cards, .scaling-grid, .kb-grid { grid-template-columns: 1fr; }
+      .kb-grid { grid-template-columns: 1fr; }
       .legend-body { grid-template-columns: 1fr; }
       .strip { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 520px) {
       .workspace { padding-inline: 10px; }
-      .home-title h1 { font-size: clamp(40px, 13vw, 56px); }
-      .review-path { grid-template-columns: 1fr; }
-      .review-path li, .review-path li + li { padding: 12px 0; border-left: 0; border-top: 1px solid var(--rule); }
-      .review-path li:first-child { border-top: 0; }
       .kb-card { min-height: 0; }
       .head-main { display: block; }
       .suggestion { display: inline-block; margin: 6px 0 12px; }
@@ -735,11 +707,6 @@
       return (DATA.decisions || {})[prId] || null;
     }
 
-    function hasStudy() {
-      return DATA.mode === "demo" && DATA.results &&
-        Array.isArray(DATA.results.rows) && DATA.results.rows.length > 0;
-    }
-
     function availableTiers(demoCase) {
       // `custom` (a run that overrode a preset axis) is accepted but not
       // enumerated: presets first, then any other tier the case declares.
@@ -779,7 +746,6 @@
         return parts.join("/");
       }
       if (view.page === "case") return "#/case/" + encodeURIComponent(view.id);
-      if (view.page === "study") return "#/study";
       if (view.page === "report") return "#/report";
       return "#/";
     }
@@ -815,7 +781,6 @@
         if (caseById(id)) return { page: "case", id };
         return { page: "home" };
       }
-      if (page === "study" && hasStudy()) return { page: "study" };
       if (page === "report" && DATA.report) return { page: "report" };
       return { page: "home" };
     }
@@ -844,7 +809,6 @@
 
     const openCase = caseId => navigate({ page: "case", id: caseId });
     const openHome = () => navigate({ page: "home" });
-    const openStudy = () => navigate({ page: "study" });
     const openReport = () => navigate({ page: "report" });
     const openKb = (kbId, tab, selection) =>
       navigate({ page: "kb", id: kbId, tab: tab || "claims", selection: selection || null });
@@ -889,30 +853,6 @@
       };
     }
 
-    function studyCases() {
-      return DATA.cases.filter(item => item.section === "Context-only study");
-    }
-
-    function studyScenarios() {
-      return studyCases().map(demoCase => {
-        const rows = liveMatrixRows(demoCase.id);
-        const ordinary = armSummary(rows, "ordinary-live");
-        const ablation = armSummary(rows, "context-ablation");
-        const epr = armSummary(rows, "epr-live");
-        const controlCatches = ordinary.caught + ablation.caught;
-        let outcome = "Null result";
-        let tone = "";
-        if (epr.total && epr.caught === epr.total && controlCatches === 0) {
-          outcome = "Strong contrast";
-          tone = "result-strong";
-        } else if (epr.caught > 0 && controlCatches === 0) {
-          outcome = "Weak signal";
-          tone = "result-weak";
-        }
-        return { id: demoCase.id, title: demoCase.label, ordinary, ablation, epr, outcome, tone };
-      });
-    }
-
     // A knowledge base's register shows reviews that actually ran against a
     // model. FakeRunner replays are deterministic keyless fixtures — they exist
     // so `make demo` works without an API key, and so the study has a stable
@@ -930,12 +870,32 @@
       return DATA.cases.filter(item => item.kb === kbId && isDesignedReplay(item));
     }
 
+    function dispositionClass(value) {
+      return "disposition-" + String(value || "unknown").replaceAll("_", "-");
+    }
+
+    function dispositionChip(prefix, value) {
+      return el("span", {
+        className: "tag disposition " + dispositionClass(value),
+        text: prefix + ": " + labelFor(value)
+      });
+    }
+
+    function recordedDecision(demoCase) {
+      const direct = decisionFor(demoCase.id);
+      if (direct) return direct;
+      const tiers = availableTiers(demoCase);
+      if (!tiers.length) return null;
+      const packet = demoCase.tiers[tiers[0]].packet;
+      return packet ? decisionFor(packet.pr_id) : null;
+    }
+
     function registerChip(demoCase) {
-      const decision = decisionFor(demoCase.id);
-      if (decision) return toneChip(decision.decision, "strong");
+      const decision = recordedDecision(demoCase);
+      if (decision) return dispositionChip("Decided", decision.decision);
       const tiers = availableTiers(demoCase);
       const packet = demoCase.tiers[tiers.includes("thorough") ? "thorough" : tiers[0]].packet;
-      return toneChip(packet.suggested_disposition, null);
+      return dispositionChip("Suggested", packet.suggested_disposition);
     }
 
     // Which entities each Epistemic PR touches, and whether it has been decided.
@@ -955,7 +915,7 @@
         const tiers = availableTiers(demoCase);
         if (!tiers.length) return;
         const packet = demoCase.tiers[tiers[0]].packet;
-        const decided = Boolean(decisionFor(packet.pr_id) || decisionFor(demoCase.id));
+        const decided = Boolean(recordedDecision(demoCase));
         // Only what the PR actually proposes to change, or was opened against.
         // Being *scanned* for ripple, or merely cited, is not being under
         // review — counting those marked almost every row and left the gutter
@@ -1240,7 +1200,7 @@
       const brand = el("div", { className: "brand" }, [
         el("span", { className: "brand-mark", text: "E" }),
         el("div", {}, [
-          el("div", { className: "brand-name", text: "Epistemic PRs" }),
+          el("div", { className: "brand-name", text: "Epistemic Version Control" }),
           el("div", { className: "brand-subtitle", text: "Knowledge change review" })
         ])
       ]);
@@ -1269,45 +1229,22 @@
             () => openKb(kb.id), group.mark + String(index + 1))
         )));
       });
-      if (hasStudy()) {
-        nodes.push(el("div", { className: "rail-section", text: "Evidence" }));
-        nodes.push(el("div", { className: "case-list" }, [
-          railButton("Controlled study",
-            "Context contrasts, effort cells, and the attempt audit trail.",
-            state.view.page === "study" ||
-              (activeCase && activeCase.section === "Context-only study" && !activeCase.kb),
-            openStudy, "S")
-        ]));
-      }
       rail.replaceChildren(brand, ...nodes);
     }
 
     // --- home ---------------------------------------------------------------------
 
-    function renderReviewPath() {
-      const steps = [
-        ["01", "Semantic change", "Claims and qualifiers, not just files"],
-        ["02", "Exact grounding", "Verbatim evidence with provenance"],
-        ["03", "Bounded ripple", "Nearby knowledge scanned explicitly"],
-        ["04", "Human decision", "Models advise; the owner decides"]
-      ];
-      return el("ol", {
-        className: "review-path",
-        attrs: { "aria-label": "Epistemic PR review path" }
-      }, steps.map(step => el("li", {}, [
-        el("span", { className: "review-path-index", text: step[0] }),
-        el("strong", { text: step[1] }),
-        el("small", { text: step[2] })
-      ])));
-    }
-
     function renderKbCard(kb, group) {
+      const openPrs = casesForKb(kb.id).filter(demoCase => !recordedDecision(demoCase)).length;
       return el("button", {
         className: "kb-card",
         attrs: { type: "button", "aria-label": "Browse " + kb.title },
         on: { click: () => openKb(kb.id) }
       }, [
-        el("div", { className: "kb-card-kind", text: group.cardLabel }),
+        el("div", { className: "kb-card-top" }, [
+          el("div", { className: "kb-card-kind", text: group.cardLabel }),
+          openPrs ? el("span", { className: "kb-card-prs", text: plural(openPrs, "open PR") }) : null
+        ]),
         el("h3", { text: kb.title }),
         el("p", { text: kb.description }),
         el("div", { className: "kb-card-foot" }, [
@@ -1337,30 +1274,13 @@
         const kb = DATA.kbs[0];
         return renderKbPage({ page: "kb", id: kb ? kb.id : null, tab: "claims" });
       }
-      const scenarios = hasStudy() ? studyScenarios() : [];
-      const counts = scenarios.reduce((result, scenario) => {
-        result[scenario.outcome] = (result[scenario.outcome] || 0) + 1;
-        return result;
-      }, {});
       return el("div", { className: "page home-page" }, [
         el("section", { className: "masthead home-masthead", attrs: { "aria-labelledby": "start-title" } }, [
-          el("div", { className: "home-intro" }, [
-            el("div", { className: "home-title" }, [
-              el("div", { className: "kicker", text: "Epistemic PRs" }),
-              el("h1", { text: "New knowledge, governed.", attrs: { id: "start-title" } })
-            ]),
-            el("div", { className: "home-thesis" }, [
-              el("p", {
-                className: "lede",
-                text: "An Epistemic PR turns a durable knowledge update into a reviewable object: what changed, on what evidence, what nearby knowledge is affected, and what remains unresolved. Models suggest; a human decides. Accepted means reviewed under the recorded protocol, not proven true."
-              }),
-              el("p", {
-                className: "detail-copy",
-                text: "Every packet is labeled by provenance — designed replay, validated local run, or receipt-bound live result."
-              })
-            ])
-          ]),
-          renderReviewPath(),
+          el("h1", { text: "Epistemic Version Control", attrs: { id: "start-title" } }),
+          el("p", {
+            className: "lede",
+            text: "An Epistemic PR turns a durable knowledge update into a reviewable object: what changed, based on what evidence, what nearby knowledge is affected, and what remains unresolved. Models suggest; a human decides. Accepted means reviewed under the recorded protocol, not proven true."
+          })
         ]),
         DATA.report ? el("section", { className: "strip" }, [
           el("div", {}, [
@@ -1375,20 +1295,6 @@
         el("section", {
           className: "band", attrs: { "aria-label": "Knowledge bases" }
         }, kbGroups().map(renderKbCollection)),
-        hasStudy() ? el("section", { className: "strip" }, [
-          el("div", {}, [
-            el("h3", { text: "Controlled study & evidence" }),
-            el("p", {
-              text: (counts["Strong contrast"] || 0) + " strong contrast · " +
-                (counts["Weak signal"] || 0) + " weak signal · " +
-                (counts["Null result"] || 0) + " null result — three constructed scenarios, honest boundaries, full audit trail."
-            })
-          ]),
-          el("button", {
-            className: "btn", text: "Read the evidence",
-            attrs: { type: "button" }, on: { click: openStudy }
-          })
-        ]) : null,
         el("section", { className: "band" }, [
           el("h2", { text: "Run it" }),
           el("p", { className: "detail-copy", text: "The demo replays offline with no API key. Adoption needs none of the demo fixtures." }),
@@ -1449,7 +1355,7 @@
     }
 
     function prRow(demoCase) {
-      const decision = decisionFor(demoCase.id);
+      const decision = recordedDecision(demoCase);
       return el("button", {
         className: "entry pr-entry" + (decision ? " is-reviewed" : " is-under-review"),
         attrs: { type: "button", "aria-label": "Open " + demoCase.label },
@@ -1938,7 +1844,7 @@
       if (!kb) return el("div", { className: "page" }, [el("p", { text: "Unknown knowledge base." })]);
       const index = reviewIndex(kb.id);
       const cases = casesForKb(kb.id);
-      const undecided = cases.filter(demoCase => !decisionFor(demoCase.id)).length;
+      const undecided = cases.filter(demoCase => !recordedDecision(demoCase)).length;
       const claimCount = (kb.claims || []).length;
       const underReview = (kb.claims || []).filter(claim => {
         const entry = index["claim:" + claim.id];
@@ -1959,7 +1865,7 @@
           el("h1", { text: kb.title }),
           kb.description ? el("p", { className: "kb-blurb", text: kb.description }) : null,
           underReview ? el("p", { className: "kb-review-line" }, [
-            el("strong", { text: underReview + " of " + claimCount + " claims" }),
+            el("strong", { className: "review-count", text: underReview + " of " + claimCount + " claims" }),
             document.createTextNode(" are under open review.")
           ]) : null,
           kb.parse_failures && kb.parse_failures.length ? el("p", {
@@ -2061,127 +1967,7 @@
       ]);
     }
 
-    // --- study page ---------------------------------------------------------------
-
-    function renderStudySummary() {
-      const scenarios = studyScenarios();
-      if (!scenarios.length) return null;
-      const counts = scenarios.reduce((result, scenario) => {
-        result[scenario.outcome] = (result[scenario.outcome] || 0) + 1;
-        return result;
-      }, {});
-      const otherDiffCatches = liveMatrixRows()
-        .filter(row => !studyCases().some(item => item.id === row.case_id) &&
-          row.caught === true && row.caught_via === "diff_or_cited").length;
-      return el("section", { className: "band", attrs: { "aria-labelledby": "study-title" } }, [
-        el("h2", { text: "What the live study found", attrs: { id: "study-title" } }),
-        el("p", {
-          className: "quiet",
-          text: (counts["Strong contrast"] || 0) + " strong contrast · " +
-            (counts["Weak signal"] || 0) + " weak signal · " +
-            (counts["Null result"] || 0) + " null result"
-        }),
-        el("div", { className: "study-cards" }, scenarios.map(scenario =>
-          el("article", { className: "study-card " + scenario.tone }, [
-            el("div", { className: "study-outcome", text: scenario.outcome }),
-            el("h3", { text: scenario.title }),
-            el("div", { className: "arm-list" }, [
-              ["Ordinary", scenario.ordinary],
-              ["No KB memory", scenario.ablation],
-              ["EPR + KB memory", scenario.epr]
-            ].map(pair => el("div", { className: "arm-row" }, [
-              el("span", { text: pair[0] }),
-              el("strong", { text: pair[1].caught + "/" + pair[1].total })
-            ]))),
-            el("p", {
-              className: "study-route",
-              text: scenario.epr.routes.includes("full_context")
-                ? "Caught via full KB context."
-                : "KB context did not rescue this target."
-            }),
-            el("button", {
-              className: "btn", text: "Inspect case",
-              attrs: { type: "button" }, on: { click: () => openCase(scenario.id) }
-            })
-          ])
-        )),
-        el("p", {
-          className: "study-boundary",
-          text: "Earned boundary: three constructed scenarios and one configured model, not a population uplift estimate. " +
-            otherDiffCatches + " other live target catches were visible in the diff or cited sources, so they are not KB-memory evidence. S3 also has a separate diff-visible scope concern."
-        })
-      ]);
-    }
-
-    function scenarioTitle(caseId) {
-      const demoCase = caseById(caseId);
-      return demoCase ? demoCase.label : labelFor(caseId);
-    }
-
-    function renderScalingResults() {
-      const rows = DATA.results && Array.isArray(DATA.results.completed_scaling_rows)
-        ? DATA.results.completed_scaling_rows : [];
-      if (!rows.length) return null;
-      const groups = new Map();
-      rows.forEach(row => {
-        const key = row.case_id + "::" + row.effort_tier;
-        if (!groups.has(key)) {
-          groups.set(key, {
-            case_id: row.case_id, effort_tier: row.effort_tier,
-            samples: row.planned_role_sample_count, targets: {},
-            supported: 0, unsupported: 0, indeterminate: 0
-          });
-        }
-        const group = groups.get(key);
-        group.targets[row.method] = row.supported_target_catch_count || 0;
-        group.supported += row.supported_non_target_finding_count || 0;
-        group.unsupported += row.unsupported_objection_count || 0;
-        group.indeterminate += row.indeterminate_finding_count || 0;
-      });
-      const effortOrder = new Map(EFFORT.map((value, index) => [value, index]));
-      const cells = [...groups.values()].sort((left, right) =>
-        left.case_id.localeCompare(right.case_id) ||
-        effortOrder.get(left.effort_tier) - effortOrder.get(right.effort_tier));
-      const unsupported = cells.reduce((total, cell) => total + cell.unsupported, 0);
-      const indeterminate = cells.reduce((total, cell) => total + cell.indeterminate, 0);
-      return el("details", {
-        className: "details-shell scaling-panel",
-        attrs: { "aria-labelledby": "scaling-title" }
-      }, [
-        el("summary", {
-          text: "Effort observations · " + cells.length + " complete cells · " +
-            unsupported + " unsupported / " + indeterminate + " indeterminate",
-          attrs: { id: "scaling-title" }
-        }),
-        el("div", { className: "details-body" }, [
-          el("p", {
-            className: "detail-copy",
-            text: "What more effort buys: more independent samples per reviewer role, more distinct roles, and more refutation passes. Promotion still requires corroboration across distinct roles, so compute buys precision — never authority, which stays with the human decider."
-          }),
-          el("p", {
-            className: "detail-copy",
-            text: "Samples per role are 1, 3, and 5. Fixed-fixture counts, not a precision curve: adjacent cells share inputs and are not independent estimates."
-          }),
-          el("div", { className: "scaling-grid" }, cells.map(cell =>
-            el("article", { className: "scaling-cell" }, [
-              el("h3", { text: scenarioTitle(cell.case_id) + " · " + labelFor(cell.effort_tier) }),
-              el("p", {}, [
-                document.createTextNode("Target catches · "),
-                el("strong", {
-                  text: "Ordinary " + (cell.targets["ordinary-live"] || 0) +
-                    " · EPR " + (cell.targets["epr-live"] || 0)
-                })
-              ]),
-              el("p", {}, [
-                document.createTextNode("Other supported · "),
-                el("strong", { text: String(cell.supported) })
-              ]),
-              el("p", { text: "Samples per role · " + cell.samples })
-            ])
-          ))
-        ])
-      ]);
-    }
+    // --- live receipts ------------------------------------------------------------
 
     function renderAttemptReceipt(attempt) {
       const status = labelFor(attempt.status || "unknown status");
@@ -2210,44 +1996,6 @@
     function allLiveAttempts() {
       return DATA.results && Array.isArray(DATA.results.live_attempts)
         ? DATA.results.live_attempts : [];
-    }
-
-    function renderAllLiveAttempts() {
-      const attempts = allLiveAttempts();
-      if (!attempts.length) return null;
-      return el("details", { className: "details-shell" }, [
-        el("summary", { text: "Audit trail · " + plural(attempts.length, "immutable final") }),
-        el("div", { className: "details-body" }, [
-          el("section", { className: "detail-block" }, [
-            el("h3", { text: "All recorded attempt receipts" }),
-            el("p", {
-              className: "detail-copy",
-              text: "Every final is reachable here. A receipt is labeled as a published result only when the complete matched matrix is present."
-            }),
-            ...attempts.map(renderAttemptReceipt)
-          ])
-        ])
-      ]);
-    }
-
-    function renderStudyPage() {
-      return el("div", { className: "page" }, [
-        el("button", {
-          className: "breadcrumb", text: "← Overview",
-          attrs: { type: "button" }, on: { click: openHome }
-        }),
-        el("header", { className: "masthead" }, [
-          el("div", { className: "kicker", text: "Supporting evidence" }),
-          el("h1", { text: "Does KB memory change the review?" }),
-          el("p", {
-            className: "lede",
-            text: "A controlled contrast on three constructed scenarios: the same change reviewed with full KB context, with no KB memory, and by an ordinary review. This is the mechanism check behind the product, with its boundaries stated."
-          })
-        ]),
-        renderStudySummary(),
-        renderScalingResults(),
-        renderAllLiveAttempts()
-      ]);
     }
 
     // --- case page (one Epistemic PR) --------------------------------------------
@@ -2349,7 +2097,7 @@
               : null
           ]),
           el("span", {
-            className: "suggestion",
+            className: "suggestion disposition " + dispositionClass(packet.suggested_disposition),
             text: "Suggested: " + labelFor(packet.suggested_disposition)
           })
         ]),
@@ -2962,12 +2710,6 @@
           attrs: { type: "button" }, on: { click: () => openKb(kb.id, "prs") }
         });
       }
-      if (demoCase.section === "Context-only study" && hasStudy()) {
-        return el("button", {
-          className: "breadcrumb", text: "← Controlled study",
-          attrs: { type: "button" }, on: { click: openStudy }
-        });
-      }
       return el("button", {
         className: "breadcrumb", text: "← Overview",
         attrs: { type: "button" }, on: { click: openHome }
@@ -3005,7 +2747,7 @@
         const demoCase = currentCase();
         if (demoCase) {
           workspace.replaceChildren(...renderCase(demoCase));
-          document.title = currentEntry(demoCase).packet.title + " · Epistemic PRs";
+          document.title = currentEntry(demoCase).packet.title + " · Epistemic Version Control";
           return;
         }
       }
@@ -3013,22 +2755,17 @@
         const kb = kbById(state.view.id);
         if (kb) {
           workspace.replaceChildren(renderKbPage(state.view));
-          document.title = kb.title + " · Epistemic PRs";
+          document.title = kb.title + " · Epistemic Version Control";
           return;
         }
       }
-      if (state.view.page === "study" && hasStudy()) {
-        workspace.replaceChildren(renderStudyPage());
-        document.title = "Controlled study · Epistemic PRs";
-        return;
-      }
       if (state.view.page === "report" && DATA.report) {
         workspace.replaceChildren(renderReportPage());
-        document.title = (DATA.report.title || "The report") + " · Epistemic PRs";
+        document.title = (DATA.report.title || "The report") + " · Epistemic Version Control";
         return;
       }
       workspace.replaceChildren(renderHome());
-      document.title = "Epistemic PRs · Knowledge under governance";
+      document.title = "Epistemic Version Control";
     }
 
     state.view = parseHash();
