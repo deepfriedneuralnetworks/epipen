@@ -1750,6 +1750,42 @@ def _parse_report_markdown(text: str, routes: set[str]) -> tuple[str, list[dict[
     return title, blocks
 
 
+def _reject_unparsed_markup(blocks: list[dict[str, Any]], path: Path) -> None:
+    """Fail the build when link markup survives into rendered text.
+
+    The inline grammar is flat, so a link wrapped in emphasis — `**[a](b)**` —
+    matches the emphasis alternative first and the link markup is carried
+    through as literal characters. That renders as visible `[a](b)` on the page
+    instead of a link. It shipped once; it is a build error now.
+    """
+    literal: list[str] = []
+
+    def walk(spans: Any) -> None:
+        for span in spans or []:
+            if not isinstance(span, dict):
+                continue
+            if span.get("kind") in {"text", "strong", "em"}:
+                text = str(span.get("text", ""))
+                if re.search(r"\[[^\]]+\]\([^)\s]+\)", text):
+                    literal.append(text.strip()[:80])
+
+    for block in blocks:
+        if block.get("kind") == "code":
+            continue
+        walk(block.get("spans"))
+        for item in block.get("items") or []:
+            walk(item)
+        for cell in block.get("head") or []:
+            walk(cell)
+        for row in block.get("rows") or []:
+            for cell in row:
+                walk(cell)
+    if literal:
+        raise BuildError(
+            f"judge report has link markup that did not parse (emphasis around a "
+            f"link is not supported): {literal} in {path}")
+
+
 def _load_report(root: Path, manifest: dict[str, Any], data: dict[str, Any]) -> None:
     block = manifest.get("report")
     if block is None:
@@ -1761,6 +1797,7 @@ def _load_report(root: Path, manifest: dict[str, Any], data: dict[str, Any]) -> 
     title, blocks = _parse_report_markdown(path.read_text(), routes)
     if not blocks:
         raise BuildError(f"judge report parsed to nothing: {path}")
+    _reject_unparsed_markup(blocks, path)
 
     # A link into the artifact must actually land somewhere. Validating here
     # means a renamed case or KB fails the build instead of shipping a button

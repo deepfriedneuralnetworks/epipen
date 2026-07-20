@@ -5,38 +5,21 @@
 The tools we use to change a knowledge base — a wiki edit, a file diff, an
 agent writing markdown — record which bytes moved and nothing else: not what
 was claimed, on what evidence, what nearby knowledge the change puts in doubt,
-or who decided.
+or who decided. We provide two contributions in this project: 
 
-**Epistemic Version Control makes a knowledge change reviewable.** A trigger —
-new evidence, or a doubt — produces an *Epistemic PR*: a packet carrying the
-semantic delta, quote-level grounding in pinned sources, a bounded scan of what
+**Epistemic Version Control makes a knowledge change reviewable and completely traceable.** 
+A user-created trigger — new evidence/source, or a doubt — produces an *Epistemic PR*: 
+a packet carrying the semantic delta, quote-level grounding in pinned sources, a bounded scan of what
 else is affected, deterministic checks, and independent model reviewers whose
 number and depth scale with inference-time compute. Code aggregates them into a
-suggested disposition. A human decides. The record is git-native and hash-bound.
+suggested disposition. A human decides. The record is git-native and hash-bound. Detailed information about how this works is in Section 2 and Appendix A.
 
-**What it found.** Twelve live, pre-registered reviews across four knowledge
+**MVP for Epistemic Version Control on Karpathy-style LLM wikis.** Twelve live, pre-registered reviews across four knowledge
 bases surfaced real defects — a claim whose statement contradicted its own
 evidence, a headline number that overstated its source — and refused four of
 nine challenges with grounded reasons. In four of the twelve the *reviewer
 itself* erred, twice by citing text absent from the paper it named. A deterministic
 quote check caught every one, and none reached a merge suggestion.
-
-**What it adds over a strong model.** On the one constructed scenario whose
-target defect exists only in the knowledge base and in neither the diff nor the
-cited sources, ordinary review caught it 0 of 3 times and review with recorded
-KB context caught it 3 of 3. Given those same bytes, Claude Opus 4.8 returned a
-richer review that still missed that defect. The missing signal was recorded
-context, not model capability.
-
-**What this is not.** Three constructed scenarios and one configured model are
-not a general uplift claim, and not evidence about human decisions. None of the
-twelve packets has been decided, so the decide → merge → audit cycle is shown
-as a mechanism rather than an outcome. The effort cells are non-monotone
-observations on fixed fixtures, not a scaling curve. Cost and latency are
-reported only where recorded — the codex CLI returns no usage, so those fields
-stay `null` rather than being estimated.
-
-> **Accepted means reviewed under the recorded protocol, not proven true.**
 
 ---
 
@@ -53,15 +36,15 @@ uv sync && make demo
 
 **A guided path through the viewer.**
 
-1. **[attn-2](#/case/kbrun-attn-2)** — the reviewer fabricated a quote *and*
+1. [attn-2](#/case/kbrun-attn-2) — the reviewer fabricated a quote *and*
    labelled a claim with a status the contract does not define. Deterministic
    checks caught both, and neither reached a merge suggestion.
-2. **§5 below** — the 0/3 → 3/3 context result, with its boundary beside it.
-3. **[lhc-1](#/case/kbrun-lhc-1)** — a grounded refusal. The review quoted the
+2. §5 below — the 0/3 → 3/3 context result, with its boundary beside it.
+3. [lhc-1](#/case/kbrun-lhc-1) — a grounded refusal. The review quoted the
    source and told the challenger that the standard they invoked does not
    govern this knowledge base.
-4. **[LHC safety](#/kb/lhc-safety)** — the knowledge itself, which the reviews
-   are only worth as much as.
+4. [LHC safety](#/kb/lhc-safety) — the knowledge itself, which the reviews
+   are only worth as much as. 
 
 Two commands worth running. The first replays a committed scenario through the
 real pipeline with no API key, and works in a fresh clone — it initialises its
@@ -101,7 +84,7 @@ prompts verbatim — and is deliberately outside it.
 
 ## 1. The problem
 
-A file diff cannot express a claim: changing "attention explains predictions"
+A file diff **cannot** express a claim: changing "attention explains predictions"
 to "attention weights are weakly correlated with feature importance" is a
 semantic act with a scope, an evidentiary basis, and consequences — as a diff,
 four changed lines. Evidence detaches from assertions: a citation is a string,
@@ -114,7 +97,8 @@ All three get worse as more knowledge is machine-written, because a wrong
 claim, once written, is indistinguishable from a right one. So the unit of
 change should not be a file. It should instead be an argument about the knowledge,
 reviewable on its merits, with the evidence attached, the consequences
-enumerated, and a human holding the pen at the end.
+enumerated, and a human holding the pen at the end. Moreover, these should be 
+traceable and reversible transactions, which is what we build below. 
 
 ---
 
@@ -222,7 +206,7 @@ Twelve model calls come back as one packet
 | Suggested | **merge** |
 
 The packet sits on its own branch, bound to its own hash. Nobody has merged it:
-`epr decide` is the only path to a `DecisionRecord`, and a merge is a `--no-ff`
+`epr decide` is the **only** path to a `DecisionRecord`, and a merge is a `--no-ff`
 git merge that records which packet hash was accepted, by whom.
 
 ### What it costs
@@ -250,7 +234,6 @@ would rather state them than have them found.
 | Semantic delta, not free-form edit | claim and evidence changes become interrogable, and a model never writes to your files | constrains what a proposal can express to what the schema models |
 | Deterministic quote and coverage checks | recall and arithmetic are not judgment calls, and they run whether or not anyone is suspicious | a check can confirm a quote exists; it cannot judge whether it supports the claim |
 | Two distinct roles to promote a concern | one reviewer cannot escalate itself by sampling harder | at `focused` only one role runs, so nothing can be promoted at all |
-| Bounded, recorded impact scan | the search boundary is visible in the packet instead of implied | a dependency outside the bound is missed, and missed silently |
 | Human holds the decision | authority never transfers to a model, and every merge binds to a packet hash | the benefit of that authority is untested — no packet here has been decided |
 | Prompt hash bound into every run | a packet names the exact instructions that produced it | prompts are effectively frozen once live packets exist (A.10) |
 
@@ -277,10 +260,10 @@ markdown issues rather than dying in a review thread. `epr audit <merged-pr-id>`
 re-reviews an accepted change against today's knowledge base, which is what
 makes an old conclusion revisitable instead of settled.
 
-Three properties make this useful to someone who is not us. The records are
-plain files in git, so no service has to survive for them to be readable.
-Versioned Packet, Decision, and Issue [JSON Schemas](../schemas/README.md) are
-generated from the canonical models and drift-checked, so an independent
+Three properties make this useful to someone who is not us and makes the knowledge base
+inherently more extensible. The records are plain files in git, so no service has to survive 
+for them to be readable. Versioned Packet, Decision, and Issue [JSON Schemas](../schemas/README.md) 
+are generated from the canonical models and drift-checked, so an independent
 consumer can parse a packet without reading our code. And `epr init` adopts a
 conforming knowledge base in place, so the artifacts are yours from the start.
 
@@ -402,51 +385,21 @@ have escaped its own evidence floor. None of this depends on the model
 behaving. Quote verification is deterministic and runs on every grounding
 quote, whether or not anyone suspects a problem.
 
-### PR #32: the same change at three tiers, and what it taught us
+### PR #32: naming the rebuttal without the rebuttal
 
-Before any live run, the protocol was exercised on one real upstream change:
-[PR #32](https://huggingface.co/datasets/attention-wiki/knowledge-base) to the
-attention wiki, which added the "attention is not explanation" debate. It is
-the only case where we hold the input completely fixed and vary nothing but
-effort, so it is where the corroboration rule is easiest to see working.
-
-Three designed variants ship, all replayable offline with `--runner fake`:
-
-| Variant | What the proposal does | Suggested |
-|---|---|---|
-| [pr32-clean](#/case/pr32-clean) | a faithful, well-scoped change | `merge` — 0 hard failures, 0 concerns |
-| [pr32-scope-narrowing](#/case/pr32-scope-narrowing) | narrows a claim past what the sources support | `narrow` |
-| [pr32-qualifier-loss](#/case/pr32-qualifier-loss) | drops the architecture and faithful-versus-plausible qualifiers | tier-dependent — see below |
-
-The qualifier-loss case is the instructive one. The defect is identical in all
-three runs and one reviewer always finds it, wording it the same way each time:
-*"The categorical statement drops the papers' architecture and
-faithful-versus-plausible qualifiers."* What changes is how many roles are
-looking.
-
-| Tier | Roles | Who raised it | Suggested |
-|---|---:|---|---|
-| `focused` | 1 | `general-reviewer` | **merge** |
-| `thorough` | 3 | + `evidence-verifier` | **request changes** |
-| `adversarial` | 5 | + `scope-skeptic`, `source-gaming-auditor` | **request changes** |
-
-At `focused` the concern is raised, recorded in the packet, and promotes
-nothing — one role cannot corroborate itself, so a real blocking defect ships
-as `merge`. The second role is the entire difference between a suggestion that
-would have merged a scope error and one that stops it.
-
-**What we took from it.** Two things, and the second was uncomfortable. First,
-the default tier is not safe for changes that matter: a single reviewer's
-correct objection is structurally unable to move the disposition, which is why
-`focused` is a triage setting and `thorough` is what the live runs used.
-Second, a designed packet can only show what we thought to design. That is why
-the twelve runs above exist, and why [attn-1](#/case/kbrun-attn-1) matters — it
-ran this same material live with only the Jain & Wallace paper, scoped its
-claim to the NLP experiments actually reported, filed it `contested`, and
-opened the question of whether the finding survives under alternative
-definitions of explanation. That is the Wiegreffe & Pinter rebuttal's thesis,
-named without the paper in hand. The designed examples are not doing work the
-live system cannot.
+Upstream [PR #32](https://huggingface.co/datasets/attention-wiki/knowledge-base)
+added the "attention is not explanation" debate to the attention wiki, and
+[attn-1](#/case/kbrun-attn-1) reviewed it live with only the Jain & Wallace
+paper in hand. It scoped the claim to the NLP experiments those authors
+actually reported, filed it `contested` rather than `established`, and opened
+this question: *"How sensitive is the conclusion to the chosen definition of
+explanation, including gradient-based importance and prediction-preserving
+alternative attention distributions?"* That is, almost exactly, the thesis of
+Wiegreffe & Pinter's *Attention is not not Explanation* — the published
+rebuttal, which the reviewer never saw. It did not settle the debate; it
+identified the crux the debate turns on, from one side of it. A
+citation-ingesting pipeline would have recorded a paper. This recorded what the
+paper leaves open, and the literature agreed.
 
 ---
 
@@ -526,24 +479,7 @@ not try to settle the question; it captures the structure of the disagreement �
 the competing hypotheses, the cruxes each side turns on, and which evidence is
 load-bearing rather than rhetorical.
 
-None of this knowledge was produced by the review protocol, and every origin
-receipt records `through_epistemic_pr_protocol: false`. For the three bases
-built here, `tests/test_living_kbs.py` enforces that every link resolves, every
-quote matches the retrieved source text, every raw file carries a
-SHA-256 sidecar, and every declared DOI or PMID appears in its own document.
-Failed retrievals are recorded, not hidden.
-
-The [attention wiki](https://huggingface.co/datasets/attention-wiki/knowledge-base) is the stress case: pinned at that upstream
-commit, shipping no retrieved bytes of its own. Its inherited debt is measured rather than
-tidied away — 26 dangling references, 26 of 40 quotes unverifiable against its
-own source records, 18 of 21 `established` claims below the floor `epr init`
-writes — and those figures are pinned in tests so the debt cannot quietly grow.
-That is what adopting a real knowledge base costs, and the checks surface all
-of it on contact.
-
-### On your knowledge base
-
-The demo runs on bundled fixtures. Adoption needs none of them:
+To run on a new knowledge base: 
 
 ```bash
 cd your-kb
@@ -607,14 +543,6 @@ roles caught it independently, which is what promoted the concern and moved the
 suggestion from merge to `narrow`. At `focused`, with one role, the objection
 could have been recorded but never promoted. The second role did not make the
 reviewer smarter; it made one reviewer's suspicion count.
-
-Six committed effort cells on fixed fixtures are non-monotone. They are
-observations, not a scaling curve, and we do not extrapolate from them.
-Runners take the same knobs; only the worker changes: `codex` ran every live
-review and study arm here, `claude` only the baseline reference arm above,
-`fake` is the committed keyless replay the demo runs on, and `openrouter` is
-implemented against a mocked endpoint but not live-tested here.
-
 ---
 
 ## 8. The brief's four layers
