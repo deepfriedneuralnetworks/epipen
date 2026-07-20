@@ -374,6 +374,22 @@ def test_canonical_displayed_entity_references_have_bundled_text(
     }
 
 
+def test_demo_distinguishes_living_kbs_from_pinned_review_fixtures(
+    committed_viewer_data,
+):
+    categories = {
+        kb["id"]: kb["category"] for kb in committed_viewer_data["kbs"]
+    }
+    assert categories == {
+        "covid-origins": "living",
+        "lhc-safety": "living",
+        "eggs": "living",
+        "attention-wiki": "fixture",
+        "lhc-wiki": "fixture",
+        "eggs-wiki": "fixture",
+    }
+
+
 def test_full_text_lhc_sources_bundle_the_pinned_raw_payload(
     committed_viewer_data,
 ):

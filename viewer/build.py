@@ -1454,6 +1454,12 @@ def _load_kbs(root: Path, manifest: dict[str, Any]) -> list[dict[str, Any]]:
             description=str(entry.get("description") or ""),
             origin=origin,
         )
+        category = entry.get("category", "knowledge")
+        if category not in {"living", "fixture", "knowledge"}:
+            raise BuildError(
+                f"kb {kb_id}: category must be living, fixture, or knowledge"
+            )
+        summary["category"] = category
         kbs.append(summary)
     return kbs
 

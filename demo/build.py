@@ -125,6 +125,7 @@ W3_VIEWER_CASES = {
 # them, and a result whose input has moved is not a result.
 KB_REGISTRY = [
     {
+        "category": "living",
         "id": "covid-origins",
         "path": "kbs/covid-origins",
         "title": "COVID origins",
@@ -137,6 +138,7 @@ KB_REGISTRY = [
         "origin": "kbs/covid-origins.origin.json",
     },
     {
+        "category": "living",
         "id": "lhc-safety",
         "path": "kbs/lhc-safety",
         "title": "LHC safety",
@@ -148,6 +150,7 @@ KB_REGISTRY = [
         "origin": "kbs/lhc-safety.origin.json",
     },
     {
+        "category": "living",
         "id": "eggs",
         "path": "kbs/eggs",
         "title": "Eggs & cholesterol",
@@ -159,6 +162,7 @@ KB_REGISTRY = [
         "origin": "kbs/eggs.origin.json",
     },
     {
+        "category": "fixture",
         "id": "attention-wiki",
         "path": "fixtures/attention-wiki",
         "title": "Attention wiki",
@@ -170,6 +174,7 @@ KB_REGISTRY = [
         "origin": "fixtures/attention-wiki.origin.json",
     },
     {
+        "category": "fixture",
         "id": "lhc-wiki",
         "path": "fixtures/lhc-wiki",
         "title": "LHC safety wiki",
@@ -181,6 +186,7 @@ KB_REGISTRY = [
         "origin": "fixtures/lhc-wiki.origin.json",
     },
     {
+        "category": "fixture",
         "id": "eggs-wiki",
         "path": "fixtures/eggs-wiki",
         "title": "Eggs & cholesterol wiki",

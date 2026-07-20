@@ -10,7 +10,7 @@ dependencies = [
 
 [project.optional-dependencies]
 pdf = ["pypdf>=4.0"]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "pytest-xdist>=3.5"]
 
 [project.scripts]
 epr = "epr.cli:main"
@@ -24,3 +24,7 @@ packages = ["src/epr"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The suite is dominated by a dozen tests that each re-walk the committed
+# 91-attempt live corpus. They are independent and write only to tmp_path,
+# so distributing them across cores is the cheapest real win available.
+addopts = "-n auto --dist loadfile"
